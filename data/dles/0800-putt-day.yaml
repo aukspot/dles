@@ -3,6 +3,8 @@ name: putt.day
 url: https://putt.day/play
 description: A daily hole of 3D mini golf.
 category: Arcade
+themes:
+- Golf
 status: active
 history:
 - date: '2026-07-21'

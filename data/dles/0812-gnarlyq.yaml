@@ -3,6 +3,9 @@ name: GnarlyQ
 url: https://gnarlyq.com
 description: For each category, choose the five correct answers and dodge the traps.
 category: Trivia
+themes:
+- Real or Fake
+- Guess the List
 status: active
 history:
 - date: '2026-08-26'

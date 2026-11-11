@@ -3,6 +3,8 @@ name: Loopy River
 url: https://inkwellgames.com/games/loopy-river
 description: Draw a single continuous loop that flows through every cell.
 category: Shapes/Patterns
+themes:
+- Paths/Loops
 status: active
 previous_names:
 - Lazy River

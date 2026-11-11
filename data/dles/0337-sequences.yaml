@@ -3,6 +3,8 @@ name: Sequences
 url: https://www.dailyfastgames.com/sequences/
 description: Guess the next number in today's sequence.
 category: Math/Logic
+themes:
+- Number Guessing
 status: active
 history:
 - date: '2025-02-10'

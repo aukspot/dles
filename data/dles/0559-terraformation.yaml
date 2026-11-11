@@ -3,6 +3,8 @@ name: Terraformation
 url: https://puzzmallow.com/terraformation
 description: Fill in the hex grid planet with the correct terrains.
 category: Math/Logic
+themes:
+- Grid Logic
 status: active
 history:
 - date: '2025-11-23'

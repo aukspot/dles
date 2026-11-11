@@ -3,6 +3,8 @@ name: TypeCircuit
 url: https://typecircuit.com
 description: A daily typing speed challenge featuring quotes from popular video games, movies, and anime.
 category: Miscellaneous
+themes:
+- Typing
 status: active
 history:
 - date: '2026-07-09'

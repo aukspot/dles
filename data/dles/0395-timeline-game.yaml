@@ -3,6 +3,8 @@ name: TimeLine Game
 url: https://www.playtimelines.com
 description: Arrange the historical events in the order they happened.
 category: History
+themes:
+- Timelines
 status: active
 history:
 - date: '2025-06-29'

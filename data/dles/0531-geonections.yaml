@@ -3,6 +3,9 @@ name: Geonections
 url: https://geonections.com
 description: Connections but you group countries based on StreetView images.
 category: Geography
+themes:
+- Grouping
+- Photos/Streetview
 status: active
 history:
 - date: '2025-10-19'

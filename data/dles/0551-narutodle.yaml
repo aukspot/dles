@@ -3,6 +3,9 @@ name: Narutodle
 url: https://narutodle.net
 description: A collection of daily games where you guess characters from Naruto.
 category: Movies/TV
+themes:
+- Anime
+- Naruto
 status: active
 history:
 - date: '2025-11-23'

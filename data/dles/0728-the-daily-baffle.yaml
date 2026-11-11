@@ -3,6 +3,8 @@ name: The Daily Baffle
 url: https://dailybaffle.com
 description: A collection of daily word and logic games.
 category: Miscellaneous
+themes:
+- Collections
 status: active
 history:
 - date: '2026-03-21'

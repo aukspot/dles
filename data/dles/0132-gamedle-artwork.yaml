@@ -3,6 +3,9 @@ name: Gamedle Artwork
 url: https://www.gamedle.wtf/artwork
 description: Guess the video game by its artwork.
 category: Video Games
+themes:
+- All Games
+- Screenshots/Art
 status: active
 history:
 - date: '2024-02-13'

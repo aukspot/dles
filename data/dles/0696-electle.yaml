@@ -3,6 +3,9 @@ name: Electle
 url: https://electle.fun
 description: Guess the country and election year of the given parliament seating diagram.
 category: Geography
+themes:
+- Statistics
+- Elections
 status: active
 history:
 - date: '2026-02-24'

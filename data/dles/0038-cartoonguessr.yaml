@@ -3,6 +3,8 @@ name: Cartoonguessr
 url: https://cartoonguesser.pythonanywhere.com
 description: Guess the cartoon character within 15 guesses.
 category: Movies/TV
+themes:
+- TV Shows
 status: active
 history:
 - date: '2025-04-02'

@@ -3,6 +3,9 @@ name: Jojodle
 url: https://www.jojodle.app
 description: Guess the secret Stand User of the day from Jojo's Bizarre Adventure.
 category: Movies/TV
+themes:
+- Anime
+- JoJo's Bizarre Adventure
 status: active
 history:
 - date: '2026-02-07'

@@ -3,6 +3,9 @@ name: Mcbirdle
 url: https://kendisc.com/mcbirdle
 description: Professional disc golfer guessing game.
 category: Sports
+themes:
+- Disc Golf
+- Player Guessing
 status: active
 history:
 - date: '2025-08-30'

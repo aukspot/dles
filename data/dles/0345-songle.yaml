@@ -3,6 +3,9 @@ name: Songle
 url: https://histordle.com/songle
 description: Guess the year given three songs that were released that year.
 category: Music
+themes:
+- Songs
+- Release Year
 status: active
 history:
 - date: '2024-02-27'

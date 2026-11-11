@@ -3,6 +3,10 @@ name: Heardle Daily
 url: https://www.heardle.info/daily/
 description: Guess the song by listening to small parts of it.
 category: Music
+themes:
+- Listening
+- Songs
+- Heardle-likes
 status: active
 history:
 - date: '2025-06-29'

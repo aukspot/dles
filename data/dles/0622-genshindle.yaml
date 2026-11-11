@@ -3,6 +3,8 @@ name: Genshindle
 url: https://us.genshindle.com/
 description: Guess the character from Genshin Impact.
 category: Video Games
+themes:
+- Genshin Impact
 status: active
 history:
 - date: '2026-01-11'

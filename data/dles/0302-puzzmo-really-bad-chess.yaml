@@ -5,6 +5,7 @@ description: Checkmate the opponent's king in this randomized Chess variant.
 category: Card/Board Games
 themes:
 - Chess
+- Chess Variants
 status: active
 history:
 - date: '2024-02-13'

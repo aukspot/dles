@@ -3,6 +3,8 @@ name: Nonodle
 url: https://lab174.com/nonodle
 description: A daily nonogram puzzle.
 category: Math/Logic
+themes:
+- Nonograms
 status: active
 history:
 - date: '2026-02-22'

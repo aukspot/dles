@@ -3,6 +3,8 @@ name: AniGuessr
 url: https://aniguessr.com
 description: A collection of daily games related to Anime, or Japanese animation.
 category: Movies/TV
+themes:
+- Anime
 status: active
 history:
 - date: '2025-06-11'

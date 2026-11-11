@@ -3,6 +3,9 @@ name: Landmarkd
 url: https://www.landmarkdgame.com
 description: Guess the daily landmark based on a zoomed-in picture.
 category: Geography
+themes:
+- Landmarks
+- Photos/Streetview
 status: active
 history:
 - date: '2026-02-07'

@@ -3,6 +3,8 @@ name: Timdle
 url: https://www.timdle.com
 description: Place 8 historical events in chronological order.
 category: History
+themes:
+- Timelines
 status: active
 history:
 - date: '2025-06-29'

@@ -3,6 +3,8 @@ name: Flagdle
 url: https://www.flagdle.org
 description: Guess the country by its flag.
 category: Geography
+themes:
+- Flags
 status: active
 history:
 - date: '2024-02-13'

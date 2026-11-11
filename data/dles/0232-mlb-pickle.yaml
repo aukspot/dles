@@ -3,6 +3,9 @@ name: MLB Pickle
 url: https://www.mlbpickle.com
 description: Guess today's mystery MLB player within nine guesses.
 category: Sports
+themes:
+- Baseball
+- Player Guessing
 status: active
 history:
 - date: '2024-02-13'

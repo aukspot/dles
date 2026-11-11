@@ -3,6 +3,8 @@ name: Tracell
 url: https://tracellgame.com
 description: Uncover the hidden text by placing the letter tiles in the grid.
 category: Words
+themes:
+- Decoding
 status: active
 history:
 - date: '2025-06-11'

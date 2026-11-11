@@ -5,6 +5,7 @@ description: Guess the missing chess pieces on the board to match the checkmate 
 category: Card/Board Games
 themes:
 - Chess
+- Chess Puzzles
 status: active
 history:
 - date: '2025-07-06'

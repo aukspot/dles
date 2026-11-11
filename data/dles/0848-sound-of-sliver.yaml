@@ -3,6 +3,9 @@ name: Sound of Sliver
 url: https://soundofsliver.com
 description: Match each song's audio snippet with its title and artist.
 category: Music
+themes:
+- Listening
+- Songs
 status: active
 history:
 - date: '2026-10-04'

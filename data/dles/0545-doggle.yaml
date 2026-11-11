@@ -3,6 +3,9 @@ name: Doggle
 url: https://doggle.app
 description: Guess breed of the dog in the picture.
 category: Science/Nature
+themes:
+- Dogs
+- Animals
 status: active
 history:
 - date: '2025-11-23'

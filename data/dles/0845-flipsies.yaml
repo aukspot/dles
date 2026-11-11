@@ -3,6 +3,8 @@ name: Flipsies
 url: https://www.flipsies.dev
 description: Flip the objects so that they land upright on the target.
 category: Arcade
+themes:
+- Physics
 status: active
 history:
 - date: '2026-10-04'

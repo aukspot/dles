@@ -3,6 +3,8 @@ name: Mazele
 url: https://mazele.io
 description: Guess the correct maze path in the grid in 6 tries or less.
 category: Math/Logic
+themes:
+- Paths
 status: active
 history:
 - date: '2024-07-20'

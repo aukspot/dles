@@ -3,6 +3,8 @@ name: Crayondle
 url: https://crayondle.com
 description: Guess the color of today's crayon.
 category: Colors
+themes:
+- Color Names
 status: active
 history:
 - date: '2026-03-28'

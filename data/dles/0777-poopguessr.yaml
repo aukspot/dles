@@ -3,6 +3,8 @@ name: Poopguessr
 url: https://poopguessr.com
 description: Guess the animal based on their poop.
 category: Science/Nature
+themes:
+- Animals
 status: active
 history:
 - date: '2026-06-12'

@@ -5,6 +5,7 @@
   import { onMount, onDestroy } from "svelte"
   import { browser } from "$app/environment"
   import ModalPanel from "./ModalPanel.svelte"
+  import { searchNames, searchMatch, compareSearchResults } from "$lib/js/utilities.js"
   import SearchInput from "./SearchInput.svelte"
   import DlePopUp from "./Dles/DlePopUp.svelte"
   import IconFavoriteFilled from "./Icons/IconFavoriteFilled.svelte"
@@ -30,7 +31,7 @@
       if (dle?.id && dle?.name) {
         newCache.set(dle.id, {
           dle,
-          nameLower: dle.name.toLowerCase(),
+          names: searchNames(dle),
           descLower: dle.description?.toLowerCase() || "",
         })
         sortedDles.push(dle)
@@ -58,28 +59,15 @@
       return
     }
 
-    const queryLower = query.toLowerCase()
+    const queryLower = query.toLowerCase().trim()
     const results = []
 
-    for (const [id, { dle, nameLower, descLower }] of dlesCache) {
-      const matchesName = nameLower.includes(queryLower)
-      const matchesDesc = descLower.includes(queryLower)
-
-      if (matchesName || matchesDesc) {
-        // Calculate sort score: 0 for name starts with, 1 for name contains, 2 for desc only
-        let sortScore = 2
-        if (matchesName) {
-          sortScore = nameLower.startsWith(queryLower) ? 0 : 1
-        }
-        results.push({ dle, sortScore, name: dle.name })
-      }
+    for (const { dle, names, descLower } of dlesCache.values()) {
+      const match = searchMatch(names, descLower, queryLower)
+      if (match) results.push({ dle, match, name: dle.name })
     }
 
-    // Sort: first by sortScore, then alphabetically
-    results.sort((a, b) => {
-      if (a.sortScore !== b.sortScore) return a.sortScore - b.sortScore
-      return a.name.localeCompare(b.name)
-    })
+    results.sort(compareSearchResults)
 
     filteredDles = results.map((r) => r.dle)
   }

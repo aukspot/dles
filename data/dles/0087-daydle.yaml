@@ -3,6 +3,9 @@ name: Daydle
 url: https://daydle.com
 description: Guess the year of a historical event that happened on this day in history.
 category: History
+themes:
+- Year Guessing
+- On This Day
 status: active
 history:
 - date: '2024-02-14'

@@ -3,6 +3,9 @@ name: 'Immaculate Grid: Baseball'
 url: https://www.sports-reference.com/immaculate-grid/
 description: Fill out the grid with baseball players matching the criteria of each cell's row and column.
 category: Sports
+themes:
+- Baseball
+- Grids
 status: active
 history:
 - date: '2024-02-13'

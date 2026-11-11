@@ -3,6 +3,8 @@ name: Archiguessr
 url: https://archiguesser.com
 description: Guess the name of the architecture, given a series of pictures.
 category: Miscellaneous
+themes:
+- Art
 status: active
 history:
 - date: '2024-02-14'

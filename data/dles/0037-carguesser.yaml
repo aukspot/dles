@@ -3,6 +3,8 @@ name: CarGuesser
 url: https://carguesser.com
 description: Guess the brand, model, and year of a car given pictures of parts of it.
 category: Vehicles
+themes:
+- Cars
 status: active
 history:
 - date: '2025-06-29'

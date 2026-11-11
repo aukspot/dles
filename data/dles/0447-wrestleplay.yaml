@@ -3,6 +3,8 @@ name: WrestlePlay
 url: https://wrestleplay.com
 description: A collection of daily games related to wrestling.
 category: Sports
+themes:
+- Wrestling
 status: active
 history:
 - date: '2025-07-06'

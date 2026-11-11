@@ -3,6 +3,8 @@ name: Zonday
 url: https://zonday.app
 description: Guess the price of the item from Amazon.com.
 category: Estimation
+themes:
+- Prices
 status: active
 history:
 - date: '2026-02-22'

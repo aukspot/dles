@@ -3,6 +3,8 @@ name: Spiredle
 url: https://spiredle.com
 description: Guess the daily Slay the Spire card.
 category: Video Games
+themes:
+- Slay the Spire
 status: active
 history:
 - date: '2025-11-23'

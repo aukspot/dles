@@ -3,6 +3,8 @@ name: Airport Guessr
 url: https://airportguessr.bytecatch.io/
 description: Guess the airport given its satellite image.
 category: Vehicles
+themes:
+- Aviation
 status: active
 history:
 - date: '2024-11-24'

@@ -3,6 +3,8 @@ name: Sudoku Shift
 url: https://coffeefirst.games/sudoku-shift/
 description: Solve three sudokus in sequence, each one bigger than the previous.
 category: Math/Logic
+themes:
+- Sudoku
 status: active
 history:
 - date: '2026-01-28'

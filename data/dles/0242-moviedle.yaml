@@ -3,6 +3,9 @@ name: Moviedle
 url: https://moviedle.xyz
 description: Guess the movie based on the given information, with each guess revealing matching information.
 category: Movies/TV
+themes:
+- Movies
+- Attributes
 status: active
 history:
 - date: '2024-05-28'

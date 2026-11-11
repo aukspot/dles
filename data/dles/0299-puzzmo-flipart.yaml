@@ -3,6 +3,8 @@ name: Puzzmo - Flipart
 url: https://www.puzzmo.com/play/flip-art
 description: Rotate the pieces to fit them within the frame.
 category: Shapes/Patterns
+themes:
+- Tile Swapping/Rotating
 status: active
 history:
 - date: '2024-02-13'

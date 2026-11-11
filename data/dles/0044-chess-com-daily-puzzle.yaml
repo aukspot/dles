@@ -5,6 +5,7 @@ description: Solve the daily chess puzzle from chess.com.
 category: Card/Board Games
 themes:
 - Chess
+- Chess Puzzles
 status: active
 history:
 - date: '2024-05-28'

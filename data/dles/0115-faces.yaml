@@ -3,6 +3,8 @@ name: faces
 url: https://faces.wtf
 description: Guess the names of the movie stars that are blended together into a single image.
 category: Movies/TV
+themes:
+- Actors
 status: active
 history:
 - date: '2024-06-22'

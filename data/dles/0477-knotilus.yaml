@@ -3,6 +3,8 @@ name: Knotilus
 url: https://knotil.us
 description: Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.
 category: Math/Logic
+themes:
+- Arithmetic
 status: active
 history:
 - date: '2025-08-30'

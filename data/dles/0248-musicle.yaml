@@ -3,6 +3,9 @@ name: Musicle
 url: https://musicle.app
 description: Match the song audio to the correct album art. Lots of categories.
 category: Music
+themes:
+- Listening
+- Songs
 status: active
 history:
 - date: '2025-06-11'

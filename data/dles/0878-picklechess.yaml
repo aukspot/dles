@@ -3,6 +3,9 @@ name: picklechess
 url: https://playpicklechess.com
 description: Choose and place your own pieces, then play mini Chess.
 category: Card/Board Games
+themes:
+- Chess
+- Chess Variants
 status: active
 history:
 - date: '2026-11-06'

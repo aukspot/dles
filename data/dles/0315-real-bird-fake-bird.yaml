@@ -3,6 +3,8 @@ name: Real Bird Fake Bird
 url: https://realbirdfakebird.com
 description: Guess if each of the 7 prompts are real or fake (made up or don't belong).
 category: Trivia
+themes:
+- Real or Fake
 status: active
 history:
 - date: '2025-04-02'

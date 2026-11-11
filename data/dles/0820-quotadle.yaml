@@ -3,6 +3,8 @@ name: Quotadle
 url: https://quotadle.com
 description: Daily typing challenge featuring memorable quotes.
 category: Miscellaneous
+themes:
+- Typing
 status: active
 history:
 - date: '2026-08-26'

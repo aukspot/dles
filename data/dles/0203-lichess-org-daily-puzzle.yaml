@@ -5,6 +5,7 @@ description: Solve the daily chess puzzle from lichess.org.
 category: Card/Board Games
 themes:
 - Chess
+- Chess Puzzles
 status: active
 history:
 - date: '2025-05-08'

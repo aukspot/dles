@@ -3,6 +3,9 @@ name: Poeltl
 url: https://poeltl.nbpa.com
 description: Guess the NBA player in 8 guesses.
 category: Sports
+themes:
+- Basketball
+- Player Guessing
 status: active
 history:
 - date: '2024-11-24'

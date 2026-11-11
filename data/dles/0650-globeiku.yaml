@@ -3,6 +3,8 @@ name: Globeiku
 url: https://www.globeiku.com
 description: Guess the country based on the given clues.
 category: Geography
+themes:
+- Countries
 status: active
 history:
 - date: '2026-01-28'

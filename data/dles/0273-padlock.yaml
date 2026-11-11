@@ -3,6 +3,8 @@ name: Padlock
 url: https://www.padlockgame.net
 description: Number puzzle game inspired by Wordle and Mastermind.
 category: Math/Logic
+themes:
+- Number Guessing
 status: active
 history:
 - date: '2025-06-29'

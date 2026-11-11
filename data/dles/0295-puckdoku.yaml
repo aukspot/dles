@@ -3,6 +3,9 @@ name: Puckdoku
 url: https://www.puckdoku.com
 description: Fill out the grid with hockey players matching the criteria of each cell's row and column.
 category: Sports
+themes:
+- Hockey
+- Grids
 status: active
 history:
 - date: '2024-02-17'

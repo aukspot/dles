@@ -3,6 +3,8 @@ name: Radiordle
 url: https://www.radiordle.org
 description: Make the correct diagnosis based on the medical image and hints provided.
 category: Science/Nature
+themes:
+- Medicine
 status: active
 history:
 - date: '2026-03-01'

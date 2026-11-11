@@ -3,6 +3,8 @@ name: Daily Rinds
 url: https://dailyrinds.com
 description: Guess the daily mystery cheese.
 category: Food
+themes:
+- Cheese
 status: active
 history:
 - date: '2025-12-20'

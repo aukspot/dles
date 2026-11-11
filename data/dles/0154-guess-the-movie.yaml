@@ -3,6 +3,9 @@ name: Guess The Movie
 url: https://guessthemovie.name
 description: Guess the movie based on its screenshots and details.
 category: Movies/TV
+themes:
+- Movies
+- Frames/Clips
 status: active
 history:
 - date: '2025-05-08'

@@ -3,6 +3,8 @@ name: Parlorbox
 url: https://parlorbox.com/
 description: Logic puzzle game based on the Parlor room puzzle from Blue Prince
 category: Math/Logic
+themes:
+- Deduction
 status: active
 history:
 - date: '2025-08-30'

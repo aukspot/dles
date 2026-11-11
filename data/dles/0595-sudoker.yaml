@@ -3,6 +3,8 @@ name: Sudoker
 url: https://sudoker.io
 description: Rearrange the cards to create better Poker hands and maximize scores across rows and columns.
 category: Card/Board Games
+themes:
+- Poker
 status: active
 history:
 - date: '2025-12-20'

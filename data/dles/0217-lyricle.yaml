@@ -3,6 +3,9 @@ name: Lyricle
 url: https://www.lyricle.app
 description: Guess the song from the given lyrics.
 category: Music
+themes:
+- Songs
+- Lyrics
 status: active
 history:
 - date: '2024-05-28'

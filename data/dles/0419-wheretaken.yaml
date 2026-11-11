@@ -3,6 +3,9 @@ name: WhereTaken
 url: https://wheretaken.teuteuf.fr
 description: Guess the Country/Region in which the photo was taken.
 category: Geography
+themes:
+- Countries
+- Photos/Streetview
 status: active
 history:
 - date: '2024-02-13'

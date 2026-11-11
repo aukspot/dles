@@ -3,6 +3,8 @@ name: Elemingle
 url: https://elemingle.com
 description: Guess today's element by swiping cards left, right or up.
 category: Science/Nature
+themes:
+- Chemistry
 status: active
 history:
 - date: '2025-08-30'

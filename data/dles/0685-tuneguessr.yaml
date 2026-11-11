@@ -3,6 +3,9 @@ name: TuneGuessr
 url: https://www.tuneguessr.net/
 description: Guess the country that the song is from by listening to small parts of it.
 category: Music
+themes:
+- Listening
+- Geography
 status: active
 history:
 - date: '2026-02-19'

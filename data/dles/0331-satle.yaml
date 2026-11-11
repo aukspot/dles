@@ -3,6 +3,9 @@ name: Satle
 url: https://satle.ca
 description: Guess the city given a satellite image, zooming out after each guess.
 category: Geography
+themes:
+- Cities
+- Satellite
 status: active
 history:
 - date: '2024-04-10'

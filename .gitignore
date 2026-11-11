@@ -14,3 +14,4 @@ vite.config.ts.timestamp-*
 __pycache__
 *.bak
 .wrangler
+/tools

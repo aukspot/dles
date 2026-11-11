@@ -5,6 +5,7 @@ description: A challenging chess game with fantasy pixel-art characters. Note th
 category: Card/Board Games
 themes:
 - Chess
+- Chess Variants
 status: active
 history:
 - date: '2024-09-18'

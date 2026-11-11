@@ -3,6 +3,8 @@ name: Thruline
 url: https://cyllibi.com/thruline
 description: Determine the word that connects the four images.
 category: Trivia
+themes:
+- Riddles/Clues
 status: active
 history:
 - date: '2026-05-03'

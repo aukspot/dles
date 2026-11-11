@@ -3,6 +3,9 @@ name: Video Game Bandle
 url: https://www.vgbandle.app
 description: Guess the video game and song played by the MIDI band
 category: Music
+themes:
+- Listening
+- Video Game Music
 status: active
 history:
 - date: '2024-09-18'

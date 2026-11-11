@@ -3,6 +3,8 @@ name: Synthmaze
 url: https://synthmaze.heliante.io/#/daily
 description: Swap tiles in the maze so that the rocket reaches the exit.
 category: Shapes/Patterns
+themes:
+- Tile Swapping/Rotating
 status: active
 history:
 - date: '2024-06-22'

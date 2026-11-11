@@ -3,6 +3,10 @@ name: Heardle 2020's
 url: https://20s.heardledecades.com
 description: Guess the 2020's song from listening to small parts of it.
 category: Music
+themes:
+- Listening
+- Songs
+- Heardle-likes
 status: active
 history:
 - date: '2026-01-28'

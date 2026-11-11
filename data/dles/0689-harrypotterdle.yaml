@@ -3,6 +3,9 @@ name: Harrypotterdle
 url: https://www.harrypotterdle.com
 description: A collection of daily games related to Harry Potter.
 category: Movies/TV
+themes:
+- Movies
+- Harry Potter
 status: active
 history:
 - date: '2026-02-22'

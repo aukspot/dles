@@ -11,35 +11,43 @@ DLES_FILE = "../lib/data/dles.json"
 ARCHIVED_DLES_FILE = "../lib/data/archived_dles.json"
 REMOVED_DLES_FILE = "../lib/data/removed_dles.json"
 DLES_METADATA_FILE = "../lib/data/dles_metadata.json"
+DLE_PAGES_FILE = "../lib/data/dle_pages.json"
+SCREENSHOTS_DIR = "../../static/screenshots"
 
-ACTIVE_FIELDS = ["name", "url", "description", "category", "themes", "id"]
+ACTIVE_FIELDS = ["name", "aliases", "url", "description", "category", "themes", "reset", "id"]
 
 FULL_FIELDS = [
     "id",
     "name",
+    "aliases",
     "url",
     "description",
     "category",
     "themes",
+    "reset",
     "tags",
     "archive_url",
     "notes",
     "previous_urls",
+    "previous_names",
     "history",
 ]
 
 YAML_FIELD_ORDER = [
     "id",
     "name",
+    "aliases",
     "url",
     "description",
     "category",
     "themes",
+    "reset",
     "tags",
     "status",
     "archive_url",
     "notes",
     "previous_urls",
+    "previous_names",
     "history",
 ]
 
@@ -118,20 +126,45 @@ def write_yaml(path, dle):
         )
 
 
-def check_duplicate_slugs(games):
-    """Refuse to run when two games would claim the same filename.
+def old_slugs(filename, dle):
+    """Slugs a game had before being renamed.
 
-    There are no collisions today, but two games sharing a name would silently
-    overwrite each other, so this fails instead.
+    A game's filename keeps the slug of its original name, and previous_names
+    lists any names it had since. Pages at those slugs redirect to the
+    current one, so links keep working after a rename.
+    """
+    slugs = [slugify(name) for name in dle.get("previous_names", [])]
+    if "id" in dle:
+        slugs.append(filename[: -len(".yaml")].split("-", 1)[1])
+    current = slugify(dle["name"])
+    return list(dict.fromkeys(slug for slug in slugs if slug != current))
+
+
+def check_duplicate_slugs(games):
+    """Refuse to run when two games would claim the same slug.
+
+    Each game claims its current slug and every old slug, since /games/<slug>
+    pages exist for all of them. Two games sharing one would make a page or
+    a redirect silently point at the wrong game, so this fails instead.
     """
     seen = {}
     clashes = []
     for filename, dle in games:
-        slug = slugify(dle["name"])
-        if slug in seen:
-            clashes.append((slug, seen[slug], filename))
-        seen[slug] = filename
+        for slug in [slugify(dle["name"]), *old_slugs(filename, dle)]:
+            if slug in seen:
+                clashes.append((slug, seen[slug], filename))
+            seen[slug] = filename
     return clashes
+
+
+def build_redirects(games):
+    """Map every old slug to the current slug of the game that had it."""
+    redirects = {
+        old: slugify(dle["name"])
+        for filename, dle in games
+        for old in old_slugs(filename, dle)
+    }
+    return dict(sorted(redirects.items()))
 
 
 STATUS_EVENTS = {
@@ -209,17 +242,36 @@ def project(dle, fields):
     return {k: dle[k] for k in fields if k in dle}
 
 
+def entry_count(records):
+    return len(records["dles"]) if isinstance(records, dict) else len(records)
+
+
 def write_json(path, records):
     with open(path, "w") as f:
         f.write(json.dumps(records, indent=2))
 
 
-def build_outputs(games):
-    """Split games by status into the three site-facing JSON files."""
+def screenshot_for(filename):
+    """Site path of a game's screenshot, if one exists.
+
+    Screenshots are named after the game's YAML file (0810-fermi.yaml ->
+    0810-fermi.webp), which never changes on rename.
+    """
+    name = filename[: -len(".yaml")] + ".webp"
+    if os.path.exists(os.path.join(SCREENSHOTS_DIR, name)):
+        return f"/screenshots/{name}"
+    return None
+
+
+def build_outputs(games, redirects):
+    """Split games by status into the site-facing JSON files, plus one
+    file with every game for the /games/<slug> pages."""
     by_status = {"active": [], "archived": [], "removed": []}
-    for _, dle in games:
+    screenshots = {}
+    for filename, dle in games:
         status = dle.get("status", "active")
         by_status.setdefault(status, []).append(dle)
+        screenshots[slugify(dle["name"])] = screenshot_for(filename)
 
     active = sorted(by_status["active"], key=lambda d: d["name"].lower())
     archived = sorted(by_status["archived"], key=lambda d: d["name"].lower())
@@ -229,6 +281,18 @@ def build_outputs(games):
         DLES_FILE: [project(d, ACTIVE_FIELDS) for d in active],
         ARCHIVED_DLES_FILE: [project(d, FULL_FIELDS) for d in archived],
         REMOVED_DLES_FILE: [project(d, FULL_FIELDS) for d in removed],
+        DLE_PAGES_FILE: {
+            "dles": [
+                {
+                    "slug": slugify(d["name"]),
+                    "status": d.get("status", "active"),
+                    **project(d, FULL_FIELDS),
+                    **({"screenshot": shot} if (shot := screenshots[slugify(d["name"])]) else {}),
+                }
+                for d in active + archived + removed
+            ],
+            "redirects": redirects,
+        },
     }
 
 
@@ -244,7 +308,7 @@ def main(dry_run=False):
     if clashes:
         for slug, first, second in clashes:
             print(f"ERROR: '{slug}' claimed by both {first} and {second}")
-        print("Rename one of the files, or give the games distinct names.")
+        print("Give the games distinct names, or fix the clashing previous_names entry.")
         return 1
 
     registered = register_new_games(games, dry_run)
@@ -257,7 +321,7 @@ def main(dry_run=False):
         verb = "would record" if dry_run else "Recorded"
         print(f"{verb} {event} for {name} (status: {status})")
 
-    outputs = build_outputs(games)
+    outputs = build_outputs(games, build_redirects(games))
 
     for path, records in outputs.items():
         label = os.path.basename(path)
@@ -267,10 +331,10 @@ def main(dry_run=False):
                 with open(path) as f:
                     existing = json.load(f)
             state = "unchanged" if existing == records else "WOULD CHANGE"
-            print(f"  {label}: {len(records)} entries ({state})")
+            print(f"  {label}: {entry_count(records)} entries ({state})")
         else:
             write_json(path, records)
-            print(f"  {label}: {len(records)} entries")
+            print(f"  {label}: {entry_count(records)} entries")
 
     return 0
 

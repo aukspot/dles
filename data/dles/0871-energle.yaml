@@ -3,6 +3,9 @@ name: Energle
 url: https://energle.org
 description: Guess the country based on its electricity generation statistics.
 category: Geography
+themes:
+- Countries
+- Statistics
 status: active
 history:
 - date: '2026-10-27'

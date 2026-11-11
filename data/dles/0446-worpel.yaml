@@ -3,6 +3,9 @@ name: Worpel
 url: https://playworpel.com
 description: Guess the player in the Australian Football League (AFL).
 category: Sports
+themes:
+- Australian Football
+- Player Guessing
 status: active
 history:
 - date: '2025-06-29'

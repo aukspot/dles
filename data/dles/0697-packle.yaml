@@ -3,6 +3,8 @@ name: Packle
 url: https://packle.top
 description: Guess how many circles can fit into today's shape.
 category: Estimation
+themes:
+- Counting
 status: active
 history:
 - date: '2026-02-24'

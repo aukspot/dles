@@ -3,6 +3,9 @@ name: Guess The Game
 url: https://guessthe.game
 description: Guess the video game by its cropped screenshots.
 category: Video Games
+themes:
+- All Games
+- Screenshots/Art
 status: active
 history:
 - date: '2024-02-13'

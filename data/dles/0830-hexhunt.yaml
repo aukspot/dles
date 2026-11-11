@@ -3,6 +3,8 @@ name: HexHunt
 url: https://thehexhunt.com
 description: Guess which hex cell each location is in on the world map, zoom in for smaller hexes but get more points.
 category: Geography
+themes:
+- Pinpointing
 status: active
 history:
 - date: '2026-09-03'

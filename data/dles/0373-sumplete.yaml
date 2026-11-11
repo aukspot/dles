@@ -3,6 +3,8 @@ name: Sumplete
 url: https://sumplete.com/daily
 description: Delete numbers so that each row and column adds up to their target number.
 category: Math/Logic
+themes:
+- Sum Puzzles
 status: active
 history:
 - date: '2024-02-27'

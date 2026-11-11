@@ -3,6 +3,8 @@ name: Terrariadle
 url: https://terrariadle.com
 description: A collection of daily games related to Terraria.
 category: Video Games
+themes:
+- Terraria
 status: active
 history:
 - date: '2026-10-18'

@@ -3,6 +3,8 @@ name: Dungleon
 url: https://www.dungleon.com
 description: Guess the dungeon's composition in 6 guesses.
 category: Miscellaneous
+themes:
+- Roguelikes
 status: active
 history:
 - date: '2025-02-16'

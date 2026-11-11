@@ -3,6 +3,8 @@ name: Letterboxdle
 url: https://letterboxdle.net
 description: Guess the movie based on the Letterboxd reviews.
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2026-05-22'

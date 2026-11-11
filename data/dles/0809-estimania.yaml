@@ -3,6 +3,8 @@ name: Estimania
 url: https://estimania.app
 description: Guess the numbers behind five daily real-world facts.
 category: Estimation
+themes:
+- Trivia
 status: active
 history:
 - date: '2026-08-26'

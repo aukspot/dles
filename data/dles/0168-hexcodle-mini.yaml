@@ -3,6 +3,8 @@ name: Hexcodle Mini
 url: https://www.hexcodle.com/mini
 description: Guess the 3-digit hex code of the shown color in 5 tries or less. Easier version of Hexcodle.
 category: Colors
+themes:
+- Hex Codes
 status: active
 history:
 - date: '2024-04-10'

@@ -3,6 +3,8 @@ name: Stackdle
 url: https://stackdle.dev
 description: Build the tallest stack of shapes without it falling over.
 category: Arcade
+themes:
+- Physics
 status: active
 history:
 - date: '2026-09-27'

@@ -3,6 +3,8 @@ name: Royaledle
 url: https://royaledle.com
 description: A collection of daily games related to Clash Royale.
 category: Video Games
+themes:
+- Clash Royale
 status: active
 history:
 - date: '2025-12-11'

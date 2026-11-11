@@ -3,6 +3,8 @@ name: Jingle.rs
 url: https://jingle.rs
 description: Place the OldSchool RuneScape song on the in-game map to where you would hear it, 5 rounds daily.
 category: Video Games
+themes:
+- RuneScape
 status: active
 history:
 - date: '2025-10-19'

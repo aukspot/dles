@@ -3,6 +3,8 @@ name: Mathdle
 url: https://mathdle.app
 description: Reach the target number using the given numbers and operations.
 category: Math/Logic
+themes:
+- Arithmetic
 status: active
 history:
 - date: '2025-06-11'

@@ -3,6 +3,9 @@ name: Marveldle
 url: https://marveldle.com/character/audiovisual/guess
 description: Guess the daily character from the Marvel Cinematic Universe.
 category: Movies/TV
+themes:
+- Movies
+- Marvel
 status: active
 history:
 - date: '2026-01-11'

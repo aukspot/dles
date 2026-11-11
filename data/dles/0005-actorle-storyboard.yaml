@@ -3,6 +3,9 @@ name: Actorle - Storyboard
 url: https://actorle.com/storyboard
 description: Rearrange the movie frames in chronological order.
 category: Movies/TV
+themes:
+- Movies
+- Timelines
 status: active
 history:
 - date: '2024-05-28'

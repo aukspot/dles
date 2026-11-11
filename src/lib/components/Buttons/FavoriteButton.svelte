@@ -12,6 +12,7 @@
 
   export let dle
   export let size = "normal" // "normal" or "small"
+  export let label = "" // optional text shown beside the icon
 
   const favorites = useFavorites()
 
@@ -86,6 +87,7 @@
   on:mouseleave={() => (isHovered = false)}
   class="hover:scale-105 flex items-center justify-center favorite-button"
   class:small={size === "small"}
+  class:labeled={label}
   class:is-favorited={isFavorited}
   title={isFavorited ? "Remove from favorites" : "Add to favorites"}
 >
@@ -93,6 +95,9 @@
     <IconFavoriteRemove />
   {:else}
     <IconFavoriteOutline />
+  {/if}
+  {#if label}
+    <span>{label}</span>
   {/if}
 </button>
 
@@ -108,5 +113,9 @@
 
   .small :global(svg) {
     @apply w-6 h-6;
+  }
+
+  .labeled {
+    @apply w-auto h-auto gap-1.5;
   }
 </style>

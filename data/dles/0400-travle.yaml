@@ -3,6 +3,9 @@ name: travle
 url: https://travle.earth
 description: Connect the starting country to the ending country by naming countries in between them.
 category: Geography
+themes:
+- Countries
+- Borders/Shapes
 status: active
 history:
 - date: '2024-02-13'

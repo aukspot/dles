@@ -3,6 +3,8 @@ name: More/Less
 url: https://lessgames.com/moreless
 description: Guess which option has more, 5 categories, 5 rounds each. (25 rounds total)
 category: Estimation
+themes:
+- Trivia
 status: active
 history:
 - date: '2024-11-24'

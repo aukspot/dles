@@ -3,6 +3,8 @@ name: The Magical Ferry
 url: https://magicalferry.com
 description: Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.
 category: Math/Logic
+themes:
+- Deduction
 status: active
 history:
 - date: '2026-06-06'

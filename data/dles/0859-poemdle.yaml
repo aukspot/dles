@@ -3,6 +3,8 @@ name: Poemdle
 url: https://poemdle.org
 description: Guess the poem as more of its lines are revealed.
 category: Miscellaneous
+themes:
+- Books/Literature
 status: active
 history:
 - date: '2026-10-11'

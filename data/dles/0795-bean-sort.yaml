@@ -3,6 +3,8 @@ name: Bean Sort
 url: https://coffeefirst.games/bean-sort
 description: Sort the colorful coffee beans so that each tube contains only one color.
 category: Shapes/Patterns
+themes:
+- Arranging
 status: active
 history:
 - date: '2026-07-19'

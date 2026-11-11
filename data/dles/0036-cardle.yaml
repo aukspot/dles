@@ -3,6 +3,8 @@ name: Cardle
 url: https://cardle.boxbox.autos
 description: Correctly identify the pictured car's make, model, and year.
 category: Vehicles
+themes:
+- Cars
 status: active
 history:
 - date: '2024-11-24'

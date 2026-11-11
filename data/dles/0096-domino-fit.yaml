@@ -3,6 +3,9 @@ name: Domino Fit
 url: https://dominofit.isotropic.us
 description: Fill the board with dominoes so that the dots add up in each row and column.
 category: Math/Logic
+themes:
+- Dominoes/Dice
+- Sum Puzzles
 status: active
 history:
 - date: '2024-06-22'

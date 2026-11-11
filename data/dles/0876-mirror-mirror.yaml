@@ -3,6 +3,9 @@ name: Mirror Mirror
 url: https://mirrormirrorgame.com
 description: Draw a reflection of today's sketch as accurately as you can.
 category: Miscellaneous
+themes:
+- Art
+- Drawing
 status: active
 history:
 - date: '2026-11-06'

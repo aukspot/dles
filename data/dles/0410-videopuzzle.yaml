@@ -3,6 +3,8 @@ name: VideoPuzzle
 url: https://videopuzzle.org
 description: Swap tiles to unscramble the puzzle of a looping short video.
 category: Shapes/Patterns
+themes:
+- Tile Swapping/Rotating
 status: active
 history:
 - date: '2024-11-24'
