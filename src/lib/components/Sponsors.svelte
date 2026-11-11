@@ -16,7 +16,7 @@
 </script>
 
 {#if hasVisibleSponsors}
-  <div class="card">
+  <div class="dle-card">
     <SectionHeader
       title="Sponsors"
       icon={IconStar}
@@ -26,7 +26,7 @@
     <DleGroup dleGroup={visibleSponsors} section="sponsors" />
 
     {#if $searchQuery.length == 0}
-      <div class="partner-footer">
+      <div class="dle-card-bar">
         <a
           href="https://tally.so/r/wgEX5K"
           class="partner-inquiry-link"
@@ -38,13 +38,6 @@
 {/if}
 
 <style lang="postcss">
-  .card {
-    @apply mb-2 break-inside-avoid shadow-sm shadow-colorNeutralSoft;
-  }
-
-  .partner-footer {
-    @apply px-1 py-1 bg-colorCardB border-t border-colorNeutralSoft text-center;
-  }
 
   .partner-inquiry-link {
     @apply text-tiny md:text-xs text-colorTextSofter hover:hover:text-colorLinkHover underline decoration-1 underline-offset-2 transition-colors;

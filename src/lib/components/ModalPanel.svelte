@@ -24,9 +24,10 @@
   {closeOnClickOutside}
   {align}
   {fullscreenMobile}
+  sheetMobile={!fullscreenMobile && align === "center"}
 >
   <div
-    class="modal-panel"
+    class="modal-panel modal-frame"
     class:fullscreen-mobile={fullscreenMobile}
     style="--modal-panel-width: {maxWidth}"
     role="dialog"
@@ -55,13 +56,12 @@
 
 <style lang="postcss">
   .modal-panel {
-    @apply bg-colorCardC border border-colorTextSofter shadow-lg flex flex-col;
     width: min(var(--modal-panel-width), 92vw);
     max-height: 85vh;
   }
 
   .modal-panel-body {
-    @apply overflow-y-auto p-2;
+    @apply overflow-y-auto p-3;
     min-height: 0; /* lets the flex child actually shrink and scroll */
   }
 
@@ -70,8 +70,12 @@
   }
 
   @media (max-width: 767.98px) {
+    :global(.sheet-mobile) .modal-panel {
+      width: 100%;
+      max-height: 92vh;
+    }
+
     .modal-panel.fullscreen-mobile {
-      @apply border-0 shadow-none;
       width: 100%;
       height: 100%;
       max-height: none;

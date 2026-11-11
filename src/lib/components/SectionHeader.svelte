@@ -10,24 +10,29 @@
 
 <div
   class="labelContainer {rainbow ? 'rainbow-gradient' : ''} {className}"
-  style={!rainbow && color ? `background-color: ${color}` : ''}
+  style={!rainbow && color ? `background-color: ${color}` : ""}
 >
-  <div class="label">
+  <h2 class="label">
     {#if icon}
-      <div class="section-icon">
+      <span class="section-icon" aria-hidden="true">
         <svelte:component this={icon} />
-      </div>
+      </span>
     {/if}
-    {title}
-  </div>
+    <span>{title}</span>
+  </h2>
 </div>
 
 <style lang="postcss">
   .labelContainer {
-    @apply py-2 px-2 bg-colorCardB border-b-2 border-colorText;
+    @apply bg-colorCardB border-b-2 border-colorText px-3 py-2;
   }
 
   .label {
-    @apply m-auto flex flex-wrap justify-center items-center gap-1 text-sm md:text-base lg:text-lg text-colorText font-semibold;
+    @apply m-0 flex items-center gap-2 text-base font-bold text-colorText lg:text-lg;
+    line-height: 1.25;
+  }
+
+  .label .section-icon {
+    @apply h-5 w-5 lg:h-6 lg:w-6;
   }
 </style>

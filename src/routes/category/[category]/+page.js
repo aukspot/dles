@@ -1,18 +1,14 @@
-import { error } from "@sveltejs/kit"
-import { themesByCategory } from "$lib/js/themes"
+import { redirect } from "@sveltejs/kit"
+import { CATEGORY_PAGES } from "$lib/js/categoryPages"
 
+// Category pages moved to /categories/<slug>/. These prerender as small
+// redirect pages so old links and search results keep working.
 export const prerender = true
 
-const SLUGS = { words: "Words" }
-
 export function entries() {
-  return Object.keys(SLUGS).map((category) => ({ category }))
+  return Object.keys(CATEGORY_PAGES).map((category) => ({ category }))
 }
 
 export function load({ params }) {
-  const category = SLUGS[params.category]
-  if (!category || !themesByCategory[category]) {
-    throw error(404, "Not found")
-  }
-  return { category, themes: themesByCategory[category] }
+  throw redirect(308, `/categories/${params.category}/`)
 }

@@ -30,8 +30,150 @@
   }
 }
 
+html {
+  @apply bg-colorPage;
+}
+
 body {
   @apply text-colorText;
+}
+
+/* Lists of games, match the header menu and settings lists */
+.dle-card {
+  @apply overflow-hidden rounded-md border border-colorNeutralSoft bg-colorCardC break-inside-avoid;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.modal-frame {
+  @apply flex flex-col overflow-hidden rounded-lg border-2 border-colorText bg-colorBackground shadow-xl;
+}
+
+@media (max-width: 47.99em) {
+
+  .modal-overlay.fullscreen-mobile .modal-frame {
+    @apply rounded-none border-0 shadow-none;
+  }
+
+  .modal-overlay.sheet-mobile .modal-frame {
+    @apply w-full rounded-b-none border-x-0 border-b-0;
+    border-top-left-radius: 0.875rem;
+    border-top-right-radius: 0.875rem;
+    max-height: 92vh;
+  }
+}
+
+.group-card {
+  @apply m-0 overflow-hidden rounded-lg border border-colorNeutralSoft bg-colorCardC;
+}
+
+.group-card-head {
+  @apply flex items-center justify-between gap-2 border-b border-colorNeutralSoft bg-colorCardB px-3 py-1.5;
+}
+
+.group-card-title {
+  @apply m-0 text-sm font-bold text-colorText;
+}
+
+.group-card-meta {
+  @apply flex items-center gap-2 text-xs text-colorTextSoft;
+}
+
+.group-card-note {
+  @apply m-0 border-b border-colorNeutralSofter px-3 py-1.5 text-xs text-colorTextSoft;
+}
+
+.group-card-rows {
+  @apply m-0 list-none p-0;
+}
+
+.group-card-rows>li+li {
+  @apply border-t border-colorNeutralSofter;
+}
+
+.modal-list {
+  @apply m-0 list-none overflow-hidden rounded-lg border border-colorNeutralSoft bg-colorCardC p-0;
+}
+
+.modal-list>li+li {
+  @apply border-t border-colorNeutralSofter;
+}
+
+.modal-btn {
+  @apply flex items-center justify-center gap-1.5 rounded-md border-[1.5px] border-colorTextSofter bg-colorCardC px-3 text-sm font-medium text-colorText cursor-pointer;
+  min-height: 2.5rem;
+}
+
+.modal-btn:hover:not(:disabled) {
+  @apply border-colorText bg-colorCardB;
+}
+
+.modal-btn:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+.modal-btn.primary {
+  @apply border-colorText bg-colorText text-colorBackground;
+}
+
+.modal-btn.primary:hover:not(:disabled) {
+  @apply bg-colorTextSoft text-colorBackground;
+}
+
+.modal-btn.danger {
+  @apply border-red-800 bg-red-300 text-zinc-900 dark:border-red-400 dark:bg-red-800 dark:text-white;
+}
+
+.modal-btn.danger:hover:not(:disabled) {
+  @apply bg-red-400 dark:bg-red-700;
+}
+
+.modal-btn:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-blue-500;
+}
+
+.modal-tabs {
+  @apply flex overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
+}
+
+.modal-tabs>button {
+  @apply flex-1 border-none bg-colorCardC px-3 py-2 text-sm font-medium text-colorText cursor-pointer;
+}
+
+.modal-tabs>button+button {
+  @apply border-l border-colorTextSofter;
+}
+
+.modal-tabs>button:hover {
+  @apply bg-colorCardB;
+}
+
+.modal-tabs>button.active,
+.modal-tabs>button[aria-selected="true"] {
+  @apply bg-colorText text-colorBackground;
+}
+
+.dle-card-bar {
+  @apply flex items-center justify-center gap-2 border-t border-colorNeutralSofter bg-colorCardC px-2 py-1.5 text-xs text-colorTextSoft;
+}
+
+.card-btn {
+  @apply flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter bg-colorCardC px-2 text-xs font-medium text-colorTextSoft cursor-pointer;
+  min-height: 2rem;
+  min-width: 2rem;
+}
+
+.card-btn:hover:not(:disabled) {
+  @apply border-colorText bg-colorCardB text-colorText;
+}
+
+.card-btn:disabled {
+  @apply cursor-not-allowed opacity-40;
+}
+
+.card-btn:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-blue-500;
 }
 
 a {
@@ -110,6 +252,12 @@ a {
   @media (min-width: 1210px) {
     .sticky-footer {
       display: block;
+    }
+  }
+
+  @media (min-width: 1078px) {
+    .main-content {
+      @apply border-x border-colorNeutralSoft;
     }
   }
 
@@ -198,11 +346,11 @@ a {
 }
 
 .btn-menu-item {
-  @apply text-colorText bg-colorCardB fill-colorTextSoft flex items-center justify-center gap-1 border-2 border-transparent p-1 hover:border-2 hover:border-colorTextSofter hover:bg-colorBackground;
+  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-colorCardB;
 }
 
 .btn-settings {
-  @apply text-colorText bg-colorCardB fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-2 border-transparent p-1 hover:border-2 hover:border-colorText;
+  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-colorCardB;
 }
 
 .btn-toolbar {
@@ -214,15 +362,17 @@ a {
 }
 
 .btn-action {
-  @apply inline-flex items-center justify-center px-1.5 py-1 text-xs font-medium uppercase text-colorText bg-colorCardC border border-colorTextSofter transition-all text-center fill-colorText;
+  @apply inline-flex items-center justify-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter transition-colors text-center fill-colorText cursor-pointer;
 }
 
 .btn-action-big {
-  @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium uppercase text-colorText bg-colorCardC border border-colorTextSofter transition-all text-center fill-colorText;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter transition-colors text-center fill-colorText cursor-pointer;
+  min-height: 2.5rem;
 }
 
-.btn-action:hover {
-  @apply bg-zinc-200;
+.btn-action:hover,
+.btn-action-big:hover {
+  @apply bg-colorCardB border-colorText;
 }
 
 :is(.dark .btn-action):hover {
@@ -238,15 +388,15 @@ a {
 }
 
 .btn-primary {
-  @apply flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 border-2 border-blue-700 hover:border-blue-800 shadow-md hover:shadow-lg active:scale-95 transition-all duration-75 cursor-pointer;
+  @apply flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-bold text-colorBackground bg-colorText hover:bg-colorTextSoft border-[1.5px] border-colorText transition-colors cursor-pointer;
 }
 
 .btn-secondary {
-  @apply flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium text-colorText bg-colorCardB hover:bg-gray-100 dark:hover:bg-gray-700 border-2 border-colorTextSofter shadow-sm hover:shadow-md active:scale-95 transition-all duration-75 stroke-colorTextSoft cursor-pointer;
+  @apply flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-colorText bg-colorCardC hover:bg-colorCardB border-[1.5px] border-colorTextSofter hover:border-colorText transition-colors stroke-colorTextSoft cursor-pointer;
 }
 
 .btn-poll-option {
-  @apply p-2 bg-colorCardC border border-colorTextSofter hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors font-medium text-colorText text-sm md:text-base uppercase leading-tight min-w-16;
+  @apply rounded-md p-2 bg-colorCardC border-[1.5px] border-colorTextSofter hover:bg-colorCardB hover:border-colorText transition-colors font-medium text-colorText text-sm md:text-base leading-tight min-w-16;
   min-height: 2.5rem;
 }
 
@@ -278,7 +428,7 @@ a {
 }
 
 .btn-toggle {
-  @apply cursor-pointer flex items-center justify-center select-none text-xs px-1.5 bg-zinc-200 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all font-medium;
+  @apply cursor-pointer flex items-center justify-center select-none rounded-md text-xs px-1.5 bg-colorCardB border-[1.5px] border-colorNeutral hover:bg-colorCardC transition-colors font-medium;
 }
 
 .btn-toggle.active {
@@ -390,14 +540,10 @@ td {
 
   /* Modal utilities */
   .modal-container {
-    @apply bg-colorCardC border border-colorTextSofter shadow-2xl flex flex-col;
+    @apply flex flex-col;
     width: 100%;
     max-width: 500px;
     max-height: 90vh;
-  }
-
-  :global(.dark) .modal-container {
-    @apply border-colorTextSoftest;
   }
 
   .modal-content {
@@ -405,7 +551,7 @@ td {
   }
 
   .modal-footer {
-    @apply p-3 bg-colorCardB border-t-2 border-colorTextSofter flex justify-center;
+    @apply p-3 bg-colorCardC border-t-[1.5px] border-colorNeutral flex justify-center;
   }
 
   .footer-actions {

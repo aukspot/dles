@@ -163,9 +163,9 @@
 </script>
 
 <Modal {onClose} overlay={true} zIndex={1000}>
-  <div class="modal-container">
+  <div class="modal-container modal-frame">
     <ModalHeader
-      title={mode === "export" ? "Export Favorites" : "Import Favorites"}
+      title={mode === "export" ? "Export favorites" : "Import favorites"}
       {onClose}
       variant="section"
     />

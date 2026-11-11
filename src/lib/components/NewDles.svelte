@@ -68,7 +68,7 @@
 </script>
 
 {#if hasVisibleDles}
-  <div class="card">
+  <div class="dle-card">
     <SectionHeader
       title="NEW"
       icon={IconSunrise}
@@ -89,16 +89,12 @@
 {/if}
 
 <style lang="postcss">
-  .card {
-    @apply mb-2 break-inside-avoid shadow-sm shadow-colorNeutralSoft;
-  }
-
   .new-dles-container {
     @apply flex flex-col;
   }
 
   .date-group {
-    @apply border-t border-colorNeutralSoft;
+    @apply border-t border-colorNeutralSofter;
   }
 
   .date-group:first-child {
@@ -106,6 +102,7 @@
   }
 
   .date-header {
-    @apply px-2 py-1 text-xs font-medium text-colorTextSoft bg-colorCardC text-center;
+    @apply border-b border-colorNeutralSofter bg-colorBackground px-3 py-1
+           text-xs text-colorTextSoft text-center font-medium;
   }
 </style>

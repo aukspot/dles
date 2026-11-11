@@ -63,8 +63,8 @@
 </script>
 
 <Modal {onClose} overlay={true} zIndex={1000} {lockScroll} fullscreenMobile>
-  <div class="modal-container">
-    <ModalHeader title="Manage Hidden Dles" {onClose} variant="section" />
+  <div class="modal-container modal-frame">
+    <ModalHeader title="Manage hidden dles" {onClose} variant="section" />
 
     <div class="modal-content">
       <!-- Tabs -->
@@ -114,11 +114,7 @@
             <div class="results-container">
               <div class="results">
                 {#each hiddenDlesList as dle, index (dle.id)}
-                  <div
-                    class="result-item"
-                    class:even-row={index % 2 === 0}
-                    class:odd-row={index % 2 !== 0}
-                  >
+                  <div class="result-item">
                     <div class="dle-info">
                       <div
                         class="category-icon"
@@ -157,11 +153,7 @@
           <div class="results-container">
             <div class="results">
               {#each visibleDles as dle, index (dle.id)}
-                <div
-                  class="result-item"
-                  class:even-row={index % 2 === 0}
-                  class:odd-row={index % 2 !== 0}
-                >
+                <div class="result-item">
                   <div class="dle-info">
                     <div
                       class="category-icon"
@@ -204,7 +196,6 @@
 
 <style lang="postcss">
   .modal-container {
-    @apply bg-colorBackground border border-colorTextSofter shadow-xl;
     width: min(400px, 90vw);
     max-height: 80vh;
     display: flex;
@@ -222,20 +213,23 @@
   }
 
   .undo-btn {
-    @apply px-2 py-1 text-xs font-medium rounded bg-colorCardB text-colorText border border-colorTextSoftest hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
   }
 
   .tabs {
-    @apply flex gap-1 border-b border-colorTextSoftest pb-2;
+    @apply flex overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
   }
 
   .tab {
-    @apply px-3 py-1.5 text-sm font-medium rounded-t border-b-2 border-transparent transition-colors;
-    @apply text-colorTextSoft hover:text-colorText hover:bg-colorCardB;
+    @apply flex-1 bg-colorCardC px-3 py-2 text-sm font-medium text-colorText transition-colors hover:bg-colorCardB;
+  }
+
+  .tab + .tab {
+    @apply border-l border-colorTextSofter;
   }
 
   .tab.active {
-    @apply text-colorText border-b-2 border-blue-500 bg-colorCardB;
+    @apply bg-colorText text-colorBackground hover:bg-colorText;
   }
 
   .list-section {
@@ -253,7 +247,7 @@
   }
 
   .unhide-all-btn {
-    @apply px-2 py-1 text-xs font-medium rounded bg-colorCardB text-colorText border border-colorTextSoftest hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
   }
 
   .empty-state {
@@ -261,7 +255,7 @@
   }
 
   .results-container {
-    @apply overflow-y-auto border border-colorTextSoftest flex-1;
+    @apply overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC flex-1;
     min-height: 200px;
     max-height: 350px;
   }
@@ -278,7 +272,6 @@
 
   @media (max-width: 767.98px) {
     .modal-container {
-      @apply border-0 shadow-none;
       width: 100%;
       height: 100%;
       max-height: none;
@@ -302,12 +295,8 @@
     @apply flex items-center justify-between p-2 pr-3;
   }
 
-  .result-item.even-row {
-    @apply bg-colorCardB;
-  }
-
-  .result-item.odd-row {
-    @apply bg-colorCardA;
+  .result-item + .result-item {
+    @apply border-t border-colorNeutralSofter;
   }
 
   .dle-info {
@@ -331,7 +320,7 @@
   }
 
   .action-btn {
-    @apply p-1.5 rounded border border-colorTextSoftest transition-colors flex-shrink-0;
+    @apply p-1.5 rounded-md border-[1.5px] border-colorTextSofter transition-colors flex-shrink-0;
   }
 
   .action-btn :global(svg) {

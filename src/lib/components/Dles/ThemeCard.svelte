@@ -15,7 +15,7 @@
   $: sectionName = `theme-${slugifySection(category)}-${slugifySection(theme)}`
 </script>
 
-<div class="card">
+<div class="dle-card">
   <SectionHeader
     title={theme}
     icon={themeIcons[theme]}
@@ -28,17 +28,8 @@
 </div>
 
 <style lang="postcss">
-  .card {
-    @apply mb-2 break-inside-avoid shadow-sm shadow-colorNeutralSoft;
-    display: inline-block;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
 
   .theme-description {
-    @apply block px-2 py-1 text-xs font-normal text-colorTextSoft bg-colorCardC text-center;
+    @apply block border-b border-colorNeutralSofter bg-colorCardC px-3 py-1.5 text-xs font-normal text-colorTextSoft;
   }
 </style>

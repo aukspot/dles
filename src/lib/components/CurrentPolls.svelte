@@ -1,9 +1,5 @@
 <script>
-  import PanelWrapper from "./PanelWrapper.svelte"
-  import PanelTitle from "./PanelTitle.svelte"
-  import { pollResponses, getActivePolls, activePanelStore } from "$lib/stores"
-
-  export let open = false
+  import { pollResponses, getActivePolls } from "$lib/stores"
 
   let loadingPollId = null
   let errorPollId = null
@@ -30,7 +26,6 @@
 
   $: currentPoll = activePolls[currentPollIndex]
 
-  // Auto-load results for answered polls when component mounts or poll changes
   $: if (
     currentPoll &&
     hasAnswered(currentPoll.id) &&
@@ -53,7 +48,6 @@
     showAllPolls = !showAllPolls
   }
 
-  // Check if user has answered each poll
   function hasAnswered(pollId) {
     return pollResponses.hasAnswered(pollId, $pollResponses)
   }
@@ -155,124 +149,112 @@
   }
 </script>
 
-<PanelWrapper {open}>
-  <PanelTitle color="blue" title="CURRENT POLLS" />
+<div class="polls-wrapper">
+  {#if activePolls.length === 0}
+    <p class="no-polls-message">No active polls.</p>
+  {:else}
+    <!-- Single poll view with navigation -->
+    {#if currentPoll}
+      {@const answered = hasAnswered(currentPoll.id)}
+      {@const userAnswer = getUserAnswer(currentPoll.id)}
+      {@const showingResults = pollResults[currentPoll.id]?.showResults}
+      {@const results = pollResults[currentPoll.id]?.results}
 
-  <div class="polls-wrapper">
-    {#if activePolls.length === 0}
-      <p class="no-polls-message">No active polls.</p>
-    {:else}
-      <!-- Single poll view with navigation -->
-      {#if currentPoll}
-        {@const answered = hasAnswered(currentPoll.id)}
-        {@const userAnswer = getUserAnswer(currentPoll.id)}
-        {@const showingResults = pollResults[currentPoll.id]?.showResults}
-        {@const results = pollResults[currentPoll.id]?.results}
-
-        <div class="single-poll-container">
-          <!-- Poll card -->
-          <h3 class="poll-question">
-            <div>
-              {currentPoll.question}
+      <div class="single-poll-container">
+        <!-- Poll card -->
+        <h3 class="poll-question">
+          <div>
+            {currentPoll.question}
+          </div>
+        </h3>
+        {#if currentPoll.subtitle}
+          <p class="poll-subtitle">{currentPoll.subtitle}</p>
+        {/if}
+        <div class="poll-card">
+          {#if errorPollId === currentPoll.id}
+            <div class="error-message">
+              Error: {errorMessage}
             </div>
-          </h3>
-          {#if currentPoll.subtitle}
-            <p class="poll-subtitle">{currentPoll.subtitle}</p>
           {/if}
-          <div class="poll-card">
-            {#if errorPollId === currentPoll.id}
-              <div class="error-message">
-                Error: {errorMessage}
-              </div>
-            {/if}
 
-            {#if loadingPollId === currentPoll.id}
-              <!-- Loading state -->
-              <div class="loading-container">
-                <p class="loading-text">Loading...</p>
-              </div>
-            {:else if !answered && !showingResults}
-              <!-- Voting UI -->
-              <div class="poll-options-container">
+          {#if loadingPollId === currentPoll.id}
+            <!-- Loading state -->
+            <div class="loading-container">
+              <p class="loading-text">Loading...</p>
+            </div>
+          {:else if !answered && !showingResults}
+            <!-- Voting UI -->
+            <div class="poll-options-container">
+              {#each currentPoll.options as option}
+                <button
+                  class="poll-option-btn"
+                  on:click={() => submitVote(currentPoll, option.id)}
+                  disabled={loadingPollId === currentPoll.id}
+                >
+                  {option.label}
+                </button>
+              {/each}
+            </div>
+          {:else if showingResults}
+            <!-- Results display -->
+            <div class="poll-results">
+              <div class="results-list">
                 {#each currentPoll.options as option}
-                  <button
-                    class="poll-option-btn"
-                    on:click={() => submitVote(currentPoll, option.id)}
-                    disabled={loadingPollId === currentPoll.id}
-                  >
-                    {option.label}
-                  </button>
+                  {@const count = results[option.id] || 0}
+                  {@const percentage = results.percentages[option.id] || 0}
+                  <div class="result-row max-w-48">
+                    <div class="mx-auto">
+                      <span class="result-label">{option.label}:</span>
+                      <span class="result-stats"> {count} ({percentage}%)</span>
+                    </div>
+                    <span class="result-stats"></span>
+                    <div class="result-bar-container">
+                      <div
+                        class="result-bar"
+                        style="width: {percentage}%"
+                      ></div>
+                    </div>
+                  </div>
                 {/each}
               </div>
-            {:else if showingResults}
-              <!-- Results display -->
-              <div class="poll-results">
-                <div class="results-list">
-                  {#each currentPoll.options as option}
-                    {@const count = results[option.id] || 0}
-                    {@const percentage = results.percentages[option.id] || 0}
-                    <div class="result-row max-w-48">
-                      <div class="mx-auto">
-                        <span class="result-label">{option.label}:</span>
-                        <span class="result-stats">
-                          {count} ({percentage}%)</span
-                        >
-                      </div>
-                      <span class="result-stats"></span>
-                      <div class="result-bar-container">
-                        <div
-                          class="result-bar"
-                          style="width: {percentage}%"
-                        ></div>
-                      </div>
-                    </div>
-                  {/each}
-                </div>
-                <p class="results-total">
-                  <strong>{results.total}</strong> total votes
-                </p>
-              </div>
-            {:else}
-              <!-- Answered but results not loaded yet -->
-              <div class="loading-container">
-                <p class="loading-text">Loading...</p>
-              </div>
-            {/if}
-          </div>
+              <p class="results-total">
+                <strong>{results.total}</strong> total votes
+              </p>
+            </div>
+          {:else}
+            <!-- Answered but results not loaded yet -->
+            <div class="loading-container">
+              <p class="loading-text">Loading...</p>
+            </div>
+          {/if}
         </div>
-      {/if}
-
-      <!-- Navigation arrows -->
-      {#if activePolls.length > 1}
-        <div class="poll-navigation">
-          <button
-            class="nav-arrow nav-arrow-left"
-            on:click={goToPrevPoll}
-            aria-label="Previous poll"
-          >
-            ←
-          </button>
-          <span class="poll-counter"
-            >{currentPollIndex + 1} / {activePolls.length}</span
-          >
-          <button
-            class="nav-arrow nav-arrow-right"
-            on:click={goToNextPoll}
-            aria-label="Next poll"
-          >
-            →
-          </button>
-        </div>
-      {/if}
+      </div>
     {/if}
 
-    <div class="past-polls-link">
-      <a href="/polls" on:click={() => ($activePanelStore = "")}
-        >View past polls</a
-      >
-    </div>
-  </div></PanelWrapper
->
+    <!-- Navigation arrows -->
+    {#if activePolls.length > 1}
+      <div class="poll-navigation">
+        <button
+          class="nav-arrow nav-arrow-left"
+          on:click={goToPrevPoll}
+          aria-label="Previous poll"
+        >
+          ←
+        </button>
+        <span class="poll-counter"
+          >{currentPollIndex + 1} / {activePolls.length}</span
+        >
+        <button
+          class="nav-arrow nav-arrow-right"
+          on:click={goToNextPoll}
+          aria-label="Next poll"
+        >
+          →
+        </button>
+      </div>
+    {/if}
+  {/if}
+</div>
 
 <style lang="postcss">
   .polls-wrapper {
@@ -373,13 +355,5 @@
 
   .result-bar {
     @apply h-full bg-blue-400 dark:bg-blue-600 transition-all duration-300;
-  }
-
-  .past-polls-link {
-    @apply text-center pt-3 mt-2;
-  }
-
-  .past-polls-link a {
-    @apply text-sm text-colorTextSoft hover:text-colorText transition-colors underline;
   }
 </style>

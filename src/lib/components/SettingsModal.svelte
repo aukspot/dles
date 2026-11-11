@@ -8,13 +8,9 @@
     showHiddenDlesModal,
     showMarkedDlesModal,
   } from "$lib/stores"
-  import { defaultRanks } from "$lib/js/categoryRanks"
-  import IconLightbulb from "./Icons/IconLightbulb.svelte"
-  import IconFolders from "./Icons/IconFolders.svelte"
-  import IconChecklist from "./Icons/IconChecklist.svelte"
-  import IconEyeSlash from "./Icons/IconEyeSlash.svelte"
   import ManageCategoriesModal from "./ManageCategoriesModal.svelte"
   import ToggleSwitch from "./Buttons/ToggleSwitch.svelte"
+  import HeaderIcon from "./Header/HeaderIcon.svelte"
   import { onMount } from "svelte"
   import { isLocalStorageAvailable } from "$lib/js/utilities"
   import ModalPanel from "./ModalPanel.svelte"
@@ -27,24 +23,29 @@
   $: childModalOpen =
     showCategoriesModal || $showHiddenDlesModal || $showMarkedDlesModal
 
-  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`
+  $: hiddenCount = $hiddenDleIds.length
+    ? `${$hiddenDleIds.length} hidden`
+    : "None"
 
-  $: hiddenLabel = $hiddenDleIds.length
-    ? `${plural($hiddenDleIds.length, "dle")} hidden`
-    : "No dles hidden"
+  $: playedCount = $playedDleIds.length
+    ? `${$playedDleIds.length} played`
+    : "None"
 
-  $: playedLabel = $playedDleIds.length
-    ? `${plural($playedDleIds.length, "dle")} played today`
-    : "No dles played today"
+  $: orderedCategories = Object.keys($categoryRanks).sort(
+    (a, b) => $categoryRanks[a] - $categoryRanks[b],
+  )
 
-  $: categoriesModified =
-    Object.keys(defaultRanks).some(
-      (name) => $categoryRanks[name] !== defaultRanks[name],
-    ) || Object.values($completelyHiddenSections).some(Boolean)
+  $: hiddenCategoryCount = orderedCategories.filter(
+    (c) => $completelyHiddenSections[c],
+  ).length
 
-  $: categoriesLabel = categoriesModified
-    ? "Categories modified"
-    : "Categories unmodified"
+  function toggleCategory(category) {
+    if ($completelyHiddenSections[category]) {
+      completelyHiddenSections.show(category)
+    } else {
+      completelyHiddenSections.completelyHide(category)
+    }
+  }
 
   onMount(() => {
     if (isLocalStorageAvailable()) {
@@ -67,16 +68,16 @@
     return theme.initTheme()
   })
 
+  // Four increasingly sized "A"s
   const fontSizes = [
-    { label: "Small", value: "-2px" },
-    { label: "Default", value: "0px" },
-    { label: "Large", value: "2px" },
-    { label: "Extra Large", value: "4px" },
+    { label: "Small", value: "-2px", glyph: "0.75rem" },
+    { label: "Default", value: "0px", glyph: "0.9375rem" },
+    { label: "Large", value: "2px", glyph: "1.125rem" },
+    { label: "Extra large", value: "4px", glyph: "1.3125rem" },
   ]
   const DEFAULT_FONT_SIZE_INDEX = 1
 
   let fontSizeIndex = DEFAULT_FONT_SIZE_INDEX
-  $: fontSize = fontSizes[fontSizeIndex]
 
   onMount(() => {
     if (!isLocalStorageAvailable()) return
@@ -85,11 +86,9 @@
     if (i !== -1) fontSizeIndex = i
   })
 
-  function stepFontSize(delta) {
-    const next = fontSizeIndex + delta
-    if (next < 0 || next >= fontSizes.length) return
-    fontSizeIndex = next
-    const offset = fontSizes[next].value
+  function setFontSize(index) {
+    fontSizeIndex = index
+    const offset = fontSizes[index].value
     document.documentElement.style.setProperty("--font-size-offset", offset)
     if (isLocalStorageAvailable()) {
       localStorage.fontSizeOffset = offset
@@ -104,83 +103,104 @@
   closeOnEscape={!childModalOpen}
   closeOnClickOutside={!childModalOpen}
 >
-  <ul class="settings-rows">
-    <li class="settings-row">
-      <span class="row-icon icon-lightbulb"><IconLightbulb /></span>
-      <span class="row-label">Dark mode</span>
-      <ToggleSwitch
-        checked={$isDark}
-        label="Dark mode"
-        on:click={toggleTheme}
-      />
-    </li>
-
-    <li class="settings-row">
-      <span class="row-icon icon-eye-slash"><IconEyeSlash /></span>
-      <span class="row-label" class:muted={!$hiddenDleIds.length}
-        >{hiddenLabel}</span
-      >
-      <button
-        class="row-action"
-        on:click={() => ($showHiddenDlesModal = true)}
-        aria-label="Manage hidden dles"
-      >
-        Manage
-      </button>
-    </li>
-
-    <li class="settings-row">
-      <span class="row-icon icon-checklist"><IconChecklist /></span>
-      <span class="row-label" class:muted={!$playedDleIds.length}
-        >{playedLabel}</span
-      >
-      <button
-        class="row-action"
-        on:click={() => ($showMarkedDlesModal = true)}
-        aria-label="Manage dles played today"
-      >
-        Manage
-      </button>
-    </li>
-
-    <li class="settings-row">
-      <span class="row-icon icon-folders"><IconFolders /></span>
-      <span class="row-label" class:muted={!categoriesModified}
-        >{categoriesLabel}</span
-      >
-      <button
-        class="row-action"
-        on:click={() => (showCategoriesModal = true)}
-        aria-label="Manage categories"
-      >
-        Manage
-      </button>
-    </li>
-
-    <li class="settings-row font-size-row">
-      <span class="row-icon"><span class="font-size-glyph">Aa</span></span>
-      <span class="row-label">Font size</span>
-      <div class="stepper">
-        <button
-          class="stepper-btn"
-          on:click={() => stepFontSize(-1)}
-          disabled={fontSizeIndex === 0}
-          aria-label="Decrease font size"
-        >
-          &minus;
-        </button>
-        <span class="stepper-value" aria-live="polite">{fontSize.label}</span>
-        <button
-          class="stepper-btn"
-          on:click={() => stepFontSize(1)}
-          disabled={fontSizeIndex === fontSizes.length - 1}
-          aria-label="Increase font size"
-        >
-          +
-        </button>
+  <div class="settings">
+    <section class="group-card" aria-labelledby="settings-display">
+      <div class="group-card-head">
+        <h3 id="settings-display" class="group-card-title">Display</h3>
       </div>
-    </li>
-  </ul>
+      <ul class="group-card-rows">
+        <li class="row">
+          <span class="row-label">Dark mode</span>
+          <ToggleSwitch
+            checked={$isDark}
+            label="Dark mode"
+            on:click={toggleTheme}
+          />
+        </li>
+        <li class="row text-size-row">
+          <span class="row-label" id="text-size-label">Text size</span>
+          <div class="segmented" role="group" aria-labelledby="text-size-label">
+            {#each fontSizes as size, i}
+              <button
+                type="button"
+                aria-pressed={fontSizeIndex === i}
+                aria-label={size.label}
+                title={size.label}
+                style="font-size: {size.glyph}"
+                on:click={() => setFontSize(i)}>A</button
+              >
+            {/each}
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="group-card" aria-labelledby="settings-games">
+      <div class="group-card-head">
+        <h3 id="settings-games" class="group-card-title">Your games</h3>
+      </div>
+      <ul class="group-card-rows two-up">
+        <li>
+          <button
+            type="button"
+            class="row row-button"
+            on:click={() => ($showHiddenDlesModal = true)}
+          >
+            <span class="row-label">Hidden games</span>
+            <span class="row-meta">
+              {hiddenCount}<HeaderIcon name="chevronRight" size={16} />
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="row row-button"
+            on:click={() => ($showMarkedDlesModal = true)}
+          >
+            <span class="row-label">Played today</span>
+            <span class="row-meta">
+              {playedCount}<HeaderIcon name="chevronRight" size={16} />
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="group-card" aria-labelledby="settings-categories">
+      <div class="group-card-head">
+        <h3 id="settings-categories" class="group-card-title">Categories</h3>
+        <div class="group-card-meta">
+          {#if hiddenCategoryCount}<span>{hiddenCategoryCount} hidden</span
+            >{/if}
+          <button
+            type="button"
+            class="text-button"
+            on:click={() => (showCategoriesModal = true)}
+          >
+            Reorder
+          </button>
+        </div>
+      </div>
+      <p class="group-card-note">
+        Hidden categories are left out of the list and Random.
+      </p>
+      <ul class="group-card-rows category-list">
+        {#each orderedCategories as category (category)}
+          <li>
+            <label class="row category-row">
+              <span class="row-label">{category}</span>
+              <input
+                type="checkbox"
+                checked={!$completelyHiddenSections[category]}
+                on:change={() => toggleCategory(category)}
+              />
+            </label>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  </div>
 </ModalPanel>
 
 {#if showCategoriesModal}
@@ -191,94 +211,93 @@
 {/if}
 
 <style lang="postcss">
-  .settings-rows {
-    @apply flex flex-col list-none m-0 p-0;
+  .settings {
+    @apply flex flex-col gap-3 px-1 py-1;
   }
 
-  .settings-row {
-    @apply flex items-center gap-3 py-3 px-1 border-b border-colorTextSoftest;
-  }
-
-  .settings-row:last-child {
-    @apply border-b-0;
-  }
-
-  @media (min-width: 48em) {
-    .font-size-row {
-      display: none;
-    }
-
-    .settings-row:has(+ .font-size-row) {
-      @apply border-b-0;
-    }
-  }
-
-  .row-icon {
-    @apply flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorTextSoft;
-  }
-
-  .row-icon :global(svg) {
-    @apply w-full h-full;
-  }
-
-  .icon-lightbulb :global(svg) {
-    transform: translateY(-1px);
-  }
-
-  .icon-eye-slash :global(svg) {
-    transform: scale(0.83);
-  }
-
-  .icon-checklist :global(svg) {
-    transform: scale(1.03) translateY(-0.25px);
-  }
-
-  .icon-folders :global(svg) {
-    transform: scale(0.92);
-  }
-
-  .font-size-glyph {
-    @apply text-sm font-bold leading-none;
+  .row {
+    @apply flex w-full items-center justify-between gap-3 px-3 py-1 text-sm text-colorText;
+    min-height: 2.5rem;
   }
 
   .row-label {
-    @apply flex-1 min-w-0 text-sm text-colorText;
+    @apply min-w-0 flex-1 text-left;
   }
 
-  .row-label.muted {
-    @apply text-colorTextSoft;
+  .row-button {
+    @apply cursor-pointer border-none bg-transparent;
   }
 
-  .row-action {
-    @apply flex-shrink-0 px-3 py-1.5 text-xs font-medium uppercase tracking-wide
-           text-colorText bg-colorCardB border border-colorTextSofter cursor-pointer
-           transition-colors;
+  .row-button:hover,
+  .category-row:hover {
+    @apply bg-colorCardB;
   }
 
-  .row-action:hover {
-    @apply bg-colorCardC border-colorText;
+  .row-meta {
+    @apply flex items-center gap-1 text-xs text-colorTextSoft whitespace-nowrap;
   }
 
-  .stepper {
-    @apply flex items-center flex-shrink-0 border border-colorTextSofter bg-colorCardB;
+  .segmented {
+    @apply flex overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
   }
 
-  .stepper-btn {
-    @apply w-8 h-8 flex items-center justify-center text-base font-bold leading-none
-           text-colorText cursor-pointer bg-transparent border-none transition-colors;
+  .segmented button {
+    @apply flex items-center justify-center bg-colorCardC text-colorText cursor-pointer
+           border-none leading-none;
+    width: 2.5rem;
+    height: 2rem;
   }
 
-  .stepper-btn:hover:not(:disabled) {
-    @apply bg-colorCardC;
+  .segmented button + button {
+    @apply border-l border-colorTextSofter;
   }
 
-  .stepper-btn:disabled {
-    @apply opacity-30 cursor-not-allowed;
+  .segmented button[aria-pressed="true"] {
+    @apply bg-colorText text-colorBackground;
   }
 
-  .stepper-value {
-    @apply text-xs font-medium uppercase tracking-wide text-colorText text-center
-           border-x border-colorTextSofter px-2 py-1.5;
-    min-width: 6.5rem;
+  @media (min-width: 48em) {
+    .text-size-row {
+      display: none;
+    }
+  }
+
+  @media (min-width: 30em) {
+    .category-list,
+    .two-up {
+      @apply grid grid-cols-2;
+    }
+
+    .category-list > li + li,
+    .two-up > li + li {
+      @apply border-t-0;
+    }
+
+    .category-list > li:nth-child(n + 3) {
+      @apply border-t border-colorNeutralSofter;
+    }
+
+    .category-list > li:nth-child(even),
+    .two-up > li:nth-child(even) {
+      @apply border-l border-colorNeutralSofter;
+    }
+  }
+
+  .category-row {
+    @apply cursor-pointer;
+    min-height: 2.125rem;
+  }
+
+  .category-row input {
+    @apply m-0 h-4 w-4 flex-shrink-0 cursor-pointer;
+    accent-color: currentColor;
+  }
+
+  .text-button {
+    @apply border-none bg-transparent p-0 text-xs font-medium text-colorLink underline cursor-pointer;
+  }
+
+  .settings :is(button, input):focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 </style>

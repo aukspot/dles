@@ -68,7 +68,10 @@
   }
 
   function handleOpen(dle) {
-    countClick(dle.id, section === "regular" ? slugifySection(dle.category) : section)
+    countClick(
+      dle.id,
+      section === "regular" ? slugifySection(dle.category) : section,
+    )
     playedDles.markAsPlayed(dle)
     openInNewTab(dle.url)
   }
@@ -154,7 +157,7 @@
 
 <style lang="postcss">
   .dleContainer {
-    @apply [&:nth-child(odd)]:bg-colorCardB [&:nth-child(even)]:bg-colorCardA;
+    @apply [&:nth-child(odd)]:bg-colorCardC [&:nth-child(even)]:bg-colorCardB;
     /* Specific transitions to avoid flash during theme toggle */
     transition:
       opacity 200ms ease,
@@ -164,6 +167,14 @@
 
   .dleContainer.played .dleTop {
     opacity: var(--dle-played-opacity);
+  }
+
+  :global(.dark) .dleContainer:nth-child(odd) {
+    @apply bg-colorCardB;
+  }
+
+  :global(.dark) .dleContainer:nth-child(even) {
+    @apply bg-colorCardA;
   }
 
   .dleTop {

@@ -48,7 +48,7 @@
   }
 
   .search-input {
-    @apply m-0 w-full p-3 pr-10 border border-colorTextSoftest rounded bg-colorCardB text-colorText placeholder-colorTextSofter focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm;
+    @apply m-0 w-full p-3 pr-10 border-[1.5px] border-colorTextSofter rounded-md bg-colorCardC text-colorText placeholder-colorTextSofter focus:outline-none focus:border-colorText focus:ring-2 focus:ring-blue-500 text-sm;
   }
 
   .search-input.sm {

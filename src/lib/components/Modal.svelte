@@ -1,5 +1,6 @@
 <script>
   import { clickOutside } from "$lib/js/clickOutside"
+  import { trapFocus } from "$lib/js/trapFocus"
   import { onMount } from "svelte"
 
   export let onClose
@@ -10,8 +11,11 @@
   export let lockScroll = true
   // "top" pins the dialog near the top of the viewport so that content which
   // grows and shrinks (e.g. a filtering result list) only moves its bottom edge.
+  // "bottom" docks it to the bottom edge, as a sheet.
   export let align = "center"
   export let fullscreenMobile = false
+  // On phones, dock to the bottom edge as a sheet (centered on desktop)
+  export let sheetMobile = false
 
   onMount(() => {
     if (lockScroll) {
@@ -48,11 +52,15 @@
   <div
     class="modal-overlay"
     class:align-top={align === "top"}
+    class:align-bottom={align === "bottom"}
     class:fullscreen-mobile={fullscreenMobile}
+    class:sheet-mobile={sheetMobile}
     style="z-index: {zIndex}"
   >
     <div
       class="modal-overlay-content"
+      tabindex="-1"
+      use:trapFocus
       use:clickOutside
       on:click_outside={handleClickOutside}
     >
@@ -75,6 +83,19 @@
     padding-top: 8vh;
   }
 
+  .modal-overlay.align-bottom {
+    @apply items-end;
+  }
+
+  .modal-overlay.align-bottom > .modal-overlay-content {
+    @apply w-full;
+  }
+
+  /* Focus lands here only when the dialog has nothing focusable inside */
+  .modal-overlay-content:focus {
+    outline: none;
+  }
+
   @media (max-width: 767.98px) {
     .modal-overlay.fullscreen-mobile {
       padding-top: 0;
@@ -83,6 +104,15 @@
     .modal-overlay.fullscreen-mobile > .modal-overlay-content {
       width: 100%;
       height: 100%;
+    }
+
+    .modal-overlay.sheet-mobile {
+      @apply items-end;
+      padding-top: 0;
+    }
+
+    .modal-overlay.sheet-mobile > .modal-overlay-content {
+      @apply flex w-full justify-center;
     }
   }
 </style>

@@ -35,13 +35,9 @@
   import Footer from "$lib/components/Footer.svelte"
   import Sidebar from "$lib/components/Sidebar.svelte"
   import StickyFooter from "$lib/components/StickyFooter.svelte"
-  import Info from "$lib/components/Info.svelte"
   import RandomPanel from "$lib/components/RandomPanel.svelte"
   import SettingsModal from "$lib/components/SettingsModal.svelte"
-  import HowToHelp from "$lib/components/HowToHelp.svelte"
   import SearchModalPanel from "$lib/components/SearchModalPanel.svelte"
-  import PollPanel from "$lib/components/PollPanel.svelte"
-  import DiscordPanel from "$lib/components/DiscordPanel.svelte"
   import {
     getCurrentDlesOfTheWeek,
     isLocalStorageAvailable,
@@ -50,7 +46,6 @@
     migrateFavoritesToIds,
     needsFavoritesMigration,
   } from "$lib/js/favoritesMigration"
-  import LatestChange from "$lib/components/LatestChange.svelte"
   import Toast from "$lib/components/Toast.svelte"
   import HiddenDlesModal from "$lib/components/Dles/HiddenDlesModal.svelte"
   import MarkedDlesModal from "$lib/components/Dles/MarkedDlesModal.svelte"
@@ -188,165 +183,30 @@
     .js-panels {
       display: none !important;
     }
-    .js-buttons {
-      display: none !important;
-    }
-
-    /* Hide all panels by default */
-    .noscript-panel {
-      display: none;
-    }
-
-    .noscript-anchor {
-      position: fixed;
-      top: 0;
-    }
-
-    .noscript-anchor:target + .noscript-panel {
-      display: block !important;
-    }
   </style>
 </noscript>
 
-<div class="w-full text-colorText bg-colorBackground">
+<div class="w-full text-colorText bg-colorPage">
   <div class="full-layout">
     <Sidebar />
     <div
-      class="main-content flex flex-col flex-[0_1_73.125rem] min-w-0 max-w-screen-xl xl:max-w-[73.125rem] mx-auto"
+      class="main-content flex flex-col flex-[0_1_73.125rem] min-w-0 max-w-screen-xl xl:max-w-[73.125rem] mx-auto bg-colorBackground"
     >
+      <Header />
       <main
-        class="flex flex-col flex-1 justify-between py-1 md:p-1 min-h-screen w-full mx-auto box-border bg-colorBackground"
+        class="flex flex-col flex-1 justify-between px-1.5 py-2 lg:px-3 lg:py-3 min-h-screen w-full mx-auto box-border"
       >
         <div>
-          <Header />
-          <noscript>
-            <div class="noscript-content">
-              <span id="close" class="noscript-anchor"></span>
-              <span id="panel-info" class="noscript-anchor"></span>
-              <div
-                class="noscript-panel border border-zinc-900 dark:border-zinc-200 p-4 my-4"
-              >
-                <div class="m-auto max-w-[36rem] p-2">
-                  <div class="header-section-label">INFO</div>
-                  <div class="divider mt-2"></div>
-                  <h2 class="question">What is this?</h2>
-                  <p class="answer">
-                    A curated collection of 700+ free games that are updated
-                    daily: puzzle games, word games, trivia, logic games, and
-                    more! All games are completely free and
-                    <em>do not require an account or subscription.</em>
-                  </p>
-                  <h2 class="question">What is a dle?</h2>
-                  <p class="answer">
-                    A <strong>dle</strong>, or <em>daily game</em>, is generally
-                    a game that changes everyday which has the same version for
-                    everyone that plays, often taking inspiration from
-                    <a
-                      href="https://en.wikipedia.org/wiki/Wordle"
-                      target="_blank">Wor<strong>dle</strong></a
-                    >.
-                  </p>
-                  <h2 class="question">Can I help?</h2>
-                  <p class="answer">
-                    Sure! You can
-                    <a href="https://tally.so/r/mOKOea" target="_blank"
-                      >suggest a dle</a
-                    >
-                    or
-                    <a href="https://tally.so/r/wQpPpY" target="_blank"
-                      >report a bug</a
-                    >. If you want to support monetarily, you can
-                    <a href="https://ko-fi.com/aukspot" target="_blank"
-                      >donate on Ko-fi</a
-                    >. Lastly, you can
-                    <a href="https://github.com/aukspot/dles" target="_blank"
-                      >look at the code on GitHub</a
-                    >
-                    and propose changes, as this project is open source.
-                  </p>
-                  <div class="divider mt-2"></div>
-                  <p class="answer">
-                    "They call them the dles, but they are anything but." -
-                    <em>Northernlion</em>
-                  </p>
-                  <div class="flex justify-center mt-6">
-                    <a
-                      href="#close"
-                      class="btn-header hover:bg-red-200 dark:hover:bg-red-800"
-                    >
-                      X CLOSE
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <span id="panel-help" class="noscript-anchor"></span>
-              <div
-                class="noscript-panel border border-zinc-900 dark:border-zinc-200 p-4 my-4"
-              >
-                <div class="m-auto max-w-[36rem] p-2">
-                  <div class="header-section-label">HOW TO HELP</div>
-                  <div class="divider my-2 mb-6"></div>
-                  <div class="link-grid">
-                    <a
-                      class="btn-action hover:bg-green-100 dark:hover:bg-green-900"
-                      href="https://tally.so/r/mOKOea"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Suggest a Game
-                    </a>
-                    <a
-                      class="btn-action hover:bg-green-100 dark:hover:bg-green-900"
-                      href="https://tally.so/r/wQpPpY"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Report a Bug
-                    </a>
-                    <a
-                      class="btn-action hover:bg-green-100 dark:hover:bg-green-900"
-                      href="https://ko-fi.com/aukspot"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Donate
-                    </a>
-                    <a
-                      class="btn-action hover:bg-green-100 dark:hover:bg-green-900"
-                      href="https://github.com/aukspot/dles"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      GitHub
-                    </a>
-                  </div>
-                  <div class="flex justify-center mt-6">
-                    <a
-                      href="#close"
-                      class="btn-header hover:bg-red-200 dark:hover:bg-red-800"
-                    >
-                      X CLOSE
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </noscript>
           <div
             class="js-panels"
             class:hidden={loading}
             class:p-2={$activePanelStore}
             class:my-2={$activePanelStore}
           >
-            <Info open={$activePanelStore === "info"} />
             <RandomPanel open={$activePanelStore === "random"} />
-            <HowToHelp open={$activePanelStore === "help"} />
-            <PollPanel open={$activePanelStore === "poll"} />
-            <DiscordPanel open={$activePanelStore === "discord"} />
           </div>
           <slot />
         </div>
-        <!-- <LatestChange /> -->
       </main>
       <Footer />
     </div>
@@ -386,14 +246,3 @@
   />
 {/if}
 
-<style lang="postcss">
-  .question {
-    @apply mt-2 text-sm font-bold md:text-base text-center;
-  }
-  .answer {
-    @apply mt-1 text-xs md:text-sm leading-snug text-center;
-  }
-  .link-grid {
-    @apply grid grid-cols-2 gap-1;
-  }
-</style>

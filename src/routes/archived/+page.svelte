@@ -47,7 +47,7 @@
     <div class="page-header">
       <BackArrow />
       <div class="header-center">
-        <h2 class="page-title">Archived</h2>
+        <h1 class="page-title">Archived</h1>
         <span class="header-count">{$archivedDles.length} games</span>
       </div>
       <div class="header-spacer"></div>

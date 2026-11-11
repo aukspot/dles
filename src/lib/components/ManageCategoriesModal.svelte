@@ -120,13 +120,13 @@
   closeOnClickOutside={false}
   fullscreenMobile
 >
-  <div class="modal-container">
-    <ModalHeader title="Manage Categories" {onClose} variant="section" />
+  <div class="modal-container modal-frame">
+    <ModalHeader title="Manage categories" {onClose} variant="section" />
 
     <div class="modal-content">
       <section class="section">
-        <h3 class="section-subtitle">Special Sections</h3>
-        <p class="section-hint">click to hide/show sections</p>
+        <h3 class="section-subtitle">Special sections</h3>
+        <p class="section-hint">Click to hide or show a section</p>
         <div class="special-sections-grid">
           <button
             class="special-section-card"
@@ -280,7 +280,6 @@
 
 <style lang="postcss">
   .modal-container {
-    @apply bg-colorBackground border border-colorTextSofter shadow-xl;
     width: min(450px, 90vw);
     max-height: 85vh;
     display: flex;
@@ -298,19 +297,19 @@
   }
 
   .section-subtitle {
-    @apply text-sm font-semibold text-colorTextSoft uppercase tracking-wide text-center;
+    @apply m-0 text-left text-sm font-bold normal-case tracking-normal text-colorText;
   }
 
   .section-hint {
-    @apply text-center text-xs text-colorTextSofter lowercase;
+    @apply text-xs text-colorTextSoft;
   }
 
   .categories-header {
-    @apply flex flex-col items-center gap-2;
+    @apply flex flex-col items-start gap-2;
   }
 
   .reorder-toggle-btn {
-    @apply px-3 py-1 text-xs font-medium text-colorText bg-colorCardC border border-colorTextSofter rounded-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors;
+    @apply px-3 py-1.5 text-xs font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter rounded-md hover:border-colorText hover:bg-colorCardB transition-colors;
   }
 
   .reorder-toggle-btn.active {
@@ -322,8 +321,8 @@
   }
 
   .special-section-card {
-    @apply flex items-center justify-center gap-1.5 px-2 py-2 bg-colorCardC border border-colorTextSofter
-           hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors;
+    @apply flex items-center justify-center gap-1.5 rounded-md px-2 py-2 bg-colorCardC border-[1.5px] border-colorTextSofter
+           hover:border-colorText hover:bg-colorCardB cursor-pointer transition-colors;
   }
 
   .special-section-card.section-hidden {
@@ -335,7 +334,7 @@
   }
 
   .special-section-name {
-    @apply text-center text-tiny sm:text-xs font-medium text-colorText uppercase leading-tight;
+    @apply text-center text-xs font-medium text-colorText leading-tight;
   }
 
   .special-section-toggle {
@@ -347,7 +346,7 @@
   }
 
   .category-grid {
-    @apply flex flex-col border border-colorTextSofter;
+    @apply flex flex-col overflow-hidden rounded-lg border border-colorNeutralSoft;
     outline: none !important;
   }
 
@@ -368,8 +367,8 @@
   }
 
   .category-box {
-    @apply flex items-center gap-2 px-1.5 py-0.5 bg-colorCardC border-b border-colorTextSoftest relative
-           hover:bg-gray-100 dark:hover:bg-gray-700;
+    @apply flex items-center gap-2 px-2.5 py-1.5 bg-colorCardC border-b border-colorNeutralSofter relative
+           hover:bg-colorCardB;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -432,7 +431,7 @@
   }
 
   .category-rank-badge {
-    @apply bg-colorTextSoft text-colorText text-tiny font-bold flex items-center justify-center flex-shrink-0 w-5 h-5 rounded-sm border border-colorText;
+    @apply bg-colorTextSoft text-colorText text-tiny font-bold flex items-center justify-center flex-shrink-0 w-5 h-5 rounded border border-colorText;
   }
 
   .category-info {
@@ -440,11 +439,11 @@
   }
 
   .category-name {
-    @apply text-colorText font-medium text-xs uppercase leading-tight truncate;
+    @apply text-colorText font-medium text-sm leading-tight truncate;
   }
 
   .eye-toggle-btn {
-    @apply p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-sm text-colorTextSofter hover:text-colorText border border-transparent hover:border-colorTextSofter flex-shrink-0 flex items-center justify-center self-center;
+    @apply p-1.5 hover:bg-colorCardB rounded-md text-colorTextSofter hover:text-colorText border-[1.5px] border-transparent hover:border-colorTextSofter flex-shrink-0 flex items-center justify-center self-center;
     cursor: pointer;
     border-style: solid;
   }
@@ -454,12 +453,12 @@
   }
 
   .eye-toggle-btn :global(svg) {
-    @apply w-3.5 h-3.5;
+    @apply w-4 h-4;
   }
 
   .reset-btn {
-    @apply px-4 py-2 text-sm font-medium text-colorText bg-colorCardC border border-colorTextSofter
-           hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer;
+    @apply rounded-md px-4 py-2 text-sm font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter
+           hover:border-colorText hover:bg-colorCardB transition-colors cursor-pointer;
   }
 
   .mobile-close {
@@ -468,7 +467,6 @@
 
   @media (max-width: 767.98px) {
     .modal-container {
-      @apply border-0 shadow-none;
       width: 100%;
       height: 100%;
       max-height: none;

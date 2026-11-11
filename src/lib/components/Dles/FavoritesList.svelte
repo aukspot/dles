@@ -469,7 +469,7 @@
   }
 
   .actions-bar {
-    @apply flex justify-center gap-1 flex-wrap p-2 border-b border-colorTextSoftest;
+    @apply flex justify-center gap-1.5 flex-wrap p-2 border-b border-colorNeutralSofter;
     flex-shrink: 0;
   }
 
@@ -490,7 +490,7 @@
   }
 
   .sort-dropdown {
-    @apply absolute top-full left-0 mt-1 bg-colorBackground border border-colorTextSofter shadow-lg rounded-sm z-10 min-w-max;
+    @apply absolute top-full left-0 mt-1 overflow-hidden bg-colorCardC border-[1.5px] border-colorText shadow-lg rounded-md z-10 min-w-max;
   }
 
   .sort-dropdown.hidden {
@@ -543,7 +543,7 @@
   }
 
   .favorites-list {
-    @apply rounded-sm border border-colorNeutralSoft overflow-hidden;
+    @apply rounded-lg border border-colorNeutralSoft overflow-hidden;
   }
 
   .favorite-item {
@@ -629,9 +629,9 @@
   }
 
   .play-btn {
-    @apply mr-1.5 px-2 py-1 text-xs md:text-sm font-medium uppercase cursor-pointer;
-    @apply bg-colorCardC text-colorTextSofter border border-colorTextSoftest;
-    @apply hover:bg-colorCardA transition-colors;
+    @apply mr-1.5 px-2.5 py-1 text-xs font-medium cursor-pointer rounded-md;
+    @apply bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter;
+    @apply hover:border-colorText hover:bg-colorCardB transition-colors;
   }
 
   .move-btn {
@@ -678,7 +678,7 @@
   }
 
   .grid-card {
-    @apply flex flex-wrap items-center justify-between p-2 gap-1.5 rounded-sm border border-colorNeutralSoft bg-colorCardB;
+    @apply flex flex-wrap items-center justify-between p-2 gap-1.5 rounded-md border border-colorNeutralSoft bg-colorCardC;
     transition: background-color 0.15s ease;
   }
 

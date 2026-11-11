@@ -10,7 +10,7 @@
   export let onPick = () => {}
 </script>
 
-<div class="card">
+<div class="dle-card">
   <SectionHeader
     title={category}
     icon={categoryIcons[category]}
@@ -49,24 +49,14 @@
 </div>
 
 <style lang="postcss">
-  .card {
-    @apply mb-2 shadow-sm shadow-colorNeutralSoft;
-    display: inline-block;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    break-inside: avoid;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
 
   .dle-list {
     @apply flex flex-col;
   }
 
   .dle-item {
-    @apply flex flex-col gap-1 px-2.5 py-2
-           [&:nth-child(odd)]:bg-colorCardA [&:nth-child(even)]:bg-colorCardB;
+    @apply flex flex-col gap-1 px-3 py-2.5
+           [&:nth-child(odd)]:bg-colorCardC [&:nth-child(even)]:bg-colorCardB;
   }
 
   .dle-name {
@@ -81,8 +71,9 @@
      target is a picker or a plain link. */
   .action {
     @apply text-colorText bg-colorCardC border-colorTextSofter mt-1 cursor-pointer
-           self-start border px-2 py-1 text-xs font-semibold no-underline
-           transition-colors hover:bg-colorBackground hover:text-colorText;
+           self-start rounded-md border-[1.5px] px-2.5 py-1.5 text-xs font-semibold
+           no-underline transition-colors hover:border-colorText hover:bg-colorCardB
+           hover:text-colorText;
   }
 
   .dle-notes {

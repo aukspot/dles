@@ -109,8 +109,8 @@
 </script>
 
 <Modal {onClose} overlay={true} zIndex={1100}>
-  <div class="modal-container">
-    <ModalHeader title="{title} Archive" {onClose} variant="section" />
+  <div class="modal-container modal-frame">
+    <ModalHeader title="{title} archive" {onClose} variant="section" />
 
     {#if description}
       <p class="description">{description}</p>
@@ -232,27 +232,29 @@
 
 <style lang="postcss">
   .modal-container {
-    @apply bg-colorBackground border-colorTextSofter flex flex-col border shadow-xl;
     width: min(30rem, 94vw);
     max-height: 85vh;
   }
 
   .tabs {
-    @apply bg-colorCardB border-colorTextSofter flex border-b;
+    @apply mx-3 mt-3 flex shrink-0 overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
   }
 
   .tab {
-    @apply text-colorTextSoft flex-1 cursor-pointer border-b-4 border-transparent
-           px-2 py-2 text-xs font-semibold uppercase transition-colors
-           hover:text-colorText;
+    @apply bg-colorCardC text-colorText flex-1 cursor-pointer px-2 py-2 text-xs
+           font-medium transition-colors hover:bg-colorCardB;
+  }
+
+  .tab + .tab {
+    @apply border-l border-colorTextSofter;
   }
 
   .tab.active {
-    @apply text-colorText border-colorText bg-yellow-100 dark:bg-yellow-900;
+    @apply bg-colorText text-colorBackground hover:bg-colorText;
   }
 
   .toolbar-shell {
-    @apply bg-colorCardB border-colorTextSofter relative shrink-0 overflow-hidden border-b;
+    @apply bg-colorBackground border-colorNeutralSofter relative shrink-0 overflow-hidden border-b;
   }
 
   .toolbar {
@@ -276,13 +278,13 @@
   }
 
   .tool-btn {
-    @apply text-colorText bg-colorCardC border-colorTextSofter cursor-pointer border
-           px-2 py-1 text-tiny font-semibold uppercase transition-colors
-           hover:bg-colorBackground;
+    @apply text-colorText bg-colorCardC border-colorTextSofter cursor-pointer rounded-md
+           border-[1.5px] px-2.5 py-1 text-xs font-medium transition-colors
+           hover:border-colorText hover:bg-colorCardB;
   }
 
   .confirm {
-    @apply bg-colorCardB absolute inset-0 flex items-center gap-2 px-3;
+    @apply bg-colorBackground absolute inset-0 flex items-center gap-2 px-3;
   }
 
   .confirm-text {
@@ -315,12 +317,11 @@
   }
 
   .description {
-    @apply text-colorText bg-colorCardC border-colorTextSofter shrink-0 border-b
-           px-3 py-2 text-sm leading-snug;
+    @apply text-colorTextSoft shrink-0 px-3 pt-3 text-sm leading-snug;
   }
 
   .instructions {
-    @apply text-colorTextSofter border-colorTextSoftest shrink-0 border-b px-3
+    @apply text-colorTextSoft border-colorNeutralSofter shrink-0 border-b px-3
            py-1.5 text-center text-xs leading-snug;
   }
 
@@ -351,7 +352,7 @@
   }
 
   .day-card {
-    @apply text-colorText bg-colorCardB border-colorTextSoftest cursor-pointer border
+    @apply text-colorText bg-colorCardB border-colorNeutralSoft cursor-pointer rounded border
            py-1.5 text-center font-mono text-sm no-underline transition-colors
            hover:border-colorText hover:bg-colorCardC hover:text-colorText;
   }

@@ -10,7 +10,7 @@
 
 <div class="gridContainer dle-columns">
   {#each $categories as category, i (i)}
-    <div class="card">
+    <div class="dle-card">
       <SectionHeader
         title={category}
         icon={categoryIcons[category]}
@@ -19,7 +19,7 @@
       {#if themesByCategory[category]}
         <a
           class="browse-themes"
-          href="{base}/category/{category.toLowerCase()}"
+          href="{base}/categories/{category.toLowerCase()}/"
         >
           Browse subcategories &rarr;
         </a>
@@ -42,13 +42,14 @@
 </div>
 
 <style lang="postcss">
+  .dle-card {
+    @apply mb-3;
+  }
+
   .gridContainer {
     @apply pb-3 mt-1 mb-2;
   }
 
-  .card {
-    @apply mb-2 break-inside-avoid shadow-sm shadow-colorNeutralSoft;
-  }
 
   .dleContainer {
     @apply [&:nth-child(odd)]:bg-colorCardB [&:nth-child(even)]:bg-colorCardA;

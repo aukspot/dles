@@ -240,7 +240,7 @@
   }
 
   .results-container {
-    @apply w-full overflow-y-auto border border-colorTextSoftest;
+    @apply w-full overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC;
     max-height: 300px;
   }
 

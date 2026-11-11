@@ -3,6 +3,7 @@
   import BackArrow from "$lib/components/Buttons/BackArrow.svelte"
   import GoBackHome from "$lib/components/GoBackHome.svelte"
   import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
+  import CurrentPolls from "$lib/components/CurrentPolls.svelte"
   import { onMount } from "svelte"
 
   let pollResults = {}
@@ -120,10 +121,10 @@
 </script>
 
 <svelte:head>
-  <title>Past Polls - The Dles</title>
+  <title>Polls - The Dles</title>
   <meta
     name="description"
-    content="View results from past polls on The Dles."
+    content="Vote in the current poll and see results from past polls on The Dles."
   />
 </svelte:head>
 
@@ -131,10 +132,19 @@
   <div class="polls-header">
     <BackArrow />
     <div class="header-center">
-      <h2 class="polls-title">Past Polls</h2>
-      <span class="header-count">{completedPolls.length} total</span>
+      <h1 class="polls-title">Polls</h1>
     </div>
     <div class="header-spacer"></div>
+  </div>
+
+  <section class="current-polls" aria-labelledby="current-polls-title">
+    <h2 id="current-polls-title" class="section-title">Current polls</h2>
+    <CurrentPolls />
+  </section>
+
+  <div class="section-heading">
+    <h2 class="section-title">Past polls</h2>
+    <span class="header-count">{completedPolls.length} total</span>
   </div>
 
   {#if completedPolls.length === 0}
@@ -241,6 +251,22 @@
 
   .header-count {
     @apply text-sm text-colorTextSoft;
+  }
+
+  .current-polls {
+    @apply mb-6 rounded border-2 border-colorTextSoftest bg-colorCardC p-2;
+  }
+
+  .section-heading {
+    @apply mb-3 flex items-baseline gap-2;
+  }
+
+  .section-title {
+    @apply m-0 text-base font-bold text-colorText;
+  }
+
+  .current-polls .section-title {
+    @apply mb-1 text-center;
   }
 
   .empty-message {

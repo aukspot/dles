@@ -1,5 +1,5 @@
 <script>
-  import IconClose from "./Icons/IconClose.svelte"
+  import HeaderIcon from "./Header/HeaderIcon.svelte"
 
   export let title
   export let onClose
@@ -8,41 +8,71 @@
 
 {#if variant === "section"}
   <div class="modal-header-section">
-    <h3 class="modal-title">{title}</h3>
-    <button on:click={onClose} class="close-button">
-      <IconClose />
-    </button>
+    <h2 class="modal-title">{title}</h2>
+    <div class="modal-header-actions">
+      <!-- Extra controls before the close button (e.g. a view toggle) -->
+      <slot name="actions" />
+      <button
+        type="button"
+        on:click={onClose}
+        class="close-button"
+        aria-label="Close {title}"
+      >
+        <HeaderIcon name="close" size={18} />
+      </button>
+    </div>
   </div>
 {:else}
   <div class="modal-header-inline">
     <div class="w-6"></div>
-    <h3 class="modal-title-inline">{title}</h3>
-    <button on:click={onClose}>
-      <IconClose />
+    <h2 class="modal-title-inline">{title}</h2>
+    <button
+      type="button"
+      on:click={onClose}
+      class="close-button"
+      aria-label="Close {title}"
+    >
+      <HeaderIcon name="close" size={18} />
     </button>
   </div>
 {/if}
 
 <style lang="postcss">
-  /* Section - used by FavoritesImportExportModal */
+  /* Matches the header's menu sheet: bold title, outlined close button */
   .modal-header-section {
-    @apply flex justify-between items-center p-3 bg-colorCardB border-b-2 border-colorTextSofter;
+    @apply flex flex-shrink-0 items-center justify-between gap-2 border-b-[1.5px]
+           border-colorNeutral bg-colorCardC py-2 pl-4 pr-2;
   }
 
   .modal-title {
-    @apply text-base font-semibold text-colorText uppercase tracking-wide;
+    @apply m-0 text-lg font-bold text-colorText;
+  }
+
+  .modal-header-actions {
+    @apply flex items-center gap-1.5;
   }
 
   .close-button {
-    @apply p-1 hover:bg-colorCardC transition-colors border-none bg-transparent cursor-pointer;
+    @apply flex flex-shrink-0 items-center justify-center rounded-md border-[1.5px]
+           border-colorTextSofter bg-colorCardC text-colorText cursor-pointer;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .close-button:hover {
+    @apply border-colorText bg-colorCardB;
+  }
+
+  .close-button:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 
   /* Inline - used by SearchModal */
   .modal-header-inline {
-    @apply flex justify-around items-center mb-2;
+    @apply mb-2 flex items-center justify-around;
   }
 
   .modal-title-inline {
-    @apply text-lg font-semibold text-colorText;
+    @apply m-0 text-lg font-semibold text-colorText;
   }
 </style>

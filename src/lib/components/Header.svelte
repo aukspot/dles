@@ -1,13 +1,7 @@
 <script>
   import { base } from "$app/paths"
-  import HeaderButton from "./Buttons/HeaderButton.svelte"
-  import NavLink from "./Buttons/NavLink.svelte"
-  import IconActionButton from "./Buttons/IconActionButton.svelte"
-  import IconSearch from "./Icons/IconSearch.svelte"
-  import IconSettings from "./Icons/IconSettings.svelte"
-  import IconHome from "./Icons/IconHome.svelte"
-  import IconFavoriteOutline from "./Icons/IconFavoriteOutline.svelte"
-  import IconArchive from "./Icons/IconArchive.svelte"
+  import { page } from "$app/stores"
+  import { afterNavigate } from "$app/navigation"
   import {
     changelog,
     dles,
@@ -17,235 +11,532 @@
     showSearchModal,
     showSettingsModal,
   } from "$lib/stores"
-  import { onMount } from "svelte"
-  import { getLocalStorage, setLocalStorage } from "$lib/js/localStorage"
-  import IconBookOutline from "./Icons/IconBookOutline.svelte"
+  import { SITE_LINKS, formatDate } from "$lib/js/siteLinks"
+  import { clickOutside } from "$lib/js/clickOutside"
+  import Logo from "./Header/Logo.svelte"
+  import HeaderIcon from "./Header/HeaderIcon.svelte"
+  import SiteMenu from "./Header/SiteMenu.svelte"
+  import Modal from "./Modal.svelte"
+  import IconDice from "./Icons/IconDice.svelte"
 
-  // Check if there are unanswered polls
-  $: activePolls = getActivePolls()
-  $: hasUnansweredPolls = activePolls.some((poll) => !$pollResponses[poll.id])
+  $: routeId = $page.route.id
+  $: isHome = routeId === "/"
 
-  // Check if discord panel was opened
-  let hasOpenedDiscordPanel = false
-  onMount(() => {
-    hasOpenedDiscordPanel = getLocalStorage("hasOpenedDiscordPanel") === "true"
-  })
+  $: gameCount = $dles.length
+  $: lastUpdated = $changelog[0]?.date
 
-  // Mark discord panel as opened when it's opened
-  $: if ($activePanelStore === "discord" && !hasOpenedDiscordPanel) {
-    hasOpenedDiscordPanel = true
-    setLocalStorage("hasOpenedDiscordPanel", "true")
+  $: hasUnansweredPolls = getActivePolls().some(
+    (poll) => !$pollResponses[poll.id],
+  )
+
+  const navItems = [
+    { label: "Home", href: "/", icon: "home", routes: ["/"] },
+    { label: "About", href: "/about/", icon: "info", routes: ["/about"] },
+    {
+      label: "Favorites",
+      href: "/favorites/",
+      icon: "heart",
+      routes: ["/favorites"],
+    },
+    {
+      label: "Categories",
+      href: "/categories/",
+      icon: "grid",
+      routes: ["/categories", "/categories/[slug]"],
+    },
+  ]
+  // Desktop has room for Blog in the bar; on mobile it's in the menu.
+  // Archived lives in the menu (More / hamburger) and the footer.
+  const desktopNavItems = [
+    ...navItems,
+    { label: "Blog", href: "/blog/", icon: "pencil", routes: ["/blog"] },
+  ]
+
+  const isCurrent = (item, id) => item.routes.includes(id)
+
+  // Mobile: menu opens as a bottom sheet. Desktop: "More" opens a dropdown.
+  let menuSheetOpen = false
+  let moreOpen = false
+  let moreButton
+
+  function closeMore({ restoreFocus = false } = {}) {
+    moreOpen = false
+    if (restoreFocus) moreButton?.focus()
   }
 
-  function openModal(store) {
+  afterNavigate(() => {
+    menuSheetOpen = false
+    moreOpen = false
+  })
+
+  function openSearch() {
     $activePanelStore = null
-    store.set(true)
+    $showSearchModal = true
   }
 
-  let headerEl, titleEl, actionsEl
-  let compact = false
-
-  const HYSTERESIS = 8
-
-  function updateCompact() {
-    if (!headerEl || !titleEl || !actionsEl) return
-
-    const labels = [...actionsEl.querySelectorAll(".label")]
-    if (!labels.length) return
-
-    const labelWidth = Math.max(...labels.map((l) => l.scrollWidth))
-    const button = actionsEl.querySelector("button")
-    const iconGap = parseFloat(getComputedStyle(button).columnGap) || 0
-
-    const needed = compact
-      ? actionsEl.offsetWidth + labelWidth + iconGap
-      : actionsEl.offsetWidth
-
-    const available = actionsEl.parentElement.clientWidth
-
-    compact = compact ? needed > available - HYSTERESIS : needed > available
+  function openSettings() {
+    $activePanelStore = null
+    $showSettingsModal = true
   }
 
-  onMount(() => {
-    updateCompact()
-    const ro = new ResizeObserver(updateCompact)
-    ro.observe(headerEl)
-    ro.observe(titleEl)
-    return () => ro.disconnect()
-  })
+  function toggleRandom() {
+    $activePanelStore = $activePanelStore === "random" ? null : "random"
+  }
+
+  function isTypingTarget(el) {
+    return (
+      el instanceof HTMLElement &&
+      (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+    )
+  }
+
+  function handleKeydown(event) {
+    if (event.key === "Escape" && moreOpen) {
+      closeMore({ restoreFocus: true })
+      return
+    }
+    // "/" opens search, unless they are typing or a dialog is open
+    if (
+      event.key === "/" &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      !isTypingTarget(event.target) &&
+      !$showSearchModal &&
+      !$showSettingsModal &&
+      !menuSheetOpen
+    ) {
+      event.preventDefault()
+      moreOpen = false
+      openSearch()
+    }
+  }
 </script>
 
-<header
-  bind:this={headerEl}
-  class="flex items-start gap-2 px-2 py-2 md:px-0 flex-wrap"
->
-  <div
-    class="flex w-full items-start lg:items-center gap-2 flex-wrap lg:flex-nowrap"
-  >
-    <div
-      class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:min-w-0 flex flex-col gap-2 lg:items-center"
-    >
-      <nav
-        aria-label="Site"
-        class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 justify-center"
-      >
-        <NavLink href="{base}/" routeId="/" label="Home" icon={IconHome} />
-        <NavLink
-          href="{base}/favorites"
-          routeId="/favorites"
-          label="Favorites"
-          icon={IconFavoriteOutline}
-        />
-        <NavLink
-          href="{base}/archived"
-          routeId="/archived"
-          label="Archived"
-          icon={IconArchive}
-        />
-        <NavLink
-          href="{base}/category/words"
-          routeId="/category/[category]"
-          params={{ category: "words" }}
-          label="Word dles"
-          icon={IconBookOutline}
-        />
-      </nav>
+<svelte:window on:keydown={handleKeydown} />
 
-      <div
-        class="flex items-baseline gap-3 flex-wrap justify-center js-buttons"
-      >
-        <HeaderButton panelId="info" label="Info" hoverColor="red" />
-        <HeaderButton panelId="help" label="How to Help" hoverColor="green" />
-        <HeaderButton
-          panelId="discord"
-          label="Discord"
-          hoverColor="teal"
-          jsOnly={true}
-          showBadge={!hasOpenedDiscordPanel}
-        />
-        <HeaderButton
-          panelId="poll"
-          label="Polls"
-          hoverColor="blue"
-          jsOnly={true}
-          showBadge={hasUnansweredPolls}
-        />
-        <HeaderButton
-          panelId="random"
-          label="Random"
-          hoverColor="orange"
-          jsOnly={true}
-        />
-      </div>
-
-      <noscript>
-        <div class="flex items-baseline gap-3 flex-wrap justify-center">
-          <a
-            href="#panel-info"
-            class="btn-header text-colorText !bg-red-300 dark:!bg-red-800 hover:!bg-colorCardC"
-            >INFO</a
-          >
-          <a
-            href="#panel-help"
-            class="btn-header text-colorText !bg-green-300 dark:!bg-green-700 hover:!bg-colorCardC"
-            >HOW TO HELP</a
-          >
-        </div>
-      </noscript>
+<header class="site-header">
+  <div class="top-bar">
+    <div class="brand">
+      <Logo heading={isHome} />
+      <span class="by">
+        by <a href={SITE_LINKS.aukspot}>aukspot</a>
+      </span>
     </div>
-    <div class="order-1 lg:order-1 flex-none flex justify-start">
+
+    <nav aria-label="Main" class="desktop-nav desktop-only">
+      {#each desktopNavItems as item}
+        <a
+          href="{base}{item.href}"
+          class="desktop-nav-link"
+          aria-current={isCurrent(item, routeId) ? "page" : undefined}
+        >
+          <HeaderIcon name={item.icon} size={18} />{item.label}
+        </a>
+      {/each}
       <div
-        bind:this={titleEl}
-        class="flex gap-3 items-end content-start flex-shrink-0"
+        class="more"
+        use:clickOutside
+        on:click_outside={() => moreOpen && closeMore()}
       >
-        <div>
-          <div class="title flex flex-col items-baseline gap-2">
-            <div class="flex gap-3 items-baseline py-[2px]">
-              <h1 class="text-colorText flex items-baseline gap-2">
-                <a
-                  class="whitespace-nowrap text-colorText uppercase font-bold text-xl lg:text-2xl"
-                  href="{base}/"
-                >
-                  The Dles
-                </a>
-              </h1>
-              <span
-                class="lowercase font-normal text-sm tracking-tighter italic"
-                >by <a href="https://aukspot.com">aukspot</a></span
-              >
-            </div>
-            <span class="font-normal text-xs pl-[2px]"
-              >Discover <strong>{$dles.length}</strong> free daily games.</span
-            >
-            <span class="last-updated pl-[2px]">
-              <span class="italic">Last updated: </span>
-              <a class="underline" href="{base}/changelog">
-                {$changelog[0].date}
-              </a>
-            </span>
-          </div>
+        <button
+          bind:this={moreButton}
+          type="button"
+          class="desktop-nav-link"
+          aria-expanded={moreOpen}
+          aria-controls="more-menu"
+          on:click={() => (moreOpen = !moreOpen)}
+        >
+          More<HeaderIcon name="chevronDown" size={16} />
+          {#if hasUnansweredPolls}
+            <span class="dot" aria-hidden="true"></span>
+            <span class="sr-only">(new poll)</span>
+          {/if}
+        </button>
+        <div id="more-menu" class="more-panel" hidden={!moreOpen}>
+          <SiteMenu {hasUnansweredPolls} />
         </div>
       </div>
-    </div>
-    <div
-      class="order-2 lg:order-3 flex-1 min-w-0 lg:flex-none flex justify-end items-start lg:items-center"
-    >
-      <div
-        bind:this={actionsEl}
-        class="header-actions flex-shrink-0 js-only"
-        class:is-compact={compact}
+    </nav>
+
+    <div class="actions js-only">
+      <button
+        type="button"
+        class="action-btn"
+        aria-haspopup="dialog"
+        on:click={openSettings}
       >
-        <IconActionButton
-          icon={IconSettings}
-          label="Settings"
-          color="zinc"
-          showLabel={true}
-          active={$showSettingsModal}
-          on:click={() => openModal(showSettingsModal)}
-        />
-        <IconActionButton
-          icon={IconSearch}
-          label="Search"
-          color="violet"
-          showLabel={true}
-          active={$showSearchModal}
-          on:click={() => openModal(showSearchModal)}
-        />
-      </div>
+        <HeaderIcon name="gear" size={20} />
+        <span class="action-label">Settings</span>
+      </button>
+      <button
+        type="button"
+        class="action-btn mobile-only"
+        aria-haspopup="dialog"
+        aria-expanded={menuSheetOpen}
+        on:click={() => (menuSheetOpen = true)}
+      >
+        <HeaderIcon name="menu" size={22} />
+        <span class="sr-only">Menu</span>
+        {#if hasUnansweredPolls}
+          <span class="dot" aria-hidden="true"></span>
+          <span class="sr-only">(new poll)</span>
+        {/if}
+      </button>
     </div>
   </div>
+
+  <div class="intro-row">
+    {#if isHome}
+      <div class="tagline">
+        <p class="lead">
+          Discover {gameCount} free daily games.
+          <a class="new-here" href="{base}/about/">New here?</a>
+        </p>
+        <p class="sub">
+          Last updated
+          {#if lastUpdated}
+            <a href="{base}/changelog/">{formatDate(lastUpdated)}</a>
+          {/if}
+          <span class="mobile-only">
+            - <a href="{base}/blog/">Blog</a>
+          </span>
+        </p>
+      </div>
+    {/if}
+
+    <div class="toolbar js-only">
+      <button
+        type="button"
+        class="search-btn"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="/"
+        on:click={openSearch}
+      >
+        <HeaderIcon name="search" size={20} />
+        <span>Search {gameCount} games...</span>
+        <kbd class="desktop-only" aria-hidden="true">/</kbd>
+      </button>
+      <button
+        type="button"
+        class="random-btn"
+        aria-expanded={$activePanelStore === "random"}
+        on:click={toggleRandom}
+      >
+        <span class="random-icon"><IconDice /></span>Random
+      </button>
+    </div>
+  </div>
+
+  <nav aria-label="Main" class="mobile-tabs mobile-only">
+    {#each navItems as item}
+      <a
+        href="{base}{item.href}"
+        class="tab"
+        aria-current={isCurrent(item, routeId) ? "page" : undefined}
+      >
+        <HeaderIcon name={item.icon} size={20} />{item.label}
+      </a>
+    {/each}
+  </nav>
 </header>
 
+{#if menuSheetOpen}
+  <Modal onClose={() => (menuSheetOpen = false)} overlay={true} align="bottom">
+    <div
+      class="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="menu-title"
+    >
+      <div class="sheet-header">
+        <h2 id="menu-title">Menu</h2>
+        <button
+          type="button"
+          class="action-btn"
+          on:click={() => (menuSheetOpen = false)}
+        >
+          <HeaderIcon name="close" size={20} />
+          <span class="sr-only">Close menu</span>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <SiteMenu {hasUnansweredPolls} />
+      </div>
+    </div>
+  </Modal>
+{/if}
+
 <style lang="postcss">
-  .last-updated {
-    @apply text-xs text-colorTextSofter;
+  /* Below 48em (768px) is the mobile header; tailwind's `lg` here */
+  .desktop-only {
+    display: none;
   }
 
-  .header-actions {
-    @apply flex items-stretch gap-1 w-auto ml-auto;
-  }
-
-  .header-actions :global(button) {
-    @apply justify-start py-1.5 px-2 gap-1.5;
-  }
-
-  .header-actions :global(.label) {
-    @apply inline-block overflow-hidden whitespace-nowrap align-middle;
-    max-width: 8rem;
-    transition: max-width 0.15s ease;
-  }
-
-  .header-actions.is-compact :global(button) {
-    @apply justify-center gap-0;
-  }
-
-  .header-actions.is-compact :global(.label) {
-    max-width: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-actions :global(.label) {
-      transition: none;
+  @media (min-width: 48em) {
+    .desktop-only {
+      display: revert;
     }
+    .mobile-only {
+      display: none !important;
+    }
+  }
+
+  .site-header {
+    @apply flex flex-col bg-colorCardC border-b-2 border-colorText;
+  }
+
+  /* Top bar */
+  .top-bar {
+    @apply flex items-center justify-between gap-2 pl-3.5 pr-3 pt-3 pb-1.5;
+  }
+
+  .brand {
+    @apply flex min-w-0 items-baseline gap-2;
+  }
+
+  .by {
+    @apply text-xs text-colorTextSoft whitespace-nowrap;
+  }
+
+  .actions {
+    @apply flex items-center gap-1.5;
+  }
+
+  .action-btn {
+    @apply relative flex items-center justify-center gap-1.5 rounded-md border-[1.5px]
+           border-colorTextSofter bg-colorCardC text-colorText cursor-pointer;
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .action-btn:hover {
+    @apply border-colorText bg-colorCardB;
+  }
+
+  .action-label {
+    @apply sr-only;
+  }
+
+  .intro-row {
+    @apply flex flex-col;
+  }
+
+  .tagline {
+    @apply flex flex-col gap-0.5 px-3.5 pb-1;
+  }
+
+  .tagline p {
+    @apply m-0;
+  }
+
+  .lead {
+    @apply text-sm font-medium leading-snug;
+  }
+
+  .new-here {
+    @apply text-xs font-normal whitespace-nowrap;
+  }
+
+  .sub {
+    @apply text-xs text-colorTextSoft;
+  }
+
+  .toolbar {
+    @apply flex gap-2 px-3 pt-2 pb-2.5;
+  }
+
+  .search-btn,
+  .random-btn {
+    @apply flex items-center rounded-md border-[1.5px] cursor-pointer;
+    height: 2.75rem;
+  }
+
+  .search-btn {
+    @apply flex-1 min-w-0 gap-2 px-3 border-colorTextSofter bg-colorCardC
+           text-colorTextSoft text-sm text-left;
+  }
+
+  .search-btn > span {
+    @apply truncate;
+  }
+
+  .search-btn:hover {
+    @apply border-colorText text-colorText;
+  }
+
+  kbd {
+    @apply ml-auto rounded border border-colorNeutral px-1.5 font-mono text-xs;
+  }
+
+  .random-btn {
+    @apply gap-1.5 px-3.5 border-colorText bg-orange-300 font-bold text-sm
+           text-zinc-900 dark:bg-orange-800 dark:text-white;
+  }
+
+  /* The site's dice icon, drawn in the button's text color */
+  .random-icon {
+    @apply flex flex-shrink-0;
+  }
+
+  .random-icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .random-btn:hover {
+    @apply brightness-95 dark:brightness-110;
+  }
+
+  .random-btn[aria-expanded="true"] {
+    @apply ring-2 ring-colorText ring-offset-1;
+  }
+
+  /* Mobile tabs */
+  .mobile-tabs {
+    @apply grid grid-cols-4 border-t-[1.5px] border-colorNeutral;
+  }
+
+  .tab {
+    @apply flex flex-col items-center justify-center gap-0.5 text-xs font-medium
+           text-colorTextSoft no-underline;
+    height: 3rem;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab + .tab {
+    @apply border-l border-l-colorNeutralSoft;
+  }
+
+  .tab:hover {
+    @apply text-colorText bg-colorCardB;
+  }
+
+  .tab[aria-current="page"] {
+    @apply bg-white font-bold text-colorText border-b-colorText dark:bg-colorCardA;
+  }
+
+  /* Desktop */
+  .desktop-nav {
+    @apply flex-wrap items-center gap-0.5;
+    flex: 1 1 auto;
+  }
+
+  .desktop-nav-link {
+    @apply relative flex items-center gap-1.5 rounded-md border-[1.5px] border-transparent
+           bg-transparent px-2.5 text-sm text-colorTextSoft no-underline cursor-pointer;
+    height: 2.5rem;
+  }
+
+  .desktop-nav-link:hover {
+    @apply text-colorText bg-colorCardB;
+  }
+
+  .desktop-nav-link[aria-current="page"] {
+    @apply bg-white font-bold text-colorText border-colorText dark:bg-colorCardA;
+  }
+
+  .more {
+    @apply relative;
+  }
+
+  .more-panel {
+    @apply absolute right-0 top-full z-50 mt-1.5 rounded-lg border-2 border-colorText
+           bg-colorBackground p-4 shadow-lg;
+    width: 22rem;
+  }
+
+  .more-panel[hidden] {
+    display: none;
+  }
+
+  .dot {
+    @apply absolute right-1 top-1 h-2.5 w-2.5 rounded-full border border-colorText bg-red-500;
+  }
+
+  @media (min-width: 48em) {
+    .desktop-nav {
+      display: flex;
+    }
+
+    .top-bar {
+      @apply flex-wrap px-5 pb-1 pt-2.5;
+      column-gap: 1.25rem;
+      row-gap: 0.75rem;
+    }
+
+    /* Same size as the Random button below it */
+    .action-btn {
+      @apply px-3.5 text-sm;
+      height: 2.75rem;
+      min-width: 7.5rem;
+    }
+
+    .action-label {
+      @apply not-sr-only;
+    }
+
+    .intro-row {
+      @apply flex-row flex-wrap items-center justify-between px-5 pb-3 pt-1;
+      gap: 0.875rem 1.5rem;
+    }
+
+    .tagline {
+      @apply gap-1 p-0;
+    }
+
+    .lead {
+      @apply text-base;
+    }
+
+    .sub {
+      @apply text-xs;
+    }
+
+    .toolbar {
+      @apply ml-auto flex-wrap p-0;
+      flex: 0 1 28rem;
+    }
+
+    .search-btn,
+    .random-btn {
+      height: 2.75rem;
+    }
+
+    .random-btn {
+      @apply justify-center;
+      min-width: 7.5rem;
+    }
+
+    .search-btn {
+      flex-basis: 16rem;
+    }
+  }
+
+  /* Mobile menu sheet */
+  .sheet {
+    @apply flex flex-col bg-colorBackground border-t-2 border-colorText;
+    border-radius: 0.875rem 0.875rem 0 0;
+    max-height: 92vh;
+  }
+
+  .sheet-header {
+    @apply flex items-center justify-between border-b-[1.5px] border-colorNeutral
+           py-2.5 pl-4 pr-2.5;
+  }
+
+  .sheet-header h2 {
+    @apply m-0 text-lg font-bold;
+  }
+
+  .sheet-body {
+    @apply overflow-y-auto px-4 py-3.5;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  /* Shared focus style for everything clickable in the header */
+  .site-header :is(a, button):focus-visible,
+  .sheet button:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 </style>

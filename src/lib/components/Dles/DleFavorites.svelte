@@ -17,7 +17,7 @@
   <div class="favorites-header">
     <BackArrow />
     <div class="header-center">
-      <h2 class="favorites-title">Favorites</h2>
+      <h1 class="favorites-title">Favorites</h1>
       {#if $favorites.length > 0}
         <span class="header-count">{$favorites.length} total</span>
       {/if}

@@ -213,7 +213,7 @@
         (d) => !$hiddenDleIds.includes(d.id),
       )}
       {#if visibleDlesOfWeek.length > 0}
-        <div class="card">
+        <div class="dle-card">
           <SectionHeader
             title="DLES of the Week"
             icon={IconCalendarHeart}
@@ -223,45 +223,52 @@
         </div>
       {/if}
     {:else if card.type === "favorites"}
-      <div class="card">
+      <div class="dle-card">
         <SectionHeader
           title="Favorites"
           icon={IconFavoriteFilled}
           color="hsl(320, 90%, 50%, 45%)"
         />
-        <div class="favorites-add-row" class:edit-mode={editMode}>
-          <div class="favorites-add-text">
+        <div class="dle-card-bar favorites-bar" class:edit-mode={editMode}>
+          <span class="favorites-status">
             {#if editMode}
               <span class="edit-mode-text">Drag to reorder!</span>
+            {:else if card.data.length === 0}
+              No favorites
             {:else}
-              <span class="text-xs">
-                {card.data.length === 0
-                  ? "No favorites"
-                  : `${card.data.length} favorite${card.data.length !== 1 ? "s" : ""}`}</span
+              <a
+                href="{base}/favorites/"
+                class="favorites-page-link"
+                data-sveltekit-reload
+                title="Go to the favorites page"
               >
+                {card.data.length} favorite{card.data.length !== 1 ? "s" : ""}
+              </a>
             {/if}
-          </div>
+          </span>
           <div class="favorites-buttons">
             {#if !editMode}
               <button
-                class="favorites-add-button"
+                class="card-btn icon-btn"
                 on:click={openSearchModal}
-                title="Add dle to favorites"
+                aria-label="Add a game to favorites"
+                title="Add a game to favorites"
               >
                 <IconPlus />
               </button>
             {/if}
             {#if card.data.length > 0}
               <button
-                class="favorites-edit-button"
+                class="card-btn icon-btn"
                 class:active={editMode}
                 on:click={toggleEditMode}
-                title={editMode
-                  ? "Click to finish rearranging"
+                aria-label={editMode
+                  ? "Done rearranging"
                   : "Rearrange favorites"}
+                title={editMode ? "Done rearranging" : "Rearrange favorites"}
               >
                 {#if editMode}
-                  <span class="edit-button-text p-1">Done</span>
+                  <span class="px-1 font-bold">Done</span>
                 {:else}
                   <IconEdit />
                 {/if}
@@ -269,8 +276,9 @@
             {/if}
             {#if !editMode && card.data.length > 0}
               <button
-                class="favorites-settings-button"
+                class="card-btn icon-btn"
                 on:click={openFavoritesSettingsModal}
+                aria-label="Manage favorites"
                 title="Manage favorites"
               >
                 <IconGear />
@@ -286,36 +294,25 @@
             {editMode}
           />
         {/if}
-        <div class="favorites-import-export">
+        <div class="dle-card-bar">
           <button
-            class="import-export-button"
+            class="card-btn"
             on:click={openImportModal}
             title="Import favorites from file"
           >
             <IconUpload />
-            <span>import</span>
+            <span>Import</span>
           </button>
           <button
-            class="import-export-button"
+            class="card-btn"
             on:click={openExportModal}
             title="Export favorites to file"
             disabled={card.data.length === 0}
           >
             <IconDownload />
-            <span>export</span>
+            <span>Export</span>
           </button>
         </div>
-        {#if card.data.length > 0}
-          <div class="favorites-page">
-            <a
-              href="{base}/favorites"
-              class="favorites-page-button"
-              data-sveltekit-reload
-            >
-              Go to favorites page
-            </a>
-          </div>
-        {/if}
       </div>
     {:else if card.type === "sponsors"}
       <Sponsors />
@@ -326,7 +323,7 @@
         (d) => !$hiddenDleIds.includes(d.id),
       )}
       {#if visibleDles.length > 0}
-        <div class="card">
+        <div class="dle-card">
           <SectionHeader
             title={card.category}
             icon={categoryIcons[card.category]}
@@ -334,8 +331,8 @@
           />
           {#if themesByCategory[card.category]}
             <a
-              class="browse-themes"
-              href="{base}/category/{card.category.toLowerCase()}"
+              class="dle-card-bar browse-themes"
+              href="{base}/categories/{card.category.toLowerCase()}/"
             >
               Browse subcategories &rarr;
             </a>
@@ -359,116 +356,57 @@
 {/if}
 
 <style lang="postcss">
-  .card {
-    @apply mb-2 break-inside-avoid shadow-sm shadow-colorNeutralSoft;
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
   .browse-themes {
-    @apply block px-2 py-1 text-xs font-medium text-colorTextSoft bg-colorCardC text-center hover:text-colorText;
+    @apply border-t-0 border-b border-colorNeutralSofter text-sm font-medium
+           text-colorLink underline underline-offset-2;
   }
 
-  .favorites-add-row {
-    @apply flex items-center gap-1 justify-between p-1 pl-2 bg-colorCardC border-t border-colorTextSoftest;
+  .browse-themes:hover {
+    @apply bg-colorCardB text-colorLinkHover;
   }
 
-  .favorites-add-row.edit-mode {
-    @apply bg-blue-50 border-blue-200;
+  .favorites-bar {
+    @apply justify-between border-t-0 py-1 pl-3 pr-1.5;
   }
 
-  :global(.dark) .favorites-add-row.edit-mode {
-    @apply bg-blue-900/30 border-blue-700;
+  .favorites-bar.edit-mode {
+    @apply bg-blue-50 dark:bg-blue-900/30;
   }
 
-  .favorites-add-text {
-    @apply text-sm text-colorTextSoft;
+  .favorites-status {
+    @apply whitespace-nowrap text-sm;
   }
 
   .edit-mode-text {
-    @apply text-blue-700 font-medium text-xs md:text-sm;
-  }
-
-  :global(.dark) .edit-mode-text {
-    @apply text-blue-300;
+    @apply font-medium text-blue-700 dark:text-blue-300;
   }
 
   .favorites-buttons {
-    @apply flex items-center justify-end gap-1;
+    @apply flex items-center gap-1;
   }
 
-  .favorites-add-button,
-  .favorites-edit-button,
-  .favorites-settings-button {
-    @apply p-1 bg-colorBackground hover:bg-gray-50 hover:border-colorTextSoft hover:shadow-md active:scale-95 rounded-sm transition-colors duration-75 border border-colorNeutralSoft shadow-md opacity-80;
+  .icon-btn {
+    @apply p-1 stroke-colorTextSoft;
   }
 
-  .favorites-add-button,
-  .favorites-edit-button {
-    @apply stroke-colorTextSoft;
+  .icon-btn :global(svg) {
+    @apply h-5 w-5;
   }
 
-  .favorites-settings-button :global(svg) {
-    @apply w-6 h-6 fill-colorTextSofter;
+  /* IconGear is drawn with fill rather than stroke */
+  .icon-btn :global(svg[fill="currentColor"]) {
+    @apply fill-colorTextSoft;
   }
 
-  :global(.dark) .favorites-add-button,
-  :global(.dark) .favorites-edit-button,
-  :global(.dark) .favorites-settings-button {
-    @apply hover:bg-zinc-800;
+  .card-btn.active {
+    @apply border-blue-500 bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300;
   }
 
-  .favorites-edit-button.active {
-    @apply bg-blue-100 border-blue-300 text-blue-700 stroke-blue-600 hover:border-blue-400 hover:bg-blue-200;
+  .dle-card-bar :global(.card-btn svg) {
+    @apply h-4 w-4 stroke-colorTextSoft;
   }
 
-  :global(.dark) .favorites-edit-button.active {
-    @apply bg-blue-900/40 border-blue-400 text-blue-300 stroke-blue-400 hover:border-blue-300 hover:bg-blue-800/50;
-  }
-
-  .edit-button-text {
-    @apply text-xs font-bold;
-  }
-
-  .favorites-import-export {
-    @apply flex gap-1.5 md:gap-2 p-1.5 md:p-2 bg-colorCardC border-t border-colorTextSoftest justify-center;
-  }
-
-  .import-export-button {
-    @apply flex items-center gap-0.5 md:gap-1 px-2 md:px-3 py-1 md:py-1.5 text-tiny md:text-xs font-medium text-colorTextSoft bg-colorBackground hover:bg-gray-50 border border-colorNeutralSoft rounded-sm shadow-sm hover:shadow-md active:scale-95 transition-all duration-75 stroke-colorTextSoft;
-  }
-
-  .import-export-button :global(svg) {
-    @apply w-4 h-4 md:w-5 md:h-5;
-  }
-
-  .import-export-button:disabled {
-    @apply opacity-40 cursor-not-allowed hover:bg-colorBackground hover:shadow-sm;
-  }
-
-  :global(.dark) .import-export-button {
-    @apply hover:bg-zinc-800;
-  }
-
-  :global(.dark) .import-export-button:disabled {
-    @apply hover:bg-colorBackground;
-  }
-
-  .import-export-button span {
-    @apply lowercase;
-  }
-
-  .favorites-page {
-    @apply flex justify-center p-1 bg-colorCardB border-t border-colorTextSoftest;
-  }
-
-  .favorites-page-button {
-    @apply px-2 py-1 md:px-3 md:py-1.5 text-sm font-medium text-colorLink hover:text-colorLinkHover underline;
-  }
-
-  :global(.dark) .favorites-page-button {
-    @apply hover:bg-zinc-800;
+  .favorites-page-link {
+    @apply font-medium underline underline-offset-2;
   }
 </style>

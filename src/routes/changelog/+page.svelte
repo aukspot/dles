@@ -121,7 +121,7 @@
   <div class="changelog-header">
     <BackArrow />
     <div class="header-center">
-      <h2 class="changelog-title">Changelog</h2>
+      <h1 class="changelog-title">Changelog</h1>
       <span class="header-count">{$changelog.length} updates</span>
     </div>
     <div class="header-spacer"></div>

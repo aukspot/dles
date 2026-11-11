@@ -3,7 +3,7 @@
   import Modal from "../Modal.svelte"
   import FavoritesList from "./FavoritesList.svelte"
   import ViewModeToggle from "./ViewModeToggle.svelte"
-  import IconClose from "../Icons/IconClose.svelte"
+  import ModalHeader from "../ModalHeader.svelte"
   import Button from "../Button.svelte"
 
   export let onClose
@@ -25,16 +25,10 @@
   closeOnClickOutside={!dragEnabled}
   fullscreenMobile
 >
-  <div class="modal-container" class:wide={$viewMode === "grid"}>
-    <div class="modal-header-section">
-      <h3 class="modal-title">Favorites Menu</h3>
-      <div class="header-actions">
-        <ViewModeToggle showBadge={true} />
-        <button on:click={handleClose} class="close-button">
-          <IconClose />
-        </button>
-      </div>
-    </div>
+  <div class="modal-container modal-frame" class:wide={$viewMode === "grid"}>
+    <ModalHeader title="Favorites menu" onClose={handleClose} variant="section">
+      <ViewModeToggle slot="actions" showBadge={true} />
+    </ModalHeader>
     <FavoritesList
       bind:this={favoritesListRef}
       bind:dragEnabled
@@ -59,7 +53,7 @@
 
 <style lang="postcss">
   .modal-container {
-    @apply bg-colorBackground border border-colorTextSofter shadow-xl transition-all duration-200;
+    @apply transition-all duration-200;
     max-width: 400px;
     width: 95vw;
     max-height: 80vh;
@@ -72,21 +66,6 @@
     @apply max-w-3xl;
   }
 
-  .modal-header-section {
-    @apply flex justify-between items-center p-3 bg-colorCardB border-b-2 border-colorTextSofter;
-  }
-
-  .modal-title {
-    @apply text-base font-semibold text-colorText uppercase tracking-wide;
-  }
-
-  .header-actions {
-    @apply flex items-center gap-8;
-  }
-
-  .close-button {
-    @apply p-1 hover:bg-colorCardC transition-colors border-none bg-transparent cursor-pointer;
-  }
 
   .mobile-close {
     @apply hidden;
@@ -95,7 +74,6 @@
   @media (max-width: 767.98px) {
     .modal-container,
     .modal-container.wide {
-      @apply border-0 shadow-none;
       width: 100%;
       max-width: none;
       height: 100%;
