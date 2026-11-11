@@ -3,6 +3,9 @@ name: Calcle
 url: https://calclegame.com
 description: Guess the numbers in the equation in 5 attempts or less.
 category: Math/Logic
+themes:
+- Arithmetic
+- Number Guessing
 status: active
 history:
 - date: '2024-05-28'

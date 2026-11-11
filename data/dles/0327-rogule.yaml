@@ -3,6 +3,8 @@ name: Rogule
 url: https://rogule.com/game.html
 description: A daily emoji dungeon crawler roguelike.
 category: Miscellaneous
+themes:
+- Roguelikes
 status: active
 history:
 - date: '2024-02-27'

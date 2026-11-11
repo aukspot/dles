@@ -3,6 +3,9 @@ name: Onepiecedle
 url: https://onepiecedle.net
 description: Guess One Piece characters in these daily games.
 category: Movies/TV
+themes:
+- Anime
+- One Piece
 status: active
 history:
 - date: '2025-11-23'

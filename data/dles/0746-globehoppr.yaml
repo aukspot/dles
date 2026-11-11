@@ -3,6 +3,8 @@ name: GlobeHoppr
 url: https://globehoppr.com
 description: Travel from one world city to another by hopping across nearby cities.
 category: Geography
+themes:
+- Cities
 status: active
 history:
 - date: '2026-05-03'

@@ -3,6 +3,9 @@ name: Moviedle (from Histordle)
 url: https://histordle.com/moviedle
 description: Guess the year that the given movies were released.
 category: Movies/TV
+themes:
+- Movies
+- Timelines
 status: active
 history:
 - date: '2024-11-24'

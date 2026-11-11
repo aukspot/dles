@@ -3,6 +3,9 @@ name: WhereTaken USA
 url: https://wheretakenusa.teuteuf.fr
 description: Guess the US State in which the photo was taken.
 category: Geography
+themes:
+- USA
+- Photos/Streetview
 status: active
 history:
 - date: '2024-02-13'

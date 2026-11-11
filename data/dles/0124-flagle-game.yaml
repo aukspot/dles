@@ -3,6 +3,8 @@ name: Flagle Game
 url: https://flagle-game.com
 description: Guess the hidden flag in six guesses, revealing where your guess overlaps with the solution after each try.
 category: Geography
+themes:
+- Flags
 status: active
 history:
 - date: '2024-11-24'

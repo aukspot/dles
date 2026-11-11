@@ -16,6 +16,7 @@
 
   export let dle
   export let size = "normal" // "normal" or "small"
+  export let label = "" // optional text shown beside the icon
 
   const hiddenDles = useHiddenDles()
   const favoritesComposable = useFavorites()
@@ -39,7 +40,16 @@
   function toggleHidden() {
     // If unhiding, just do it
     if (isHidden) {
-      hiddenDles.unhideDle(dle)
+      if (hiddenDles.unhideDle(dle)) {
+        toasts.show(`${toastName(dle.name)} unhidden`, {
+          type: "info",
+          duration: 5000,
+          actions: [
+            { label: "Undo", onClick: () => hiddenDles.hideDle(dle) },
+            { label: "Manage", onClick: () => ($showHiddenDlesModal = true) },
+          ],
+        })
+      }
       return
     }
 
@@ -111,6 +121,7 @@
   on:mouseleave={() => (isHovered = false)}
   class="hover:scale-105 flex items-center justify-center hide-button"
   class:small={size === "small"}
+  class:labeled={label}
   class:is-hidden={isHidden}
   title={isHidden ? "Unhide dle" : "Hide dle"}
 >
@@ -118,6 +129,9 @@
     <IconEye />
   {:else}
     <IconEyeSlash />
+  {/if}
+  {#if label}
+    <span>{label}</span>
   {/if}
 </button>
 
@@ -144,5 +158,9 @@
 
   .small :global(svg) {
     @apply w-5 h-5;
+  }
+
+  .labeled {
+    @apply w-auto h-auto gap-1.5;
   }
 </style>

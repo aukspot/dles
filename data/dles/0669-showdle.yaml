@@ -3,6 +3,9 @@ name: Showdle
 url: https://showdle.com
 description: Guess today's TV show by narrowing down its attributes.
 category: Movies/TV
+themes:
+- TV Shows
+- Attributes
 status: active
 history:
 - date: '2026-02-07'

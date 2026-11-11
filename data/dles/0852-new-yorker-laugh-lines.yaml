@@ -3,6 +3,9 @@ name: New Yorker - Laugh Lines
 url: https://www.newyorker.com/puzzles-and-games-dept/laugh-lines
 description: Place the New Yorker cartoons in chronological order.
 category: History
+themes:
+- Timelines
+- News
 status: active
 history:
 - date: '2026-10-06'

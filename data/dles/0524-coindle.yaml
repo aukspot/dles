@@ -3,6 +3,8 @@ name: Coindle
 url: https://muhashi.com/coindle/
 description: Get as many coin flips correct in a row as you can. Only one attempt per day.
 category: Novelty
+themes:
+- Luck
 status: active
 history:
 - date: '2025-10-17'

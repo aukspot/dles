@@ -3,6 +3,8 @@ name: Landmarkr
 url: https://www.landmarkr.app
 description: Name the place in the world based on the given pictures.
 category: Geography
+themes:
+- Landmarks
 status: active
 history:
 - date: '2026-07-10'

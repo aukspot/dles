@@ -3,6 +3,8 @@ name: Dialed - Color Game
 url: https://dialed.gg/color
 description: They show you a color for 5 seconds, then you try to recreate it. Click the calendar for the daily mode.
 category: Colors
+themes:
+- Memory
 status: active
 previous_urls:
 - url: https://dialed.gg/?daily

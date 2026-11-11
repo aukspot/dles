@@ -3,6 +3,9 @@ name: Spectrle
 url: https://spectrle.games
 description: Guess the movie based on a disc made from its frames.
 category: Movies/TV
+themes:
+- Movies
+- Frames/Clips
 status: active
 history:
 - date: '2026-10-18'

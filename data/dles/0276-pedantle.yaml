@@ -3,6 +3,9 @@ name: pedantle
 url: https://pedantle.certitudes.org
 description: Find the secret Wikipedia page by revealing the words in its introduction.
 category: Trivia
+themes:
+- Wikipedia
+- Redacted Text
 status: active
 history:
 - date: '2024-02-27'

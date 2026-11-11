@@ -3,6 +3,9 @@ name: Nerdle
 url: https://nerdlegame.com
 description: Guess the secret arithmetic equation.
 category: Math/Logic
+themes:
+- Arithmetic
+- Number Guessing
 status: active
 history:
 - date: '2024-02-14'

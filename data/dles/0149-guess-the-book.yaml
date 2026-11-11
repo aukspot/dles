@@ -3,6 +3,8 @@ name: Guess The Book
 url: https://guessthebook.app
 description: Guess the book based on short snippets and details.
 category: Miscellaneous
+themes:
+- Books/Literature
 status: active
 history:
 - date: '2025-05-08'

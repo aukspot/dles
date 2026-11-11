@@ -3,6 +3,8 @@ name: Vowel Play
 url: https://bythomas.co.uk/vowelplay
 description: Guess the words with their vowels removed.
 category: Words
+themes:
+- Vowels
 status: active
 history:
 - date: '2024-11-24'

@@ -3,6 +3,8 @@ name: Daily Fact or Fiction
 url: https://dailyfactorfiction.com
 description: Guess whether today's statement is fact or fiction.
 category: Trivia
+themes:
+- Real or Fake
 status: active
 history:
 - date: '2024-09-18'

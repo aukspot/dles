@@ -3,6 +3,8 @@ name: Gamedle Keywords
 url: https://www.gamedle.wtf/keywords
 description: Guess the video game by keywords.
 category: Video Games
+themes:
+- All Games
 status: active
 history:
 - date: '2024-02-13'

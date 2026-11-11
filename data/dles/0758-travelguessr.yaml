@@ -3,6 +3,9 @@ name: TravelGuessr
 url: https://travelguessr.com/
 description: Guess where the travel photo was taken, 4 rounds every day.
 category: Geography
+themes:
+- Photos/Streetview
+- Pinpointing
 status: active
 history:
 - date: '2026-05-03'

@@ -3,6 +3,9 @@ name: Guess The Logo
 url: https://guessthelogo.wtf
 description: Guess the logo which becomes less blurry with each guess.
 category: Miscellaneous
+themes:
+- Images
+- Brands/Business
 status: active
 history:
 - date: '2025-05-08'

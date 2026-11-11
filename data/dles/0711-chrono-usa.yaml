@@ -3,6 +3,9 @@ name: Chrono USA
 url: https://chrono.quest/us_history.html
 description: Put the USA events in chronological order in 3 tries or less.
 category: History
+themes:
+- Timelines
+- US History
 status: active
 history:
 - date: '2026-03-06'

@@ -1,5 +1,7 @@
 id: 261
 name: NYT Strands
+aliases:
+- Strands
 url: https://www.nytimes.com/games/strands
 description: Find hidden words and uncover the day's theme.
 category: Words

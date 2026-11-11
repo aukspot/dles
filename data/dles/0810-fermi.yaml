@@ -3,6 +3,8 @@ name: Fermi
 url: https://fermi.gg
 description: Three daily estimation questions from different categories.
 category: Estimation
+themes:
+- Trivia
 status: active
 history:
 - date: '2026-08-26'

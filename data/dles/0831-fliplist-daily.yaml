@@ -3,6 +3,9 @@ name: FlipList Daily
 url: https://playfliplist.com/daily/
 description: Choose the right song title after listening to a short snippet, multiple choice, 7 rounds daily.
 category: Music
+themes:
+- Listening
+- Songs
 status: active
 history:
 - date: '2026-09-21'

@@ -3,6 +3,8 @@ name: Puzzmo - Memoku
 url: https://www.puzzmo.com/play/memoku
 description: A daily sudoku game where you match numbers instead of entering them.
 category: Math/Logic
+themes:
+- Sudoku
 status: active
 history:
 - date: '2025-06-11'

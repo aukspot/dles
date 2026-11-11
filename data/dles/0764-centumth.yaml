@@ -3,6 +3,9 @@ name: Centumth
 url: https://www.centumth.com
 description: 'Guess the items ranked closest to #100 in today''s category.'
 category: Trivia
+themes:
+- Unpopular Answers
+- Ranking
 status: active
 history:
 - date: '2026-05-22'

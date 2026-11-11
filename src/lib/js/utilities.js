@@ -56,3 +56,58 @@ export function enhancedSearch(dles, query, searchByDescription = false, searchB
     return searchTerms.every(term => searchableText.includes(term));
   });
 }
+
+/**
+ * Lowercased names a dle can be searched by: its name plus any aliases
+ * (colloquial names like "Connections" for "NYT Connections").
+ */
+export function searchNames(dle) {
+  return [dle.name, ...(dle.aliases ?? [])].map((n) => n.toLowerCase())
+}
+
+/**
+ * How well a dle matches a lowercased query, or null for no match.
+ * `tier` (lower is better):
+ *   0  a name or alias is exactly the query
+ *   1  a name or alias starts with the query
+ *   2  a word inside a name or alias starts with the query ("NYT Connections")
+ *   3  a name or alias contains the query
+ *   4  only the description contains the query
+ * `length` is the length of the best-matching name, so within a tier a name the
+ * query covers more of ranks first ("conn" -> "Connections" before
+ * "Connections Game").
+ */
+export function searchMatch(names, descLower, queryLower) {
+  let best = null
+  for (const name of names) {
+    let tier = null
+    if (name === queryLower) tier = 0
+    else if (name.startsWith(queryLower)) tier = 1
+    else if (name.includes(" " + queryLower) || name.includes("-" + queryLower)) tier = 2
+    else if (name.includes(queryLower)) tier = 3
+    if (
+      tier !== null &&
+      (best === null || tier < best.tier || (tier === best.tier && name.length < best.length))
+    ) {
+      best = { tier, length: name.length }
+    }
+  }
+  if (best === null && descLower.includes(queryLower)) best = { tier: 4, length: 0 }
+  return best
+}
+
+/** Sort comparator for `{ match, name }` search results. */
+export function compareSearchResults(a, b) {
+  return (
+    a.match.tier - b.match.tier ||
+    a.match.length - b.match.length ||
+    a.name.localeCompare(b.name)
+  )
+}
+
+export function dleSlug(name) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}

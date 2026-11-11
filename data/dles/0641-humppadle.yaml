@@ -3,6 +3,9 @@ name: Humppadle
 url: https://www.humppadle.de
 description: Guess the original song based on a cover by the Finnish Humppa band Eläkeläiset.
 category: Music
+themes:
+- Listening
+- Songs
 status: active
 history:
 - date: '2026-01-23'

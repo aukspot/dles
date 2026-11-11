@@ -3,6 +3,8 @@ name: RNGdle
 url: https://www.rngdle.com
 description: Roll a random number between 0 and 1 million, earning points based on its patterns and properties.
 category: Novelty
+themes:
+- Luck
 status: active
 history:
 - date: '2026-03-28'

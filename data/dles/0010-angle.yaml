@@ -3,6 +3,8 @@ name: Angle
 url: https://angle.wtf
 description: Guess the angle in 4 guesses or less.
 category: Estimation
+themes:
+- Perception
 status: active
 history:
 - date: '2024-05-28'

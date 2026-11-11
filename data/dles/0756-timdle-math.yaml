@@ -3,6 +3,8 @@ name: Timdle Math
 url: https://timdle.com/math
 description: Place each mathematical expression in its proper place on the number line.
 category: Math/Logic
+themes:
+- Arithmetic
 status: active
 history:
 - date: '2026-05-03'

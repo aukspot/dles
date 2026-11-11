@@ -3,6 +3,8 @@ name: Quiple
 url: https://quiple.xyz
 description: Put today's items into groups of three based on the theme.
 category: Trivia
+themes:
+- Grouping
 status: active
 history:
 - date: '2026-05-03'

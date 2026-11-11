@@ -3,6 +3,8 @@ name: Thrice
 url: https://thrice.geekswhodrink.com
 description: Answer today's 5 trivia questions, each from a different category.
 category: Trivia
+themes:
+- Quizzes
 status: active
 history:
 - date: '2024-05-28'

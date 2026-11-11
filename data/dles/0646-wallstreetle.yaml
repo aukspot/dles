@@ -3,6 +3,8 @@ name: Wallstreetle
 url: https://wallstreetle.com
 description: Guess the company based on information about its stock.
 category: Miscellaneous
+themes:
+- Brands/Business
 status: active
 history:
 - date: '2026-01-23'

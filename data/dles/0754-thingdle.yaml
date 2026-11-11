@@ -3,6 +3,8 @@ name: Thingdle
 url: https://thingdle.app/en/thingdle
 description: A daily riddle where you guess an everyday object.
 category: Miscellaneous
+themes:
+- Riddles/Clues
 status: active
 history:
 - date: '2026-05-03'

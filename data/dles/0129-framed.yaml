@@ -3,6 +3,9 @@ name: Framed
 url: https://framed.wtf
 description: Guess the movie from 6 frames.
 category: Movies/TV
+themes:
+- Movies
+- Frames/Clips
 status: active
 history:
 - date: '2024-02-13'

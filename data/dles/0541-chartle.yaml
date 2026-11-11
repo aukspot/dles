@@ -3,6 +3,9 @@ name: Chartle
 url: https://chartle.cc
 description: Guess the country based on the chart.
 category: Geography
+themes:
+- Countries
+- Statistics
 status: active
 history:
 - date: '2025-11-23'

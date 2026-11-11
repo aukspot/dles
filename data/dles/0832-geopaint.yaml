@@ -3,6 +3,8 @@ name: GeoPaint
 url: https://georankle.io/geopaint
 description: Guess the color missing from the country flag, 5 rounds every day.
 category: Geography
+themes:
+- Flags
 status: active
 history:
 - date: '2026-09-21'

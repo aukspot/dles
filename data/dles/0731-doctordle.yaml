@@ -3,6 +3,8 @@ name: Doctordle
 url: https://doctordle.org
 description: Diagnose the patient based on their symptoms and history.
 category: Science/Nature
+themes:
+- Medicine
 status: active
 history:
 - date: '2026-03-28'

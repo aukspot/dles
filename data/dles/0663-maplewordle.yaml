@@ -3,6 +3,8 @@ name: MapleWordle
 url: https://www.maplewordle.com
 description: A collection of daily guessing games related to the game MapleStory.
 category: Video Games
+themes:
+- MapleStory
 status: active
 history:
 - date: '2026-02-07'

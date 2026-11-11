@@ -3,6 +3,8 @@ name: Quizl
 url: https://quizl.io
 description: Answer today's 5 trivia questions.
 category: Trivia
+themes:
+- Quizzes
 status: active
 history:
 - date: '2024-02-14'

@@ -3,6 +3,8 @@ name: Curdle
 url: https://gumbo.systems/curdle/
 description: Guess the cheese from the zoomed-in photo.
 category: Food
+themes:
+- Cheese
 status: active
 history:
 - date: '2025-12-20'

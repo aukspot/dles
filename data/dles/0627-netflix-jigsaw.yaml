@@ -3,6 +3,8 @@ name: Netflix - Jigsaw
 url: https://www.netflix.com/tudum/puzzled/jigsaw/daily
 description: Complete the image by finding the right spot for each piece. Does not require a Netflix account.
 category: Shapes/Patterns
+themes:
+- Jigsaws
 status: active
 history:
 - date: '2026-01-11'

@@ -3,6 +3,8 @@ name: Catfishing
 url: https://catfishing.net
 description: Guess the Wikipedia article by its categories. 10 rounds per day.
 category: Trivia
+themes:
+- Wikipedia
 status: active
 history:
 - date: '2025-02-16'

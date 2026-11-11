@@ -3,6 +3,9 @@ name: Motion Path
 url: https://motionpath.app
 description: Watch a dot move around, then recreate its path from memory.
 category: Estimation
+themes:
+- Perception
+- Memory
 status: active
 history:
 - date: '2026-07-09'

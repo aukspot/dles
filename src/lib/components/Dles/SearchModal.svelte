@@ -6,6 +6,11 @@
   import { onMount } from "svelte"
   import ModalPanel from "../ModalPanel.svelte"
   import SearchInput from "../SearchInput.svelte"
+  import {
+    searchNames,
+    searchMatch,
+    compareSearchResults,
+  } from "$lib/js/utilities.js"
   import IconPlus from "../Icons/IconPlus.svelte"
 
   export let onClose
@@ -34,7 +39,7 @@
     const newCache = new Map()
     for (const dle of $dles) {
       if (dle?.id && dle?.name) {
-        newCache.set(dle.id, { dle, nameLower: dle.name.toLowerCase() })
+        newCache.set(dle.id, { dle, names: searchNames(dle) })
       }
     }
     dlesCache = newCache
@@ -65,24 +70,16 @@
       return
     }
 
-    const queryLower = query.toLowerCase()
+    const queryLower = query.toLowerCase().trim()
     const results = []
 
     for (const dle of allCandidates) {
-      const nameLower = dle.name.toLowerCase()
-      if (nameLower.includes(queryLower)) {
-        results.push({
-          dle,
-          sortScore: nameLower.startsWith(queryLower) ? 0 : 1,
-          name: dle.name,
-        })
-      }
+      const names = dlesCache.get(dle.id)?.names ?? searchNames(dle)
+      const match = searchMatch(names, "", queryLower)
+      if (match) results.push({ dle, match, name: dle.name })
     }
 
-    results.sort((a, b) => {
-      if (a.sortScore !== b.sortScore) return a.sortScore - b.sortScore
-      return a.name.localeCompare(b.name)
-    })
+    results.sort(compareSearchResults)
 
     filteredDles = results.map((r) => r.dle)
   }

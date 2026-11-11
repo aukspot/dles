@@ -3,6 +3,9 @@ name: Mapster
 url: https://mapster.teuteuf.fr
 description: Draw the outline of a country as close as you can to the country's actual borders.
 category: Geography
+themes:
+- Countries
+- Borders/Shapes
 status: active
 history:
 - date: '2025-11-23'

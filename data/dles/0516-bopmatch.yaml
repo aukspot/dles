@@ -3,6 +3,8 @@ name: BopMatch
 url: https://bopmatch.com
 description: Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.
 category: Music
+themes:
+- Artists
 status: active
 history:
 - date: '2025-10-06'

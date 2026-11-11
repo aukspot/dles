@@ -3,6 +3,9 @@ name: Daily Jingle
 url: https://dailyjingle.me
 description: Guess the melody within 5 tries.
 category: Music
+themes:
+- Listening
+- Ear Training
 status: active
 history:
 - date: '2024-05-28'

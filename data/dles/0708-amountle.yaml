@@ -3,6 +3,8 @@ name: Amountle
 url: https://amountle.dev
 description: Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)
 category: Estimation
+themes:
+- Counting
 status: active
 history:
 - date: '2026-03-06'

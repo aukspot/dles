@@ -3,6 +3,9 @@ name: Perceptle
 url: https://perceptle.com
 description: Five tiny tests of perceptual instinct.
 category: Estimation
+themes:
+- Perception
+- Timing
 status: active
 history:
 - date: '2026-08-26'

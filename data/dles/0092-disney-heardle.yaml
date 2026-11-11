@@ -3,6 +3,10 @@ name: Disney Heardle
 url: https://www.disney.heardledecades.com
 description: Guess the Disney song from listening to small parts of it.
 category: Music
+themes:
+- Listening
+- Songs
+- Heardle-likes
 status: active
 history:
 - date: '2024-05-28'

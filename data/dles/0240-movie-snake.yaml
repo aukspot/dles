@@ -3,6 +3,8 @@ name: Movie Snake
 url: https://moviesnake.io
 description: Guess movies that match pairs of criteria until all clues have been used.
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2025-04-02'

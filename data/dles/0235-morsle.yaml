@@ -3,6 +3,8 @@ name: morsle
 url: https://morsle.fun
 description: Guess the word played out loud in Morse code. You have 21 guesses, but replaying the audio counts as a guess. Features a very helpful cheatsheet.
 category: Miscellaneous
+themes:
+- Morse Code
 status: active
 history:
 - date: '2024-09-18'

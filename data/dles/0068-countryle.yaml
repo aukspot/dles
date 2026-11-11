@@ -3,6 +3,8 @@ name: Countryle
 url: https://www.countryle.com
 description: Guess the country in as few attempts as possible with the given clues.
 category: Geography
+themes:
+- Countries
 status: active
 history:
 - date: '2024-05-28'

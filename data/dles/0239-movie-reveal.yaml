@@ -3,6 +3,8 @@ name: Movie Reveal
 url: https://moviereveal.io
 description: Guess today's hidden movie by revealing clues that cost you points!
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2025-04-02'

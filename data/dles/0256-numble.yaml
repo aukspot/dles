@@ -3,6 +3,8 @@ name: Numble
 url: https://numble.wtf
 description: Reach the target number only using operations and each given number exactly once.
 category: Math/Logic
+themes:
+- Arithmetic
 status: active
 history:
 - date: '2024-04-10'

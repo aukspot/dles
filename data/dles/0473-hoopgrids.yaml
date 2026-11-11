@@ -5,6 +5,7 @@ description: A daily NBA grid game.
 category: Sports
 themes:
 - Basketball
+- Grids
 status: active
 history:
 - date: '2025-08-30'

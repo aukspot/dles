@@ -3,6 +3,9 @@ name: FilmLink
 url: https://filmlink.io
 description: Connect the movies by their cast, crew, or similar films.
 category: Movies/TV
+themes:
+- Movies
+- Connecting
 status: active
 history:
 - date: '2026-08-02'

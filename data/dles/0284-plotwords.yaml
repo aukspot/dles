@@ -3,6 +3,8 @@ name: Plotwords
 url: https://plotwords.com/daily
 description: Guess the name of the movie using as few plot keywords as possible!
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2024-03-17'

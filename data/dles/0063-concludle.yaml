@@ -3,6 +3,8 @@ name: Concludle
 url: https://tryhardguides.com/concludle
 description: Guess the secret answer from a series of clues.
 category: Trivia
+themes:
+- Riddles/Clues
 status: active
 history:
 - date: '2024-02-16'

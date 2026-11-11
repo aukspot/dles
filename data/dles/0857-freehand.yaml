@@ -3,6 +3,9 @@ name: Freehand
 url: https://freehand.fun
 description: Six perception-based estimation challenges, play them all to compete in the daily gauntlet.
 category: Estimation
+themes:
+- Perception
+- Timing
 status: active
 history:
 - date: '2026-10-11'

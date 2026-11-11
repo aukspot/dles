@@ -3,6 +3,8 @@ name: Movie Pyramid
 url: https://moviepyramid.io
 description: Fill in the cells of the pyramid with movies that match the criteria of their given row.
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2025-04-02'

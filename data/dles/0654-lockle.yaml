@@ -3,6 +3,8 @@ name: Lockle
 url: https://www.lockle.app
 description: Guess the Deadlock character based on their items or quote.
 category: Video Games
+themes:
+- Deadlock
 status: active
 history:
 - date: '2026-01-28'

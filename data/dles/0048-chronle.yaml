@@ -3,6 +3,8 @@ name: Chronle
 url: https://chronle.com
 description: Put the events in the order of when they happened.
 category: History
+themes:
+- Timelines
 status: active
 history:
 - date: '2025-06-29'

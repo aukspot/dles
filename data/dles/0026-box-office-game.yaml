@@ -3,6 +3,8 @@ name: Box Office Game
 url: https://boxofficega.me
 description: Guess the top five movies in the US domestic box office for the given weekend.
 category: Movies/TV
+themes:
+- Movies
 status: active
 history:
 - date: '2024-02-13'

@@ -3,6 +3,8 @@ name: Kinda Hard Golf
 url: https://kindahardgolf.com
 description: A challenging daily golf game.
 category: Arcade
+themes:
+- Golf
 status: active
 history:
 - date: '2025-05-08'

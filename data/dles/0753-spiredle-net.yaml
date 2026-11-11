@@ -3,6 +3,8 @@ name: spiredle.net
 url: https://spiredle.net
 description: Collection of daily games related to Slay The Spire 2.
 category: Video Games
+themes:
+- Slay the Spire
 status: active
 history:
 - date: '2026-05-03'

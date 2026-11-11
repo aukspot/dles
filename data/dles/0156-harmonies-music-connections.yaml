@@ -3,6 +3,8 @@ name: 'Harmonies: Music Connections'
 url: https://harmonies.io
 description: Find the groups of 4 that share some musical theme.
 category: Music
+themes:
+- Grouping
 status: active
 history:
 - date: '2024-11-24'

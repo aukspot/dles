@@ -3,6 +3,8 @@ name: Primel
 url: https://converged.yt/primel
 description: Guess the 5-digit prime number in six guesses or less.
 category: Math/Logic
+themes:
+- Number Guessing
 status: active
 history:
 - date: '2024-03-17'

@@ -3,6 +3,8 @@ name: Fields
 url: https://inkwellgames.com/games/fields
 description: Fill the grid with colorful fields that never connect.
 category: Math/Logic
+themes:
+- Grid Logic
 status: active
 history:
 - date: '2025-08-30'

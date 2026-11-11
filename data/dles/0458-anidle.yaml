@@ -3,6 +3,9 @@ name: Anidle
 url: https://anidle.net
 description: Guess the Anime by its specifications.
 category: Movies/TV
+themes:
+- Anime
+- Attributes
 status: active
 history:
 - date: '2025-08-30'

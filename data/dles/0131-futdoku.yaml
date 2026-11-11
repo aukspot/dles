@@ -5,6 +5,7 @@ description: Guess 9 soccer players that fill the FUTDOKU grid.
 category: Sports
 themes:
 - Soccer
+- Grids
 status: active
 history:
 - date: '2025-06-11'

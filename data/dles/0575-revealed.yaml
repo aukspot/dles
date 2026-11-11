@@ -3,6 +3,8 @@ name: Revealed
 url: https://www.britannica.com/games/revealed
 description: Guess the daily topic based on its description with redacted words.
 category: Trivia
+themes:
+- Redacted Text
 status: active
 history:
 - date: '2025-12-11'

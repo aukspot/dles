@@ -3,6 +3,8 @@ name: riddl.ing
 url: https://riddl.ing
 description: Guess the answer to the handmade daily riddle in five clues.
 category: Trivia
+themes:
+- Riddles/Clues
 status: active
 history:
 - date: '2025-10-19'

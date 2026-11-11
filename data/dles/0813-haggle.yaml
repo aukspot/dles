@@ -3,6 +3,8 @@ name: haggle
 url: https://haggle.gg
 description: Guess the price for each of today's five products.
 category: Estimation
+themes:
+- Prices
 status: active
 history:
 - date: '2026-08-26'

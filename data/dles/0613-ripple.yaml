@@ -3,6 +3,8 @@ name: Ripple
 url: https://ripplegame.app
 description: Guess the ripple effect of historical events.
 category: History
+themes:
+- Timelines
 status: active
 history:
 - date: '2026-01-06'

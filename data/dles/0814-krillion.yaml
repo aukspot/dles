@@ -3,6 +3,8 @@ name: Krillion
 url: https://krillion.io
 description: Dive as deep as you can by giving rare answers to each trivia question.
 category: Trivia
+themes:
+- Unpopular Answers
 status: active
 history:
 - date: '2026-08-26'

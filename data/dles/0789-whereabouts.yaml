@@ -3,6 +3,9 @@ name: Whereabouts?
 url: https://whereabouts.earth/daily/
 description: Five points are scattered across the world map, guess the countries they are located in.
 category: Geography
+themes:
+- Countries
+- Pinpointing
 status: active
 history:
 - date: '2026-07-09'

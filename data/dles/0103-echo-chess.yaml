@@ -5,6 +5,7 @@ description: Solve the chess puzzle where you have to capture all black pieces t
 category: Card/Board Games
 themes:
 - Chess
+- Capturing
 status: active
 previous_urls:
 - url: https://echochess.com/game.html

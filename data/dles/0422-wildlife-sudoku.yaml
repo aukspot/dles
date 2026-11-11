@@ -3,6 +3,8 @@ name: Wildlife Sudoku
 url: https://flagdoku.com/wildlife.html
 description: Guess 9 animals that properly fill in the grid.
 category: Science/Nature
+themes:
+- Animals
 status: active
 history:
 - date: '2025-06-11'

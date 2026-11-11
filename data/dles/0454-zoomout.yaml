@@ -3,6 +3,9 @@ name: ZoomOut
 url: https://zoomout.videoludid.com
 description: Guess the video game from the zoomed-in screenshot.
 category: Video Games
+themes:
+- All Games
+- Screenshots/Art
 status: active
 history:
 - date: '2025-04-02'
