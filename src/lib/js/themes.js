@@ -1,3 +1,4 @@
+import { accent } from "$lib/js/accent"
 export const wordsThemes = [
   "Wordle-likes",
   "Multi-Board",
@@ -48,11 +49,11 @@ const SPREAD_ABOVE = 30
 
 export function themeColor(theme, themes = wordsThemes) {
   const index = themes.indexOf(theme)
-  if (index === -1) return "hsl(0, 0%, 49%, 45%)"
+  if (index === -1) return accent(0, 0, 49)
   const t = index / Math.max(themes.length - 1, 1)
   const offset = -SPREAD_BELOW + t * (SPREAD_BELOW + SPREAD_ABOVE)
   const hue = (WORDS_HUE + offset + 360) % 360
-  return `hsl(${hue.toFixed(0)}, 90%, 50%, 45%)`
+  return accent(hue.toFixed(0), 90, 50)
 }
 
 export const UNTHEMED_SECTION = "Miscellaneous"
@@ -78,6 +79,25 @@ export function groupByTheme(dles, themes = wordsThemes) {
       description: UNTHEMED_DESCRIPTION,
     })
   }
+
+  return groups
+}
+
+export function groupByTagged(dles) {
+  const byTheme = new Map()
+  for (const dle of dles) {
+    for (const theme of dle.themes ?? []) {
+      if (!byTheme.has(theme)) byTheme.set(theme, [])
+      byTheme.get(theme).push(dle)
+    }
+  }
+
+  const groups = [...byTheme]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([theme, members]) => ({ theme, dles: members }))
+
+  const other = dles.filter((dle) => !dle.themes?.length)
+  if (other.length) groups.push({ theme: "Other", dles: other, other: true })
 
   return groups
 }

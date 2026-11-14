@@ -10,8 +10,10 @@ export function entries() {
 
 export function load({ params }) {
   const category = CATEGORY_PAGES[params.slug]
-  if (!category || !themesByCategory[category]) {
-    throw error(404, "Not found")
+  if (!category) throw error(404, "Not found")
+  return {
+    category,
+    slug: params.slug,
+    themes: themesByCategory[category] ?? null,
   }
-  return { category, themes: themesByCategory[category] }
 }

@@ -1,5 +1,6 @@
 <script>
   import { themeColor } from "$lib/js/themes"
+  import { accent } from "$lib/js/accent"
   import { themeIcons } from "$lib/js/themeIcons"
   import { slugifySection } from "$lib/js/counter.js"
   import SectionHeader from "../SectionHeader.svelte"
@@ -12,6 +13,8 @@
   export let description = ""
   export let untyped = false
 
+  const showDescription = false
+
   $: sectionName = `theme-${slugifySection(category)}-${slugifySection(theme)}`
 </script>
 
@@ -19,9 +22,9 @@
   <SectionHeader
     title={theme}
     icon={themeIcons[theme]}
-    color={untyped ? "hsl(0, 0%, 49%, 45%)" : themeColor(theme, themes)}
+    color={untyped ? accent(0, 0, 49) : themeColor(theme, themes)}
   />
-  {#if description}
+  {#if showDescription && description}
     <p class="theme-description">{description}</p>
   {/if}
   <DleGroup dleGroup={dles} section={sectionName} />
