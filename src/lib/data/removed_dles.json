@@ -3,6 +3,7 @@
     "id": "M20",
     "name": "Acted",
     "url": "https://acted.wtf",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-03-17",
@@ -37,6 +38,7 @@
     "id": "M18",
     "name": "Anigrams",
     "url": "https://anigrams.us",
+    "category": "Words",
     "history": [
       {
         "date": "2024-05-28",
@@ -53,6 +55,7 @@
     "id": "M22",
     "name": "Apparle",
     "url": "https://www.apparle.com",
+    "category": "Estimation",
     "history": [
       {
         "date": "2024-04-10",
@@ -140,6 +143,7 @@
     "id": "M13",
     "name": "Chronoline",
     "url": "https://chronoline.app/daily",
+    "category": "History",
     "history": [
       {
         "date": "2024-05-28",
@@ -176,6 +180,7 @@
     "id": "M26",
     "name": "Daily Tomato",
     "url": "https://www.rottentomatoes.com/movie-trivia",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-02-17",
@@ -213,6 +218,7 @@
     "id": "M12",
     "name": "Dicele",
     "url": "https://dicele.com",
+    "category": "Math/Logic",
     "history": [
       {
         "date": "2024-05-28",
@@ -382,6 +388,7 @@
     "id": "M27",
     "name": "Gamedle Classic Unlimited",
     "url": "https://www.gamedle.wtf/unlimited",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-02-13",
@@ -416,6 +423,7 @@
     "id": "M14",
     "name": "Geographle",
     "url": "https://geographle.com",
+    "category": "Geography",
     "history": [
       {
         "date": "2024-11-24",
@@ -558,6 +566,7 @@
     "id": "M10",
     "name": "Jeopardle",
     "url": "https://jeopardle.co",
+    "category": "Trivia",
     "history": [
       {
         "date": "2024-05-28",
@@ -672,6 +681,7 @@
     "id": "M24",
     "name": "Moviedle - Twenty Questions",
     "url": "https://moviedle.xyz/twenty",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-05-28",
@@ -688,6 +698,7 @@
     "id": "M21",
     "name": "Moviemoji",
     "url": "https://www.playmoviemoji.com",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-05-28",
@@ -704,6 +715,7 @@
     "id": "M19",
     "name": "Moview",
     "url": "https://moview.online",
+    "category": "Movies/TV",
     "history": [
       {
         "date": "2024-11-24",
@@ -851,6 +863,7 @@
     "id": "M16",
     "name": "Order Up",
     "url": "https://orderup.games",
+    "category": "Trivia",
     "history": [
       {
         "date": "2024-05-28",
@@ -867,6 +880,7 @@
     "id": "M17",
     "name": "Outword",
     "url": "https://outword.me",
+    "category": "Words",
     "history": [
       {
         "date": "2024-07-20",
@@ -1014,6 +1028,7 @@
     "id": "M11",
     "name": "Reciple",
     "url": "https://reciple.net",
+    "category": "Food",
     "history": [
       {
         "date": "2024-09-18",

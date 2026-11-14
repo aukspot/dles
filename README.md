@@ -8,22 +8,20 @@ View the app [here](https://dles.aukspot.com) or view the list in a markdown tab
 
 ## Contributing
 
-The easiest way to help the project is to suggest new dles by either filling out [this form](https://tally.so/r/mOKOea) or [opening a "dle suggestion" issue](https://github.com/aukspot/dles/issues/new?assignees=&labels=dles+suggestion&projects=&template=suggest-a-dle-.md&title=Dle+suggestion).
-
-If you'd like to make changes directly, you can edit [dles.json](https://github.com/aukspot/dles/blob/main/src/lib/data/dles.json) and do one of three things:
-
-1. **Add a new dle**: copy and paste an existing dle in [dles.json](https://github.com/aukspot/dles/blob/main/src/lib/data/dles.json) and then change the information to that of the new dle and remove the id field. The id will be automatically assigned.
-2. **Remove a dle** (if there's a broken link): delete the dle from [dles.json](https://github.com/aukspot/dles/blob/main/src/lib/data/dles.json).
-3. **Fix a dle** (if there's a typo, broken link): Open [dles.json](https://github.com/aukspot/dles/blob/main/src/lib/data/dles.json), find the dle you'd like to fix, and make the changes you'd like to make.
+The easiest way to help the project is to suggest new dles by filling out [this form](https://tally.so/r/mOKOea).
 
 ## Features
 
-You can suggest a feature by [filling out this form](https://tally.so/r/Gx6kXZ) or [submitting a feature request](https://github.com/aukspot/dles/issues/new?assignees=&labels=enhancement&projects=&template=feature_request.md&title=).
+You can suggest a feature by [filling out this form](https://tally.so/r/Gx6kXZ)
+
+## Bugs
+
+If you run into a bug, please [submit a bug report](https://tally.so/r/wQpPpY).
 
 ### Current
 
 - A list of over 700 curated dles.
-- 17 categories to help with organization.
+- 19 categories to help with organization.
 - Users can select their favorite dles for quick access.
 - Randomly pick a dle to play.
 - Option to hide/show given dles.
@@ -32,10 +30,6 @@ You can suggest a feature by [filling out this form](https://tally.so/r/Gx6kXZ) 
 
 - URL parameters:
   - to load a "playlist", an exact list of dles. (each dle must be in [dles.json](https://github.com/aukspot/dles/blob/main/src/lib/data/dles.json))
-
-## Bugs
-
-If you run into a bug, please [submit a bug report](https://tally.so/r/wQpPpY).
 
 ## Development
 
@@ -870,7 +864,7 @@ This will update the `./docs` directory with a new build of the site.
 - [SteppedUpdle](https://steppedupdle.com) - Solve 4 Wordle puzzles in a row, each word one letter longer than the last. You have 20 total guesses.
 - [Stepwords](https://stepwords.xyz) - A word ladder game where each word is an anagram of the previous word plus an extra letter.
 - [Summit](https://summitgame.io) - Get from the starting word to the summit word with as few links as you can, 5 rounds daily.
-- [Summit Game](https://summit-puzzle.me) - With one clue to get you started, find the 5 interconnected words to complete the summit in the shortest time.
+- [Summit Game](https://summit-puzzle.me) - Find the 5 interlocking words to complete the summit in the shortest time.
 - [Survivle](https://lazyguyy.github.io/survivle) - Try to lose the Wordle game by guessing 7 or more times, but you must utilize all gained information for each guess.
 - [Swapple](https://nibble.games/swapple/swapple-easy.html) - Swap letters such that every row and column is a word.
 - [Symble](https://www.symble.app) - A Wordle variant in which each game includes 3 randomly generated symbols, each meaning something different.

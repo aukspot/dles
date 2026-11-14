@@ -26,6 +26,9 @@
       "url": "https://www.andrewt.net/puzzles/3doku/",
       "description": "3D Sudoku on a cube using the numbers 1 to 16.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2026-01-02",
@@ -113,6 +116,10 @@
       "url": "https://actorle.com",
       "description": "Guess the movie actor based on the given information, with each guess revealing matching information.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -128,6 +135,10 @@
       "url": "https://actorle.com/fill-the-grid",
       "description": "Fill the grid with actors that are cast in movies from each cell's corresponding row and column.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -143,6 +154,10 @@
       "url": "https://actorle.com/storyboard",
       "description": "Rearrange the movie frames in chronological order.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -158,6 +173,10 @@
       "url": "https://actorle.tv",
       "description": "Guess the TV actor based on the given information, with each guess revealing matching information.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -191,6 +210,9 @@
       "url": "https://airportguessr.bytecatch.io/",
       "description": "Guess the airport given its satellite image.",
       "category": "Vehicles",
+      "themes": [
+        "Aviation"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -206,6 +228,9 @@
       "url": "https://muhashi.com/aita-guesser/",
       "description": "Guess the verdict of Reddit AITA posts.",
       "category": "Miscellaneous",
+      "themes": [
+        "Internet"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -239,6 +264,9 @@
       "url": "https://amountle.dev",
       "description": "Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)",
       "category": "Estimation",
+      "themes": [
+        "Counting"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -254,6 +282,9 @@
       "url": "https://angle.wtf",
       "description": "Guess the angle in 4 guesses or less.",
       "category": "Estimation",
+      "themes": [
+        "Perception"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -269,6 +300,10 @@
       "url": "https://anidle.net",
       "description": "Guess the Anime by its specifications.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -284,6 +319,9 @@
       "url": "https://aniguessr.com",
       "description": "A collection of daily games related to Anime, or Japanese animation.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -299,6 +337,10 @@
       "url": "https://animdle.com",
       "description": "Guess the anime opening or ending with a video clue that gets less blurry with each guess.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "Frames/Clips"
+      ],
       "history": [
         {
           "date": "2026-01-12",
@@ -314,6 +356,9 @@
       "url": "https://anthropeum.com",
       "description": "Guess the right time and region in which each human artifact is from.",
       "category": "History",
+      "themes": [
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -347,6 +392,9 @@
       "url": "https://archiguesser.com",
       "description": "Guess the name of the architecture, given a series of pictures.",
       "category": "Miscellaneous",
+      "themes": [
+        "Art"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -362,6 +410,9 @@
       "url": "https://www.nga.gov/artle.html",
       "description": "Guess the artist of the shown work of art.",
       "category": "Miscellaneous",
+      "themes": [
+        "Art"
+      ],
       "history": [
         {
           "date": "2025-01-31",
@@ -377,6 +428,9 @@
       "url": "https://guessdash.com/auctimate",
       "description": "Guess what the items in the auction lot sold for, 5 rounds every day.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -410,6 +464,10 @@
       "url": "https://babelle.terrylaire.fr/",
       "description": "Guess which country the given city is in.",
       "category": "Geography",
+      "themes": [
+        "Cities",
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -425,6 +483,9 @@
       "url": "https://tumblecricket.net/Baddle/",
       "description": "A roguelike where you guess the arrangement of two armies on a battlefield, in Wordle-like fashion. Best played on desktop.",
       "category": "Miscellaneous",
+      "themes": [
+        "Roguelikes"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -458,6 +519,11 @@
       "url": "https://ballotblocks.com",
       "description": "Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview",
       "category": "Geography",
+      "themes": [
+        "USA",
+        "Elections",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -473,6 +539,11 @@
       "url": "https://ballotguessr.com/daily",
       "description": "Guess how the region voted given a Google Streetview location. 5 rounds every day.",
       "category": "Geography",
+      "themes": [
+        "USA",
+        "Elections",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2026-03-14",
@@ -488,6 +559,11 @@
       "url": "https://bandle.app",
       "description": "Guess the song, one instrument at a time (sort of).",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -503,6 +579,9 @@
       "url": "https://basketball-5.com",
       "description": "A collection of daily games related to basketball.",
       "category": "Sports",
+      "themes": [
+        "Basketball"
+      ],
       "history": [
         {
           "date": "2025-07-06",
@@ -518,6 +597,10 @@
       "url": "https://www.batter-up.app",
       "description": "Based on a silhouette video of their batting stance, guess the MLB player.",
       "category": "Sports",
+      "themes": [
+        "Baseball",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -551,6 +634,9 @@
       "url": "https://coffeefirst.games/bean-sort",
       "description": "Sort the colorful coffee beans so that each tube contains only one color.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Arranging"
+      ],
       "history": [
         {
           "date": "2026-07-19",
@@ -584,6 +670,10 @@
       "url": "https://beatdle.fun",
       "description": "Recreate the drum beat on the sequencer after listening to it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Ear Training"
+      ],
       "history": [
         {
           "date": "2026-02-24",
@@ -599,6 +689,9 @@
       "url": "https://puzzmallow.com/bells",
       "description": "Fill the grid with bells and whistles, matching the group numbers on the rows and columns.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-07-06",
@@ -632,6 +725,9 @@
       "url": "https://bibdle.com",
       "description": "Guess the bible book that the verse is from.",
       "category": "Miscellaneous",
+      "themes": [
+        "Books/Literature"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -647,6 +743,9 @@
       "url": "https://birdiegame.net",
       "description": "Guess the bird from cropped images and audio.",
       "category": "Science/Nature",
+      "themes": [
+        "Birds"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -662,6 +761,9 @@
       "url": "https://www.play-birdle.com",
       "description": "Identify today's bird in 6 guesses or less.",
       "category": "Science/Nature",
+      "themes": [
+        "Birds"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -749,6 +851,9 @@
       "url": "https://bopmatch.com",
       "description": "Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.",
       "category": "Music",
+      "themes": [
+        "Artists"
+      ],
       "history": [
         {
           "date": "2025-10-06",
@@ -764,6 +869,10 @@
       "url": "https://borderguesser.com",
       "description": "Guess the country by its partially-drawn border, up to 50% drawn.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2026-05-18",
@@ -797,6 +906,9 @@
       "url": "https://boxofficega.me",
       "description": "Guess the top five movies in the US domestic box office for the given weekend.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -830,6 +942,10 @@
       "url": "https://www.brainbashers.com/30seconds.asp",
       "description": "Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.",
       "category": "Math/Logic",
+      "themes": [
+        "Mental Math",
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -860,6 +976,9 @@
       "url": "https://gamebunny.app/brainer",
       "description": "A weekday quiz show with creative questions from several categories.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2026-01-01",
@@ -890,6 +1009,9 @@
       "url": "https://www.brickdle.com",
       "description": "Guess the number of pieces in the pictured LEGO set.",
       "category": "Estimation",
+      "themes": [
+        "Counting"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -905,6 +1027,9 @@
       "url": "https://puzzmallow.com/buzzled",
       "description": "Color each hex cell black or yellow to satisfy the target sums along the edges.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2025-07-06",
@@ -938,6 +1063,10 @@
       "url": "https://calclegame.com",
       "description": "Guess the numbers in the equation in 5 attempts or less.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic",
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -953,6 +1082,9 @@
       "url": "https://cancelwise.com",
       "description": "Cancel numbers such that the remaining tiles add up to the target numbers.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -968,6 +1100,9 @@
       "url": "https://guessdash.com/capitalibrate",
       "description": "Guess the direction and distance from the starting capital to the target capital.",
       "category": "Geography",
+      "themes": [
+        "Cities"
+      ],
       "history": [
         {
           "date": "2026-05-18",
@@ -983,6 +1118,9 @@
       "url": "https://cardle.boxbox.autos",
       "description": "Correctly identify the pictured car's make, model, and year.",
       "category": "Vehicles",
+      "themes": [
+        "Cars"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -998,6 +1136,9 @@
       "url": "https://carguesser.com",
       "description": "Guess the brand, model, and year of a car given pictures of parts of it.",
       "category": "Vehicles",
+      "themes": [
+        "Cars"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -1013,6 +1154,9 @@
       "url": "https://cartoonguesser.pythonanywhere.com",
       "description": "Guess the cartoon character within 15 guesses.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -1064,6 +1208,9 @@
       "url": "https://catfishing.net",
       "description": "Guess the Wikipedia article by its categories. 10 rounds per day.",
       "category": "Trivia",
+      "themes": [
+        "Wikipedia"
+      ],
       "history": [
         {
           "date": "2025-02-16",
@@ -1097,6 +1244,9 @@
       "url": "https://www.andrewt.net/puzzles/celtix/",
       "description": "Divide the Celtic knot into separate loops, one for each color.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Partitioning"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -1130,6 +1280,9 @@
       "url": "https://centroidgame.com",
       "description": "Guess the center of mass of all the shapes in the grid.",
       "category": "Estimation",
+      "themes": [
+        "Perception"
+      ],
       "history": [
         {
           "date": "2026-01-02",
@@ -1145,6 +1298,10 @@
       "url": "https://www.centumth.com",
       "description": "Guess the items ranked closest to #100 in today's category.",
       "category": "Trivia",
+      "themes": [
+        "Unpopular Answers",
+        "Ranking"
+      ],
       "history": [
         {
           "date": "2026-05-22",
@@ -1197,12 +1354,17 @@
       "url": "https://chartle.cc",
       "description": "Guess the country based on the chart.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Statistics"
+      ],
       "history": [
         {
           "date": "2025-11-23",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0541-chartle.webp"
     },
     {
       "slug": "chemdle",
@@ -1212,6 +1374,9 @@
       "url": "https://www.chemdle.com",
       "description": "Solve the daily organic chemistry problem.",
       "category": "Science/Nature",
+      "themes": [
+        "Chemistry"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -1228,14 +1393,16 @@
       "description": "Solve the daily chess puzzle from chess.com.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Puzzles"
       ],
       "history": [
         {
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0044-chess-com-daily-puzzle.webp"
     },
     {
       "slug": "chessguessr",
@@ -1246,7 +1413,8 @@
       "description": "Given a snapshot from a chess game, guess the next 5 moves played.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Puzzles"
       ],
       "history": [
         {
@@ -1264,7 +1432,8 @@
       "description": "Guess today's entire opening Chess sequence.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Puzzles"
       ],
       "history": [
         {
@@ -1317,6 +1486,9 @@
       "url": "https://robson.plus/chroma",
       "description": "Match the color name with their color, 5 rounds every day.",
       "category": "Colors",
+      "themes": [
+        "Color Names"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -1332,6 +1504,9 @@
       "url": "https://chronle.com",
       "description": "Put the events in the order of when they happened.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -1347,6 +1522,9 @@
       "url": "https://chrono.quest",
       "description": "Put the events in chronological order in 3 tries or less.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -1362,6 +1540,10 @@
       "url": "https://chrono.quest/basketball.html",
       "description": "Put the NBA events in chronological order in 3 tries or less.",
       "category": "Sports",
+      "themes": [
+        "Basketball",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -1377,6 +1559,10 @@
       "url": "https://chrono.quest/nfl.html",
       "description": "Put the NFL events in chronological order in 3 tries or less.",
       "category": "Sports",
+      "themes": [
+        "American Football",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -1392,6 +1578,10 @@
       "url": "https://chrono.quest/us_history.html",
       "description": "Put the USA events in chronological order in 3 tries or less.",
       "category": "History",
+      "themes": [
+        "Timelines",
+        "US History"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -1407,6 +1597,10 @@
       "url": "https://www.chronophoto.app",
       "description": "Guess the year in which each historical picture was taken.",
       "category": "History",
+      "themes": [
+        "Photos",
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -1422,6 +1616,10 @@
       "url": "https://www.playcineline.com",
       "description": "A daily movie puzzle where you place films in chronological order.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2025-10-06",
@@ -1437,6 +1635,10 @@
       "url": "https://www.wfhgames.com/cinema-circuit",
       "description": "Connect the two movie actors in the fewest links possible.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors",
+        "Connecting"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -1452,6 +1654,10 @@
       "url": "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
       "description": "Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-03-17",
@@ -1467,6 +1673,10 @@
       "url": "https://www.cinenerdle.app",
       "description": "Rearrange the cells into groups that represent movies/themes. Includes Critical - a game where you guess a movie by revealing as few clues as you can.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -1533,6 +1743,9 @@
       "url": "https://jumoh.com/games/cliffhanger/",
       "description": "Hangman but it's always a movie title.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -1548,6 +1761,9 @@
       "url": "https://clueraider.com",
       "description": "Find the hidden relic by placing each person based on their clues.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -1563,6 +1779,9 @@
       "url": "https://thecluetube.com",
       "description": "Guess the popular YouTube video based on its comments.",
       "category": "Miscellaneous",
+      "themes": [
+        "Internet"
+      ],
       "history": [
         {
           "date": "2026-02-22",
@@ -1578,6 +1797,9 @@
       "url": "https://cluesbysam.com",
       "description": "Use the clues to figure out which characters are innocent and which are criminals.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -1662,9 +1884,30 @@
       "url": "https://muhashi.com/coindle/",
       "description": "Get as many coin flips correct in a row as you can. Only one attempt per day.",
       "category": "Novelty",
+      "themes": [
+        "Luck"
+      ],
       "history": [
         {
           "date": "2025-10-17",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "collagedle",
+      "status": "active",
+      "id": 870,
+      "name": "Collagedle",
+      "url": "https://collagedle.com",
+      "description": "Make a collage with the available supplies, then see what everyone else made.",
+      "category": "Novelty",
+      "themes": [
+        "Creative"
+      ],
+      "history": [
+        {
+          "date": "2026-10-27",
           "event": "added"
         }
       ]
@@ -1677,6 +1920,9 @@
       "url": "https://colordle.ryantanen.com",
       "description": "Guess today's color by its unique name. Very difficult, look at the list of useable colors in the instructions.",
       "category": "Colors",
+      "themes": [
+        "Color Names"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -1701,6 +1947,9 @@
       "url": "https://colorfle.com",
       "description": "Figure out the color composition of the given color.",
       "category": "Colors",
+      "themes": [
+        "Color Mixing"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -1716,6 +1965,9 @@
       "url": "https://colorguesser.com",
       "description": "Guess the actual color that each of the color names represent.",
       "category": "Colors",
+      "themes": [
+        "Color Names"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -1767,6 +2019,9 @@
       "url": "https://tryhardguides.com/concludle",
       "description": "Guess the secret answer from a series of clues.",
       "category": "Trivia",
+      "themes": [
+        "Riddles/Clues"
+      ],
       "history": [
         {
           "date": "2024-02-16",
@@ -1836,6 +2091,9 @@
       "url": "https://cosmeredle.net",
       "description": "Guess the character from Brandon Sanderson's Cosmere universe by narrowing down their book, world, and abilities.",
       "category": "Miscellaneous",
+      "themes": [
+        "Books/Literature"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -1851,6 +2109,9 @@
       "url": "https://costcodle.com",
       "description": "Guess the price of the given Costco item.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -1866,6 +2127,9 @@
       "url": "https://www.countryle.com",
       "description": "Guess the country in as few attempts as possible with the given clues.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -1899,6 +2163,9 @@
       "url": "https://danielchasehooper.com/projects/cracked-sudoku/",
       "description": "Fill the cells with numbers 1-9 without repeating numbers in a dark-outlined group or along a colored run line.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -1914,6 +2181,9 @@
       "url": "https://craftconnections.net",
       "description": "Create groups of 4 Minecraft items that have something in common.",
       "category": "Video Games",
+      "themes": [
+        "Minecraft"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -1940,6 +2210,24 @@
       ]
     },
     {
+      "slug": "cramdle",
+      "status": "active",
+      "id": 865,
+      "name": "Cramdle",
+      "url": "https://cramdle.com",
+      "description": "Cram the objects into the smallest area possible, you have 90 seconds.",
+      "category": "Shapes/Patterns",
+      "themes": [
+        "Packing/Tiling"
+      ],
+      "history": [
+        {
+          "date": "2026-10-18",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "crayondle",
       "status": "active",
       "id": 730,
@@ -1947,6 +2235,9 @@
       "url": "https://crayondle.com",
       "description": "Guess the color of today's crayon.",
       "category": "Colors",
+      "themes": [
+        "Color Names"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -1962,6 +2253,9 @@
       "url": "https://cropple.app",
       "description": "Guess the thing based on a cropped image, you can zoom out or ask for letters.",
       "category": "Miscellaneous",
+      "themes": [
+        "Images"
+      ],
       "history": [
         {
           "date": "2025-10-17",
@@ -2031,6 +2325,10 @@
       "url": "https://crosstune.io",
       "description": "A music crossword puzzle where the clues include song audio.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -2119,6 +2417,9 @@
       "url": "https://crowdle.gg",
       "description": "Guess the top four answers to today's prompt based on responses from 10,000 people.",
       "category": "Trivia",
+      "themes": [
+        "Popular Answers"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -2152,6 +2453,9 @@
       "url": "https://gumbo.systems/curdle/",
       "description": "Guess the cheese from the zoomed-in photo.",
       "category": "Food",
+      "themes": [
+        "Cheese"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -2167,6 +2471,9 @@
       "url": "https://pfiffel.com/cutle/",
       "description": "Cut today's shape as evenly as you can.",
       "category": "Estimation",
+      "themes": [
+        "Perception"
+      ],
       "history": [
         {
           "date": "2026-01-01",
@@ -2200,6 +2507,9 @@
       "url": "https://dailyakari.com",
       "description": "A classic logic puzzle game where you must light up the grid.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-04-10",
@@ -2252,6 +2562,9 @@
       "url": "https://dailydozentrivia.com",
       "description": "Answer 9 trivia questions from various categories.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -2267,6 +2580,9 @@
       "url": "https://dailyfactorfiction.com",
       "description": "Guess whether today's statement is fact or fiction.",
       "category": "Trivia",
+      "themes": [
+        "Real or Fake"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -2318,6 +2634,10 @@
       "url": "https://dailyjingle.me",
       "description": "Guess the melody within 5 tries.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Ear Training"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -2333,6 +2653,9 @@
       "url": "https://dailyorbs.com",
       "description": "Try to get 6 orbs across four daily trivia puzzles.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -2348,6 +2671,9 @@
       "url": "https://dailyrinds.com",
       "description": "Guess the daily mystery cheese.",
       "category": "Food",
+      "themes": [
+        "Cheese"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -2381,6 +2707,9 @@
       "url": "https://www.dailywalkoff.com",
       "description": "Put each baseball player in the correct trivia column to walk-off the game!",
       "category": "Sports",
+      "themes": [
+        "Baseball"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -2411,6 +2740,10 @@
       "url": "https://daydle.com",
       "description": "Guess the year of a historical event that happened on this day in history.",
       "category": "History",
+      "themes": [
+        "Guess the year",
+        "On this day"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -2426,6 +2759,9 @@
       "url": "https://www.daydoku.com",
       "description": "Place the polyominoes on the calendar so that every cell is covered except ones that correspond to today's date.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Packing/Tiling"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -2496,6 +2832,9 @@
       "url": "https://dialed.gg/color",
       "description": "They show you a color for 5 seconds, then you try to recreate it. Click the calendar for the daily mode.",
       "category": "Colors",
+      "themes": [
+        "Memory"
+      ],
       "previous_urls": [
         {
           "url": "https://dialed.gg/?daily",
@@ -2530,6 +2869,9 @@
       "url": "https://dialed.gg/color2",
       "description": "Guess the color of the cartoon, character, or logo from memory. Click the calendar for the daily mode.",
       "category": "Colors",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -2560,6 +2902,9 @@
       "url": "https://dialed.gg/sound",
       "description": "Listen to a tone and then recreate it from memory. Click the calendar for the daily mode.",
       "category": "Estimation",
+      "themes": [
+        "Memory"
+      ],
       "history": [
         {
           "date": "2026-06-06",
@@ -2575,6 +2920,10 @@
       "url": "https://dialed.gg/time",
       "description": "Await the duration and then recreate it from memory. Click the calendar for the daily mode.",
       "category": "Estimation",
+      "themes": [
+        "Timing",
+        "Memory"
+      ],
       "history": [
         {
           "date": "2026-06-06",
@@ -2590,6 +2939,9 @@
       "url": "https://dimensionflux.com",
       "description": "Solve the interdimensional mystery given the helpful clues.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -2605,6 +2957,11 @@
       "url": "https://www.disney.heardledecades.com",
       "description": "Guess the Disney song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -2620,6 +2977,9 @@
       "url": "https://playdisorderly.com",
       "description": "Order the items correctly based on the given criteria.",
       "category": "Trivia",
+      "themes": [
+        "Ranking"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -2635,6 +2995,9 @@
       "url": "https://disordle.com",
       "description": "Diagnose the patient with a disorder based on their symptoms.",
       "category": "Science/Nature",
+      "themes": [
+        "Medicine"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -2650,6 +3013,9 @@
       "url": "https://doctordle.org",
       "description": "Diagnose the patient based on their symptoms and history.",
       "category": "Science/Nature",
+      "themes": [
+        "Medicine"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -2665,6 +3031,9 @@
       "url": "https://dodeku.com",
       "description": "Make the sum of each row and column match the numbers on the perimeter.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -2680,6 +3049,10 @@
       "url": "https://dogdle.org",
       "description": "Guess the breeds of today's shelter dog that is looking for their forever home.",
       "category": "Science/Nature",
+      "themes": [
+        "Dogs",
+        "Animals"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -2695,6 +3068,10 @@
       "url": "https://doggle.app",
       "description": "Guess breed of the dog in the picture.",
       "category": "Science/Nature",
+      "themes": [
+        "Dogs",
+        "Animals"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -2710,6 +3087,10 @@
       "url": "https://dominofit.isotropic.us",
       "description": "Fill the board with dominoes so that the dots add up in each row and column.",
       "category": "Math/Logic",
+      "themes": [
+        "Dominoes/Dice",
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -2800,6 +3181,9 @@
       "url": "https://www.dungleon.com",
       "description": "Guess the dungeon's composition in 6 guesses.",
       "category": "Miscellaneous",
+      "themes": [
+        "Roguelikes"
+      ],
       "history": [
         {
           "date": "2025-02-16",
@@ -2854,7 +3238,8 @@
       "description": "Solve the chess puzzle where you have to capture all black pieces to win and your piece becomes what it captures.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Capturing"
       ],
       "previous_urls": [
         {
@@ -2904,6 +3289,10 @@
       "url": "https://electle.fun",
       "description": "Guess the country and election year of the given parliament seating diagram.",
       "category": "Geography",
+      "themes": [
+        "Statistics",
+        "Elections"
+      ],
       "history": [
         {
           "date": "2026-02-24",
@@ -2919,6 +3308,9 @@
       "url": "https://elemingle.com",
       "description": "Guess today's element by swiping cards left, right or up.",
       "category": "Science/Nature",
+      "themes": [
+        "Chemistry"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -2979,6 +3371,25 @@
       ]
     },
     {
+      "slug": "energle",
+      "status": "active",
+      "id": 871,
+      "name": "Energle",
+      "url": "https://energle.org",
+      "description": "Guess the country based on its electricity generation statistics.",
+      "category": "Geography",
+      "themes": [
+        "Countries",
+        "Statistics"
+      ],
+      "history": [
+        {
+          "date": "2026-10-27",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "equations",
       "status": "active",
       "id": 546,
@@ -2986,6 +3397,9 @@
       "url": "https://www.equations-game.com",
       "description": "Find 5 groups of 3 numbers, each of which represents an equation.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -3019,6 +3433,9 @@
       "url": "https://estimania.app",
       "description": "Guess the numbers behind five daily real-world facts.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -3034,6 +3451,13 @@
       "url": "https://estimate-me.aukspot.com",
       "description": "Handmade and hand-counted estimation puzzles such as \"How many jelly beans are in this jar?\"",
       "category": "Estimation",
+      "themes": [
+        "Counting"
+      ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "America/New_York"
+      },
       "history": [
         {
           "date": "2025-06-29",
@@ -3049,12 +3473,16 @@
       "url": "https://estimatle.com",
       "description": "Five daily estimation-trivia questions with global stats.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-08-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0804-estimatle.webp"
     },
     {
       "slug": "exodle",
@@ -3064,6 +3492,9 @@
       "url": "https://exodle.astrelion.com",
       "description": "Guess the daily exotic weapon or armor piece from the game Destiny.",
       "category": "Video Games",
+      "themes": [
+        "Destiny"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -3079,6 +3510,9 @@
       "url": "https://www.faceguesser.com",
       "description": "Guess the pixelated face of today's notable figure.",
       "category": "Miscellaneous",
+      "themes": [
+        "Famous People"
+      ],
       "history": [
         {
           "date": "2025-02-10",
@@ -3094,6 +3528,9 @@
       "url": "https://facedle.app",
       "description": "Guess the famous person in the partially covered picture.",
       "category": "Miscellaneous",
+      "themes": [
+        "Famous People"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -3109,6 +3546,9 @@
       "url": "https://faces.wtf",
       "description": "Guess the names of the movie stars that are blended together into a single image.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -3142,6 +3582,9 @@
       "url": "https://frontofficesports.com/trivia/factle-sports",
       "description": "Find and properly rank the top 5 answers for the given sports-related criteria. You have 5 guesses to get it correct.",
       "category": "Sports",
+      "themes": [
+        "All Sports"
+      ],
       "history": [
         {
           "date": "2024-07-20",
@@ -3157,6 +3600,9 @@
       "url": "https://www.faroutquiz.com",
       "description": "Three daily estimation trivia questions. The closer you get, the higher your score.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-04-07",
@@ -3172,6 +3618,10 @@
       "url": "https://faustdle.com/",
       "description": "Guess the One Piece character of the day.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "One Piece"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -3187,12 +3637,16 @@
       "url": "https://fermi.gg",
       "description": "Three daily estimation questions from different categories.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-08-26",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0810-fermi.webp"
     },
     {
       "slug": "fibble",
@@ -3220,6 +3674,9 @@
       "url": "https://inkwellgames.com/games/fields",
       "description": "Fill the grid with colorful fields that never connect.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -3250,6 +3707,10 @@
       "url": "https://filmlink.io",
       "description": "Connect the movies by their cast, crew, or similar films.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Connecting"
+      ],
       "history": [
         {
           "date": "2026-08-02",
@@ -3265,6 +3726,9 @@
       "url": "https://fivefold.ca",
       "description": "Fill in the 5x5 grid based on rules that change each day.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -3280,6 +3744,10 @@
       "url": "https://flagdoku.com/connections.html",
       "description": "Make groups of 4 flags that share something unique with the Flag of the Day.",
       "category": "Geography",
+      "themes": [
+        "Flags",
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2026-07-19",
@@ -3295,6 +3763,9 @@
       "url": "https://www.flagdle.org",
       "description": "Guess the country by its flag.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3310,6 +3781,10 @@
       "url": "https://flagdoku.com",
       "description": "Fill in the grid with flags that meet the criteria of both the row and column corresponding to their cell.",
       "category": "Geography",
+      "themes": [
+        "Flags",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -3325,6 +3800,9 @@
       "url": "https://gamebunny.app/flagged",
       "description": "Guess the country from pieces of its flag, and collect every flag on your 3D globe. Daily handmade challenges.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2025-10-06",
@@ -3340,6 +3818,9 @@
       "url": "https://www.flagle.io",
       "description": "Guess the flag in 5 guesses or less.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3355,6 +3836,9 @@
       "url": "https://flagle-game.com",
       "description": "Guess the hidden flag in six guesses, revealing where your guess overlaps with the solution after each try.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -3370,6 +3854,9 @@
       "url": "https://flagsgame.net",
       "description": "Guess the country flag by its color composition.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2026-02-15",
@@ -3385,6 +3872,9 @@
       "url": "https://flashpoptiles.com",
       "description": "Traverse the grid while changing either shape or color, never both!",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Sets/Matching"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -3400,6 +3890,10 @@
       "url": "https://flickle.app",
       "description": "Guess the movie based on the given video clips.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Frames/Clips"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -3415,6 +3909,10 @@
       "url": "https://playfliplist.com/daily/",
       "description": "Choose the right song title after listening to a short snippet, multiple choice, 7 rounds daily.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
       "history": [
         {
           "date": "2026-09-21",
@@ -3448,6 +3946,9 @@
       "url": "https://www.flipsies.dev",
       "description": "Flip the objects so that they land upright on the target.",
       "category": "Arcade",
+      "themes": [
+        "Physics"
+      ],
       "history": [
         {
           "date": "2026-10-04",
@@ -3463,6 +3964,10 @@
       "url": "https://www.foodguessr.com",
       "description": "Guess what country each of the food dishes are from.",
       "category": "Food",
+      "themes": [
+        "Dishes",
+        "Countries"
+      ],
       "history": [
         {
           "date": "2024-03-17",
@@ -3478,6 +3983,10 @@
       "url": "https://forgeous.fun",
       "description": "Try to copy famous paintings as close as you can in 3 minutes!",
       "category": "Miscellaneous",
+      "themes": [
+        "Art",
+        "Drawing"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -3493,6 +4002,9 @@
       "url": "https://www.fortnitedle.net",
       "description": "Test your Fortnite knowledge in these daily games.",
       "category": "Video Games",
+      "themes": [
+        "Fortnite"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -3526,6 +4038,10 @@
       "url": "https://framed.wtf",
       "description": "Guess the movie from 6 frames.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Frames/Clips"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3577,6 +4093,10 @@
       "url": "https://freehand.fun",
       "description": "Six perception-based estimation challenges, play them all to compete in the daily gauntlet.",
       "category": "Estimation",
+      "themes": [
+        "Perception",
+        "Timing"
+      ],
       "history": [
         {
           "date": "2026-10-11",
@@ -3610,6 +4130,9 @@
       "url": "https://fridgle.net",
       "description": "Create a daily message using magnet-style words you might find on a fridge.",
       "category": "Novelty",
+      "themes": [
+        "Creative"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -3662,7 +4185,8 @@
       "description": "Guess 9 soccer players that fill the FUTDOKU grid.",
       "category": "Sports",
       "themes": [
-        "Soccer"
+        "Soccer",
+        "Grids"
       ],
       "history": [
         {
@@ -3679,6 +4203,10 @@
       "url": "https://www.gamedle.wtf/artwork",
       "description": "Guess the video game by its artwork.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Screenshots/Art"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3694,6 +4222,10 @@
       "url": "https://www.gamedle.wtf/characters",
       "description": "Guess the video game character by their artwork.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Screenshots/Art"
+      ],
       "history": [
         {
           "date": "2025-07-24",
@@ -3709,6 +4241,10 @@
       "url": "https://www.gamedle.wtf/classic",
       "description": "Guess the video game by its cover.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Screenshots/Art"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3724,6 +4260,10 @@
       "url": "https://www.gamedle.wtf/guess",
       "description": "Guess the video game by its specifications.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3739,6 +4279,9 @@
       "url": "https://www.gamedle.wtf/keywords",
       "description": "Guess the video game by keywords.",
       "category": "Video Games",
+      "themes": [
+        "Any games"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -3754,6 +4297,9 @@
       "url": "https://gaps.wtf",
       "description": "Guess the movie based on the blanks and given information.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -3769,6 +4315,9 @@
       "url": "https://gauntle.com",
       "description": "Complete 11 mini daily games in a row as quickly as you can.",
       "category": "Miscellaneous",
+      "themes": [
+        "Collections"
+      ],
       "history": [
         {
           "date": "2026-06-06",
@@ -3784,6 +4333,9 @@
       "url": "https://us.genshindle.com/",
       "description": "Guess the character from Genshin Impact.",
       "category": "Video Games",
+      "themes": [
+        "Genshin Impact"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -3799,6 +4351,9 @@
       "url": "https://geoconnections.net",
       "description": "Group geography-related squares that share a common theme.",
       "category": "Geography",
+      "themes": [
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2025-02-16",
@@ -3814,6 +4369,9 @@
       "url": "https://geodle.me",
       "description": "Guess today's mystery country within 7 guesses.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2025-01-31",
@@ -3829,6 +4387,9 @@
       "url": "https://coffeefirst.games/geografind",
       "description": "Guess the mystery country in as few guesses as possible, watch the map for hints after each guess.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -3844,6 +4405,10 @@
       "url": "https://www.geogridgame.com",
       "description": "Fill in the grid with countries that match each cell's corresponding row and column categories.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -3859,6 +4424,10 @@
       "url": "https://geonections.com",
       "description": "Connections but you group countries based on StreetView images.",
       "category": "Geography",
+      "themes": [
+        "Grouping",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -3874,6 +4443,9 @@
       "url": "https://georankle.io/geopaint",
       "description": "Guess the color missing from the country flag, 5 rounds every day.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2026-09-21",
@@ -3889,6 +4461,9 @@
       "url": "https://geoquest.gg",
       "description": "Locate today's countries on the world map.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -3904,6 +4479,9 @@
       "url": "https://geozee.earth",
       "description": "Place each country in the category that fits it best. The better the match, the more points you get.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-07-21",
@@ -3919,6 +4497,9 @@
       "url": "https://gerrymandle.com",
       "description": "Win the election for the given color by properly gerrymandering the grid into districts.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Partitioning"
+      ],
       "history": [
         {
           "date": "2026-05-22",
@@ -3934,6 +4515,11 @@
       "url": "https://giffle.com/friends/",
       "description": "Guess the Friends episode based on short gifs taken from it.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows",
+        "Frames/Clips",
+        "Friends"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -3949,6 +4535,11 @@
       "url": "https://giffle.com/simpsons/",
       "description": "Guess the Simpsons episode based on short gifs taken from it.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows",
+        "Frames/Clips",
+        "The Simpsons"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -3982,6 +4573,9 @@
       "url": "https://globehoppr.com",
       "description": "Travel from one world city to another by hopping across nearby cities.",
       "category": "Geography",
+      "themes": [
+        "Cities"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -3997,6 +4591,9 @@
       "url": "https://www.globeiku.com",
       "description": "Guess the country based on the given clues.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -4012,6 +4609,9 @@
       "url": "https://globle-game.com/game",
       "description": "Guess the mystery country, given how close it is to each guessed country.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4027,6 +4627,9 @@
       "url": "https://globle-capitals.com",
       "description": "Guess the mystery world capital, given how close it is to each guessed world capital.",
       "category": "Geography",
+      "themes": [
+        "Cities"
+      ],
       "history": [
         {
           "date": "2024-02-16",
@@ -4061,6 +4664,10 @@
       "url": "https://gnarlyq.com",
       "description": "For each category, choose the five correct answers and dodge the traps.",
       "category": "Trivia",
+      "themes": [
+        "Real or Fake",
+        "Guess the List"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -4076,6 +4683,9 @@
       "url": "https://googlefeud.com",
       "description": "Guess how Google auto-completes the search query, click on \"Question of the Day\".",
       "category": "Trivia",
+      "themes": [
+        "Popular Answers"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -4164,6 +4774,9 @@
       "url": "https://hryanjones.com/guess-my-word",
       "description": "Make guesses and see if they are alphabetically before or after the secret word.",
       "category": "Words",
+      "themes": [
+        "Hot/Cold"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4179,6 +4792,9 @@
       "url": "https://guesstheangle.wtf",
       "description": "Guess today's angle in 4 guesses or less.",
       "category": "Estimation",
+      "themes": [
+        "Perception"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4194,6 +4810,11 @@
       "url": "https://guesstheaudio.com",
       "description": "Guess the song from listening to small parts of it, getting a clue after each guess.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-03-17",
@@ -4209,6 +4830,9 @@
       "url": "https://guessthebook.app",
       "description": "Guess the book based on short snippets and details.",
       "category": "Miscellaneous",
+      "themes": [
+        "Books/Literature"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4224,6 +4848,9 @@
       "url": "https://guessthechain.com",
       "description": "Guess the US chain based on a map of its locations.",
       "category": "Geography",
+      "themes": [
+        "USA"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -4239,6 +4866,10 @@
       "url": "https://guessthe.game",
       "description": "Guess the video game by its cropped screenshots.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Screenshots/Art"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4254,6 +4885,9 @@
       "url": "https://guessthe.house",
       "description": "Guess the price of the house by its pictures and information.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4269,6 +4903,10 @@
       "url": "https://guessthelogo.wtf",
       "description": "Guess the logo which becomes less blurry with each guess.",
       "category": "Miscellaneous",
+      "themes": [
+        "Images",
+        "Brands/Business"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4284,6 +4922,10 @@
       "url": "https://guessthemovie.name",
       "description": "Guess the movie based on its screenshots and details.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Frames/Clips"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4317,6 +4959,9 @@
       "url": "https://haggle.gg",
       "description": "Guess the price for each of today's five products.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -4332,6 +4977,10 @@
       "url": "https://halfsies.dev",
       "description": "Split the object into 2 pieces that weigh the same, 5 rounds every day.",
       "category": "Estimation",
+      "themes": [
+        "Weight",
+        "Perception"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -4347,6 +4996,9 @@
       "url": "https://harmonies.io",
       "description": "Find the groups of 4 that share some musical theme.",
       "category": "Music",
+      "themes": [
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -4362,6 +5014,10 @@
       "url": "https://www.harrypotterdle.com",
       "description": "A collection of daily games related to Harry Potter.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Harry Potter"
+      ],
       "history": [
         {
           "date": "2026-02-22",
@@ -4377,6 +5033,9 @@
       "url": "https://headline.fromthethink.com",
       "description": "Guess the place tied to or missing from each headline.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-05-18",
@@ -4392,6 +5051,11 @@
       "url": "https://50s.heardledecades.com",
       "description": "Guess the 1950's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4407,6 +5071,11 @@
       "url": "https://60s.heardledecades.com",
       "description": "Guess the 1960's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4422,6 +5091,11 @@
       "url": "https://70s.heardledecades.com",
       "description": "Guess the 1970's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4437,6 +5111,11 @@
       "url": "https://80s.heardledecades.com",
       "description": "Guess the 1980's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4452,6 +5131,11 @@
       "url": "https://90s.heardledecades.com",
       "description": "Guess the 1990's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4467,6 +5151,11 @@
       "url": "https://00s.heardledecades.com",
       "description": "Guess the 2000's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4482,6 +5171,11 @@
       "url": "https://10s.heardledecades.com",
       "description": "Guess the 2010's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "previous_urls": [
         {
           "url": "https://heardle10s.com",
@@ -4503,6 +5197,11 @@
       "url": "https://20s.heardledecades.com",
       "description": "Guess the 2020's song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -4518,6 +5217,11 @@
       "url": "https://www.heardle.info/daily/",
       "description": "Guess the song by listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -4533,6 +5237,11 @@
       "url": "https://kpop.heardledecades.com",
       "description": "Guess the K-pop song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -4548,6 +5257,11 @@
       "url": "https://tv.heardledecades.xyz",
       "description": "Guess the TV theme song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -4581,6 +5295,9 @@
       "url": "https://www.hexcodle.com",
       "description": "Guess the 6-digit hex code of the shown color in 5 tries or less.",
       "category": "Colors",
+      "themes": [
+        "Hex Codes"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -4596,6 +5313,9 @@
       "url": "https://www.hexcodle.com/mini",
       "description": "Guess the 3-digit hex code of the shown color in 5 tries or less. Easier version of Hexcodle.",
       "category": "Colors",
+      "themes": [
+        "Hex Codes"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -4611,6 +5331,9 @@
       "url": "https://thehexhunt.com",
       "description": "Guess which hex cell each location is in on the world map, zoom in for smaller hexes but get more points.",
       "category": "Geography",
+      "themes": [
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2026-09-03",
@@ -4642,7 +5365,8 @@
       "description": "A daily NBA grid game.",
       "category": "Sports",
       "themes": [
-        "Basketball"
+        "Basketball",
+        "Grids"
       ],
       "history": [
         {
@@ -4692,6 +5416,9 @@
       "url": "https://housle.house",
       "description": "Guess the price of the house, given pictures of parts of the house.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4707,6 +5434,9 @@
       "url": "https://howlongtobeat.com/play",
       "description": "Guess how long it takes to beat the given video game. Use power-ups if you need help.",
       "category": "Video Games",
+      "themes": [
+        "Any games"
+      ],
       "history": [
         {
           "date": "2025-02-10",
@@ -4740,6 +5470,10 @@
       "url": "https://www.humppadle.de",
       "description": "Guess the original song based on a cover by the Finnish Humppa band El\u00e4kel\u00e4iset.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
       "history": [
         {
           "date": "2026-01-23",
@@ -4755,6 +5489,9 @@
       "url": "https://icalledgame.hoopgrids.com",
       "description": "Identify key details from an image of a historical NBA game to answer 6 questions.",
       "category": "Sports",
+      "themes": [
+        "Basketball"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -4770,6 +5507,10 @@
       "url": "https://www.sports-reference.com/immaculate-footy/",
       "description": "Fill out the grid with soccer players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Soccer",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4785,6 +5526,10 @@
       "url": "https://www.sports-reference.com/immaculate-grid/",
       "description": "Fill out the grid with baseball players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Baseball",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4800,6 +5545,10 @@
       "url": "https://www.sports-reference.com/immaculate-grid/hockey",
       "description": "Fill out the grid with hockey players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Hockey",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -4815,6 +5564,10 @@
       "url": "https://www.sports-reference.com/immaculate-grid/basketball/mens",
       "description": "Fill out the grid with men's basketball players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Basketball",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4830,6 +5583,10 @@
       "url": "https://www.sports-reference.com/immaculate-grid/football",
       "description": "Fill out the grid with pro football players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "American Football",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4845,6 +5602,10 @@
       "url": "https://www.sports-reference.com/immaculate-grid/basketball/womens",
       "description": "Fill out the grid with women's basketball players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Basketball",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -4896,6 +5657,10 @@
       "url": "https://jeopardiem.com",
       "description": "Answer 10 historical Jeopardy questions, then wager your winnings in Final Jeopardy.",
       "category": "Trivia",
+      "themes": [
+        "Jeopardy",
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2026-10-11",
@@ -4911,6 +5676,10 @@
       "url": "https://www.jeopardy.com/play/j6",
       "description": "Weekday jeopardy game where you answer 12 multiple choice questions.",
       "category": "Trivia",
+      "themes": [
+        "Jeopardy",
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -4926,6 +5695,9 @@
       "url": "https://www.jigsawexplorer.com",
       "description": "Solve the jigsaw puzzles, two new puzzles everyday.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Jigsaws"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -4941,6 +5713,9 @@
       "url": "https://jigsy.app",
       "description": "Perfectly fill in the grid with shapes that you can scale and rotate. 3 difficult levels.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Packing/Tiling"
+      ],
       "history": [
         {
           "date": "2026-01-06",
@@ -4956,6 +5731,9 @@
       "url": "https://puzzmallow.com/jihanki",
       "description": "Restock the vending machine by loading every product and obeying all the rules.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2026-10-04",
@@ -4971,6 +5749,9 @@
       "url": "https://jingle.rs",
       "description": "Place the OldSchool RuneScape song on the in-game map to where you would hear it, 5 rounds daily.",
       "category": "Video Games",
+      "themes": [
+        "RuneScape"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -4986,6 +5767,10 @@
       "url": "https://www.jojodle.app",
       "description": "Guess the secret Stand User of the day from Jojo's Bizarre Adventure.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "JoJo's Bizarre Adventure"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -5037,6 +5822,9 @@
       "url": "https://urbanstats.org/quiz.html",
       "description": "For 5 rounds, guess which of the two regions better fits the given criteria.",
       "category": "Geography",
+      "themes": [
+        "Statistics"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -5107,6 +5895,10 @@
       "url": "https://kickoffleague.com",
       "description": "Recreate fictional soccer matches with chess pieces that can move and kick the ball!",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Chess Variants"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -5122,6 +5914,9 @@
       "url": "https://kindahardgolf.com",
       "description": "A challenging daily golf game.",
       "category": "Arcade",
+      "themes": [
+        "Golf"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -5137,6 +5932,9 @@
       "url": "https://knotil.us",
       "description": "Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -5152,6 +5950,9 @@
       "url": "https://krillion.io",
       "description": "Dive as deep as you can by giving rare answers to each trivia question.",
       "category": "Trivia",
+      "themes": [
+        "Unpopular Answers"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -5167,6 +5968,9 @@
       "url": "https://nibble.games/kuromasu/kuromasu-small.html",
       "description": "Fill the board with either black or teal squares based on the numbered cells.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -5201,7 +6005,7 @@
       "description": "A daily jigsaw puzzle from the Los Angeles Times.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Find words"
+        "Jigsaws"
       ],
       "history": [
         {
@@ -5290,6 +6094,10 @@
       "url": "https://www.landmarkdgame.com",
       "description": "Guess the daily landmark based on a zoomed-in picture.",
       "category": "Geography",
+      "themes": [
+        "Landmarks",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -5305,6 +6113,9 @@
       "url": "https://www.landmarkr.app",
       "description": "Name the place in the world based on the given pictures.",
       "category": "Geography",
+      "themes": [
+        "Landmarks"
+      ],
       "history": [
         {
           "date": "2026-07-10",
@@ -5331,6 +6142,24 @@
       ]
     },
     {
+      "slug": "language-tree",
+      "status": "active",
+      "id": 872,
+      "name": "Language Tree",
+      "url": "https://languagetree.app",
+      "description": "Guess today's language by finding its place in the Language Tree.",
+      "category": "Words",
+      "themes": [
+        "Linguistics"
+      ],
+      "history": [
+        {
+          "date": "2026-10-27",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "lawndle",
       "status": "active",
       "id": 815,
@@ -5338,6 +6167,9 @@
       "url": "https://johalloran.dev/lawndle/",
       "description": "Mow today's lawn as efficiently as possible.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -5371,6 +6203,9 @@
       "url": "https://letterboxdle.net",
       "description": "Guess the movie based on the Letterboxd reviews.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2026-05-22",
@@ -5622,7 +6457,8 @@
       "description": "Solve the daily chess puzzle from lichess.org.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Puzzles"
       ],
       "history": [
         {
@@ -5676,6 +6512,9 @@
       "url": "https://www.linkedin.com/games/mini-sudoku/",
       "description": "A daily 6x6 Sudoku puzzle. Does not require a LinkedIn account.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2025-12-02",
@@ -5691,6 +6530,9 @@
       "url": "https://www.linkedin.com/games/patches/",
       "description": "Partition the grid so that each number lies within a rectangle of that area. Does not require a LinkedIn account.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Partitioning"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -5724,6 +6566,9 @@
       "url": "https://www.linkedin.com/games/queens",
       "description": "Place queens on the board such that exactly one is in each row, column, and color region. Does not require a LinkedIn account.",
       "category": "Math/Logic",
+      "themes": [
+        "Queens/Stars"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -5739,6 +6584,9 @@
       "url": "https://www.linkedin.com/games/tango",
       "description": "Fill in the grid properly with suns and moons. Does not require a LinkedIn account.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -5772,6 +6620,9 @@
       "url": "https://www.linkedin.com/games/zip",
       "description": "Connect the numbered dots in the grid in order, starting at 1. Does not require a LinkedIn account.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -5787,6 +6638,9 @@
       "url": "https://www.playlinkr.net",
       "description": "Link each pair of numbered points together in three daily puzzles.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -5838,6 +6692,9 @@
       "url": "https://rose.systems/animalist/#today",
       "description": "List as many animals of a given type as you can until time runs out.",
       "category": "Science/Nature",
+      "themes": [
+        "Animals"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -5853,6 +6710,10 @@
       "url": "https://locatle.strct.net",
       "description": "Guess the country that the picture was taken in.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -5868,6 +6729,9 @@
       "url": "https://www.lockle.app",
       "description": "Guess the Deadlock character based on their items or quote.",
       "category": "Video Games",
+      "themes": [
+        "Deadlock"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -5883,6 +6747,9 @@
       "url": "https://www.logiquiz.com",
       "description": "A self-referential logic quiz with 5 difficulty modes.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -5916,6 +6783,9 @@
       "url": "https://loopy.wtf",
       "description": "Make a loop based on the numbers in the grid.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -5931,6 +6801,9 @@
       "url": "https://inkwellgames.com/games/loopy-river",
       "description": "Draw a single continuous loop that flows through every cell.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "previous_names": [
         "Lazy River"
       ],
@@ -5949,6 +6822,9 @@
       "url": "https://luckle.org",
       "description": "Roll the dice until it lands on the target number. 3 rounds per day.",
       "category": "Novelty",
+      "themes": [
+        "Luck"
+      ],
       "history": [
         {
           "date": "2026-01-23",
@@ -5964,6 +6840,10 @@
       "url": "https://www.lyricle.app",
       "description": "Guess the song from the given lyrics.",
       "category": "Music",
+      "themes": [
+        "Songs",
+        "Lyrics"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -5979,6 +6859,9 @@
       "url": "https://magnitudle.com/daily",
       "description": "A daily estimation-trivia challenge, but you only get one guess. Final score is based on magnitude.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -6012,6 +6895,9 @@
       "url": "https://mapgame.net",
       "description": "Use the map to guess a country, getting new hints after each guess.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -6027,6 +6913,9 @@
       "url": "https://www.maplewordle.com",
       "description": "A collection of daily guessing games related to the game MapleStory.",
       "category": "Video Games",
+      "themes": [
+        "MapleStory"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -6042,6 +6931,10 @@
       "url": "https://mapster.teuteuf.fr",
       "description": "Draw the outline of a country as close as you can to the country's actual borders.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -6057,6 +6950,10 @@
       "url": "https://maptap.gg",
       "description": "Click as close as you can to the given world cities, 5 rounds per day.",
       "category": "Geography",
+      "themes": [
+        "Cities",
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -6072,6 +6969,9 @@
       "url": "https://marathondle.com",
       "description": "Daily guessing games related to Marathon.",
       "category": "Video Games",
+      "themes": [
+        "Marathon"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -6087,6 +6987,10 @@
       "url": "https://marveldle.com/character/audiovisual/guess",
       "description": "Guess the daily character from the Marvel Cinematic Universe.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Marvel"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -6102,6 +7006,9 @@
       "url": "https://mathdle.app",
       "description": "Reach the target number using the given numbers and operations.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -6117,6 +7024,10 @@
       "url": "https://www.mathler.com",
       "description": "Find the hidden calculation that equals the given number.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic",
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -6133,7 +7044,8 @@
       "description": "Guess the missing chess pieces on the board to match the checkmate from a real chess match.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Puzzles"
       ],
       "history": [
         {
@@ -6150,6 +7062,9 @@
       "url": "https://mazele.io",
       "description": "Guess the correct maze path in the grid in 6 tries or less.",
       "category": "Math/Logic",
+      "themes": [
+        "Paths"
+      ],
       "history": [
         {
           "date": "2024-07-20",
@@ -6165,6 +7080,9 @@
       "url": "https://mazetangle.com",
       "description": "Go from the red tile to the blue tile in as many moves as possible.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2026-01-03",
@@ -6180,6 +7098,10 @@
       "url": "https://kendisc.com/mcbirdle",
       "description": "Professional disc golfer guessing game.",
       "category": "Sports",
+      "themes": [
+        "Disc Golf",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -6213,6 +7135,10 @@
       "url": "https://meloguessr.com",
       "description": "Click the geographic origin of the song that's playing, 5 rounds every day.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Geography"
+      ],
       "history": [
         {
           "date": "2026-03-10",
@@ -6228,6 +7154,10 @@
       "url": "https://mentle.gg",
       "description": "Answer the arithmetic problems as quickly as you can.",
       "category": "Math/Logic",
+      "themes": [
+        "Mental Math",
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2026-10-04",
@@ -6243,6 +7173,9 @@
       "url": "https://flora.metazooa.com",
       "description": "Guess plants to see where they share common ancestors with the mystery plant, eventually guessing the mystery plant.",
       "category": "Science/Nature",
+      "themes": [
+        "Plants"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -6258,6 +7191,9 @@
       "url": "https://metazooa.com",
       "description": "Guess animals to see where they share common ancestors with the mystery animal, eventually guessing the mystery animal.",
       "category": "Science/Nature",
+      "themes": [
+        "Animals"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -6291,6 +7227,9 @@
       "url": "https://mineswifter.com",
       "description": "Solvable Minesweeper puzzles with daily challenges.",
       "category": "Math/Logic",
+      "themes": [
+        "Minesweeper"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -6306,6 +7245,9 @@
       "url": "https://minigolfle.com",
       "description": "2D retro minigolf game with 3 randomly generated levels each day.",
       "category": "Arcade",
+      "themes": [
+        "Golf"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -6327,6 +7269,25 @@
       "history": [
         {
           "date": "2024-07-20",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "mirror-mirror",
+      "status": "active",
+      "id": 876,
+      "name": "Mirror Mirror",
+      "url": "https://mirrormirrorgame.com",
+      "description": "Draw a reflection of today's sketch as accurately as you can.",
+      "category": "Miscellaneous",
+      "themes": [
+        "Art",
+        "Drawing"
+      ],
+      "history": [
+        {
+          "date": "2026-11-06",
           "event": "added"
         }
       ]
@@ -6357,6 +7318,10 @@
       "url": "https://www.mlbpickle.com",
       "description": "Guess today's mystery MLB player within nine guesses.",
       "category": "Sports",
+      "themes": [
+        "Baseball",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -6372,6 +7337,9 @@
       "url": "https://moneyline.fromthethink.com",
       "description": "Pick over/under the given line for each fact or statistic.",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2026-05-22",
@@ -6405,6 +7373,9 @@
       "url": "https://lessgames.com/moreless",
       "description": "Guess which option has more, 5 categories, 5 rounds each. (25 rounds total)",
       "category": "Estimation",
+      "themes": [
+        "Trivia"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -6420,6 +7391,9 @@
       "url": "https://morsle.fun",
       "description": "Guess the word played out loud in Morse code. You have 21 guesses, but replaying the audio counts as a guess. Features a very helpful cheatsheet.",
       "category": "Miscellaneous",
+      "themes": [
+        "Morse Code"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -6435,6 +7409,9 @@
       "url": "https://decipher.wiki/morsle",
       "description": "Same as Wordle but you input your letters using Morse Code, a tool for beginners to learn Morse Code.",
       "category": "Miscellaneous",
+      "themes": [
+        "Morse Code"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -6450,6 +7427,10 @@
       "url": "https://motionpath.app",
       "description": "Watch a dot move around, then recreate its path from memory.",
       "category": "Estimation",
+      "themes": [
+        "Perception",
+        "Memory"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -6465,6 +7446,10 @@
       "url": "https://moviegrid.io",
       "description": "Fill out the grid with movies matching the criteria of each cell's row and column.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -6480,6 +7465,9 @@
       "url": "https://moviepyramid.io",
       "description": "Fill in the cells of the pyramid with movies that match the criteria of their given row.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -6495,6 +7483,9 @@
       "url": "https://moviereveal.io",
       "description": "Guess today's hidden movie by revealing clues that cost you points!",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -6510,6 +7501,9 @@
       "url": "https://moviesnake.io",
       "description": "Guess movies that match pairs of criteria until all clues have been used.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -6525,6 +7519,10 @@
       "url": "https://movietomovie.com",
       "description": "Connect two movies by jumping through actors and the movies they've been in.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Connecting"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -6540,6 +7538,10 @@
       "url": "https://moviedle.xyz",
       "description": "Guess the movie based on the given information, with each guess revealing matching information.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -6555,6 +7557,10 @@
       "url": "https://histordle.com/moviedle",
       "description": "Guess the year that the given movies were released.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -6579,6 +7585,10 @@
       "url": "https://moviedle.xyz/fill-the-grid",
       "description": "Fill the grid with movies that contain actors from each cell's corresponding row and column.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -6594,6 +7604,9 @@
       "url": "https://moviedle.xyz/moviemoji",
       "description": "Guess the movie based on the given emojis.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -6609,6 +7622,9 @@
       "url": "https://mowkoban.com/",
       "description": "A daily puzzle about mowing your lawn in the fewest number of moves.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -6624,6 +7640,9 @@
       "url": "https://murdle.com",
       "description": "Solve today's murder-mystery logic puzzle.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -6639,6 +7658,10 @@
       "url": "https://musicle.app",
       "description": "Match the song audio to the correct album art. Lots of categories.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -6663,6 +7686,10 @@
       "url": "https://www.musicvidle.com",
       "description": "Guess the song based on selected frames from its music video.",
       "category": "Music",
+      "themes": [
+        "Songs",
+        "Music Videos"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -6678,6 +7705,10 @@
       "url": "https://narutodle.net",
       "description": "A collection of daily games where you guess characters from Naruto.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "Naruto"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -6693,9 +7724,32 @@
       "url": "https://neighborle.com",
       "description": "Guess the countries that border the highlighted country on the map.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2024-04-10",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "neograms",
+      "status": "active",
+      "id": 877,
+      "name": "Neograms",
+      "url": "https://neograms.app",
+      "description": "Decode today's made-up language by finding patterns in the provided translations.",
+      "category": "Words",
+      "themes": [
+        "Decoding",
+        "Linguistics"
+      ],
+      "history": [
+        {
+          "date": "2026-11-06",
           "event": "added"
         }
       ]
@@ -6708,6 +7762,9 @@
       "url": "https://www.nerdcube.games/carom",
       "description": "Reach the goal by sliding the pieces around the grid.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Arranging"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -6741,6 +7798,10 @@
       "url": "https://nerdlegame.com",
       "description": "Guess the secret arithmetic equation.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic",
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -6792,6 +7853,9 @@
       "url": "https://www.netflix.com/tudum/puzzled/jigsaw/daily",
       "description": "Complete the image by finding the right spot for each piece. Does not require a Netflix account.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Jigsaws"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -6807,6 +7871,9 @@
       "url": "https://www.netflix.com/tudum/puzzled/starstruck/daily",
       "description": "Place a star in each row, column, and color area. Does not require a Netflix account.",
       "category": "Math/Logic",
+      "themes": [
+        "Queens/Stars"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -6822,6 +7889,9 @@
       "url": "https://www.netflix.com/tudum/puzzled/sudoku/daily",
       "description": "A daily sudoku puzzle on Netflix, 3 difficulties. Does not require a Netflix account.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -6855,6 +7925,9 @@
       "url": "https://www.newyorker.com/puzzles-and-games-dept/catalogues",
       "description": "Arrange the items into the correct order in 5 guesses.",
       "category": "Trivia",
+      "themes": [
+        "Ranking"
+      ],
       "history": [
         {
           "date": "2026-07-19",
@@ -6870,6 +7943,10 @@
       "url": "https://www.newyorker.com/puzzles-and-games-dept/laugh-lines",
       "description": "Place the New Yorker cartoons in chronological order.",
       "category": "History",
+      "themes": [
+        "Timelines",
+        "News"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -6903,6 +7980,9 @@
       "url": "https://www.nodes-game.com",
       "description": "A puzzle game where you connect dots to reveal beautiful images.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Paths/Loops"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -6918,6 +7998,9 @@
       "url": "https://nibble.games/noggle/noggle.html",
       "description": "A daily logic puzzle with a touch of learning and trivia.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -6933,6 +8016,9 @@
       "url": "https://www.nonodaily.com",
       "description": "Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.",
       "category": "Math/Logic",
+      "themes": [
+        "Nonograms"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -6948,6 +8034,9 @@
       "url": "https://lab174.com/nonodle",
       "description": "A daily nonogram puzzle.",
       "category": "Math/Logic",
+      "themes": [
+        "Nonograms"
+      ],
       "history": [
         {
           "date": "2026-02-22",
@@ -6999,6 +8088,9 @@
       "url": "https://numbercrunch.fun",
       "description": "Clear the board by efficiently matching digits. Clicking a number increments it, except for 9 which wraps around to 1.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Arranging"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -7014,6 +8106,9 @@
       "url": "https://numberisland.com",
       "description": "Divide the number board into islands that match the target sums.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -7029,6 +8124,9 @@
       "url": "https://numble.wtf",
       "description": "Reach the target number only using operations and each given number exactly once.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -7044,6 +8142,9 @@
       "url": "https://www.numbobulate.com",
       "description": "Use the numbers and operations in the square to reach the target number.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -7056,6 +8157,9 @@
       "status": "active",
       "id": 258,
       "name": "NYT Connections",
+      "aliases": [
+        "Connections"
+      ],
       "url": "https://www.nytimes.com/games/connections",
       "description": "Group words that share a common thread.",
       "category": "Words",
@@ -7077,6 +8181,10 @@
       "url": "https://www.nytimes.com/athletic/connections-sports-edition",
       "description": "Group sports terms that share a common thread.",
       "category": "Sports",
+      "themes": [
+        "All Sports",
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -7089,9 +8197,15 @@
       "status": "active",
       "id": 488,
       "name": "NYT Pips",
+      "aliases": [
+        "Pips"
+      ],
       "url": "https://www.nytimes.com/games/pips",
       "description": "Fill the board with all the dominoes and meet the conditions.",
       "category": "Math/Logic",
+      "themes": [
+        "Dominoes/Dice"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -7104,6 +8218,9 @@
       "status": "active",
       "id": 261,
       "name": "NYT Strands",
+      "aliases": [
+        "Strands"
+      ],
       "url": "https://www.nytimes.com/games/strands",
       "description": "Find hidden words and uncover the day's theme.",
       "category": "Words",
@@ -7125,6 +8242,9 @@
       "url": "https://www.nytimes.com/puzzles/sudoku",
       "description": "Daily Sudoku puzzles from the New York Times.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2024-02-16",
@@ -7137,6 +8257,9 @@
       "status": "active",
       "id": 263,
       "name": "NYT Wordle",
+      "aliases": [
+        "Wordle"
+      ],
       "url": "https://www.nytimes.com/games/wordle/index.html",
       "description": "Guess the 5-letter word in six or fewer attempts.",
       "category": "Words",
@@ -7177,6 +8300,9 @@
       "url": "https://www.odle.app",
       "description": "Write an ode to today's subject using only the letters provided.",
       "category": "Novelty",
+      "themes": [
+        "Creative"
+      ],
       "history": [
         {
           "date": "2026-07-10",
@@ -7189,9 +8315,16 @@
       "status": "active",
       "id": 265,
       "name": "OEC Connectrade",
+      "aliases": [
+        "Connectrade"
+      ],
       "url": "https://oec.world/en/games/connectrade",
       "description": "Form groups of four exported products that are associated with one of the given countries.",
       "category": "Geography",
+      "themes": [
+        "Statistics",
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -7204,9 +8337,15 @@
       "status": "active",
       "id": 266,
       "name": "OEC Pick 5",
+      "aliases": [
+        "Pick 5"
+      ],
       "url": "https://oec.world/en/games/pick-5",
       "description": "Guess the top 5 countries that export the most of the given product.",
       "category": "Geography",
+      "themes": [
+        "Statistics"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -7219,9 +8358,16 @@
       "status": "active",
       "id": 267,
       "name": "OEC Tradle",
+      "aliases": [
+        "Tradle"
+      ],
       "url": "https://oec.world/en/games/tradle",
       "description": "Guess the country by its exports.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Statistics"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -7255,6 +8401,9 @@
       "url": "https://www.washingtonpost.com/news-quiz",
       "description": "Answer the question based on the given quote, Monday through Thursday. Every Friday, you get 10 questions that will last through the weekend.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2024-07-20",
@@ -7270,6 +8419,9 @@
       "url": "https://www.oneuppuzzle.com",
       "description": "Sudoku-style game where you need to fill segmented rows and columns with numbers.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -7303,6 +8455,10 @@
       "url": "https://onepiecedle.net",
       "description": "Guess One Piece characters in these daily games.",
       "category": "Movies/TV",
+      "themes": [
+        "Anime",
+        "One Piece"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -7318,6 +8474,9 @@
       "url": "https://www.andrewt.net/puzzles/ophex/",
       "description": "Combine the 7 numbers into the target number using the operations between them.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -7351,6 +8510,9 @@
       "url": "https://originle.io",
       "description": "Get clues from today's video guest, then guess which country they represent.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -7384,6 +8546,9 @@
       "url": "https://packle.top",
       "description": "Guess how many circles can fit into today's shape.",
       "category": "Estimation",
+      "themes": [
+        "Counting"
+      ],
       "history": [
         {
           "date": "2026-02-24",
@@ -7399,6 +8564,9 @@
       "url": "https://www.padlockgame.net",
       "description": "Number puzzle game inspired by Wordle and Mastermind.",
       "category": "Math/Logic",
+      "themes": [
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -7450,6 +8618,9 @@
       "url": "https://parlorbox.com/",
       "description": "Logic puzzle game based on the Parlor room puzzle from Blue Prince",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -7492,6 +8663,9 @@
       "url": "https://passportle.lordos.tech",
       "description": "Guess the country based on its passport.",
       "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -7507,6 +8681,9 @@
       "url": "https://www.pastpuzzle.de",
       "description": "Guess the correct year of the given events, you have 4 tries.",
       "category": "History",
+      "themes": [
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2026-02-22",
@@ -7522,6 +8699,9 @@
       "url": "https://patchdle.com",
       "description": "Guess the video game from its patch notes.",
       "category": "Video Games",
+      "themes": [
+        "Any games"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -7537,6 +8717,10 @@
       "url": "https://pedantle.certitudes.org",
       "description": "Find the secret Wikipedia page by revealing the words in its introduction.",
       "category": "Trivia",
+      "themes": [
+        "Wikipedia",
+        "Redacted Text"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -7552,6 +8736,9 @@
       "url": "https://pell.achromath.com",
       "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
       "category": "Math/Logic",
+      "themes": [
+        "Paths"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -7567,6 +8754,9 @@
       "url": "https://pernight.app",
       "description": "Guess the cost of one night in the given hotel.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -7582,6 +8772,10 @@
       "url": "https://perceptle.com",
       "description": "Five tiny tests of perceptual instinct.",
       "category": "Estimation",
+      "themes": [
+        "Perception",
+        "Timing"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -7597,6 +8791,10 @@
       "url": "https://www.perfectpitchpuzzle.com",
       "description": "After listening to a short tune, identify the first 6 notes that were played.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Ear Training"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -7618,6 +8816,21 @@
       "history": [
         {
           "date": "2026-08-26",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "petguessr",
+      "status": "active",
+      "id": 873,
+      "name": "PetGuessr",
+      "url": "https://petguessr.com",
+      "description": "Pick the adoptable pet that has the name provided, 10 rounds daily.",
+      "category": "Novelty",
+      "history": [
+        {
+          "date": "2026-10-27",
           "event": "added"
         }
       ]
@@ -7659,6 +8872,25 @@
       ]
     },
     {
+      "slug": "picklechess",
+      "status": "active",
+      "id": 878,
+      "name": "picklechess",
+      "url": "https://playpicklechess.com",
+      "description": "Choose and place your own pieces, then play mini Chess.",
+      "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Chess Variants"
+      ],
+      "history": [
+        {
+          "date": "2026-11-06",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "picsey",
       "status": "active",
       "id": 280,
@@ -7666,6 +8898,9 @@
       "url": "https://picsey.io",
       "description": "Identify today's picture by flipping over as few tiles as possible.",
       "category": "Miscellaneous",
+      "themes": [
+        "Images"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -7717,6 +8952,9 @@
       "url": "https://puzzmallow.com/pipcross",
       "description": "Place every die onto the grid so that their pips form the pattern described by the numbered clues.",
       "category": "Math/Logic",
+      "themes": [
+        "Dominoes/Dice"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -7783,6 +9021,9 @@
       "url": "https://planespottle.bytecatch.io",
       "description": "Given an image of an airplane, determine the make, type, and the airline it belongs to.",
       "category": "Vehicles",
+      "themes": [
+        "Aviation"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -7816,6 +9057,9 @@
       "url": "https://plotwords.com/daily",
       "description": "Guess the name of the movie using as few plot keywords as possible!",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2024-03-17",
@@ -7846,6 +9090,10 @@
       "url": "https://poeltl.nbpa.com",
       "description": "Guess the NBA player in 8 guesses.",
       "category": "Sports",
+      "themes": [
+        "Basketball",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -7861,6 +9109,9 @@
       "url": "https://poemdle.org",
       "description": "Guess the poem as more of its lines are revealed.",
       "category": "Miscellaneous",
+      "themes": [
+        "Books/Literature"
+      ],
       "history": [
         {
           "date": "2026-10-11",
@@ -7876,6 +9127,9 @@
       "url": "https://www.pokecryptic.com",
       "description": "A daily cryptic crossword clue, but with Pok\u00e9mon-related answers such as Pok\u00e9mon names, move names, and towns.",
       "category": "Video Games",
+      "themes": [
+        "Pokemon"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -8017,6 +9271,9 @@
       "url": "https://ponderclub.co",
       "description": "A collection of various daily games.",
       "category": "Miscellaneous",
+      "themes": [
+        "Collections"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -8032,6 +9289,9 @@
       "url": "https://poopguessr.com",
       "description": "Guess the animal based on their poop.",
       "category": "Science/Nature",
+      "themes": [
+        "Animals"
+      ],
       "history": [
         {
           "date": "2026-06-12",
@@ -8104,6 +9364,9 @@
       "url": "https://converged.yt/primel",
       "description": "Guess the 5-digit prime number in six guesses or less.",
       "category": "Math/Logic",
+      "themes": [
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2024-03-17",
@@ -8119,6 +9382,10 @@
       "url": "https://princechazz.com",
       "description": "Capture as many Chess pieces as you can without getting captured. You're playing as Prince Chazz, a piece that moves like a Queen.",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Capturing"
+      ],
       "history": [
         {
           "date": "2026-07-10",
@@ -8134,6 +9401,10 @@
       "url": "https://www.puckdoku.com",
       "description": "Fill out the grid with hockey players matching the criteria of each cell's row and column.",
       "category": "Sports",
+      "themes": [
+        "Hockey",
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-02-17",
@@ -8167,6 +9438,9 @@
       "url": "https://putt.day/play",
       "description": "A daily hole of 3D mini golf.",
       "category": "Arcade",
+      "themes": [
+        "Golf"
+      ],
       "history": [
         {
           "date": "2026-07-21",
@@ -8182,6 +9456,9 @@
       "url": "https://www.puttsies.dev",
       "description": "Nine daily holes of mini golf.",
       "category": "Arcade",
+      "themes": [
+        "Golf"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -8251,6 +9528,9 @@
       "url": "https://www.puzzmo.com/play/flip-art",
       "description": "Rotate the pieces to fit them within the frame.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Tile Swapping/Rotating"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -8266,6 +9546,9 @@
       "url": "https://www.puzzmo.com/play/memoku",
       "description": "A daily sudoku game where you match numbers instead of entering them.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -8300,7 +9583,8 @@
       "description": "Checkmate the opponent's king in this randomized Chess variant.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Variants"
       ],
       "history": [
         {
@@ -8353,6 +9637,9 @@
       "url": "https://www.puzzmo.com/play/weather-memoku",
       "description": "Fill out grid by finding matching tiles. Each row and column have the same number of each tile.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -8368,6 +9655,10 @@
       "url": "https://playqueensweep.com",
       "description": "Find all 8 hidden queens using the number clues.",
       "category": "Math/Logic",
+      "themes": [
+        "Queens/Stars",
+        "Minesweeper"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -8438,6 +9729,9 @@
       "url": "https://quiple.xyz",
       "description": "Put today's items into groups of three based on the theme.",
       "category": "Trivia",
+      "themes": [
+        "Grouping"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -8453,6 +9747,9 @@
       "url": "https://quizl.io",
       "description": "Answer today's 5 trivia questions.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -8486,6 +9783,11 @@
       "url": "https://www.quolture.com/#/",
       "description": "Guess the movie or TV show the given quote is from. 1st round is a movie, 2nd round is a TV show.",
       "category": "Movies/TV",
+      "themes": [
+        "Quotes",
+        "Movies",
+        "TV Shows"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -8520,6 +9822,9 @@
       "url": "https://quotadle.com",
       "description": "Daily typing challenge featuring memorable quotes.",
       "category": "Miscellaneous",
+      "themes": [
+        "Typing"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -8535,6 +9840,10 @@
       "url": "https://www.quotesed.com",
       "description": "Guess the movie given 6 quotes.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Quotes"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -8551,7 +9860,7 @@
       "description": "A collection of daily guessing games related to Tom Clancy's Rainbow Six Siege.",
       "category": "Video Games",
       "themes": [
-        "Raindbow Six"
+        "Rainbow Six"
       ],
       "history": [
         {
@@ -8568,6 +9877,9 @@
       "url": "https://www.theatlantic.com/games/rabbithole/",
       "description": "A trivia game where each answer is part of the next question.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -8619,6 +9931,9 @@
       "url": "https://www.radiordle.org",
       "description": "Make the correct diagnosis based on the medical image and hints provided.",
       "category": "Science/Nature",
+      "themes": [
+        "Medicine"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -8634,6 +9949,9 @@
       "url": "https://www.rankle.app",
       "description": "Rank 6 things in 4 guesses. Every day is a different category.",
       "category": "Trivia",
+      "themes": [
+        "Ranking"
+      ],
       "history": [
         {
           "date": "2025-10-06",
@@ -8649,6 +9967,9 @@
       "url": "https://realbirdfakebird.com",
       "description": "Guess if each of the 7 prompts are real or fake (made up or don't belong).",
       "category": "Trivia",
+      "themes": [
+        "Real or Fake"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -8664,6 +9985,9 @@
       "url": "https://realflagfakeflag.com",
       "description": "Guess if each flag is real or fake.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2026-09-28",
@@ -8679,6 +10003,10 @@
       "url": "https://redactle.net",
       "description": "Guess the Wikipedia article by its content with keywords redacted.",
       "category": "Trivia",
+      "themes": [
+        "Wikipedia",
+        "Redacted Text"
+      ],
       "history": [
         {
           "date": "2024-02-14",
@@ -8694,6 +10022,9 @@
       "url": "https://storylines.redividers.app",
       "description": "Find the word that fits the first blank, then split it to fill in the remaining blank(s).",
       "category": "Words",
+      "themes": [
+        "Clues"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -8709,6 +10040,9 @@
       "url": "https://nibble.games/refiner/",
       "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -8724,6 +10058,9 @@
       "url": "https://regexle.com",
       "description": "Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -8757,6 +10094,11 @@
       "url": "https://reheardle.com",
       "description": "Guess the song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -8772,6 +10114,12 @@
       "url": "https://reheardle.com/videogames",
       "description": "Guess the video game track from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes",
+        "Video Game Music"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -8787,6 +10135,9 @@
       "url": "https://relatle.io",
       "description": "Get from one musical artist to another by linking through related artists.",
       "category": "Music",
+      "themes": [
+        "Artists"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -8802,6 +10153,9 @@
       "url": "https://retrotrivia.games",
       "description": "Daily games where you guess the retro game that was released on this date in history.",
       "category": "Video Games",
+      "themes": [
+        "Any games"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -8817,6 +10171,9 @@
       "url": "https://www.britannica.com/games/revealed",
       "description": "Guess the daily topic based on its description with redacted words.",
       "category": "Trivia",
+      "themes": [
+        "Redacted Text"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -8886,6 +10243,9 @@
       "url": "https://riddl.ing",
       "description": "Guess the answer to the handmade daily riddle in five clues.",
       "category": "Trivia",
+      "themes": [
+        "Riddles/Clues"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -8901,6 +10261,10 @@
       "url": "https://www.synthia.space/riffdle",
       "description": "Guess the notes of a musical riff after listening to it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Ear Training"
+      ],
       "history": [
         {
           "date": "2026-06-12",
@@ -8916,6 +10280,9 @@
       "url": "https://ripplegame.app",
       "description": "Guess the ripple effect of historical events.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2026-01-06",
@@ -8931,6 +10298,9 @@
       "url": "https://www.rngdle.com",
       "description": "Roll a random number between 0 and 1 million, earning points based on its patterns and properties.",
       "category": "Novelty",
+      "themes": [
+        "Luck"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -8946,6 +10316,9 @@
       "url": "https://rogule.com/game.html",
       "description": "A daily emoji dungeon crawler roguelike.",
       "category": "Miscellaneous",
+      "themes": [
+        "Roguelikes"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -8961,6 +10334,10 @@
       "url": "https://www.andrewt.net/puzzles/ronin/",
       "description": "Fill each region with Chess pieces such that no piece can attack a piece of the same type.",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Piece Placement"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -8976,6 +10353,9 @@
       "url": "https://rotaboxes.com",
       "description": "Rotate all the tiles into their correct orientation to reveal today's picture.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Tile Swapping/Rotating"
+      ],
       "history": [
         {
           "date": "2024-07-20",
@@ -8991,6 +10371,10 @@
       "url": "https://coffeefirst.games/royal-family",
       "description": "Place the chess pieces on the board so that each zone has a piece and no piece can attack another.",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Piece Placement"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -9006,6 +10390,9 @@
       "url": "https://royaledle.com",
       "description": "A collection of daily games related to Clash Royale.",
       "category": "Video Games",
+      "themes": [
+        "Clash Royale"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -9039,6 +10426,10 @@
       "url": "https://satle.ca",
       "description": "Guess the city given a satellite image, zooming out after each guess.",
       "category": "Geography",
+      "themes": [
+        "Cities",
+        "Satellite"
+      ],
       "history": [
         {
           "date": "2024-04-10",
@@ -9054,6 +10445,10 @@
       "url": "https://satpixel.com/en/satellite-pin-guess/",
       "description": "Pin the world locations on the map based on satellite images.",
       "category": "Geography",
+      "themes": [
+        "Satellite",
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -9069,6 +10464,10 @@
       "url": "https://satpixel.com/en/satellite-zoom-game/",
       "description": "Guess the city based on the satellite image.",
       "category": "Geography",
+      "themes": [
+        "Cities",
+        "Satellite"
+      ],
       "history": [
         {
           "date": "2026-01-28",
@@ -9102,6 +10501,9 @@
       "url": "https://scrandle.com",
       "description": "Guess which scran (stadium food) is more popular based on their pictures and prices.",
       "category": "Food",
+      "themes": [
+        "Dishes"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -9117,6 +10519,9 @@
       "url": "https://scrokkle.io/daily",
       "description": "Build connected Poker hands on the board using the tiles given to you. Like Poker mixed with Scrabble.",
       "category": "Card/Board Games",
+      "themes": [
+        "Poker"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -9217,6 +10622,9 @@
       "url": "https://www.dailyfastgames.com/sequences/",
       "description": "Guess the next number in today's sequence.",
       "category": "Math/Logic",
+      "themes": [
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2025-02-10",
@@ -9232,6 +10640,9 @@
       "url": "https://www.setfury.com",
       "description": "Find valid sets of 3 to 5 tiles by moving through the grid.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Sets/Matching"
+      ],
       "history": [
         {
           "date": "2026-01-12",
@@ -9266,6 +10677,9 @@
       "url": "https://swag.github.io/shaple",
       "description": "Choose the shape that matches the top shape.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Sets/Matching"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -9281,6 +10695,9 @@
       "url": "https://shikakuofthe.day",
       "description": "5 daily Shikaku puzzles where you partition a grid into rectangles whose areas match the number inside them.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Partitioning"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -9296,6 +10713,10 @@
       "url": "https://showdle.com",
       "description": "Guess today's TV show by narrowing down its attributes.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows",
+        "Attributes"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -9311,9 +10732,6 @@
       "url": "https://shrinkle.org",
       "description": "Remove letters and make new words until you find the hidden phrase.",
       "category": "Words",
-      "themes": [
-        "Rearrange"
-      ],
       "history": [
         {
           "date": "2026-04-07",
@@ -9329,6 +10747,9 @@
       "url": "https://silksongdle.com",
       "description": "Daily guessing games related to Hollow Knight: Silksong.",
       "category": "Video Games",
+      "themes": [
+        "Hollow Knight"
+      ],
       "history": [
         {
           "date": "2025-12-02",
@@ -9362,6 +10783,9 @@
       "url": "https://magnitudle.com/size-it-up",
       "description": "Scale the object accurately based on a real-world reference object, 5 rounds every day.",
       "category": "Estimation",
+      "themes": [
+        "Perception"
+      ],
       "history": [
         {
           "date": "2026-09-21",
@@ -9482,6 +10906,11 @@
       "url": "https://statt-land-song.ch/songdle",
       "description": "Guess the artist, title, and year of the song that's playing.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Release Year"
+      ],
       "history": [
         {
           "date": "2026-03-22",
@@ -9497,6 +10926,10 @@
       "url": "https://histordle.com/songle",
       "description": "Guess the year given three songs that were released that year.",
       "category": "Music",
+      "themes": [
+        "Songs",
+        "Release Year"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -9521,6 +10954,11 @@
       "url": "https://lessgames.com/songless",
       "description": "Guess the song from listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -9536,6 +10974,10 @@
       "url": "https://play.songswipe.fun",
       "description": "Guess if the song was released before or after the given year. There are 10 songs each day.",
       "category": "Music",
+      "themes": [
+        "Songs",
+        "Release Year"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -9587,6 +11029,10 @@
       "url": "https://soundofsliver.com",
       "description": "Match each song's audio snippet with its title and artist.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
       "history": [
         {
           "date": "2026-10-04",
@@ -9608,6 +11054,25 @@
       "history": [
         {
           "date": "2025-04-02",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "spectrle",
+      "status": "active",
+      "id": 866,
+      "name": "Spectrle",
+      "url": "https://spectrle.games",
+      "description": "Guess the movie based on a disc made from its frames.",
+      "category": "Movies/TV",
+      "themes": [
+        "Movies",
+        "Frames/Clips"
+      ],
+      "history": [
+        {
+          "date": "2026-10-18",
           "event": "added"
         }
       ]
@@ -9674,6 +11139,9 @@
       "url": "https://edhrec.com/games/spellify",
       "description": "Guess the daily card from Magic The Gathering after choosing up to 10 letters to reveal. ",
       "category": "Card/Board Games",
+      "themes": [
+        "Magic the Gathering"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -9743,6 +11211,9 @@
       "url": "https://spiredle.com",
       "description": "Guess the daily Slay the Spire card.",
       "category": "Video Games",
+      "themes": [
+        "Slay the Spire"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -9758,6 +11229,9 @@
       "url": "https://spiredle.net",
       "description": "Collection of daily games related to Slay The Spire 2.",
       "category": "Video Games",
+      "themes": [
+        "Slay the Spire"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -9773,6 +11247,11 @@
       "url": "https://spongedle.onrender.com",
       "description": "Guess the episode from Spongebob Squarepants based on the screenshots.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows",
+        "Frames/Clips",
+        "SpongeBob"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -9788,6 +11267,10 @@
       "url": "https://www.sporcle.com/chess-attack/play",
       "description": "Checkmate the opponent in this 6x6 randomized Chess variant.",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Chess Variants"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -9839,6 +11322,9 @@
       "url": "https://www.sporcle.com/worldplay/play",
       "description": "Find today's city by exploring the world, revealing a new clue after each guess.",
       "category": "Geography",
+      "themes": [
+        "Cities"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -9854,6 +11340,9 @@
       "url": "https://www.spot-differences.com",
       "description": "Spot all of the differences in the two pictures.",
       "category": "Miscellaneous",
+      "themes": [
+        "Images"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -9869,6 +11358,9 @@
       "url": "https://spotle.io",
       "description": "Guess the music artist in 10 tries, gaining new information based on each guess.",
       "category": "Music",
+      "themes": [
+        "Artists"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -9992,6 +11484,9 @@
       "url": "https://squishybilliards.com",
       "description": "A daily Pool/Billiards game with special ball types. Avoid the balls with the caution triangle, sink the rest.",
       "category": "Arcade",
+      "themes": [
+        "Physics"
+      ],
       "history": [
         {
           "date": "2026-07-10",
@@ -10007,6 +11502,9 @@
       "url": "https://stackdle.dev",
       "description": "Build the tallest stack of shapes without it falling over.",
       "category": "Arcade",
+      "themes": [
+        "Physics"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -10095,6 +11593,9 @@
       "url": "https://stardlegame.github.io/stardle",
       "description": "Wordle except the secret word is related to Astronomy in some way.",
       "category": "Science/Nature",
+      "themes": [
+        "Space"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -10110,6 +11611,9 @@
       "url": "https://inkwellgames.com/games/stars",
       "description": "Distribute stars strategically across the grid without letting them touch.",
       "category": "Math/Logic",
+      "themes": [
+        "Queens/Stars"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -10143,6 +11647,10 @@
       "url": "https://statele.teuteuf.fr",
       "description": "Guess the US State by its outline on the map.",
       "category": "Geography",
+      "themes": [
+        "USA",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -10158,6 +11666,9 @@
       "url": "https://www.statpadgame.com",
       "description": "Select MLB players to maximize your score given today's stat category and row requirements.",
       "category": "Sports",
+      "themes": [
+        "Baseball"
+      ],
       "history": [
         {
           "date": "2026-03-10",
@@ -10173,6 +11684,9 @@
       "url": "https://steamdle.com",
       "description": "Guess the game based on the Steam review.",
       "category": "Video Games",
+      "themes": [
+        "Any games"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -10225,6 +11739,9 @@
       "url": "https://booksleuth.club/storysleuth/",
       "description": "Guess the name of the book based on a short summary. More info is given after each guess.",
       "category": "Miscellaneous",
+      "themes": [
+        "Books/Literature"
+      ],
       "history": [
         {
           "date": "2026-05-22",
@@ -10258,6 +11775,9 @@
       "url": "https://sudoker.io",
       "description": "Rearrange the cards to create better Poker hands and maximize scores across rows and columns.",
       "category": "Card/Board Games",
+      "themes": [
+        "Poker"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -10273,9 +11793,30 @@
       "url": "https://coffeefirst.games/sudoku-shift/",
       "description": "Solve three sudokus in sequence, each one bigger than the previous.",
       "category": "Math/Logic",
+      "themes": [
+        "Sudoku"
+      ],
       "history": [
         {
           "date": "2026-01-28",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "summit",
+      "status": "active",
+      "id": 874,
+      "name": "Summit",
+      "url": "https://summitgame.io",
+      "description": "Get from the starting word to the summit word with as few links as you can, 5 rounds daily.",
+      "category": "Words",
+      "themes": [
+        "Semantics"
+      ],
+      "history": [
+        {
+          "date": "2026-10-27",
           "event": "added"
         }
       ]
@@ -10286,7 +11827,7 @@
       "id": 371,
       "name": "Summit Game",
       "url": "https://summit-puzzle.me",
-      "description": "With one clue to get you started, find the 5 interconnected words to complete the summit in the shortest time.",
+      "description": "Find the 5 interlocking words to complete the summit in the shortest time.",
       "category": "Words",
       "history": [
         {
@@ -10303,6 +11844,9 @@
       "url": "https://summle.net",
       "description": "Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -10318,6 +11862,9 @@
       "url": "https://sumplete.com/daily",
       "description": "Delete numbers so that each row and column adds up to their target number.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -10370,6 +11917,11 @@
       "url": "https://www.techyonic.co/swiftle",
       "description": "Listen to the clip and guess the Taylor Swift song.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs",
+        "Heardle-likes"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -10403,9 +11955,30 @@
       "url": "https://synthmaze.heliante.io/#/daily",
       "description": "Swap tiles in the maze so that the rocket reaches the exit.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Tile Swapping/Rotating"
+      ],
       "history": [
         {
           "date": "2024-06-22",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "tagline",
+      "status": "active",
+      "id": 875,
+      "name": "Tagline",
+      "url": "https://www.merriam-webster.com/games/tagline",
+      "description": "Solve each clue by choosing from today's letters, three rounds daily.",
+      "category": "Words",
+      "themes": [
+        "Clues"
+      ],
+      "history": [
+        {
+          "date": "2026-10-27",
           "event": "added"
         }
       ]
@@ -10418,6 +11991,10 @@
       "url": "https://takes.clevergoat.com",
       "description": "Capture Chess pieces until only one remains.",
       "category": "Card/Board Games",
+      "themes": [
+        "Chess",
+        "Capturing"
+      ],
       "history": [
         {
           "date": "2026-02-24",
@@ -10433,6 +12010,9 @@
       "url": "https://www.talldle.com",
       "description": "Sort the famous people from shortest to tallest.",
       "category": "Miscellaneous",
+      "themes": [
+        "Famous People"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -10448,6 +12028,9 @@
       "url": "https://tally-game.com",
       "description": "Partition the board of numbers such that each group sums to 10.",
       "category": "Math/Logic",
+      "themes": [
+        "Sum Puzzles"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -10463,6 +12046,10 @@
       "url": "https://www.ted.com/games/cheat-sheet",
       "description": "Answer today's redacted question by investigating each of the clues.",
       "category": "Trivia",
+      "themes": [
+        "Redacted Text",
+        "Riddles/Clues"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -10514,6 +12101,9 @@
       "url": "https://tck.mn/temple",
       "description": "Guess a duration or tempo by watching a flashing light, or give a duration or tempo by clicking.",
       "category": "Estimation",
+      "themes": [
+        "Timing"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -10547,9 +12137,30 @@
       "url": "https://puzzmallow.com/terraformation",
       "description": "Fill in the hex grid planet with the correct terrains.",
       "category": "Math/Logic",
+      "themes": [
+        "Grid Logic"
+      ],
       "history": [
         {
           "date": "2025-11-23",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "terrariadle",
+      "status": "active",
+      "id": 867,
+      "name": "Terrariadle",
+      "url": "https://terrariadle.com",
+      "description": "A collection of daily games related to Terraria.",
+      "category": "Video Games",
+      "themes": [
+        "Terraria"
+      ],
+      "history": [
+        {
+          "date": "2026-10-18",
           "event": "added"
         }
       ]
@@ -10616,6 +12227,9 @@
       "url": "https://dailybaffle.com",
       "description": "A collection of daily word and logic games.",
       "category": "Miscellaneous",
+      "themes": [
+        "Collections"
+      ],
       "history": [
         {
           "date": "2026-03-21",
@@ -10631,9 +12245,31 @@
       "url": "https://www.thedailyburgle.app",
       "description": "Burgle the vault by guessing movies whose plot descriptions contain words from the vault! By CineNerdle.",
       "category": "Movies/TV",
+      "themes": [
+        "Movies"
+      ],
       "history": [
         {
           "date": "2025-04-02",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "the-daily-headlines",
+      "status": "active",
+      "id": 868,
+      "name": "The Daily Headlines",
+      "url": "https://www.daily-headlines.com",
+      "description": "Guess the year of each headline from the New York Times.",
+      "category": "History",
+      "themes": [
+        "Guess the year",
+        "News"
+      ],
+      "history": [
+        {
+          "date": "2026-10-18",
           "event": "added"
         }
       ]
@@ -10700,6 +12336,9 @@
       "url": "https://magicalferry.com",
       "description": "Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2026-06-06",
@@ -10715,6 +12354,9 @@
       "url": "https://www.thenewdaily.com.au/puzzles/quiz-trivia",
       "description": "Daily trivia quizzes from multiple categories.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -10745,6 +12387,9 @@
       "url": "https://www.thewikigamedaily.com",
       "description": "Race from one Wikipedia page to the target page using as few links as possible",
       "category": "Trivia",
+      "themes": [
+        "Wikipedia"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -10760,6 +12405,9 @@
       "url": "https://thingdle.app/en/thingdle",
       "description": "A daily riddle where you guess an everyday object.",
       "category": "Miscellaneous",
+      "themes": [
+        "Riddles/Clues"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -10784,6 +12432,9 @@
       "url": "https://thinkygames.com/dailies/today/",
       "description": "Handcrafted daily puzzles of all different kinds with a fun connected story.",
       "category": "Miscellaneous",
+      "themes": [
+        "Collections"
+      ],
       "history": [
         {
           "date": "2026-03-06",
@@ -10836,6 +12487,9 @@
       "url": "https://onelook.com/threepeat",
       "description": "Complete three words with the same three letters, three rounds everyday.",
       "category": "Words",
+      "themes": [
+        "Word Building"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -10851,6 +12505,9 @@
       "url": "https://thrice.geekswhodrink.com",
       "description": "Answer today's 5 trivia questions, each from a different category.",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -10884,6 +12541,9 @@
       "url": "https://cyllibi.com/thruline",
       "description": "Determine the word that connects the four images.",
       "category": "Trivia",
+      "themes": [
+        "Riddles/Clues"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -10917,6 +12577,9 @@
       "url": "https://www.britannica.com/quiz/tightrope",
       "description": "Answer 9 timed trivia questions without running out of lives!",
       "category": "Trivia",
+      "themes": [
+        "Quizzes"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -10932,6 +12595,9 @@
       "url": "https://tileknight.com",
       "description": "Clear every tile on the board without landing on an empty tile.",
       "category": "Math/Logic",
+      "themes": [
+        "Paths"
+      ],
       "history": [
         {
           "date": "2026-02-18",
@@ -10983,6 +12649,10 @@
       "url": "https://tilt.day",
       "description": "Guess how many given objects it takes to balance the scale, 5 rounds every day.",
       "category": "Estimation",
+      "themes": [
+        "Weight",
+        "Counting"
+      ],
       "history": [
         {
           "date": "2026-09-27",
@@ -10998,6 +12668,9 @@
       "url": "https://tiltanic.com",
       "description": "Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.",
       "category": "Arcade",
+      "themes": [
+        "Physics"
+      ],
       "history": [
         {
           "date": "2026-10-11",
@@ -11013,6 +12686,9 @@
       "url": "https://www.timdle.com",
       "description": "Place 8 historical events in chronological order.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -11028,6 +12704,9 @@
       "url": "https://timdle.com/math",
       "description": "Place each mathematical expression in its proper place on the number line.",
       "category": "Math/Logic",
+      "themes": [
+        "Arithmetic"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -11043,6 +12722,10 @@
       "url": "https://timdle.com/music",
       "description": "Place each mystery song on the timeline after listening to an audio snippet.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Release Year"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -11058,6 +12741,10 @@
       "url": "https://boxscore.email/games/time-machine",
       "description": "Guess the MLB season based on a single game's box score.",
       "category": "Sports",
+      "themes": [
+        "Baseball",
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -11073,6 +12760,9 @@
       "url": "https://timeguessr.com",
       "description": "Guess the right time and location of each historical photo.",
       "category": "Geography",
+      "themes": [
+        "Time/Place"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -11088,6 +12778,9 @@
       "url": "https://timeline.fromthethink.com",
       "description": "Guess the year for each of the 6 historical events.",
       "category": "History",
+      "themes": [
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -11103,6 +12796,9 @@
       "url": "https://www.playtimelines.com",
       "description": "Arrange the historical events in the order they happened.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -11118,6 +12814,9 @@
       "url": "https://play.timeswipe.fun",
       "description": "Guess if the event occurred before or after the given year. There are 10 events each day.",
       "category": "History",
+      "themes": [
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -11133,6 +12832,9 @@
       "url": "https://timingle.danielbrandao.dev",
       "description": "Try to time when the countdown reaches 0. Each day the beat is different.",
       "category": "Estimation",
+      "themes": [
+        "Timing"
+      ],
       "history": [
         {
           "date": "2025-10-19",
@@ -11185,6 +12887,9 @@
       "url": "https://tracellgame.com",
       "description": "Uncover the hidden text by placing the letter tiles in the grid.",
       "category": "Words",
+      "themes": [
+        "Decoding"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -11218,6 +12923,10 @@
       "url": "https://travelguessr.com/",
       "description": "Guess where the travel photo was taken, 4 rounds every day.",
       "category": "Geography",
+      "themes": [
+        "Photos/Streetview",
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2026-05-03",
@@ -11233,6 +12942,10 @@
       "url": "https://travle.earth",
       "description": "Connect the starting country to the ending country by naming countries in between them.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -11248,6 +12961,9 @@
       "url": "https://play.treasureguessr.com",
       "description": "Narrow down a location on the world map.",
       "category": "Geography",
+      "themes": [
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2025-08-30",
@@ -11263,6 +12979,9 @@
       "url": "https://www.tripletgame.com",
       "description": "Find as many triplets as you can in 3 minutes. A triplet is a set of 3 cards whose attributes are either all the same or all different.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Sets/Matching"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -11278,6 +12997,9 @@
       "url": "https://impliedampersand.itch.io/trms",
       "description": "Restore the vowels in each clue to find answers that reduce to the same consonants. Try the \"How to Play\"!",
       "category": "Words",
+      "themes": [
+        "Vowels"
+      ],
       "history": [
         {
           "date": "2025-12-20",
@@ -11311,6 +13033,10 @@
       "url": "https://www.tuneguessr.net/",
       "description": "Guess the country that the song is from by listening to small parts of it.",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Geography"
+      ],
       "history": [
         {
           "date": "2026-02-19",
@@ -11326,6 +13052,10 @@
       "url": "https://www.wfhgames.com/tv-circuit",
       "description": "Connect the two TV actors in the fewest links possible.",
       "category": "Movies/TV",
+      "themes": [
+        "Actors",
+        "Connecting"
+      ],
       "history": [
         {
           "date": "2025-11-23",
@@ -11341,6 +13071,9 @@
       "url": "https://typecircuit.com",
       "description": "A daily typing speed challenge featuring quotes from popular video games, movies, and anime.",
       "category": "Miscellaneous",
+      "themes": [
+        "Typing"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -11356,6 +13089,9 @@
       "url": "https://umadle.net",
       "description": "A collection of daily guessing games related to Umamusume.",
       "category": "Video Games",
+      "themes": [
+        "Umamusume"
+      ],
       "history": [
         {
           "date": "2026-01-11",
@@ -11377,6 +13113,21 @@
       "history": [
         {
           "date": "2026-08-02",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "unlabeled",
+      "status": "active",
+      "id": 879,
+      "name": "Unlabeled",
+      "url": "https://unlabeled.dev",
+      "description": "Properly label the axes of each chart based on its data.",
+      "category": "Miscellaneous",
+      "history": [
+        {
+          "date": "2026-11-06",
           "event": "added"
         }
       ]
@@ -11443,6 +13194,9 @@
       "url": "https://vexle.org",
       "description": "Draw the country flag from memory.",
       "category": "Geography",
+      "themes": [
+        "Flags"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -11458,6 +13212,10 @@
       "url": "https://www.vgbandle.app",
       "description": "Guess the video game and song played by the MIDI band",
       "category": "Music",
+      "themes": [
+        "Listening",
+        "Video Game Music"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -11473,6 +13231,9 @@
       "url": "https://videopuzzle.org",
       "description": "Swap tiles to unscramble the puzzle of a looping short video.",
       "category": "Shapes/Patterns",
+      "themes": [
+        "Tile Swapping/Rotating"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -11488,9 +13249,32 @@
       "url": "https://viewdle.org",
       "description": "Guess the country based on the view.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2026-02-07",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "vocalstim",
+      "status": "active",
+      "id": 869,
+      "name": "vocalstim",
+      "url": "https://vocalstim.app",
+      "description": "Guess when the singing begins after listening to the song's intro, 3 rounds every day.",
+      "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
+      "history": [
+        {
+          "date": "2026-10-18",
           "event": "added"
         }
       ]
@@ -11503,6 +13287,9 @@
       "url": "https://bythomas.co.uk/vowelplay",
       "description": "Guess the words with their vowels removed.",
       "category": "Words",
+      "themes": [
+        "Vowels"
+      ],
       "history": [
         {
           "date": "2024-11-24",
@@ -11536,6 +13323,9 @@
       "url": "https://www.vtuble.moe",
       "description": "Guess the daily VTuber.",
       "category": "Miscellaneous",
+      "themes": [
+        "Internet"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -11570,6 +13360,9 @@
       "url": "https://wallstreetle.com",
       "description": "Guess the company based on information about its stock.",
       "category": "Miscellaneous",
+      "themes": [
+        "Brands/Business"
+      ],
       "history": [
         {
           "date": "2026-01-23",
@@ -11705,6 +13498,10 @@
       "url": "https://www.weddlegame.com",
       "description": "Guess the NFL player within 8 guesses.",
       "category": "Sports",
+      "themes": [
+        "American Football",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -11720,6 +13517,10 @@
       "url": "https://www.weighsies.dev",
       "description": "Guess how many things it takes to balance the other thing on the scale.",
       "category": "Estimation",
+      "themes": [
+        "Weight",
+        "Counting"
+      ],
       "history": [
         {
           "date": "2026-10-06",
@@ -11754,6 +13555,9 @@
       "url": "https://whentaken.com",
       "description": "Guess the year and location of the given photo.",
       "category": "Geography",
+      "themes": [
+        "Time/Place"
+      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -11769,6 +13573,9 @@
       "url": "https://movies.whentaken.com",
       "description": "Guess where and when the given movie scene was filmed.",
       "category": "Geography",
+      "themes": [
+        "Time/Place"
+      ],
       "history": [
         {
           "date": "2025-02-16",
@@ -11784,6 +13591,10 @@
       "url": "https://whereabouts.earth/daily/",
       "description": "Five points are scattered across the world map, guess the countries they are located in.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Pinpointing"
+      ],
       "history": [
         {
           "date": "2026-07-09",
@@ -11799,6 +13610,10 @@
       "url": "https://wheretaken.teuteuf.fr",
       "description": "Guess the Country/Region in which the photo was taken.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -11814,6 +13629,10 @@
       "url": "https://wheretakenusa.teuteuf.fr",
       "description": "Guess the US State in which the photo was taken.",
       "category": "Geography",
+      "themes": [
+        "USA",
+        "Photos/Streetview"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -11829,6 +13648,10 @@
       "url": "https://whichyr.com",
       "description": "Guess which year each photo was taken.",
       "category": "History",
+      "themes": [
+        "Photos",
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -11844,6 +13667,11 @@
       "url": "https://whodle.dixonary.co.uk",
       "description": "Guess the Doctor Who episode based on the frames, audio, or transcripts.",
       "category": "Movies/TV",
+      "themes": [
+        "TV Shows",
+        "Frames/Clips",
+        "Doctor Who"
+      ],
       "history": [
         {
           "date": "2026-03-01",
@@ -11859,6 +13687,9 @@
       "url": "https://wikirng.com",
       "description": "Roll a random Wikipedia article and score points based on its properties.",
       "category": "Novelty",
+      "themes": [
+        "Luck"
+      ],
       "history": [
         {
           "date": "2026-10-11",
@@ -11874,6 +13705,9 @@
       "url": "https://wikitrivia.tomjwatson.com/daily",
       "description": "Place the events in chronological order on the timeline, one by one.",
       "category": "History",
+      "themes": [
+        "Timelines"
+      ],
       "history": [
         {
           "date": "2026-06-06",
@@ -11889,6 +13723,9 @@
       "url": "https://flagdoku.com/wildlife.html",
       "description": "Guess 9 animals that properly fill in the grid.",
       "category": "Science/Nature",
+      "themes": [
+        "Animals"
+      ],
       "history": [
         {
           "date": "2025-06-11",
@@ -11994,6 +13831,9 @@
       "url": "https://wordgrid.clevergoat.com",
       "description": "Fill the cells in the grid with words matching the criteria of both their row and column",
       "category": "Words",
+      "themes": [
+        "Grids"
+      ],
       "history": [
         {
           "date": "2024-06-06",
@@ -12191,6 +14031,9 @@
       "url": "https://gamebunny.app/wordcell",
       "description": "Launch the ball around the board to collect letters and compose the hidden words.",
       "category": "Words",
+      "themes": [
+        "Letter Reveal"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -12278,6 +14121,9 @@
       "url": "https://www.wordiply.com",
       "description": "Try to make the longest word that contains the given word in 5 tries or less.",
       "category": "Words",
+      "themes": [
+        "Word Building"
+      ],
       "history": [
         {
           "date": "2024-09-18",
@@ -12293,6 +14139,10 @@
       "url": "https://wordistance.com",
       "description": "Keep guessing words until you find the mystery word, each guess revealing the distance between the guessed word and mystery word.",
       "category": "Words",
+      "themes": [
+        "Hot/Cold",
+        "Semantics"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -12344,6 +14194,9 @@
       "url": "https://word-loop.com",
       "description": "Place segments on the circle such that each pair of segments forms a valid word.",
       "category": "Words",
+      "themes": [
+        "Word Building"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -12428,6 +14281,10 @@
       "url": "https://worldle.teuteuf.fr",
       "description": "Guess the country by its shape on the world map.",
       "category": "Geography",
+      "themes": [
+        "Countries",
+        "Borders/Shapes"
+      ],
       "history": [
         {
           "date": "2024-02-13",
@@ -12461,6 +14318,10 @@
       "url": "https://playworpel.com",
       "description": "Guess the player in the Australian Football League (AFL).",
       "category": "Sports",
+      "themes": [
+        "Australian Football",
+        "Player Guessing"
+      ],
       "history": [
         {
           "date": "2025-06-29",
@@ -12512,6 +14373,9 @@
       "url": "https://wrestleplay.com",
       "description": "A collection of daily games related to wrestling.",
       "category": "Sports",
+      "themes": [
+        "Wrestling"
+      ],
       "history": [
         {
           "date": "2025-07-06",
@@ -12560,6 +14424,9 @@
       "url": "https://zaratustra.itch.io/xdle",
       "description": "Guess the number between 1 and 999, receiving math clues related to each guess. You have 6 guesses.",
       "category": "Math/Logic",
+      "themes": [
+        "Number Guessing"
+      ],
       "history": [
         {
           "date": "2024-07-20",
@@ -12575,6 +14442,10 @@
       "url": "https://yeartobeat.com",
       "description": "Guess the year each music video came out, 5 rounds daily.",
       "category": "Music",
+      "themes": [
+        "Music Videos",
+        "Release Year"
+      ],
       "history": [
         {
           "date": "2026-08-26",
@@ -12590,6 +14461,9 @@
       "url": "https://histordle.com/yeardle",
       "description": "Guess the year based on the given historical events of that year.",
       "category": "History",
+      "themes": [
+        "Guess the year"
+      ],
       "history": [
         {
           "date": "2024-02-27",
@@ -12614,6 +14488,10 @@
       "url": "https://coffeefirst.games/yearly-daily",
       "description": "Guess the year of each of these events that all happened today's month and day.",
       "category": "History",
+      "themes": [
+        "Guess the year",
+        "On this day"
+      ],
       "history": [
         {
           "date": "2025-12-11",
@@ -12647,6 +14525,9 @@
       "url": "https://www.ygodle.net/",
       "description": "A collection of daily guessing games based on the card game 'Yu-Gi-Oh!'",
       "category": "Card/Board Games",
+      "themes": [
+        "Yu-Gi-Oh!"
+      ],
       "history": [
         {
           "date": "2026-03-28",
@@ -12682,7 +14563,8 @@
       "description": "A challenging chess game with fantasy pixel-art characters. Note that the chess board is rotated 90 degrees clockwise.",
       "category": "Card/Board Games",
       "themes": [
-        "Chess"
+        "Chess",
+        "Chess Variants"
       ],
       "history": [
         {
@@ -12700,7 +14582,8 @@
       "description": "Trace letters to find all the hidden words in the grid.",
       "category": "Words",
       "themes": [
-        "Word Searches Boggle-likes"
+        "Word Searches",
+        "Boggle-likes"
       ],
       "history": [
         {
@@ -12717,6 +14600,9 @@
       "url": "https://www.zebrapuzzles.com",
       "description": "A collection of 5 daily logic puzzles of increasing difficulty.",
       "category": "Math/Logic",
+      "themes": [
+        "Deduction"
+      ],
       "history": [
         {
           "date": "2024-06-22",
@@ -12768,6 +14654,9 @@
       "url": "https://zonday.app",
       "description": "Guess the price of the item from Amazon.com.",
       "category": "Estimation",
+      "themes": [
+        "Prices"
+      ],
       "history": [
         {
           "date": "2026-02-22",
@@ -12783,6 +14672,10 @@
       "url": "https://zoomout.videoludid.com",
       "description": "Guess the video game from the zoomed-in screenshot.",
       "category": "Video Games",
+      "themes": [
+        "Any games",
+        "Screenshots/Art"
+      ],
       "history": [
         {
           "date": "2025-04-02",
@@ -13052,6 +14945,7 @@
       "id": "M20",
       "name": "Acted",
       "url": "https://acted.wtf",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-03-17",
@@ -13090,6 +14984,7 @@
       "id": "M18",
       "name": "Anigrams",
       "url": "https://anigrams.us",
+      "category": "Words",
       "history": [
         {
           "date": "2024-05-28",
@@ -13108,6 +15003,7 @@
       "id": "M22",
       "name": "Apparle",
       "url": "https://www.apparle.com",
+      "category": "Estimation",
       "history": [
         {
           "date": "2024-04-10",
@@ -13205,6 +15101,7 @@
       "id": "M13",
       "name": "Chronoline",
       "url": "https://chronoline.app/daily",
+      "category": "History",
       "history": [
         {
           "date": "2024-05-28",
@@ -13245,6 +15142,7 @@
       "id": "M26",
       "name": "Daily Tomato",
       "url": "https://www.rottentomatoes.com/movie-trivia",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-02-17",
@@ -13286,6 +15184,7 @@
       "id": "M12",
       "name": "Dicele",
       "url": "https://dicele.com",
+      "category": "Math/Logic",
       "history": [
         {
           "date": "2024-05-28",
@@ -13473,6 +15372,7 @@
       "id": "M27",
       "name": "Gamedle Classic Unlimited",
       "url": "https://www.gamedle.wtf/unlimited",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-02-13",
@@ -13511,6 +15411,7 @@
       "id": "M14",
       "name": "Geographle",
       "url": "https://geographle.com",
+      "category": "Geography",
       "history": [
         {
           "date": "2024-11-24",
@@ -13669,6 +15570,7 @@
       "id": "M10",
       "name": "Jeopardle",
       "url": "https://jeopardle.co",
+      "category": "Trivia",
       "history": [
         {
           "date": "2024-05-28",
@@ -13795,6 +15697,7 @@
       "id": "M24",
       "name": "Moviedle - Twenty Questions",
       "url": "https://moviedle.xyz/twenty",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-05-28",
@@ -13813,6 +15716,7 @@
       "id": "M21",
       "name": "Moviemoji",
       "url": "https://www.playmoviemoji.com",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-05-28",
@@ -13831,6 +15735,7 @@
       "id": "M19",
       "name": "Moview",
       "url": "https://moview.online",
+      "category": "Movies/TV",
       "history": [
         {
           "date": "2024-11-24",
@@ -13994,6 +15899,7 @@
       "id": "M16",
       "name": "Order Up",
       "url": "https://orderup.games",
+      "category": "Trivia",
       "history": [
         {
           "date": "2024-05-28",
@@ -14012,6 +15918,7 @@
       "id": "M17",
       "name": "Outword",
       "url": "https://outword.me",
+      "category": "Words",
       "history": [
         {
           "date": "2024-07-20",
@@ -14175,6 +16082,7 @@
       "id": "M11",
       "name": "Reciple",
       "url": "https://reciple.net",
+      "category": "Food",
       "history": [
         {
           "date": "2024-09-18",

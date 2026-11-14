@@ -14,6 +14,9 @@
     "url": "https://www.andrewt.net/puzzles/3doku/",
     "description": "3D Sudoku on a cube using the numbers 1 to 16.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 604
   },
   {
@@ -61,6 +64,10 @@
     "url": "https://actorle.com",
     "description": "Guess the movie actor based on the given information, with each guess revealing matching information.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors",
+      "Attributes"
+    ],
     "id": 3
   },
   {
@@ -68,6 +75,10 @@
     "url": "https://actorle.com/fill-the-grid",
     "description": "Fill the grid with actors that are cast in movies from each cell's corresponding row and column.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors",
+      "Grids"
+    ],
     "id": 4
   },
   {
@@ -75,6 +86,10 @@
     "url": "https://actorle.com/storyboard",
     "description": "Rearrange the movie frames in chronological order.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Timelines"
+    ],
     "id": 5
   },
   {
@@ -82,6 +97,10 @@
     "url": "https://actorle.tv",
     "description": "Guess the TV actor based on the given information, with each guess revealing matching information.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors",
+      "Attributes"
+    ],
     "id": 6
   },
   {
@@ -99,6 +118,9 @@
     "url": "https://airportguessr.bytecatch.io/",
     "description": "Guess the airport given its satellite image.",
     "category": "Vehicles",
+    "themes": [
+      "Aviation"
+    ],
     "id": 8
   },
   {
@@ -106,6 +128,9 @@
     "url": "https://muhashi.com/aita-guesser/",
     "description": "Guess the verdict of Reddit AITA posts.",
     "category": "Miscellaneous",
+    "themes": [
+      "Internet"
+    ],
     "id": 567
   },
   {
@@ -123,6 +148,9 @@
     "url": "https://amountle.dev",
     "description": "Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)",
     "category": "Estimation",
+    "themes": [
+      "Counting"
+    ],
     "id": 708
   },
   {
@@ -130,6 +158,9 @@
     "url": "https://angle.wtf",
     "description": "Guess the angle in 4 guesses or less.",
     "category": "Estimation",
+    "themes": [
+      "Perception"
+    ],
     "id": 10
   },
   {
@@ -137,6 +168,10 @@
     "url": "https://anidle.net",
     "description": "Guess the Anime by its specifications.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "Attributes"
+    ],
     "id": 458
   },
   {
@@ -144,6 +179,9 @@
     "url": "https://aniguessr.com",
     "description": "A collection of daily games related to Anime, or Japanese animation.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime"
+    ],
     "id": 11
   },
   {
@@ -151,6 +189,10 @@
     "url": "https://animdle.com",
     "description": "Guess the anime opening or ending with a video clue that gets less blurry with each guess.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "Frames/Clips"
+    ],
     "id": 638
   },
   {
@@ -158,6 +200,9 @@
     "url": "https://anthropeum.com",
     "description": "Guess the right time and region in which each human artifact is from.",
     "category": "History",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 780
   },
   {
@@ -175,6 +220,9 @@
     "url": "https://archiguesser.com",
     "description": "Guess the name of the architecture, given a series of pictures.",
     "category": "Miscellaneous",
+    "themes": [
+      "Art"
+    ],
     "id": 12
   },
   {
@@ -182,6 +230,9 @@
     "url": "https://www.nga.gov/artle.html",
     "description": "Guess the artist of the shown work of art.",
     "category": "Miscellaneous",
+    "themes": [
+      "Art"
+    ],
     "id": 13
   },
   {
@@ -189,6 +240,9 @@
     "url": "https://guessdash.com/auctimate",
     "description": "Guess what the items in the auction lot sold for, 5 rounds every day.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 836
   },
   {
@@ -206,6 +260,10 @@
     "url": "https://babelle.terrylaire.fr/",
     "description": "Guess which country the given city is in.",
     "category": "Geography",
+    "themes": [
+      "Cities",
+      "Countries"
+    ],
     "id": 742
   },
   {
@@ -213,6 +271,9 @@
     "url": "https://tumblecricket.net/Baddle/",
     "description": "A roguelike where you guess the arrangement of two armies on a battlefield, in Wordle-like fashion. Best played on desktop.",
     "category": "Miscellaneous",
+    "themes": [
+      "Roguelikes"
+    ],
     "id": 658
   },
   {
@@ -230,6 +291,11 @@
     "url": "https://ballotblocks.com",
     "description": "Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview",
     "category": "Geography",
+    "themes": [
+      "USA",
+      "Elections",
+      "Photos/Streetview"
+    ],
     "id": 723
   },
   {
@@ -237,6 +303,11 @@
     "url": "https://ballotguessr.com/daily",
     "description": "Guess how the region voted given a Google Streetview location. 5 rounds every day.",
     "category": "Geography",
+    "themes": [
+      "USA",
+      "Elections",
+      "Photos/Streetview"
+    ],
     "id": 721
   },
   {
@@ -244,6 +315,11 @@
     "url": "https://bandle.app",
     "description": "Guess the song, one instrument at a time (sort of).",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 15
   },
   {
@@ -251,6 +327,9 @@
     "url": "https://basketball-5.com",
     "description": "A collection of daily games related to basketball.",
     "category": "Sports",
+    "themes": [
+      "Basketball"
+    ],
     "id": 16
   },
   {
@@ -258,6 +337,10 @@
     "url": "https://www.batter-up.app",
     "description": "Based on a silhouette video of their batting stance, guess the MLB player.",
     "category": "Sports",
+    "themes": [
+      "Baseball",
+      "Player Guessing"
+    ],
     "id": 539
   },
   {
@@ -275,6 +358,9 @@
     "url": "https://coffeefirst.games/bean-sort",
     "description": "Sort the colorful coffee beans so that each tube contains only one color.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Arranging"
+    ],
     "id": 795
   },
   {
@@ -292,6 +378,10 @@
     "url": "https://beatdle.fun",
     "description": "Recreate the drum beat on the sequencer after listening to it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Ear Training"
+    ],
     "id": 695
   },
   {
@@ -299,6 +389,9 @@
     "url": "https://puzzmallow.com/bells",
     "description": "Fill the grid with bells and whistles, matching the group numbers on the rows and columns.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 18
   },
   {
@@ -316,6 +409,9 @@
     "url": "https://bibdle.com",
     "description": "Guess the bible book that the verse is from.",
     "category": "Miscellaneous",
+    "themes": [
+      "Books/Literature"
+    ],
     "id": 616
   },
   {
@@ -323,6 +419,9 @@
     "url": "https://birdiegame.net",
     "description": "Guess the bird from cropped images and audio.",
     "category": "Science/Nature",
+    "themes": [
+      "Birds"
+    ],
     "id": 21
   },
   {
@@ -330,6 +429,9 @@
     "url": "https://www.play-birdle.com",
     "description": "Identify today's bird in 6 guesses or less.",
     "category": "Science/Nature",
+    "themes": [
+      "Birds"
+    ],
     "id": 22
   },
   {
@@ -377,6 +479,9 @@
     "url": "https://bopmatch.com",
     "description": "Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.",
     "category": "Music",
+    "themes": [
+      "Artists"
+    ],
     "id": 516
   },
   {
@@ -384,6 +489,10 @@
     "url": "https://borderguesser.com",
     "description": "Guess the country by its partially-drawn border, up to 50% drawn.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Borders/Shapes"
+    ],
     "id": 759
   },
   {
@@ -401,6 +510,9 @@
     "url": "https://boxofficega.me",
     "description": "Guess the top five movies in the US domestic box office for the given weekend.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 26
   },
   {
@@ -418,6 +530,10 @@
     "url": "https://www.brainbashers.com/30seconds.asp",
     "description": "Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.",
     "category": "Math/Logic",
+    "themes": [
+      "Mental Math",
+      "Arithmetic"
+    ],
     "id": 28
   },
   {
@@ -432,6 +548,9 @@
     "url": "https://gamebunny.app/brainer",
     "description": "A weekday quiz show with creative questions from several categories.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 601
   },
   {
@@ -446,6 +565,9 @@
     "url": "https://www.brickdle.com",
     "description": "Guess the number of pieces in the pictured LEGO set.",
     "category": "Estimation",
+    "themes": [
+      "Counting"
+    ],
     "id": 31
   },
   {
@@ -453,6 +575,9 @@
     "url": "https://puzzmallow.com/buzzled",
     "description": "Color each hex cell black or yellow to satisfy the target sums along the edges.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 32
   },
   {
@@ -470,6 +595,10 @@
     "url": "https://calclegame.com",
     "description": "Guess the numbers in the equation in 5 attempts or less.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic",
+      "Number Guessing"
+    ],
     "id": 33
   },
   {
@@ -477,6 +606,9 @@
     "url": "https://cancelwise.com",
     "description": "Cancel numbers such that the remaining tiles add up to the target numbers.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 34
   },
   {
@@ -484,6 +616,9 @@
     "url": "https://guessdash.com/capitalibrate",
     "description": "Guess the direction and distance from the starting capital to the target capital.",
     "category": "Geography",
+    "themes": [
+      "Cities"
+    ],
     "id": 760
   },
   {
@@ -491,6 +626,9 @@
     "url": "https://cardle.boxbox.autos",
     "description": "Correctly identify the pictured car's make, model, and year.",
     "category": "Vehicles",
+    "themes": [
+      "Cars"
+    ],
     "id": 36
   },
   {
@@ -498,6 +636,9 @@
     "url": "https://carguesser.com",
     "description": "Guess the brand, model, and year of a car given pictures of parts of it.",
     "category": "Vehicles",
+    "themes": [
+      "Cars"
+    ],
     "id": 37
   },
   {
@@ -505,6 +646,9 @@
     "url": "https://cartoonguesser.pythonanywhere.com",
     "description": "Guess the cartoon character within 15 guesses.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows"
+    ],
     "id": 38
   },
   {
@@ -532,6 +676,9 @@
     "url": "https://catfishing.net",
     "description": "Guess the Wikipedia article by its categories. 10 rounds per day.",
     "category": "Trivia",
+    "themes": [
+      "Wikipedia"
+    ],
     "id": 40
   },
   {
@@ -549,6 +696,9 @@
     "url": "https://www.andrewt.net/puzzles/celtix/",
     "description": "Divide the Celtic knot into separate loops, one for each color.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Partitioning"
+    ],
     "id": 617
   },
   {
@@ -566,6 +716,9 @@
     "url": "https://centroidgame.com",
     "description": "Guess the center of mass of all the shapes in the grid.",
     "category": "Estimation",
+    "themes": [
+      "Perception"
+    ],
     "id": 605
   },
   {
@@ -573,6 +726,10 @@
     "url": "https://www.centumth.com",
     "description": "Guess the items ranked closest to #100 in today's category.",
     "category": "Trivia",
+    "themes": [
+      "Unpopular Answers",
+      "Ranking"
+    ],
     "id": 764
   },
   {
@@ -601,6 +758,10 @@
     "url": "https://chartle.cc",
     "description": "Guess the country based on the chart.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Statistics"
+    ],
     "id": 541
   },
   {
@@ -608,6 +769,9 @@
     "url": "https://www.chemdle.com",
     "description": "Solve the daily organic chemistry problem.",
     "category": "Science/Nature",
+    "themes": [
+      "Chemistry"
+    ],
     "id": 43
   },
   {
@@ -616,7 +780,8 @@
     "description": "Solve the daily chess puzzle from chess.com.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Puzzles"
     ],
     "id": 44
   },
@@ -626,7 +791,8 @@
     "description": "Given a snapshot from a chess game, guess the next 5 moves played.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Puzzles"
     ],
     "id": 45
   },
@@ -636,7 +802,8 @@
     "description": "Guess today's entire opening Chess sequence.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Puzzles"
     ],
     "id": 46
   },
@@ -665,6 +832,9 @@
     "url": "https://robson.plus/chroma",
     "description": "Match the color name with their color, 5 rounds every day.",
     "category": "Colors",
+    "themes": [
+      "Color Names"
+    ],
     "id": 700
   },
   {
@@ -672,6 +842,9 @@
     "url": "https://chronle.com",
     "description": "Put the events in the order of when they happened.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 48
   },
   {
@@ -679,6 +852,9 @@
     "url": "https://chrono.quest",
     "description": "Put the events in chronological order in 3 tries or less.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 49
   },
   {
@@ -686,6 +862,10 @@
     "url": "https://chrono.quest/basketball.html",
     "description": "Put the NBA events in chronological order in 3 tries or less.",
     "category": "Sports",
+    "themes": [
+      "Basketball",
+      "Timelines"
+    ],
     "id": 709
   },
   {
@@ -693,6 +873,10 @@
     "url": "https://chrono.quest/nfl.html",
     "description": "Put the NFL events in chronological order in 3 tries or less.",
     "category": "Sports",
+    "themes": [
+      "American Football",
+      "Timelines"
+    ],
     "id": 710
   },
   {
@@ -700,6 +884,10 @@
     "url": "https://chrono.quest/us_history.html",
     "description": "Put the USA events in chronological order in 3 tries or less.",
     "category": "History",
+    "themes": [
+      "Timelines",
+      "US History"
+    ],
     "id": 711
   },
   {
@@ -707,6 +895,10 @@
     "url": "https://www.chronophoto.app",
     "description": "Guess the year in which each historical picture was taken.",
     "category": "History",
+    "themes": [
+      "Photos",
+      "Guess the year"
+    ],
     "id": 50
   },
   {
@@ -714,6 +906,10 @@
     "url": "https://www.playcineline.com",
     "description": "A daily movie puzzle where you place films in chronological order.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Timelines"
+    ],
     "id": 517
   },
   {
@@ -721,6 +917,10 @@
     "url": "https://www.wfhgames.com/cinema-circuit",
     "description": "Connect the two movie actors in the fewest links possible.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors",
+      "Connecting"
+    ],
     "id": 542
   },
   {
@@ -728,6 +928,10 @@
     "url": "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
     "description": "Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Grids"
+    ],
     "id": 52
   },
   {
@@ -735,6 +939,10 @@
     "url": "https://www.cinenerdle.app",
     "description": "Rearrange the cells into groups that represent movies/themes. Includes Critical - a game where you guess a movie by revealing as few clues as you can.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Grouping"
+    ],
     "id": 51
   },
   {
@@ -769,6 +977,9 @@
     "url": "https://jumoh.com/games/cliffhanger/",
     "description": "Hangman but it's always a movie title.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 618
   },
   {
@@ -776,6 +987,9 @@
     "url": "https://clueraider.com",
     "description": "Find the hidden relic by placing each person based on their clues.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 659
   },
   {
@@ -783,6 +997,9 @@
     "url": "https://thecluetube.com",
     "description": "Guess the popular YouTube video based on its comments.",
     "category": "Miscellaneous",
+    "themes": [
+      "Internet"
+    ],
     "id": 688
   },
   {
@@ -790,6 +1007,9 @@
     "url": "https://cluesbysam.com",
     "description": "Use the clues to figure out which characters are innocent and which are criminals.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 55
   },
   {
@@ -834,6 +1054,9 @@
     "url": "https://muhashi.com/coindle/",
     "description": "Get as many coin flips correct in a row as you can. Only one attempt per day.",
     "category": "Novelty",
+    "themes": [
+      "Luck"
+    ],
     "id": 524
   },
   {
@@ -841,6 +1064,9 @@
     "url": "https://collagedle.com",
     "description": "Make a collage with the available supplies, then see what everyone else made.",
     "category": "Novelty",
+    "themes": [
+      "Creative"
+    ],
     "id": 870
   },
   {
@@ -848,6 +1074,9 @@
     "url": "https://colordle.ryantanen.com",
     "description": "Guess today's color by its unique name. Very difficult, look at the list of useable colors in the instructions.",
     "category": "Colors",
+    "themes": [
+      "Color Names"
+    ],
     "id": 619
   },
   {
@@ -855,6 +1084,9 @@
     "url": "https://colorfle.com",
     "description": "Figure out the color composition of the given color.",
     "category": "Colors",
+    "themes": [
+      "Color Mixing"
+    ],
     "id": 59
   },
   {
@@ -862,6 +1094,9 @@
     "url": "https://colorguesser.com",
     "description": "Guess the actual color that each of the color names represent.",
     "category": "Colors",
+    "themes": [
+      "Color Names"
+    ],
     "id": 60
   },
   {
@@ -889,6 +1124,9 @@
     "url": "https://tryhardguides.com/concludle",
     "description": "Guess the secret answer from a series of clues.",
     "category": "Trivia",
+    "themes": [
+      "Riddles/Clues"
+    ],
     "id": 63
   },
   {
@@ -926,6 +1164,9 @@
     "url": "https://cosmeredle.net",
     "description": "Guess the character from Brandon Sanderson's Cosmere universe by narrowing down their book, world, and abilities.",
     "category": "Miscellaneous",
+    "themes": [
+      "Books/Literature"
+    ],
     "id": 620
   },
   {
@@ -933,6 +1174,9 @@
     "url": "https://costcodle.com",
     "description": "Guess the price of the given Costco item.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 67
   },
   {
@@ -940,6 +1184,9 @@
     "url": "https://www.countryle.com",
     "description": "Guess the country in as few attempts as possible with the given clues.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 68
   },
   {
@@ -957,6 +1204,9 @@
     "url": "https://danielchasehooper.com/projects/cracked-sudoku/",
     "description": "Fill the cells with numbers 1-9 without repeating numbers in a dark-outlined group or along a colored run line.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 71
   },
   {
@@ -964,6 +1214,9 @@
     "url": "https://craftconnections.net",
     "description": "Create groups of 4 Minecraft items that have something in common.",
     "category": "Video Games",
+    "themes": [
+      "Minecraft"
+    ],
     "id": 569
   },
   {
@@ -981,6 +1234,9 @@
     "url": "https://cramdle.com",
     "description": "Cram the objects into the smallest area possible, you have 90 seconds.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Packing/Tiling"
+    ],
     "id": 865
   },
   {
@@ -988,6 +1244,9 @@
     "url": "https://crayondle.com",
     "description": "Guess the color of today's crayon.",
     "category": "Colors",
+    "themes": [
+      "Color Names"
+    ],
     "id": 730
   },
   {
@@ -995,6 +1254,9 @@
     "url": "https://cropple.app",
     "description": "Guess the thing based on a cropped image, you can zoom out or ask for letters.",
     "category": "Miscellaneous",
+    "themes": [
+      "Images"
+    ],
     "id": 525
   },
   {
@@ -1032,6 +1294,10 @@
     "url": "https://crosstune.io",
     "description": "A music crossword puzzle where the clues include song audio.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 74
   },
   {
@@ -1080,6 +1346,9 @@
     "url": "https://crowdle.gg",
     "description": "Guess the top four answers to today's prompt based on responses from 10,000 people.",
     "category": "Trivia",
+    "themes": [
+      "Popular Answers"
+    ],
     "id": 849
   },
   {
@@ -1097,6 +1366,9 @@
     "url": "https://gumbo.systems/curdle/",
     "description": "Guess the cheese from the zoomed-in photo.",
     "category": "Food",
+    "themes": [
+      "Cheese"
+    ],
     "id": 586
   },
   {
@@ -1104,6 +1376,9 @@
     "url": "https://pfiffel.com/cutle/",
     "description": "Cut today's shape as evenly as you can.",
     "category": "Estimation",
+    "themes": [
+      "Perception"
+    ],
     "id": 602
   },
   {
@@ -1121,6 +1396,9 @@
     "url": "https://dailyakari.com",
     "description": "A classic logic puzzle game where you must light up the grid.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 80
   },
   {
@@ -1149,6 +1427,9 @@
     "url": "https://dailydozentrivia.com",
     "description": "Answer 9 trivia questions from various categories.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 81
   },
   {
@@ -1156,6 +1437,9 @@
     "url": "https://dailyfactorfiction.com",
     "description": "Guess whether today's statement is fact or fiction.",
     "category": "Trivia",
+    "themes": [
+      "Real or Fake"
+    ],
     "id": 82
   },
   {
@@ -1183,6 +1467,10 @@
     "url": "https://dailyjingle.me",
     "description": "Guess the melody within 5 tries.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Ear Training"
+    ],
     "id": 84
   },
   {
@@ -1190,6 +1478,9 @@
     "url": "https://dailyorbs.com",
     "description": "Try to get 6 orbs across four daily trivia puzzles.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 837
   },
   {
@@ -1197,6 +1488,9 @@
     "url": "https://dailyrinds.com",
     "description": "Guess the daily mystery cheese.",
     "category": "Food",
+    "themes": [
+      "Cheese"
+    ],
     "id": 588
   },
   {
@@ -1214,6 +1508,9 @@
     "url": "https://www.dailywalkoff.com",
     "description": "Put each baseball player in the correct trivia column to walk-off the game!",
     "category": "Sports",
+    "themes": [
+      "Baseball"
+    ],
     "id": 544
   },
   {
@@ -1228,6 +1525,10 @@
     "url": "https://daydle.com",
     "description": "Guess the year of a historical event that happened on this day in history.",
     "category": "History",
+    "themes": [
+      "Guess the year",
+      "On this day"
+    ],
     "id": 87
   },
   {
@@ -1235,6 +1536,9 @@
     "url": "https://www.daydoku.com",
     "description": "Place the polyominoes on the calendar so that every cell is covered except ones that correspond to today's date.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Packing/Tiling"
+    ],
     "id": 88
   },
   {
@@ -1273,6 +1577,9 @@
     "url": "https://dialed.gg/color",
     "description": "They show you a color for 5 seconds, then you try to recreate it. Click the calendar for the daily mode.",
     "category": "Colors",
+    "themes": [
+      "Memory"
+    ],
     "id": 684
   },
   {
@@ -1280,6 +1587,9 @@
     "url": "https://dialed.gg/color2",
     "description": "Guess the color of the cartoon, character, or logo from memory. Click the calendar for the daily mode.",
     "category": "Colors",
+    "themes": [
+      "Trivia"
+    ],
     "id": 781
   },
   {
@@ -1294,6 +1604,9 @@
     "url": "https://dialed.gg/sound",
     "description": "Listen to a tone and then recreate it from memory. Click the calendar for the daily mode.",
     "category": "Estimation",
+    "themes": [
+      "Memory"
+    ],
     "id": 770
   },
   {
@@ -1301,6 +1614,10 @@
     "url": "https://dialed.gg/time",
     "description": "Await the duration and then recreate it from memory. Click the calendar for the daily mode.",
     "category": "Estimation",
+    "themes": [
+      "Timing",
+      "Memory"
+    ],
     "id": 771
   },
   {
@@ -1308,6 +1625,9 @@
     "url": "https://dimensionflux.com",
     "description": "Solve the interdimensional mystery given the helpful clues.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 570
   },
   {
@@ -1315,6 +1635,11 @@
     "url": "https://www.disney.heardledecades.com",
     "description": "Guess the Disney song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 92
   },
   {
@@ -1322,6 +1647,9 @@
     "url": "https://playdisorderly.com",
     "description": "Order the items correctly based on the given criteria.",
     "category": "Trivia",
+    "themes": [
+      "Ranking"
+    ],
     "id": 93
   },
   {
@@ -1329,6 +1657,9 @@
     "url": "https://disordle.com",
     "description": "Diagnose the patient with a disorder based on their symptoms.",
     "category": "Science/Nature",
+    "themes": [
+      "Medicine"
+    ],
     "id": 94
   },
   {
@@ -1336,6 +1667,9 @@
     "url": "https://doctordle.org",
     "description": "Diagnose the patient based on their symptoms and history.",
     "category": "Science/Nature",
+    "themes": [
+      "Medicine"
+    ],
     "id": 731
   },
   {
@@ -1343,6 +1677,9 @@
     "url": "https://dodeku.com",
     "description": "Make the sum of each row and column match the numbers on the perimeter.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 95
   },
   {
@@ -1350,6 +1687,10 @@
     "url": "https://dogdle.org",
     "description": "Guess the breeds of today's shelter dog that is looking for their forever home.",
     "category": "Science/Nature",
+    "themes": [
+      "Dogs",
+      "Animals"
+    ],
     "id": 744
   },
   {
@@ -1357,6 +1698,10 @@
     "url": "https://doggle.app",
     "description": "Guess breed of the dog in the picture.",
     "category": "Science/Nature",
+    "themes": [
+      "Dogs",
+      "Animals"
+    ],
     "id": 545
   },
   {
@@ -1364,6 +1709,10 @@
     "url": "https://dominofit.isotropic.us",
     "description": "Fill the board with dominoes so that the dots add up in each row and column.",
     "category": "Math/Logic",
+    "themes": [
+      "Dominoes/Dice",
+      "Sum Puzzles"
+    ],
     "id": 96
   },
   {
@@ -1414,6 +1763,9 @@
     "url": "https://www.dungleon.com",
     "description": "Guess the dungeon's composition in 6 guesses.",
     "category": "Miscellaneous",
+    "themes": [
+      "Roguelikes"
+    ],
     "id": 100
   },
   {
@@ -1444,7 +1796,8 @@
     "description": "Solve the chess puzzle where you have to capture all black pieces to win and your piece becomes what it captures.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Capturing"
     ],
     "id": 103
   },
@@ -1463,6 +1816,10 @@
     "url": "https://electle.fun",
     "description": "Guess the country and election year of the given parliament seating diagram.",
     "category": "Geography",
+    "themes": [
+      "Statistics",
+      "Elections"
+    ],
     "id": 696
   },
   {
@@ -1470,6 +1827,9 @@
     "url": "https://elemingle.com",
     "description": "Guess today's element by swiping cards left, right or up.",
     "category": "Science/Nature",
+    "themes": [
+      "Chemistry"
+    ],
     "id": 465
   },
   {
@@ -1505,6 +1865,10 @@
     "url": "https://energle.org",
     "description": "Guess the country based on its electricity generation statistics.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Statistics"
+    ],
     "id": 871
   },
   {
@@ -1512,6 +1876,9 @@
     "url": "https://www.equations-game.com",
     "description": "Find 5 groups of 3 numbers, each of which represents an equation.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 546
   },
   {
@@ -1529,6 +1896,9 @@
     "url": "https://estimania.app",
     "description": "Guess the numbers behind five daily real-world facts.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 809
   },
   {
@@ -1536,6 +1906,13 @@
     "url": "https://estimate-me.aukspot.com",
     "description": "Handmade and hand-counted estimation puzzles such as \"How many jelly beans are in this jar?\"",
     "category": "Estimation",
+    "themes": [
+      "Counting"
+    ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 112
   },
   {
@@ -1543,6 +1920,9 @@
     "url": "https://estimatle.com",
     "description": "Five daily estimation-trivia questions with global stats.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 804
   },
   {
@@ -1550,6 +1930,9 @@
     "url": "https://exodle.astrelion.com",
     "description": "Guess the daily exotic weapon or armor piece from the game Destiny.",
     "category": "Video Games",
+    "themes": [
+      "Destiny"
+    ],
     "id": 621
   },
   {
@@ -1557,6 +1940,9 @@
     "url": "https://www.faceguesser.com",
     "description": "Guess the pixelated face of today's notable figure.",
     "category": "Miscellaneous",
+    "themes": [
+      "Famous People"
+    ],
     "id": 113
   },
   {
@@ -1564,6 +1950,9 @@
     "url": "https://facedle.app",
     "description": "Guess the famous person in the partially covered picture.",
     "category": "Miscellaneous",
+    "themes": [
+      "Famous People"
+    ],
     "id": 114
   },
   {
@@ -1571,6 +1960,9 @@
     "url": "https://faces.wtf",
     "description": "Guess the names of the movie stars that are blended together into a single image.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors"
+    ],
     "id": 115
   },
   {
@@ -1588,6 +1980,9 @@
     "url": "https://frontofficesports.com/trivia/factle-sports",
     "description": "Find and properly rank the top 5 answers for the given sports-related criteria. You have 5 guesses to get it correct.",
     "category": "Sports",
+    "themes": [
+      "All Sports"
+    ],
     "id": 117
   },
   {
@@ -1595,6 +1990,9 @@
     "url": "https://www.faroutquiz.com",
     "description": "Three daily estimation trivia questions. The closer you get, the higher your score.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 739
   },
   {
@@ -1602,6 +2000,10 @@
     "url": "https://faustdle.com/",
     "description": "Guess the One Piece character of the day.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "One Piece"
+    ],
     "id": 745
   },
   {
@@ -1609,6 +2011,9 @@
     "url": "https://fermi.gg",
     "description": "Three daily estimation questions from different categories.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 810
   },
   {
@@ -1626,6 +2031,9 @@
     "url": "https://inkwellgames.com/games/fields",
     "description": "Fill the grid with colorful fields that never connect.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 467
   },
   {
@@ -1640,6 +2048,10 @@
     "url": "https://filmlink.io",
     "description": "Connect the movies by their cast, crew, or similar films.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Connecting"
+    ],
     "id": 805
   },
   {
@@ -1647,6 +2059,9 @@
     "url": "https://fivefold.ca",
     "description": "Fill in the 5x5 grid based on rules that change each day.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 571
   },
   {
@@ -1654,6 +2069,10 @@
     "url": "https://flagdoku.com/connections.html",
     "description": "Make groups of 4 flags that share something unique with the Flag of the Day.",
     "category": "Geography",
+    "themes": [
+      "Flags",
+      "Grouping"
+    ],
     "id": 797
   },
   {
@@ -1661,6 +2080,9 @@
     "url": "https://www.flagdle.org",
     "description": "Guess the country by its flag.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 121
   },
   {
@@ -1668,6 +2090,10 @@
     "url": "https://flagdoku.com",
     "description": "Fill in the grid with flags that meet the criteria of both the row and column corresponding to their cell.",
     "category": "Geography",
+    "themes": [
+      "Flags",
+      "Grids"
+    ],
     "id": 122
   },
   {
@@ -1675,6 +2101,9 @@
     "url": "https://gamebunny.app/flagged",
     "description": "Guess the country from pieces of its flag, and collect every flag on your 3D globe. Daily handmade challenges.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 518
   },
   {
@@ -1682,6 +2111,9 @@
     "url": "https://www.flagle.io",
     "description": "Guess the flag in 5 guesses or less.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 123
   },
   {
@@ -1689,6 +2121,9 @@
     "url": "https://flagle-game.com",
     "description": "Guess the hidden flag in six guesses, revealing where your guess overlaps with the solution after each try.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 124
   },
   {
@@ -1696,6 +2131,9 @@
     "url": "https://flagsgame.net",
     "description": "Guess the country flag by its color composition.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 678
   },
   {
@@ -1703,6 +2141,9 @@
     "url": "https://flashpoptiles.com",
     "description": "Traverse the grid while changing either shape or color, never both!",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Sets/Matching"
+    ],
     "id": 468
   },
   {
@@ -1710,6 +2151,10 @@
     "url": "https://flickle.app",
     "description": "Guess the movie based on the given video clips.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Frames/Clips"
+    ],
     "id": 125
   },
   {
@@ -1717,6 +2162,10 @@
     "url": "https://playfliplist.com/daily/",
     "description": "Choose the right song title after listening to a short snippet, multiple choice, 7 rounds daily.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 831
   },
   {
@@ -1734,6 +2183,9 @@
     "url": "https://www.flipsies.dev",
     "description": "Flip the objects so that they land upright on the target.",
     "category": "Arcade",
+    "themes": [
+      "Physics"
+    ],
     "id": 845
   },
   {
@@ -1741,6 +2193,10 @@
     "url": "https://www.foodguessr.com",
     "description": "Guess what country each of the food dishes are from.",
     "category": "Food",
+    "themes": [
+      "Dishes",
+      "Countries"
+    ],
     "id": 128
   },
   {
@@ -1748,6 +2204,10 @@
     "url": "https://forgeous.fun",
     "description": "Try to copy famous paintings as close as you can in 3 minutes!",
     "category": "Miscellaneous",
+    "themes": [
+      "Art",
+      "Drawing"
+    ],
     "id": 469
   },
   {
@@ -1755,6 +2215,9 @@
     "url": "https://www.fortnitedle.net",
     "description": "Test your Fortnite knowledge in these daily games.",
     "category": "Video Games",
+    "themes": [
+      "Fortnite"
+    ],
     "id": 547
   },
   {
@@ -1772,6 +2235,10 @@
     "url": "https://framed.wtf",
     "description": "Guess the movie from 6 frames.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Frames/Clips"
+    ],
     "id": 129
   },
   {
@@ -1799,6 +2266,10 @@
     "url": "https://freehand.fun",
     "description": "Six perception-based estimation challenges, play them all to compete in the daily gauntlet.",
     "category": "Estimation",
+    "themes": [
+      "Perception",
+      "Timing"
+    ],
     "id": 857
   },
   {
@@ -1816,6 +2287,9 @@
     "url": "https://fridgle.net",
     "description": "Create a daily message using magnet-style words you might find on a fridge.",
     "category": "Novelty",
+    "themes": [
+      "Creative"
+    ],
     "id": 811
   },
   {
@@ -1844,7 +2318,8 @@
     "description": "Guess 9 soccer players that fill the FUTDOKU grid.",
     "category": "Sports",
     "themes": [
-      "Soccer"
+      "Soccer",
+      "Grids"
     ],
     "id": 131
   },
@@ -1853,6 +2328,10 @@
     "url": "https://www.gamedle.wtf/artwork",
     "description": "Guess the video game by its artwork.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Screenshots/Art"
+    ],
     "id": 132
   },
   {
@@ -1860,6 +2339,10 @@
     "url": "https://www.gamedle.wtf/characters",
     "description": "Guess the video game character by their artwork.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Screenshots/Art"
+    ],
     "id": 456
   },
   {
@@ -1867,6 +2350,10 @@
     "url": "https://www.gamedle.wtf/classic",
     "description": "Guess the video game by its cover.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Screenshots/Art"
+    ],
     "id": 133
   },
   {
@@ -1874,6 +2361,10 @@
     "url": "https://www.gamedle.wtf/guess",
     "description": "Guess the video game by its specifications.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Attributes"
+    ],
     "id": 134
   },
   {
@@ -1881,6 +2372,9 @@
     "url": "https://www.gamedle.wtf/keywords",
     "description": "Guess the video game by keywords.",
     "category": "Video Games",
+    "themes": [
+      "Any games"
+    ],
     "id": 135
   },
   {
@@ -1888,6 +2382,9 @@
     "url": "https://gaps.wtf",
     "description": "Guess the movie based on the blanks and given information.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 136
   },
   {
@@ -1895,6 +2392,9 @@
     "url": "https://gauntle.com",
     "description": "Complete 11 mini daily games in a row as quickly as you can.",
     "category": "Miscellaneous",
+    "themes": [
+      "Collections"
+    ],
     "id": 772
   },
   {
@@ -1902,6 +2402,9 @@
     "url": "https://us.genshindle.com/",
     "description": "Guess the character from Genshin Impact.",
     "category": "Video Games",
+    "themes": [
+      "Genshin Impact"
+    ],
     "id": 622
   },
   {
@@ -1909,6 +2412,9 @@
     "url": "https://geoconnections.net",
     "description": "Group geography-related squares that share a common theme.",
     "category": "Geography",
+    "themes": [
+      "Grouping"
+    ],
     "id": 138
   },
   {
@@ -1916,6 +2422,9 @@
     "url": "https://geodle.me",
     "description": "Guess today's mystery country within 7 guesses.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 139
   },
   {
@@ -1923,6 +2432,9 @@
     "url": "https://coffeefirst.games/geografind",
     "description": "Guess the mystery country in as few guesses as possible, watch the map for hints after each guess.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 590
   },
   {
@@ -1930,6 +2442,10 @@
     "url": "https://www.geogridgame.com",
     "description": "Fill in the grid with countries that match each cell's corresponding row and column categories.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Grids"
+    ],
     "id": 140
   },
   {
@@ -1937,6 +2453,10 @@
     "url": "https://geonections.com",
     "description": "Connections but you group countries based on StreetView images.",
     "category": "Geography",
+    "themes": [
+      "Grouping",
+      "Photos/Streetview"
+    ],
     "id": 531
   },
   {
@@ -1944,6 +2464,9 @@
     "url": "https://georankle.io/geopaint",
     "description": "Guess the color missing from the country flag, 5 rounds every day.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 832
   },
   {
@@ -1951,6 +2474,9 @@
     "url": "https://geoquest.gg",
     "description": "Locate today's countries on the world map.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 649
   },
   {
@@ -1958,6 +2484,9 @@
     "url": "https://geozee.earth",
     "description": "Place each country in the category that fits it best. The better the match, the more points you get.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 799
   },
   {
@@ -1965,6 +2494,9 @@
     "url": "https://gerrymandle.com",
     "description": "Win the election for the given color by properly gerrymandering the grid into districts.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Partitioning"
+    ],
     "id": 765
   },
   {
@@ -1972,6 +2504,11 @@
     "url": "https://giffle.com/friends/",
     "description": "Guess the Friends episode based on short gifs taken from it.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows",
+      "Frames/Clips",
+      "Friends"
+    ],
     "id": 701
   },
   {
@@ -1979,6 +2516,11 @@
     "url": "https://giffle.com/simpsons/",
     "description": "Guess the Simpsons episode based on short gifs taken from it.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows",
+      "Frames/Clips",
+      "The Simpsons"
+    ],
     "id": 702
   },
   {
@@ -1996,6 +2538,9 @@
     "url": "https://globehoppr.com",
     "description": "Travel from one world city to another by hopping across nearby cities.",
     "category": "Geography",
+    "themes": [
+      "Cities"
+    ],
     "id": 746
   },
   {
@@ -2003,6 +2548,9 @@
     "url": "https://www.globeiku.com",
     "description": "Guess the country based on the given clues.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 650
   },
   {
@@ -2010,6 +2558,9 @@
     "url": "https://globle-game.com/game",
     "description": "Guess the mystery country, given how close it is to each guessed country.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 141
   },
   {
@@ -2017,6 +2568,9 @@
     "url": "https://globle-capitals.com",
     "description": "Guess the mystery world capital, given how close it is to each guessed world capital.",
     "category": "Geography",
+    "themes": [
+      "Cities"
+    ],
     "id": 142
   },
   {
@@ -2035,6 +2589,10 @@
     "url": "https://gnarlyq.com",
     "description": "For each category, choose the five correct answers and dodge the traps.",
     "category": "Trivia",
+    "themes": [
+      "Real or Fake",
+      "Guess the List"
+    ],
     "id": 812
   },
   {
@@ -2042,6 +2600,9 @@
     "url": "https://googlefeud.com",
     "description": "Guess how Google auto-completes the search query, click on \"Question of the Day\".",
     "category": "Trivia",
+    "themes": [
+      "Popular Answers"
+    ],
     "id": 747
   },
   {
@@ -2090,6 +2651,9 @@
     "url": "https://hryanjones.com/guess-my-word",
     "description": "Make guesses and see if they are alphabetically before or after the secret word.",
     "category": "Words",
+    "themes": [
+      "Hot/Cold"
+    ],
     "id": 146
   },
   {
@@ -2097,6 +2661,9 @@
     "url": "https://guesstheangle.wtf",
     "description": "Guess today's angle in 4 guesses or less.",
     "category": "Estimation",
+    "themes": [
+      "Perception"
+    ],
     "id": 147
   },
   {
@@ -2104,6 +2671,11 @@
     "url": "https://guesstheaudio.com",
     "description": "Guess the song from listening to small parts of it, getting a clue after each guess.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 148
   },
   {
@@ -2111,6 +2683,9 @@
     "url": "https://guessthebook.app",
     "description": "Guess the book based on short snippets and details.",
     "category": "Miscellaneous",
+    "themes": [
+      "Books/Literature"
+    ],
     "id": 149
   },
   {
@@ -2118,6 +2693,9 @@
     "url": "https://guessthechain.com",
     "description": "Guess the US chain based on a map of its locations.",
     "category": "Geography",
+    "themes": [
+      "USA"
+    ],
     "id": 851
   },
   {
@@ -2125,6 +2703,10 @@
     "url": "https://guessthe.game",
     "description": "Guess the video game by its cropped screenshots.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Screenshots/Art"
+    ],
     "id": 150
   },
   {
@@ -2132,6 +2714,9 @@
     "url": "https://guessthe.house",
     "description": "Guess the price of the house by its pictures and information.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 151
   },
   {
@@ -2139,6 +2724,10 @@
     "url": "https://guessthelogo.wtf",
     "description": "Guess the logo which becomes less blurry with each guess.",
     "category": "Miscellaneous",
+    "themes": [
+      "Images",
+      "Brands/Business"
+    ],
     "id": 153
   },
   {
@@ -2146,6 +2735,10 @@
     "url": "https://guessthemovie.name",
     "description": "Guess the movie based on its screenshots and details.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Frames/Clips"
+    ],
     "id": 154
   },
   {
@@ -2163,6 +2756,9 @@
     "url": "https://haggle.gg",
     "description": "Guess the price for each of today's five products.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 813
   },
   {
@@ -2170,6 +2766,10 @@
     "url": "https://halfsies.dev",
     "description": "Split the object into 2 pieces that weigh the same, 5 rounds every day.",
     "category": "Estimation",
+    "themes": [
+      "Weight",
+      "Perception"
+    ],
     "id": 838
   },
   {
@@ -2177,6 +2777,9 @@
     "url": "https://harmonies.io",
     "description": "Find the groups of 4 that share some musical theme.",
     "category": "Music",
+    "themes": [
+      "Grouping"
+    ],
     "id": 156
   },
   {
@@ -2184,6 +2787,10 @@
     "url": "https://www.harrypotterdle.com",
     "description": "A collection of daily games related to Harry Potter.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Harry Potter"
+    ],
     "id": 689
   },
   {
@@ -2191,6 +2798,9 @@
     "url": "https://headline.fromthethink.com",
     "description": "Guess the place tied to or missing from each headline.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 761
   },
   {
@@ -2198,6 +2808,11 @@
     "url": "https://50s.heardledecades.com",
     "description": "Guess the 1950's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 157
   },
   {
@@ -2205,6 +2820,11 @@
     "url": "https://60s.heardledecades.com",
     "description": "Guess the 1960's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 158
   },
   {
@@ -2212,6 +2832,11 @@
     "url": "https://70s.heardledecades.com",
     "description": "Guess the 1970's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 159
   },
   {
@@ -2219,6 +2844,11 @@
     "url": "https://80s.heardledecades.com",
     "description": "Guess the 1980's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 160
   },
   {
@@ -2226,6 +2856,11 @@
     "url": "https://90s.heardledecades.com",
     "description": "Guess the 1990's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 161
   },
   {
@@ -2233,6 +2868,11 @@
     "url": "https://00s.heardledecades.com",
     "description": "Guess the 2000's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 162
   },
   {
@@ -2240,6 +2880,11 @@
     "url": "https://10s.heardledecades.com",
     "description": "Guess the 2010's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 163
   },
   {
@@ -2247,6 +2892,11 @@
     "url": "https://20s.heardledecades.com",
     "description": "Guess the 2020's song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 651
   },
   {
@@ -2254,6 +2904,11 @@
     "url": "https://www.heardle.info/daily/",
     "description": "Guess the song by listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 164
   },
   {
@@ -2261,6 +2916,11 @@
     "url": "https://kpop.heardledecades.com",
     "description": "Guess the K-pop song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 652
   },
   {
@@ -2268,6 +2928,11 @@
     "url": "https://tv.heardledecades.xyz",
     "description": "Guess the TV theme song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 165
   },
   {
@@ -2285,6 +2950,9 @@
     "url": "https://www.hexcodle.com",
     "description": "Guess the 6-digit hex code of the shown color in 5 tries or less.",
     "category": "Colors",
+    "themes": [
+      "Hex Codes"
+    ],
     "id": 167
   },
   {
@@ -2292,6 +2960,9 @@
     "url": "https://www.hexcodle.com/mini",
     "description": "Guess the 3-digit hex code of the shown color in 5 tries or less. Easier version of Hexcodle.",
     "category": "Colors",
+    "themes": [
+      "Hex Codes"
+    ],
     "id": 168
   },
   {
@@ -2299,6 +2970,9 @@
     "url": "https://thehexhunt.com",
     "description": "Guess which hex cell each location is in on the world map, zoom in for smaller hexes but get more points.",
     "category": "Geography",
+    "themes": [
+      "Pinpointing"
+    ],
     "id": 830
   },
   {
@@ -2314,7 +2988,8 @@
     "description": "A daily NBA grid game.",
     "category": "Sports",
     "themes": [
-      "Basketball"
+      "Basketball",
+      "Grids"
     ],
     "id": 473
   },
@@ -2340,6 +3015,9 @@
     "url": "https://housle.house",
     "description": "Guess the price of the house, given pictures of parts of the house.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 171
   },
   {
@@ -2347,6 +3025,9 @@
     "url": "https://howlongtobeat.com/play",
     "description": "Guess how long it takes to beat the given video game. Use power-ups if you need help.",
     "category": "Video Games",
+    "themes": [
+      "Any games"
+    ],
     "id": 172
   },
   {
@@ -2364,6 +3045,10 @@
     "url": "https://www.humppadle.de",
     "description": "Guess the original song based on a cover by the Finnish Humppa band El\u00e4kel\u00e4iset.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 641
   },
   {
@@ -2371,6 +3056,9 @@
     "url": "https://icalledgame.hoopgrids.com",
     "description": "Identify key details from an image of a historical NBA game to answer 6 questions.",
     "category": "Sports",
+    "themes": [
+      "Basketball"
+    ],
     "id": 174
   },
   {
@@ -2378,6 +3066,10 @@
     "url": "https://www.sports-reference.com/immaculate-footy/",
     "description": "Fill out the grid with soccer players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Soccer",
+      "Grids"
+    ],
     "id": 175
   },
   {
@@ -2385,6 +3077,10 @@
     "url": "https://www.sports-reference.com/immaculate-grid/",
     "description": "Fill out the grid with baseball players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Baseball",
+      "Grids"
+    ],
     "id": 176
   },
   {
@@ -2392,6 +3088,10 @@
     "url": "https://www.sports-reference.com/immaculate-grid/hockey",
     "description": "Fill out the grid with hockey players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Hockey",
+      "Grids"
+    ],
     "id": 177
   },
   {
@@ -2399,6 +3099,10 @@
     "url": "https://www.sports-reference.com/immaculate-grid/basketball/mens",
     "description": "Fill out the grid with men's basketball players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Basketball",
+      "Grids"
+    ],
     "id": 178
   },
   {
@@ -2406,6 +3110,10 @@
     "url": "https://www.sports-reference.com/immaculate-grid/football",
     "description": "Fill out the grid with pro football players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "American Football",
+      "Grids"
+    ],
     "id": 179
   },
   {
@@ -2413,6 +3121,10 @@
     "url": "https://www.sports-reference.com/immaculate-grid/basketball/womens",
     "description": "Fill out the grid with women's basketball players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Basketball",
+      "Grids"
+    ],
     "id": 180
   },
   {
@@ -2440,6 +3152,10 @@
     "url": "https://jeopardiem.com",
     "description": "Answer 10 historical Jeopardy questions, then wager your winnings in Final Jeopardy.",
     "category": "Trivia",
+    "themes": [
+      "Jeopardy",
+      "Quizzes"
+    ],
     "id": 858
   },
   {
@@ -2447,6 +3163,10 @@
     "url": "https://www.jeopardy.com/play/j6",
     "description": "Weekday jeopardy game where you answer 12 multiple choice questions.",
     "category": "Trivia",
+    "themes": [
+      "Jeopardy",
+      "Quizzes"
+    ],
     "id": 475
   },
   {
@@ -2454,6 +3174,9 @@
     "url": "https://www.jigsawexplorer.com",
     "description": "Solve the jigsaw puzzles, two new puzzles everyday.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Jigsaws"
+    ],
     "id": 184
   },
   {
@@ -2461,6 +3184,9 @@
     "url": "https://jigsy.app",
     "description": "Perfectly fill in the grid with shapes that you can scale and rotate. 3 difficult levels.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Packing/Tiling"
+    ],
     "id": 611
   },
   {
@@ -2468,6 +3194,9 @@
     "url": "https://puzzmallow.com/jihanki",
     "description": "Restock the vending machine by loading every product and obeying all the rules.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 846
   },
   {
@@ -2475,6 +3204,9 @@
     "url": "https://jingle.rs",
     "description": "Place the OldSchool RuneScape song on the in-game map to where you would hear it, 5 rounds daily.",
     "category": "Video Games",
+    "themes": [
+      "RuneScape"
+    ],
     "id": 532
   },
   {
@@ -2482,6 +3214,10 @@
     "url": "https://www.jojodle.app",
     "description": "Guess the secret Stand User of the day from Jojo's Bizarre Adventure.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "JoJo's Bizarre Adventure"
+    ],
     "id": 661
   },
   {
@@ -2509,6 +3245,9 @@
     "url": "https://urbanstats.org/quiz.html",
     "description": "For 5 rounds, guess which of the two regions better fits the given criteria.",
     "category": "Geography",
+    "themes": [
+      "Statistics"
+    ],
     "id": 186
   },
   {
@@ -2547,6 +3286,10 @@
     "url": "https://kickoffleague.com",
     "description": "Recreate fictional soccer matches with chess pieces that can move and kick the ball!",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Chess Variants"
+    ],
     "id": 572
   },
   {
@@ -2554,6 +3297,9 @@
     "url": "https://kindahardgolf.com",
     "description": "A challenging daily golf game.",
     "category": "Arcade",
+    "themes": [
+      "Golf"
+    ],
     "id": 189
   },
   {
@@ -2561,6 +3307,9 @@
     "url": "https://knotil.us",
     "description": "Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 477
   },
   {
@@ -2568,6 +3317,9 @@
     "url": "https://krillion.io",
     "description": "Dive as deep as you can by giving rare answers to each trivia question.",
     "category": "Trivia",
+    "themes": [
+      "Unpopular Answers"
+    ],
     "id": 814
   },
   {
@@ -2575,6 +3327,9 @@
     "url": "https://nibble.games/kuromasu/kuromasu-small.html",
     "description": "Fill the board with either black or teal squares based on the numbered cells.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 724
   },
   {
@@ -2593,7 +3348,7 @@
     "description": "A daily jigsaw puzzle from the Los Angeles Times.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Find words"
+      "Jigsaws"
     ],
     "id": 478
   },
@@ -2642,6 +3397,10 @@
     "url": "https://www.landmarkdgame.com",
     "description": "Guess the daily landmark based on a zoomed-in picture.",
     "category": "Geography",
+    "themes": [
+      "Landmarks",
+      "Photos/Streetview"
+    ],
     "id": 662
   },
   {
@@ -2649,6 +3408,9 @@
     "url": "https://www.landmarkr.app",
     "description": "Name the place in the world based on the given pictures.",
     "category": "Geography",
+    "themes": [
+      "Landmarks"
+    ],
     "id": 790
   },
   {
@@ -2676,6 +3438,9 @@
     "url": "https://johalloran.dev/lawndle/",
     "description": "Mow today's lawn as efficiently as possible.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 815
   },
   {
@@ -2693,6 +3458,9 @@
     "url": "https://letterboxdle.net",
     "description": "Guess the movie based on the Letterboxd reviews.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 766
   },
   {
@@ -2832,7 +3600,8 @@
     "description": "Solve the daily chess puzzle from lichess.org.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Puzzles"
     ],
     "id": 203
   },
@@ -2862,6 +3631,9 @@
     "url": "https://www.linkedin.com/games/mini-sudoku/",
     "description": "A daily 6x6 Sudoku puzzle. Does not require a LinkedIn account.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 565
   },
   {
@@ -2869,6 +3641,9 @@
     "url": "https://www.linkedin.com/games/patches/",
     "description": "Partition the grid so that each number lies within a rectangle of that area. Does not require a LinkedIn account.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Partitioning"
+    ],
     "id": 783
   },
   {
@@ -2886,6 +3661,9 @@
     "url": "https://www.linkedin.com/games/queens",
     "description": "Place queens on the board such that exactly one is in each row, column, and color region. Does not require a LinkedIn account.",
     "category": "Math/Logic",
+    "themes": [
+      "Queens/Stars"
+    ],
     "id": 207
   },
   {
@@ -2893,6 +3671,9 @@
     "url": "https://www.linkedin.com/games/tango",
     "description": "Fill in the grid properly with suns and moons. Does not require a LinkedIn account.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 208
   },
   {
@@ -2910,6 +3691,9 @@
     "url": "https://www.linkedin.com/games/zip",
     "description": "Connect the numbered dots in the grid in order, starting at 1. Does not require a LinkedIn account.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 209
   },
   {
@@ -2917,6 +3701,9 @@
     "url": "https://www.playlinkr.net",
     "description": "Link each pair of numbered points together in three daily puzzles.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 210
   },
   {
@@ -2944,6 +3731,9 @@
     "url": "https://rose.systems/animalist/#today",
     "description": "List as many animals of a given type as you can until time runs out.",
     "category": "Science/Nature",
+    "themes": [
+      "Animals"
+    ],
     "id": 712
   },
   {
@@ -2951,6 +3741,10 @@
     "url": "https://locatle.strct.net",
     "description": "Guess the country that the picture was taken in.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Photos/Streetview"
+    ],
     "id": 214
   },
   {
@@ -2958,6 +3752,9 @@
     "url": "https://www.lockle.app",
     "description": "Guess the Deadlock character based on their items or quote.",
     "category": "Video Games",
+    "themes": [
+      "Deadlock"
+    ],
     "id": 654
   },
   {
@@ -2965,6 +3762,9 @@
     "url": "https://www.logiquiz.com",
     "description": "A self-referential logic quiz with 5 difficulty modes.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 215
   },
   {
@@ -2982,6 +3782,9 @@
     "url": "https://loopy.wtf",
     "description": "Make a loop based on the numbers in the grid.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 623
   },
   {
@@ -2989,6 +3792,9 @@
     "url": "https://inkwellgames.com/games/loopy-river",
     "description": "Draw a single continuous loop that flows through every cell.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 773
   },
   {
@@ -2996,6 +3802,9 @@
     "url": "https://luckle.org",
     "description": "Roll the dice until it lands on the target number. 3 rounds per day.",
     "category": "Novelty",
+    "themes": [
+      "Luck"
+    ],
     "id": 643
   },
   {
@@ -3003,6 +3812,10 @@
     "url": "https://www.lyricle.app",
     "description": "Guess the song from the given lyrics.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Lyrics"
+    ],
     "id": 217
   },
   {
@@ -3010,6 +3823,9 @@
     "url": "https://magnitudle.com/daily",
     "description": "A daily estimation-trivia challenge, but you only get one guess. Final score is based on magnitude.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 748
   },
   {
@@ -3027,6 +3843,9 @@
     "url": "https://mapgame.net",
     "description": "Use the map to guess a country, getting new hints after each guess.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 219
   },
   {
@@ -3034,6 +3853,9 @@
     "url": "https://www.maplewordle.com",
     "description": "A collection of daily guessing games related to the game MapleStory.",
     "category": "Video Games",
+    "themes": [
+      "MapleStory"
+    ],
     "id": 663
   },
   {
@@ -3041,6 +3863,10 @@
     "url": "https://mapster.teuteuf.fr",
     "description": "Draw the outline of a country as close as you can to the country's actual borders.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Borders/Shapes"
+    ],
     "id": 550
   },
   {
@@ -3048,6 +3874,10 @@
     "url": "https://maptap.gg",
     "description": "Click as close as you can to the given world cities, 5 rounds per day.",
     "category": "Geography",
+    "themes": [
+      "Cities",
+      "Pinpointing"
+    ],
     "id": 220
   },
   {
@@ -3055,6 +3885,9 @@
     "url": "https://marathondle.com",
     "description": "Daily guessing games related to Marathon.",
     "category": "Video Games",
+    "themes": [
+      "Marathon"
+    ],
     "id": 725
   },
   {
@@ -3062,6 +3895,10 @@
     "url": "https://marveldle.com/character/audiovisual/guess",
     "description": "Guess the daily character from the Marvel Cinematic Universe.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Marvel"
+    ],
     "id": 624
   },
   {
@@ -3069,6 +3906,9 @@
     "url": "https://mathdle.app",
     "description": "Reach the target number using the given numbers and operations.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 221
   },
   {
@@ -3076,6 +3916,10 @@
     "url": "https://www.mathler.com",
     "description": "Find the hidden calculation that equals the given number.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic",
+      "Number Guessing"
+    ],
     "id": 222
   },
   {
@@ -3084,7 +3928,8 @@
     "description": "Guess the missing chess pieces on the board to match the checkmate from a real chess match.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Puzzles"
     ],
     "id": 223
   },
@@ -3093,6 +3938,9 @@
     "url": "https://mazele.io",
     "description": "Guess the correct maze path in the grid in 6 tries or less.",
     "category": "Math/Logic",
+    "themes": [
+      "Paths"
+    ],
     "id": 224
   },
   {
@@ -3100,6 +3948,9 @@
     "url": "https://mazetangle.com",
     "description": "Go from the red tile to the blue tile in as many moves as possible.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 607
   },
   {
@@ -3107,6 +3958,10 @@
     "url": "https://kendisc.com/mcbirdle",
     "description": "Professional disc golfer guessing game.",
     "category": "Sports",
+    "themes": [
+      "Disc Golf",
+      "Player Guessing"
+    ],
     "id": 484
   },
   {
@@ -3124,6 +3979,10 @@
     "url": "https://meloguessr.com",
     "description": "Click the geographic origin of the song that's playing, 5 rounds every day.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Geography"
+    ],
     "id": 718
   },
   {
@@ -3131,6 +3990,10 @@
     "url": "https://mentle.gg",
     "description": "Answer the arithmetic problems as quickly as you can.",
     "category": "Math/Logic",
+    "themes": [
+      "Mental Math",
+      "Arithmetic"
+    ],
     "id": 847
   },
   {
@@ -3138,6 +4001,9 @@
     "url": "https://flora.metazooa.com",
     "description": "Guess plants to see where they share common ancestors with the mystery plant, eventually guessing the mystery plant.",
     "category": "Science/Nature",
+    "themes": [
+      "Plants"
+    ],
     "id": 225
   },
   {
@@ -3145,6 +4011,9 @@
     "url": "https://metazooa.com",
     "description": "Guess animals to see where they share common ancestors with the mystery animal, eventually guessing the mystery animal.",
     "category": "Science/Nature",
+    "themes": [
+      "Animals"
+    ],
     "id": 226
   },
   {
@@ -3162,6 +4031,9 @@
     "url": "https://mineswifter.com",
     "description": "Solvable Minesweeper puzzles with daily challenges.",
     "category": "Math/Logic",
+    "themes": [
+      "Minesweeper"
+    ],
     "id": 534
   },
   {
@@ -3169,6 +4041,9 @@
     "url": "https://minigolfle.com",
     "description": "2D retro minigolf game with 3 randomly generated levels each day.",
     "category": "Arcade",
+    "themes": [
+      "Golf"
+    ],
     "id": 535
   },
   {
@@ -3186,6 +4061,10 @@
     "url": "https://mirrormirrorgame.com",
     "description": "Draw a reflection of today's sketch as accurately as you can.",
     "category": "Miscellaneous",
+    "themes": [
+      "Art",
+      "Drawing"
+    ],
     "id": 876
   },
   {
@@ -3203,6 +4082,10 @@
     "url": "https://www.mlbpickle.com",
     "description": "Guess today's mystery MLB player within nine guesses.",
     "category": "Sports",
+    "themes": [
+      "Baseball",
+      "Player Guessing"
+    ],
     "id": 232
   },
   {
@@ -3210,6 +4093,9 @@
     "url": "https://moneyline.fromthethink.com",
     "description": "Pick over/under the given line for each fact or statistic.",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 767
   },
   {
@@ -3227,6 +4113,9 @@
     "url": "https://lessgames.com/moreless",
     "description": "Guess which option has more, 5 categories, 5 rounds each. (25 rounds total)",
     "category": "Estimation",
+    "themes": [
+      "Trivia"
+    ],
     "id": 234
   },
   {
@@ -3234,6 +4123,9 @@
     "url": "https://morsle.fun",
     "description": "Guess the word played out loud in Morse code. You have 21 guesses, but replaying the audio counts as a guess. Features a very helpful cheatsheet.",
     "category": "Miscellaneous",
+    "themes": [
+      "Morse Code"
+    ],
     "id": 235
   },
   {
@@ -3241,6 +4133,9 @@
     "url": "https://decipher.wiki/morsle",
     "description": "Same as Wordle but you input your letters using Morse Code, a tool for beginners to learn Morse Code.",
     "category": "Miscellaneous",
+    "themes": [
+      "Morse Code"
+    ],
     "id": 236
   },
   {
@@ -3248,6 +4143,10 @@
     "url": "https://motionpath.app",
     "description": "Watch a dot move around, then recreate its path from memory.",
     "category": "Estimation",
+    "themes": [
+      "Perception",
+      "Memory"
+    ],
     "id": 785
   },
   {
@@ -3255,6 +4154,10 @@
     "url": "https://moviegrid.io",
     "description": "Fill out the grid with movies matching the criteria of each cell's row and column.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Grids"
+    ],
     "id": 237
   },
   {
@@ -3262,6 +4165,9 @@
     "url": "https://moviepyramid.io",
     "description": "Fill in the cells of the pyramid with movies that match the criteria of their given row.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 238
   },
   {
@@ -3269,6 +4175,9 @@
     "url": "https://moviereveal.io",
     "description": "Guess today's hidden movie by revealing clues that cost you points!",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 239
   },
   {
@@ -3276,6 +4185,9 @@
     "url": "https://moviesnake.io",
     "description": "Guess movies that match pairs of criteria until all clues have been used.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 240
   },
   {
@@ -3283,6 +4195,10 @@
     "url": "https://movietomovie.com",
     "description": "Connect two movies by jumping through actors and the movies they've been in.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Connecting"
+    ],
     "id": 241
   },
   {
@@ -3290,6 +4206,10 @@
     "url": "https://moviedle.xyz",
     "description": "Guess the movie based on the given information, with each guess revealing matching information.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Attributes"
+    ],
     "id": 242
   },
   {
@@ -3297,6 +4217,10 @@
     "url": "https://histordle.com/moviedle",
     "description": "Guess the year that the given movies were released.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Timelines"
+    ],
     "id": 243
   },
   {
@@ -3304,6 +4228,10 @@
     "url": "https://moviedle.xyz/fill-the-grid",
     "description": "Fill the grid with movies that contain actors from each cell's corresponding row and column.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Grids"
+    ],
     "id": 244
   },
   {
@@ -3311,6 +4239,9 @@
     "url": "https://moviedle.xyz/moviemoji",
     "description": "Guess the movie based on the given emojis.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 245
   },
   {
@@ -3318,6 +4249,9 @@
     "url": "https://mowkoban.com/",
     "description": "A daily puzzle about mowing your lawn in the fewest number of moves.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 816
   },
   {
@@ -3325,6 +4259,9 @@
     "url": "https://murdle.com",
     "description": "Solve today's murder-mystery logic puzzle.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 246
   },
   {
@@ -3332,6 +4269,10 @@
     "url": "https://musicle.app",
     "description": "Match the song audio to the correct album art. Lots of categories.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 248
   },
   {
@@ -3339,6 +4280,10 @@
     "url": "https://www.musicvidle.com",
     "description": "Guess the song based on selected frames from its music video.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Music Videos"
+    ],
     "id": 249
   },
   {
@@ -3346,6 +4291,10 @@
     "url": "https://narutodle.net",
     "description": "A collection of daily games where you guess characters from Naruto.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "Naruto"
+    ],
     "id": 551
   },
   {
@@ -3353,6 +4302,10 @@
     "url": "https://neighborle.com",
     "description": "Guess the countries that border the highlighted country on the map.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Borders/Shapes"
+    ],
     "id": 250
   },
   {
@@ -3371,6 +4324,9 @@
     "url": "https://www.nerdcube.games/carom",
     "description": "Reach the goal by sliding the pieces around the grid.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Arranging"
+    ],
     "id": 734
   },
   {
@@ -3388,6 +4344,10 @@
     "url": "https://nerdlegame.com",
     "description": "Guess the secret arithmetic equation.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic",
+      "Number Guessing"
+    ],
     "id": 251
   },
   {
@@ -3415,6 +4375,9 @@
     "url": "https://www.netflix.com/tudum/puzzled/jigsaw/daily",
     "description": "Complete the image by finding the right spot for each piece. Does not require a Netflix account.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Jigsaws"
+    ],
     "id": 627
   },
   {
@@ -3422,6 +4385,9 @@
     "url": "https://www.netflix.com/tudum/puzzled/starstruck/daily",
     "description": "Place a star in each row, column, and color area. Does not require a Netflix account.",
     "category": "Math/Logic",
+    "themes": [
+      "Queens/Stars"
+    ],
     "id": 665
   },
   {
@@ -3429,6 +4395,9 @@
     "url": "https://www.netflix.com/tudum/puzzled/sudoku/daily",
     "description": "A daily sudoku puzzle on Netflix, 3 difficulties. Does not require a Netflix account.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 666
   },
   {
@@ -3446,6 +4415,9 @@
     "url": "https://www.newyorker.com/puzzles-and-games-dept/catalogues",
     "description": "Arrange the items into the correct order in 5 guesses.",
     "category": "Trivia",
+    "themes": [
+      "Ranking"
+    ],
     "id": 796
   },
   {
@@ -3453,6 +4425,10 @@
     "url": "https://www.newyorker.com/puzzles-and-games-dept/laugh-lines",
     "description": "Place the New Yorker cartoons in chronological order.",
     "category": "History",
+    "themes": [
+      "Timelines",
+      "News"
+    ],
     "id": 852
   },
   {
@@ -3470,6 +4446,9 @@
     "url": "https://www.nodes-game.com",
     "description": "A puzzle game where you connect dots to reveal beautiful images.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Paths/Loops"
+    ],
     "id": 253
   },
   {
@@ -3477,6 +4456,9 @@
     "url": "https://nibble.games/noggle/noggle.html",
     "description": "A daily logic puzzle with a touch of learning and trivia.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 487
   },
   {
@@ -3484,6 +4466,9 @@
     "url": "https://www.nonodaily.com",
     "description": "Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.",
     "category": "Math/Logic",
+    "themes": [
+      "Nonograms"
+    ],
     "id": 726
   },
   {
@@ -3491,6 +4476,9 @@
     "url": "https://lab174.com/nonodle",
     "description": "A daily nonogram puzzle.",
     "category": "Math/Logic",
+    "themes": [
+      "Nonograms"
+    ],
     "id": 690
   },
   {
@@ -3518,6 +4506,9 @@
     "url": "https://numbercrunch.fun",
     "description": "Clear the board by efficiently matching digits. Clicking a number increments it, except for 9 which wraps around to 1.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Arranging"
+    ],
     "id": 714
   },
   {
@@ -3525,6 +4516,9 @@
     "url": "https://numberisland.com",
     "description": "Divide the number board into islands that match the target sums.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 255
   },
   {
@@ -3532,6 +4526,9 @@
     "url": "https://numble.wtf",
     "description": "Reach the target number only using operations and each given number exactly once.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 256
   },
   {
@@ -3539,10 +4536,16 @@
     "url": "https://www.numbobulate.com",
     "description": "Use the numbers and operations in the square to reach the target number.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 257
   },
   {
     "name": "NYT Connections",
+    "aliases": [
+      "Connections"
+    ],
     "url": "https://www.nytimes.com/games/connections",
     "description": "Group words that share a common thread.",
     "category": "Words",
@@ -3556,17 +4559,30 @@
     "url": "https://www.nytimes.com/athletic/connections-sports-edition",
     "description": "Group sports terms that share a common thread.",
     "category": "Sports",
+    "themes": [
+      "All Sports",
+      "Grouping"
+    ],
     "id": 259
   },
   {
     "name": "NYT Pips",
+    "aliases": [
+      "Pips"
+    ],
     "url": "https://www.nytimes.com/games/pips",
     "description": "Fill the board with all the dominoes and meet the conditions.",
     "category": "Math/Logic",
+    "themes": [
+      "Dominoes/Dice"
+    ],
     "id": 488
   },
   {
     "name": "NYT Strands",
+    "aliases": [
+      "Strands"
+    ],
     "url": "https://www.nytimes.com/games/strands",
     "description": "Find hidden words and uncover the day's theme.",
     "category": "Words",
@@ -3580,10 +4596,16 @@
     "url": "https://www.nytimes.com/puzzles/sudoku",
     "description": "Daily Sudoku puzzles from the New York Times.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 262
   },
   {
     "name": "NYT Wordle",
+    "aliases": [
+      "Wordle"
+    ],
     "url": "https://www.nytimes.com/games/wordle/index.html",
     "description": "Guess the 5-letter word in six or fewer attempts.",
     "category": "Words",
@@ -3608,27 +4630,50 @@
     "url": "https://www.odle.app",
     "description": "Write an ode to today's subject using only the letters provided.",
     "category": "Novelty",
+    "themes": [
+      "Creative"
+    ],
     "id": 791
   },
   {
     "name": "OEC Connectrade",
+    "aliases": [
+      "Connectrade"
+    ],
     "url": "https://oec.world/en/games/connectrade",
     "description": "Form groups of four exported products that are associated with one of the given countries.",
     "category": "Geography",
+    "themes": [
+      "Statistics",
+      "Grouping"
+    ],
     "id": 265
   },
   {
     "name": "OEC Pick 5",
+    "aliases": [
+      "Pick 5"
+    ],
     "url": "https://oec.world/en/games/pick-5",
     "description": "Guess the top 5 countries that export the most of the given product.",
     "category": "Geography",
+    "themes": [
+      "Statistics"
+    ],
     "id": 266
   },
   {
     "name": "OEC Tradle",
+    "aliases": [
+      "Tradle"
+    ],
     "url": "https://oec.world/en/games/tradle",
     "description": "Guess the country by its exports.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Statistics"
+    ],
     "id": 267
   },
   {
@@ -3646,6 +4691,9 @@
     "url": "https://www.washingtonpost.com/news-quiz",
     "description": "Answer the question based on the given quote, Monday through Thursday. Every Friday, you get 10 questions that will last through the weekend.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 268
   },
   {
@@ -3653,6 +4701,9 @@
     "url": "https://www.oneuppuzzle.com",
     "description": "Sudoku-style game where you need to fill segmented rows and columns with numbers.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 269
   },
   {
@@ -3670,6 +4721,10 @@
     "url": "https://onepiecedle.net",
     "description": "Guess One Piece characters in these daily games.",
     "category": "Movies/TV",
+    "themes": [
+      "Anime",
+      "One Piece"
+    ],
     "id": 553
   },
   {
@@ -3677,6 +4732,9 @@
     "url": "https://www.andrewt.net/puzzles/ophex/",
     "description": "Combine the 7 numbers into the target number using the operations between them.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 630
   },
   {
@@ -3694,6 +4752,9 @@
     "url": "https://originle.io",
     "description": "Get clues from today's video guest, then guess which country they represent.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 853
   },
   {
@@ -3711,6 +4772,9 @@
     "url": "https://packle.top",
     "description": "Guess how many circles can fit into today's shape.",
     "category": "Estimation",
+    "themes": [
+      "Counting"
+    ],
     "id": 697
   },
   {
@@ -3718,6 +4782,9 @@
     "url": "https://www.padlockgame.net",
     "description": "Number puzzle game inspired by Wordle and Mastermind.",
     "category": "Math/Logic",
+    "themes": [
+      "Number Guessing"
+    ],
     "id": 273
   },
   {
@@ -3745,6 +4812,9 @@
     "url": "https://parlorbox.com/",
     "description": "Logic puzzle game based on the Parlor room puzzle from Blue Prince",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 490
   },
   {
@@ -3762,6 +4832,9 @@
     "url": "https://passportle.lordos.tech",
     "description": "Guess the country based on its passport.",
     "category": "Geography",
+    "themes": [
+      "Countries"
+    ],
     "id": 750
   },
   {
@@ -3769,6 +4842,9 @@
     "url": "https://www.pastpuzzle.de",
     "description": "Guess the correct year of the given events, you have 4 tries.",
     "category": "History",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 691
   },
   {
@@ -3776,6 +4852,9 @@
     "url": "https://patchdle.com",
     "description": "Guess the video game from its patch notes.",
     "category": "Video Games",
+    "themes": [
+      "Any games"
+    ],
     "id": 817
   },
   {
@@ -3783,6 +4862,10 @@
     "url": "https://pedantle.certitudes.org",
     "description": "Find the secret Wikipedia page by revealing the words in its introduction.",
     "category": "Trivia",
+    "themes": [
+      "Wikipedia",
+      "Redacted Text"
+    ],
     "id": 276
   },
   {
@@ -3790,6 +4873,9 @@
     "url": "https://pell.achromath.com",
     "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
     "category": "Math/Logic",
+    "themes": [
+      "Paths"
+    ],
     "id": 574
   },
   {
@@ -3797,6 +4883,9 @@
     "url": "https://pernight.app",
     "description": "Guess the cost of one night in the given hotel.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 818
   },
   {
@@ -3804,6 +4893,10 @@
     "url": "https://perceptle.com",
     "description": "Five tiny tests of perceptual instinct.",
     "category": "Estimation",
+    "themes": [
+      "Perception",
+      "Timing"
+    ],
     "id": 828
   },
   {
@@ -3811,6 +4904,10 @@
     "url": "https://www.perfectpitchpuzzle.com",
     "description": "After listening to a short tune, identify the first 6 notes that were played.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Ear Training"
+    ],
     "id": 277
   },
   {
@@ -3855,6 +4952,10 @@
     "url": "https://playpicklechess.com",
     "description": "Choose and place your own pieces, then play mini Chess.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Chess Variants"
+    ],
     "id": 878
   },
   {
@@ -3862,6 +4963,9 @@
     "url": "https://picsey.io",
     "description": "Identify today's picture by flipping over as few tiles as possible.",
     "category": "Miscellaneous",
+    "themes": [
+      "Images"
+    ],
     "id": 280
   },
   {
@@ -3889,6 +4993,9 @@
     "url": "https://puzzmallow.com/pipcross",
     "description": "Place every die onto the grid so that their pips form the pattern described by the numbered clues.",
     "category": "Math/Logic",
+    "themes": [
+      "Dominoes/Dice"
+    ],
     "id": 786
   },
   {
@@ -3923,6 +5030,9 @@
     "url": "https://planespottle.bytecatch.io",
     "description": "Given an image of an airplane, determine the make, type, and the airline it belongs to.",
     "category": "Vehicles",
+    "themes": [
+      "Aviation"
+    ],
     "id": 283
   },
   {
@@ -3940,6 +5050,9 @@
     "url": "https://plotwords.com/daily",
     "description": "Guess the name of the movie using as few plot keywords as possible!",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 284
   },
   {
@@ -3954,6 +5067,10 @@
     "url": "https://poeltl.nbpa.com",
     "description": "Guess the NBA player in 8 guesses.",
     "category": "Sports",
+    "themes": [
+      "Basketball",
+      "Player Guessing"
+    ],
     "id": 287
   },
   {
@@ -3961,6 +5078,9 @@
     "url": "https://poemdle.org",
     "description": "Guess the poem as more of its lines are revealed.",
     "category": "Miscellaneous",
+    "themes": [
+      "Books/Literature"
+    ],
     "id": 859
   },
   {
@@ -3968,6 +5088,9 @@
     "url": "https://www.pokecryptic.com",
     "description": "A daily cryptic crossword clue, but with Pok\u00e9mon-related answers such as Pok\u00e9mon names, move names, and towns.",
     "category": "Video Games",
+    "themes": [
+      "Pokemon"
+    ],
     "id": 727
   },
   {
@@ -4045,6 +5168,9 @@
     "url": "https://ponderclub.co",
     "description": "A collection of various daily games.",
     "category": "Miscellaneous",
+    "themes": [
+      "Collections"
+    ],
     "id": 704
   },
   {
@@ -4052,6 +5178,9 @@
     "url": "https://poopguessr.com",
     "description": "Guess the animal based on their poop.",
     "category": "Science/Nature",
+    "themes": [
+      "Animals"
+    ],
     "id": 777
   },
   {
@@ -4083,6 +5212,9 @@
     "url": "https://converged.yt/primel",
     "description": "Guess the 5-digit prime number in six guesses or less.",
     "category": "Math/Logic",
+    "themes": [
+      "Number Guessing"
+    ],
     "id": 294
   },
   {
@@ -4090,6 +5222,10 @@
     "url": "https://princechazz.com",
     "description": "Capture as many Chess pieces as you can without getting captured. You're playing as Prince Chazz, a piece that moves like a Queen.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Capturing"
+    ],
     "id": 792
   },
   {
@@ -4097,6 +5233,10 @@
     "url": "https://www.puckdoku.com",
     "description": "Fill out the grid with hockey players matching the criteria of each cell's row and column.",
     "category": "Sports",
+    "themes": [
+      "Hockey",
+      "Grids"
+    ],
     "id": 295
   },
   {
@@ -4114,6 +5254,9 @@
     "url": "https://putt.day/play",
     "description": "A daily hole of 3D mini golf.",
     "category": "Arcade",
+    "themes": [
+      "Golf"
+    ],
     "id": 800
   },
   {
@@ -4121,6 +5264,9 @@
     "url": "https://www.puttsies.dev",
     "description": "Nine daily holes of mini golf.",
     "category": "Arcade",
+    "themes": [
+      "Golf"
+    ],
     "id": 854
   },
   {
@@ -4158,6 +5304,9 @@
     "url": "https://www.puzzmo.com/play/flip-art",
     "description": "Rotate the pieces to fit them within the frame.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Tile Swapping/Rotating"
+    ],
     "id": 299
   },
   {
@@ -4165,6 +5314,9 @@
     "url": "https://www.puzzmo.com/play/memoku",
     "description": "A daily sudoku game where you match numbers instead of entering them.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 300
   },
   {
@@ -4183,7 +5335,8 @@
     "description": "Checkmate the opponent's king in this randomized Chess variant.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Variants"
     ],
     "id": 302
   },
@@ -4212,6 +5365,9 @@
     "url": "https://www.puzzmo.com/play/weather-memoku",
     "description": "Fill out grid by finding matching tiles. Each row and column have the same number of each tile.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 305
   },
   {
@@ -4219,6 +5375,10 @@
     "url": "https://playqueensweep.com",
     "description": "Find all 8 hidden queens using the number clues.",
     "category": "Math/Logic",
+    "themes": [
+      "Queens/Stars",
+      "Minesweeper"
+    ],
     "id": 667
   },
   {
@@ -4257,6 +5417,9 @@
     "url": "https://quiple.xyz",
     "description": "Put today's items into groups of three based on the theme.",
     "category": "Trivia",
+    "themes": [
+      "Grouping"
+    ],
     "id": 752
   },
   {
@@ -4264,6 +5427,9 @@
     "url": "https://quizl.io",
     "description": "Answer today's 5 trivia questions.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 310
   },
   {
@@ -4281,6 +5447,11 @@
     "url": "https://www.quolture.com/#/",
     "description": "Guess the movie or TV show the given quote is from. 1st round is a movie, 2nd round is a TV show.",
     "category": "Movies/TV",
+    "themes": [
+      "Quotes",
+      "Movies",
+      "TV Shows"
+    ],
     "id": 555
   },
   {
@@ -4299,6 +5470,9 @@
     "url": "https://quotadle.com",
     "description": "Daily typing challenge featuring memorable quotes.",
     "category": "Miscellaneous",
+    "themes": [
+      "Typing"
+    ],
     "id": 820
   },
   {
@@ -4306,6 +5480,10 @@
     "url": "https://www.quotesed.com",
     "description": "Guess the movie given 6 quotes.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Quotes"
+    ],
     "id": 313
   },
   {
@@ -4314,7 +5492,7 @@
     "description": "A collection of daily guessing games related to Tom Clancy's Rainbow Six Siege.",
     "category": "Video Games",
     "themes": [
-      "Raindbow Six"
+      "Rainbow Six"
     ],
     "id": 496
   },
@@ -4323,6 +5501,9 @@
     "url": "https://www.theatlantic.com/games/rabbithole/",
     "description": "A trivia game where each answer is part of the next question.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 821
   },
   {
@@ -4350,6 +5531,9 @@
     "url": "https://www.radiordle.org",
     "description": "Make the correct diagnosis based on the medical image and hints provided.",
     "category": "Science/Nature",
+    "themes": [
+      "Medicine"
+    ],
     "id": 705
   },
   {
@@ -4357,6 +5541,9 @@
     "url": "https://www.rankle.app",
     "description": "Rank 6 things in 4 guesses. Every day is a different category.",
     "category": "Trivia",
+    "themes": [
+      "Ranking"
+    ],
     "id": 521
   },
   {
@@ -4364,6 +5551,9 @@
     "url": "https://realbirdfakebird.com",
     "description": "Guess if each of the 7 prompts are real or fake (made up or don't belong).",
     "category": "Trivia",
+    "themes": [
+      "Real or Fake"
+    ],
     "id": 315
   },
   {
@@ -4371,6 +5561,9 @@
     "url": "https://realflagfakeflag.com",
     "description": "Guess if each flag is real or fake.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 844
   },
   {
@@ -4378,6 +5571,10 @@
     "url": "https://redactle.net",
     "description": "Guess the Wikipedia article by its content with keywords redacted.",
     "category": "Trivia",
+    "themes": [
+      "Wikipedia",
+      "Redacted Text"
+    ],
     "id": 316
   },
   {
@@ -4385,6 +5582,9 @@
     "url": "https://storylines.redividers.app",
     "description": "Find the word that fits the first blank, then split it to fill in the remaining blank(s).",
     "category": "Words",
+    "themes": [
+      "Clues"
+    ],
     "id": 317
   },
   {
@@ -4392,6 +5592,9 @@
     "url": "https://nibble.games/refiner/",
     "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 668
   },
   {
@@ -4399,6 +5602,9 @@
     "url": "https://regexle.com",
     "description": "Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 318
   },
   {
@@ -4416,6 +5622,11 @@
     "url": "https://reheardle.com",
     "description": "Guess the song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 320
   },
   {
@@ -4423,6 +5634,12 @@
     "url": "https://reheardle.com/videogames",
     "description": "Guess the video game track from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes",
+      "Video Game Music"
+    ],
     "id": 321
   },
   {
@@ -4430,6 +5647,9 @@
     "url": "https://relatle.io",
     "description": "Get from one musical artist to another by linking through related artists.",
     "category": "Music",
+    "themes": [
+      "Artists"
+    ],
     "id": 323
   },
   {
@@ -4437,6 +5657,9 @@
     "url": "https://retrotrivia.games",
     "description": "Daily games where you guess the retro game that was released on this date in history.",
     "category": "Video Games",
+    "themes": [
+      "Any games"
+    ],
     "id": 324
   },
   {
@@ -4444,6 +5667,9 @@
     "url": "https://www.britannica.com/games/revealed",
     "description": "Guess the daily topic based on its description with redacted words.",
     "category": "Trivia",
+    "themes": [
+      "Redacted Text"
+    ],
     "id": 575
   },
   {
@@ -4481,6 +5707,9 @@
     "url": "https://riddl.ing",
     "description": "Guess the answer to the handmade daily riddle in five clues.",
     "category": "Trivia",
+    "themes": [
+      "Riddles/Clues"
+    ],
     "id": 536
   },
   {
@@ -4488,6 +5717,10 @@
     "url": "https://www.synthia.space/riffdle",
     "description": "Guess the notes of a musical riff after listening to it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Ear Training"
+    ],
     "id": 778
   },
   {
@@ -4495,6 +5728,9 @@
     "url": "https://ripplegame.app",
     "description": "Guess the ripple effect of historical events.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 613
   },
   {
@@ -4502,6 +5738,9 @@
     "url": "https://www.rngdle.com",
     "description": "Roll a random number between 0 and 1 million, earning points based on its patterns and properties.",
     "category": "Novelty",
+    "themes": [
+      "Luck"
+    ],
     "id": 736
   },
   {
@@ -4509,6 +5748,9 @@
     "url": "https://rogule.com/game.html",
     "description": "A daily emoji dungeon crawler roguelike.",
     "category": "Miscellaneous",
+    "themes": [
+      "Roguelikes"
+    ],
     "id": 327
   },
   {
@@ -4516,6 +5758,10 @@
     "url": "https://www.andrewt.net/puzzles/ronin/",
     "description": "Fill each region with Chess pieces such that no piece can attack a piece of the same type.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Piece Placement"
+    ],
     "id": 631
   },
   {
@@ -4523,6 +5769,9 @@
     "url": "https://rotaboxes.com",
     "description": "Rotate all the tiles into their correct orientation to reveal today's picture.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Tile Swapping/Rotating"
+    ],
     "id": 329
   },
   {
@@ -4530,6 +5779,10 @@
     "url": "https://coffeefirst.games/royal-family",
     "description": "Place the chess pieces on the board so that each zone has a piece and no piece can attack another.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Piece Placement"
+    ],
     "id": 592
   },
   {
@@ -4537,6 +5790,9 @@
     "url": "https://royaledle.com",
     "description": "A collection of daily games related to Clash Royale.",
     "category": "Video Games",
+    "themes": [
+      "Clash Royale"
+    ],
     "id": 576
   },
   {
@@ -4554,6 +5810,10 @@
     "url": "https://satle.ca",
     "description": "Guess the city given a satellite image, zooming out after each guess.",
     "category": "Geography",
+    "themes": [
+      "Cities",
+      "Satellite"
+    ],
     "id": 331
   },
   {
@@ -4561,6 +5821,10 @@
     "url": "https://satpixel.com/en/satellite-pin-guess/",
     "description": "Pin the world locations on the map based on satellite images.",
     "category": "Geography",
+    "themes": [
+      "Satellite",
+      "Pinpointing"
+    ],
     "id": 655
   },
   {
@@ -4568,6 +5832,10 @@
     "url": "https://satpixel.com/en/satellite-zoom-game/",
     "description": "Guess the city based on the satellite image.",
     "category": "Geography",
+    "themes": [
+      "Cities",
+      "Satellite"
+    ],
     "id": 656
   },
   {
@@ -4585,6 +5853,9 @@
     "url": "https://scrandle.com",
     "description": "Guess which scran (stadium food) is more popular based on their pictures and prices.",
     "category": "Food",
+    "themes": [
+      "Dishes"
+    ],
     "id": 333
   },
   {
@@ -4592,6 +5863,9 @@
     "url": "https://scrokkle.io/daily",
     "description": "Build connected Poker hands on the board using the tiles given to you. Like Poker mixed with Scrabble.",
     "category": "Card/Board Games",
+    "themes": [
+      "Poker"
+    ],
     "id": 715
   },
   {
@@ -4644,6 +5918,9 @@
     "url": "https://www.dailyfastgames.com/sequences/",
     "description": "Guess the next number in today's sequence.",
     "category": "Math/Logic",
+    "themes": [
+      "Number Guessing"
+    ],
     "id": 337
   },
   {
@@ -4651,6 +5928,9 @@
     "url": "https://www.setfury.com",
     "description": "Find valid sets of 3 to 5 tiles by moving through the grid.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Sets/Matching"
+    ],
     "id": 640
   },
   {
@@ -4669,6 +5949,9 @@
     "url": "https://swag.github.io/shaple",
     "description": "Choose the shape that matches the top shape.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Sets/Matching"
+    ],
     "id": 339
   },
   {
@@ -4676,6 +5959,9 @@
     "url": "https://shikakuofthe.day",
     "description": "5 daily Shikaku puzzles where you partition a grid into rectangles whose areas match the number inside them.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Partitioning"
+    ],
     "id": 340
   },
   {
@@ -4683,6 +5969,10 @@
     "url": "https://showdle.com",
     "description": "Guess today's TV show by narrowing down its attributes.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows",
+      "Attributes"
+    ],
     "id": 669
   },
   {
@@ -4690,9 +5980,6 @@
     "url": "https://shrinkle.org",
     "description": "Remove letters and make new words until you find the hidden phrase.",
     "category": "Words",
-    "themes": [
-      "Rearrange"
-    ],
     "id": 740
   },
   {
@@ -4700,6 +5987,9 @@
     "url": "https://silksongdle.com",
     "description": "Daily guessing games related to Hollow Knight: Silksong.",
     "category": "Video Games",
+    "themes": [
+      "Hollow Knight"
+    ],
     "id": 566
   },
   {
@@ -4717,6 +6007,9 @@
     "url": "https://magnitudle.com/size-it-up",
     "description": "Scale the object accurately based on a real-world reference object, 5 rounds every day.",
     "category": "Estimation",
+    "themes": [
+      "Perception"
+    ],
     "id": 834
   },
   {
@@ -4781,6 +6074,11 @@
     "url": "https://statt-land-song.ch/songdle",
     "description": "Guess the artist, title, and year of the song that's playing.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Release Year"
+    ],
     "id": 729
   },
   {
@@ -4788,6 +6086,10 @@
     "url": "https://histordle.com/songle",
     "description": "Guess the year given three songs that were released that year.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Release Year"
+    ],
     "id": 345
   },
   {
@@ -4795,6 +6097,11 @@
     "url": "https://lessgames.com/songless",
     "description": "Guess the song from listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 346
   },
   {
@@ -4802,6 +6109,10 @@
     "url": "https://play.songswipe.fun",
     "description": "Guess if the song was released before or after the given year. There are 10 songs each day.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Release Year"
+    ],
     "id": 578
   },
   {
@@ -4829,6 +6140,10 @@
     "url": "https://soundofsliver.com",
     "description": "Match each song's audio snippet with its title and artist.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 848
   },
   {
@@ -4846,6 +6161,10 @@
     "url": "https://spectrle.games",
     "description": "Guess the movie based on a disc made from its frames.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Frames/Clips"
+    ],
     "id": 866
   },
   {
@@ -4883,6 +6202,9 @@
     "url": "https://edhrec.com/games/spellify",
     "description": "Guess the daily card from Magic The Gathering after choosing up to 10 letters to reveal. ",
     "category": "Card/Board Games",
+    "themes": [
+      "Magic the Gathering"
+    ],
     "id": 632
   },
   {
@@ -4920,6 +6242,9 @@
     "url": "https://spiredle.com",
     "description": "Guess the daily Slay the Spire card.",
     "category": "Video Games",
+    "themes": [
+      "Slay the Spire"
+    ],
     "id": 556
   },
   {
@@ -4927,6 +6252,9 @@
     "url": "https://spiredle.net",
     "description": "Collection of daily games related to Slay The Spire 2.",
     "category": "Video Games",
+    "themes": [
+      "Slay the Spire"
+    ],
     "id": 753
   },
   {
@@ -4934,6 +6262,11 @@
     "url": "https://spongedle.onrender.com",
     "description": "Guess the episode from Spongebob Squarepants based on the screenshots.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows",
+      "Frames/Clips",
+      "SpongeBob"
+    ],
     "id": 633
   },
   {
@@ -4941,6 +6274,10 @@
     "url": "https://www.sporcle.com/chess-attack/play",
     "description": "Checkmate the opponent in this 6x6 randomized Chess variant.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Chess Variants"
+    ],
     "id": 839
   },
   {
@@ -4968,6 +6305,9 @@
     "url": "https://www.sporcle.com/worldplay/play",
     "description": "Find today's city by exploring the world, revealing a new clue after each guess.",
     "category": "Geography",
+    "themes": [
+      "Cities"
+    ],
     "id": 840
   },
   {
@@ -4975,6 +6315,9 @@
     "url": "https://www.spot-differences.com",
     "description": "Spot all of the differences in the two pictures.",
     "category": "Miscellaneous",
+    "themes": [
+      "Images"
+    ],
     "id": 355
   },
   {
@@ -4982,6 +6325,9 @@
     "url": "https://spotle.io",
     "description": "Guess the music artist in 10 tries, gaining new information based on each guess.",
     "category": "Music",
+    "themes": [
+      "Artists"
+    ],
     "id": 356
   },
   {
@@ -5049,6 +6395,9 @@
     "url": "https://squishybilliards.com",
     "description": "A daily Pool/Billiards game with special ball types. Avoid the balls with the caution triangle, sink the rest.",
     "category": "Arcade",
+    "themes": [
+      "Physics"
+    ],
     "id": 793
   },
   {
@@ -5056,6 +6405,9 @@
     "url": "https://stackdle.dev",
     "description": "Build the tallest stack of shapes without it falling over.",
     "category": "Arcade",
+    "themes": [
+      "Physics"
+    ],
     "id": 841
   },
   {
@@ -5104,6 +6456,9 @@
     "url": "https://stardlegame.github.io/stardle",
     "description": "Wordle except the secret word is related to Astronomy in some way.",
     "category": "Science/Nature",
+    "themes": [
+      "Space"
+    ],
     "id": 593
   },
   {
@@ -5111,6 +6466,9 @@
     "url": "https://inkwellgames.com/games/stars",
     "description": "Distribute stars strategically across the grid without letting them touch.",
     "category": "Math/Logic",
+    "themes": [
+      "Queens/Stars"
+    ],
     "id": 501
   },
   {
@@ -5128,6 +6486,10 @@
     "url": "https://statele.teuteuf.fr",
     "description": "Guess the US State by its outline on the map.",
     "category": "Geography",
+    "themes": [
+      "USA",
+      "Borders/Shapes"
+    ],
     "id": 367
   },
   {
@@ -5135,6 +6497,9 @@
     "url": "https://www.statpadgame.com",
     "description": "Select MLB players to maximize your score given today's stat category and row requirements.",
     "category": "Sports",
+    "themes": [
+      "Baseball"
+    ],
     "id": 720
   },
   {
@@ -5142,6 +6507,9 @@
     "url": "https://steamdle.com",
     "description": "Guess the game based on the Steam review.",
     "category": "Video Games",
+    "themes": [
+      "Any games"
+    ],
     "id": 368
   },
   {
@@ -5170,6 +6538,9 @@
     "url": "https://booksleuth.club/storysleuth/",
     "description": "Guess the name of the book based on a short summary. More info is given after each guess.",
     "category": "Miscellaneous",
+    "themes": [
+      "Books/Literature"
+    ],
     "id": 768
   },
   {
@@ -5187,6 +6558,9 @@
     "url": "https://sudoker.io",
     "description": "Rearrange the cards to create better Poker hands and maximize scores across rows and columns.",
     "category": "Card/Board Games",
+    "themes": [
+      "Poker"
+    ],
     "id": 595
   },
   {
@@ -5194,6 +6568,9 @@
     "url": "https://coffeefirst.games/sudoku-shift/",
     "description": "Solve three sudokus in sequence, each one bigger than the previous.",
     "category": "Math/Logic",
+    "themes": [
+      "Sudoku"
+    ],
     "id": 657
   },
   {
@@ -5209,7 +6586,7 @@
   {
     "name": "Summit Game",
     "url": "https://summit-puzzle.me",
-    "description": "With one clue to get you started, find the 5 interconnected words to complete the summit in the shortest time.",
+    "description": "Find the 5 interlocking words to complete the summit in the shortest time.",
     "category": "Words",
     "id": 371
   },
@@ -5218,6 +6595,9 @@
     "url": "https://summle.net",
     "description": "Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 372
   },
   {
@@ -5225,6 +6605,9 @@
     "url": "https://sumplete.com/daily",
     "description": "Delete numbers so that each row and column adds up to their target number.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 373
   },
   {
@@ -5253,6 +6636,11 @@
     "url": "https://www.techyonic.co/swiftle",
     "description": "Listen to the clip and guess the Taylor Swift song.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs",
+      "Heardle-likes"
+    ],
     "id": 579
   },
   {
@@ -5270,6 +6658,9 @@
     "url": "https://synthmaze.heliante.io/#/daily",
     "description": "Swap tiles in the maze so that the rocket reaches the exit.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Tile Swapping/Rotating"
+    ],
     "id": 378
   },
   {
@@ -5287,6 +6678,10 @@
     "url": "https://takes.clevergoat.com",
     "description": "Capture Chess pieces until only one remains.",
     "category": "Card/Board Games",
+    "themes": [
+      "Chess",
+      "Capturing"
+    ],
     "id": 694
   },
   {
@@ -5294,6 +6689,9 @@
     "url": "https://www.talldle.com",
     "description": "Sort the famous people from shortest to tallest.",
     "category": "Miscellaneous",
+    "themes": [
+      "Famous People"
+    ],
     "id": 379
   },
   {
@@ -5301,6 +6699,9 @@
     "url": "https://tally-game.com",
     "description": "Partition the board of numbers such that each group sums to 10.",
     "category": "Math/Logic",
+    "themes": [
+      "Sum Puzzles"
+    ],
     "id": 504
   },
   {
@@ -5308,6 +6709,10 @@
     "url": "https://www.ted.com/games/cheat-sheet",
     "description": "Answer today's redacted question by investigating each of the clues.",
     "category": "Trivia",
+    "themes": [
+      "Redacted Text",
+      "Riddles/Clues"
+    ],
     "id": 737
   },
   {
@@ -5335,6 +6740,9 @@
     "url": "https://tck.mn/temple",
     "description": "Guess a duration or tempo by watching a flashing light, or give a duration or tempo by clicking.",
     "category": "Estimation",
+    "themes": [
+      "Timing"
+    ],
     "id": 381
   },
   {
@@ -5352,6 +6760,9 @@
     "url": "https://puzzmallow.com/terraformation",
     "description": "Fill in the hex grid planet with the correct terrains.",
     "category": "Math/Logic",
+    "themes": [
+      "Grid Logic"
+    ],
     "id": 559
   },
   {
@@ -5359,6 +6770,9 @@
     "url": "https://terrariadle.com",
     "description": "A collection of daily games related to Terraria.",
     "category": "Video Games",
+    "themes": [
+      "Terraria"
+    ],
     "id": 867
   },
   {
@@ -5396,6 +6810,9 @@
     "url": "https://dailybaffle.com",
     "description": "A collection of daily word and logic games.",
     "category": "Miscellaneous",
+    "themes": [
+      "Collections"
+    ],
     "id": 728
   },
   {
@@ -5403,6 +6820,9 @@
     "url": "https://www.thedailyburgle.app",
     "description": "Burgle the vault by guessing movies whose plot descriptions contain words from the vault! By CineNerdle.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 386
   },
   {
@@ -5410,6 +6830,10 @@
     "url": "https://www.daily-headlines.com",
     "description": "Guess the year of each headline from the New York Times.",
     "category": "History",
+    "themes": [
+      "Guess the year",
+      "News"
+    ],
     "id": 868
   },
   {
@@ -5447,6 +6871,9 @@
     "url": "https://magicalferry.com",
     "description": "Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 774
   },
   {
@@ -5454,6 +6881,9 @@
     "url": "https://www.thenewdaily.com.au/puzzles/quiz-trivia",
     "description": "Daily trivia quizzes from multiple categories.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 560
   },
   {
@@ -5468,6 +6898,9 @@
     "url": "https://www.thewikigamedaily.com",
     "description": "Race from one Wikipedia page to the target page using as few links as possible",
     "category": "Trivia",
+    "themes": [
+      "Wikipedia"
+    ],
     "id": 387
   },
   {
@@ -5475,6 +6908,9 @@
     "url": "https://thingdle.app/en/thingdle",
     "description": "A daily riddle where you guess an everyday object.",
     "category": "Miscellaneous",
+    "themes": [
+      "Riddles/Clues"
+    ],
     "id": 754
   },
   {
@@ -5482,6 +6918,9 @@
     "url": "https://thinkygames.com/dailies/today/",
     "description": "Handcrafted daily puzzles of all different kinds with a fun connected story.",
     "category": "Miscellaneous",
+    "themes": [
+      "Collections"
+    ],
     "id": 717
   },
   {
@@ -5510,6 +6949,9 @@
     "url": "https://onelook.com/threepeat",
     "description": "Complete three words with the same three letters, three rounds everyday.",
     "category": "Words",
+    "themes": [
+      "Word Building"
+    ],
     "id": 390
   },
   {
@@ -5517,6 +6959,9 @@
     "url": "https://thrice.geekswhodrink.com",
     "description": "Answer today's 5 trivia questions, each from a different category.",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 391
   },
   {
@@ -5534,6 +6979,9 @@
     "url": "https://cyllibi.com/thruline",
     "description": "Determine the word that connects the four images.",
     "category": "Trivia",
+    "themes": [
+      "Riddles/Clues"
+    ],
     "id": 755
   },
   {
@@ -5551,6 +6999,9 @@
     "url": "https://www.britannica.com/quiz/tightrope",
     "description": "Answer 9 timed trivia questions without running out of lives!",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 392
   },
   {
@@ -5558,6 +7009,9 @@
     "url": "https://tileknight.com",
     "description": "Clear every tile on the board without landing on an empty tile.",
     "category": "Math/Logic",
+    "themes": [
+      "Paths"
+    ],
     "id": 683
   },
   {
@@ -5585,6 +7039,10 @@
     "url": "https://tilt.day",
     "description": "Guess how many given objects it takes to balance the scale, 5 rounds every day.",
     "category": "Estimation",
+    "themes": [
+      "Weight",
+      "Counting"
+    ],
     "id": 842
   },
   {
@@ -5592,6 +7050,9 @@
     "url": "https://tiltanic.com",
     "description": "Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.",
     "category": "Arcade",
+    "themes": [
+      "Physics"
+    ],
     "id": 862
   },
   {
@@ -5599,6 +7060,9 @@
     "url": "https://www.timdle.com",
     "description": "Place 8 historical events in chronological order.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 393
   },
   {
@@ -5606,6 +7070,9 @@
     "url": "https://timdle.com/math",
     "description": "Place each mathematical expression in its proper place on the number line.",
     "category": "Math/Logic",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 756
   },
   {
@@ -5613,6 +7080,10 @@
     "url": "https://timdle.com/music",
     "description": "Place each mystery song on the timeline after listening to an audio snippet.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Release Year"
+    ],
     "id": 757
   },
   {
@@ -5620,6 +7091,10 @@
     "url": "https://boxscore.email/games/time-machine",
     "description": "Guess the MLB season based on a single game's box score.",
     "category": "Sports",
+    "themes": [
+      "Baseball",
+      "Timelines"
+    ],
     "id": 824
   },
   {
@@ -5627,6 +7102,9 @@
     "url": "https://timeguessr.com",
     "description": "Guess the right time and location of each historical photo.",
     "category": "Geography",
+    "themes": [
+      "Time/Place"
+    ],
     "id": 394
   },
   {
@@ -5634,6 +7112,9 @@
     "url": "https://timeline.fromthethink.com",
     "description": "Guess the year for each of the 6 historical events.",
     "category": "History",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 672
   },
   {
@@ -5641,6 +7122,9 @@
     "url": "https://www.playtimelines.com",
     "description": "Arrange the historical events in the order they happened.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 395
   },
   {
@@ -5648,6 +7132,9 @@
     "url": "https://play.timeswipe.fun",
     "description": "Guess if the event occurred before or after the given year. There are 10 events each day.",
     "category": "History",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 581
   },
   {
@@ -5655,6 +7142,9 @@
     "url": "https://timingle.danielbrandao.dev",
     "description": "Try to time when the countdown reaches 0. Each day the beat is different.",
     "category": "Estimation",
+    "themes": [
+      "Timing"
+    ],
     "id": 538
   },
   {
@@ -5683,6 +7173,9 @@
     "url": "https://tracellgame.com",
     "description": "Uncover the hidden text by placing the letter tiles in the grid.",
     "category": "Words",
+    "themes": [
+      "Decoding"
+    ],
     "id": 399
   },
   {
@@ -5700,6 +7193,10 @@
     "url": "https://travelguessr.com/",
     "description": "Guess where the travel photo was taken, 4 rounds every day.",
     "category": "Geography",
+    "themes": [
+      "Photos/Streetview",
+      "Pinpointing"
+    ],
     "id": 758
   },
   {
@@ -5707,6 +7204,10 @@
     "url": "https://travle.earth",
     "description": "Connect the starting country to the ending country by naming countries in between them.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Borders/Shapes"
+    ],
     "id": 400
   },
   {
@@ -5714,6 +7215,9 @@
     "url": "https://play.treasureguessr.com",
     "description": "Narrow down a location on the world map.",
     "category": "Geography",
+    "themes": [
+      "Pinpointing"
+    ],
     "id": 508
   },
   {
@@ -5721,6 +7225,9 @@
     "url": "https://www.tripletgame.com",
     "description": "Find as many triplets as you can in 3 minutes. A triplet is a set of 3 cards whose attributes are either all the same or all different.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Sets/Matching"
+    ],
     "id": 401
   },
   {
@@ -5728,6 +7235,9 @@
     "url": "https://impliedampersand.itch.io/trms",
     "description": "Restore the vowels in each clue to find answers that reduce to the same consonants. Try the \"How to Play\"!",
     "category": "Words",
+    "themes": [
+      "Vowels"
+    ],
     "id": 596
   },
   {
@@ -5745,6 +7255,10 @@
     "url": "https://www.tuneguessr.net/",
     "description": "Guess the country that the song is from by listening to small parts of it.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Geography"
+    ],
     "id": 685
   },
   {
@@ -5752,6 +7266,10 @@
     "url": "https://www.wfhgames.com/tv-circuit",
     "description": "Connect the two TV actors in the fewest links possible.",
     "category": "Movies/TV",
+    "themes": [
+      "Actors",
+      "Connecting"
+    ],
     "id": 562
   },
   {
@@ -5759,6 +7277,9 @@
     "url": "https://typecircuit.com",
     "description": "A daily typing speed challenge featuring quotes from popular video games, movies, and anime.",
     "category": "Miscellaneous",
+    "themes": [
+      "Typing"
+    ],
     "id": 788
   },
   {
@@ -5766,6 +7287,9 @@
     "url": "https://umadle.net",
     "description": "A collection of daily guessing games related to Umamusume.",
     "category": "Video Games",
+    "themes": [
+      "Umamusume"
+    ],
     "id": 635
   },
   {
@@ -5820,6 +7344,9 @@
     "url": "https://vexle.org",
     "description": "Draw the country flag from memory.",
     "category": "Geography",
+    "themes": [
+      "Flags"
+    ],
     "id": 825
   },
   {
@@ -5827,6 +7354,10 @@
     "url": "https://www.vgbandle.app",
     "description": "Guess the video game and song played by the MIDI band",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Video Game Music"
+    ],
     "id": 409
   },
   {
@@ -5834,6 +7365,9 @@
     "url": "https://videopuzzle.org",
     "description": "Swap tiles to unscramble the puzzle of a looping short video.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Tile Swapping/Rotating"
+    ],
     "id": 410
   },
   {
@@ -5841,6 +7375,10 @@
     "url": "https://viewdle.org",
     "description": "Guess the country based on the view.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Photos/Streetview"
+    ],
     "id": 673
   },
   {
@@ -5848,6 +7386,10 @@
     "url": "https://vocalstim.app",
     "description": "Guess when the singing begins after listening to the song's intro, 3 rounds every day.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
     "id": 869
   },
   {
@@ -5855,6 +7397,9 @@
     "url": "https://bythomas.co.uk/vowelplay",
     "description": "Guess the words with their vowels removed.",
     "category": "Words",
+    "themes": [
+      "Vowels"
+    ],
     "id": 411
   },
   {
@@ -5872,6 +7417,9 @@
     "url": "https://www.vtuble.moe",
     "description": "Guess the daily VTuber.",
     "category": "Miscellaneous",
+    "themes": [
+      "Internet"
+    ],
     "id": 826
   },
   {
@@ -5890,6 +7438,9 @@
     "url": "https://wallstreetle.com",
     "description": "Guess the company based on information about its stock.",
     "category": "Miscellaneous",
+    "themes": [
+      "Brands/Business"
+    ],
     "id": 646
   },
   {
@@ -5961,6 +7512,10 @@
     "url": "https://www.weddlegame.com",
     "description": "Guess the NFL player within 8 guesses.",
     "category": "Sports",
+    "themes": [
+      "American Football",
+      "Player Guessing"
+    ],
     "id": 415
   },
   {
@@ -5968,6 +7523,10 @@
     "url": "https://www.weighsies.dev",
     "description": "Guess how many things it takes to balance the other thing on the scale.",
     "category": "Estimation",
+    "themes": [
+      "Weight",
+      "Counting"
+    ],
     "id": 856
   },
   {
@@ -5986,6 +7545,9 @@
     "url": "https://whentaken.com",
     "description": "Guess the year and location of the given photo.",
     "category": "Geography",
+    "themes": [
+      "Time/Place"
+    ],
     "id": 416
   },
   {
@@ -5993,6 +7555,9 @@
     "url": "https://movies.whentaken.com",
     "description": "Guess where and when the given movie scene was filmed.",
     "category": "Geography",
+    "themes": [
+      "Time/Place"
+    ],
     "id": 417
   },
   {
@@ -6000,6 +7565,10 @@
     "url": "https://whereabouts.earth/daily/",
     "description": "Five points are scattered across the world map, guess the countries they are located in.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Pinpointing"
+    ],
     "id": 789
   },
   {
@@ -6007,6 +7576,10 @@
     "url": "https://wheretaken.teuteuf.fr",
     "description": "Guess the Country/Region in which the photo was taken.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Photos/Streetview"
+    ],
     "id": 419
   },
   {
@@ -6014,6 +7587,10 @@
     "url": "https://wheretakenusa.teuteuf.fr",
     "description": "Guess the US State in which the photo was taken.",
     "category": "Geography",
+    "themes": [
+      "USA",
+      "Photos/Streetview"
+    ],
     "id": 420
   },
   {
@@ -6021,6 +7598,10 @@
     "url": "https://whichyr.com",
     "description": "Guess which year each photo was taken.",
     "category": "History",
+    "themes": [
+      "Photos",
+      "Guess the year"
+    ],
     "id": 421
   },
   {
@@ -6028,6 +7609,11 @@
     "url": "https://whodle.dixonary.co.uk",
     "description": "Guess the Doctor Who episode based on the frames, audio, or transcripts.",
     "category": "Movies/TV",
+    "themes": [
+      "TV Shows",
+      "Frames/Clips",
+      "Doctor Who"
+    ],
     "id": 706
   },
   {
@@ -6035,6 +7621,9 @@
     "url": "https://wikirng.com",
     "description": "Roll a random Wikipedia article and score points based on its properties.",
     "category": "Novelty",
+    "themes": [
+      "Luck"
+    ],
     "id": 863
   },
   {
@@ -6042,6 +7631,9 @@
     "url": "https://wikitrivia.tomjwatson.com/daily",
     "description": "Place the events in chronological order on the timeline, one by one.",
     "category": "History",
+    "themes": [
+      "Timelines"
+    ],
     "id": 775
   },
   {
@@ -6049,6 +7641,9 @@
     "url": "https://flagdoku.com/wildlife.html",
     "description": "Guess 9 animals that properly fill in the grid.",
     "category": "Science/Nature",
+    "themes": [
+      "Animals"
+    ],
     "id": 422
   },
   {
@@ -6106,6 +7701,9 @@
     "url": "https://wordgrid.clevergoat.com",
     "description": "Fill the cells in the grid with words matching the criteria of both their row and column",
     "category": "Words",
+    "themes": [
+      "Grids"
+    ],
     "id": 428
   },
   {
@@ -6215,6 +7813,9 @@
     "url": "https://gamebunny.app/wordcell",
     "description": "Launch the ball around the board to collect letters and compose the hidden words.",
     "category": "Words",
+    "themes": [
+      "Letter Reveal"
+    ],
     "id": 435
   },
   {
@@ -6262,6 +7863,9 @@
     "url": "https://www.wordiply.com",
     "description": "Try to make the longest word that contains the given word in 5 tries or less.",
     "category": "Words",
+    "themes": [
+      "Word Building"
+    ],
     "id": 438
   },
   {
@@ -6269,6 +7873,10 @@
     "url": "https://wordistance.com",
     "description": "Keep guessing words until you find the mystery word, each guess revealing the distance between the guessed word and mystery word.",
     "category": "Words",
+    "themes": [
+      "Hot/Cold",
+      "Semantics"
+    ],
     "id": 439
   },
   {
@@ -6296,6 +7904,9 @@
     "url": "https://word-loop.com",
     "description": "Place segments on the circle such that each pair of segments forms a valid word.",
     "category": "Words",
+    "themes": [
+      "Word Building"
+    ],
     "id": 443
   },
   {
@@ -6340,6 +7951,10 @@
     "url": "https://worldle.teuteuf.fr",
     "description": "Guess the country by its shape on the world map.",
     "category": "Geography",
+    "themes": [
+      "Countries",
+      "Borders/Shapes"
+    ],
     "id": 445
   },
   {
@@ -6357,6 +7972,10 @@
     "url": "https://playworpel.com",
     "description": "Guess the player in the Australian Football League (AFL).",
     "category": "Sports",
+    "themes": [
+      "Australian Football",
+      "Player Guessing"
+    ],
     "id": 446
   },
   {
@@ -6384,6 +8003,9 @@
     "url": "https://wrestleplay.com",
     "description": "A collection of daily games related to wrestling.",
     "category": "Sports",
+    "themes": [
+      "Wrestling"
+    ],
     "id": 447
   },
   {
@@ -6408,6 +8030,9 @@
     "url": "https://zaratustra.itch.io/xdle",
     "description": "Guess the number between 1 and 999, receiving math clues related to each guess. You have 6 guesses.",
     "category": "Math/Logic",
+    "themes": [
+      "Number Guessing"
+    ],
     "id": 449
   },
   {
@@ -6415,6 +8040,10 @@
     "url": "https://yeartobeat.com",
     "description": "Guess the year each music video came out, 5 rounds daily.",
     "category": "Music",
+    "themes": [
+      "Music Videos",
+      "Release Year"
+    ],
     "id": 827
   },
   {
@@ -6422,6 +8051,9 @@
     "url": "https://histordle.com/yeardle",
     "description": "Guess the year based on the given historical events of that year.",
     "category": "History",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 450
   },
   {
@@ -6429,6 +8061,10 @@
     "url": "https://coffeefirst.games/yearly-daily",
     "description": "Guess the year of each of these events that all happened today's month and day.",
     "category": "History",
+    "themes": [
+      "Guess the year",
+      "On this day"
+    ],
     "id": 584
   },
   {
@@ -6446,6 +8082,9 @@
     "url": "https://www.ygodle.net/",
     "description": "A collection of daily guessing games based on the card game 'Yu-Gi-Oh!'",
     "category": "Card/Board Games",
+    "themes": [
+      "Yu-Gi-Oh!"
+    ],
     "id": 738
   },
   {
@@ -6465,7 +8104,8 @@
     "description": "A challenging chess game with fantasy pixel-art characters. Note that the chess board is rotated 90 degrees clockwise.",
     "category": "Card/Board Games",
     "themes": [
-      "Chess"
+      "Chess",
+      "Chess Variants"
     ],
     "id": 451
   },
@@ -6475,7 +8115,8 @@
     "description": "Trace letters to find all the hidden words in the grid.",
     "category": "Words",
     "themes": [
-      "Word Searches Boggle-likes"
+      "Word Searches",
+      "Boggle-likes"
     ],
     "id": 864
   },
@@ -6484,6 +8125,9 @@
     "url": "https://www.zebrapuzzles.com",
     "description": "A collection of 5 daily logic puzzles of increasing difficulty.",
     "category": "Math/Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 452
   },
   {
@@ -6511,6 +8155,9 @@
     "url": "https://zonday.app",
     "description": "Guess the price of the item from Amazon.com.",
     "category": "Estimation",
+    "themes": [
+      "Prices"
+    ],
     "id": 693
   },
   {
@@ -6518,6 +8165,10 @@
     "url": "https://zoomout.videoludid.com",
     "description": "Guess the video game from the zoomed-in screenshot.",
     "category": "Video Games",
+    "themes": [
+      "Any games",
+      "Screenshots/Art"
+    ],
     "id": 454
   }
 ]
