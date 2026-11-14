@@ -1,6 +1,7 @@
 id: M24
 name: Moviedle - Twenty Questions
 url: https://moviedle.xyz/twenty
+category: Movies/TV
 status: removed
 history:
 - date: '2024-05-28'

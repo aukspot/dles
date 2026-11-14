@@ -4,7 +4,7 @@ url: https://anthropeum.com
 description: Guess the right time and region in which each human artifact is from.
 category: History
 themes:
-- Year Guessing
+- Guess the year
 status: active
 history:
 - date: '2026-07-09'

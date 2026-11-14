@@ -4,7 +4,7 @@ url: https://histordle.com/yeardle
 description: Guess the year based on the given historical events of that year.
 category: History
 themes:
-- Year Guessing
+- Guess the year
 status: active
 history:
 - date: '2024-02-27'

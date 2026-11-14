@@ -1,6 +1,7 @@
 id: M10
 name: Jeopardle
 url: https://jeopardle.co
+category: Trivia
 status: removed
 history:
 - date: '2024-05-28'

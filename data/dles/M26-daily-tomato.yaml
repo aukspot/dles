@@ -1,6 +1,7 @@
 id: M26
 name: Daily Tomato
 url: https://www.rottentomatoes.com/movie-trivia
+category: Movies/TV
 status: removed
 history:
 - date: '2024-02-17'

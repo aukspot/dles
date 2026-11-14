@@ -1,6 +1,7 @@
 id: M14
 name: Geographle
 url: https://geographle.com
+category: Geography
 status: removed
 history:
 - date: '2024-11-24'

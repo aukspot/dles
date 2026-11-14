@@ -5,7 +5,7 @@ description: Guess the year in which each historical picture was taken.
 category: History
 themes:
 - Photos
-- Year Guessing
+- Guess the year
 status: active
 history:
 - date: '2024-02-13'

@@ -4,8 +4,8 @@ url: https://coffeefirst.games/yearly-daily
 description: Guess the year of each of these events that all happened today's month and day.
 category: History
 themes:
-- Year Guessing
-- On This Day
+- Guess the year
+- On this day
 status: active
 history:
 - date: '2025-12-11'

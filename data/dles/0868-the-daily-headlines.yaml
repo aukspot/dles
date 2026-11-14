@@ -4,7 +4,7 @@ url: https://www.daily-headlines.com
 description: Guess the year of each headline from the New York Times.
 category: History
 themes:
-- Year Guessing
+- Guess the year
 - News
 status: active
 history:

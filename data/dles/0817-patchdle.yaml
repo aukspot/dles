@@ -4,7 +4,7 @@ url: https://patchdle.com
 description: Guess the video game from its patch notes.
 category: Video Games
 themes:
-- All Games
+- Any games
 status: active
 history:
 - date: '2026-08-26'

@@ -4,7 +4,7 @@ url: https://steamdle.com
 description: Guess the game based on the Steam review.
 category: Video Games
 themes:
-- All Games
+- Any games
 status: active
 history:
 - date: '2025-06-11'

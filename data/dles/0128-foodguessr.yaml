@@ -5,6 +5,7 @@ description: Guess what country each of the food dishes are from.
 category: Food
 themes:
 - Dishes
+- Countries
 status: active
 history:
 - date: '2024-03-17'

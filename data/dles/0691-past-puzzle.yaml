@@ -4,7 +4,7 @@ url: https://www.pastpuzzle.de
 description: Guess the correct year of the given events, you have 4 tries.
 category: History
 themes:
-- Year Guessing
+- Guess the year
 status: active
 history:
 - date: '2026-02-22'
