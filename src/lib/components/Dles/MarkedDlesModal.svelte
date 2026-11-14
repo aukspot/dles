@@ -1,18 +1,19 @@
 <script>
+  import { clickWord } from "$lib/js/clickWord"
   import {
     dles,
     playedDleIds,
     playedDleIdsSet,
     autoMarkPlayed,
     autoResetPlayed,
-    categoryColors,
   } from "$lib/stores"
-  import { categoryIcons } from "$lib/js/categoryIcons"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { isLocalStorageAvailable } from "$lib/js/utilities"
   import Modal from "../Modal.svelte"
   import ModalHeader from "../ModalHeader.svelte"
+  import Button from "../Button.svelte"
   import IconX from "../Icons/IconX.svelte"
+  import DleActionList from "./DleActionList.svelte"
 
   export let onClose
 
@@ -27,12 +28,28 @@
     .map((id) => $dles.find((dle) => dle.id === id))
     .filter(Boolean)
 
-  function handleUnmark(dle) {
-    playedDlesComposable.unmarkAsPlayed(dle)
+  let order = []
+  let justUnmarked = new Set()
+
+  $: order = [...order, ...$playedDleIds.filter((id) => !order.includes(id))]
+
+  $: rows = order
+    .filter((id) => $playedDleIdsSet.has(id) || justUnmarked.has(id))
+    .map((id) => $dles.find((dle) => dle.id === id))
+    .filter(Boolean)
+
+  function toggleMarked(dle) {
+    if ($playedDleIdsSet.has(dle.id)) {
+      playedDlesComposable.unmarkAsPlayed(dle)
+      justUnmarked = new Set(justUnmarked).add(dle.id)
+    } else {
+      playedDlesComposable.markAsPlayed(dle, true)
+    }
   }
 
   function handleUnmarkAll() {
     const previousPlayedDles = playedDlesComposable.resetPlayedDles()
+    justUnmarked = new Set()
     const count = previousPlayedDles.length
 
     if (isLocalStorageAvailable()) {
@@ -75,36 +92,14 @@
   }
 </script>
 
-<Modal {onClose} overlay={true} zIndex={1000} {lockScroll}>
+<Modal {onClose} overlay={true} zIndex={1000} {lockScroll} fullscreenMobile>
   <div class="modal-container modal-frame">
     <ModalHeader title="Mark as played today" {onClose} variant="section" />
 
     <div class="modal-content">
-      <!-- Settings Section -->
-      <div class="settings-section">
-        <button
-          class="toggle-btn"
-          class:active={$autoMarkPlayed}
-          on:click={toggleAutoMarkPlayed}
-        >
-          <span class="toggle-label">Auto-mark dles after clicking</span>
-          <span class="toggle-status">{$autoMarkPlayed ? "ON" : "OFF"}</span>
-        </button>
-        <button
-          class="toggle-btn"
-          class:active={$autoResetPlayed}
-          on:click={toggleAutoResetPlayed}
-        >
-          <span class="toggle-label">Auto-reset at midnight</span>
-          <span class="toggle-status">{$autoResetPlayed ? "ON" : "OFF"}</span>
-        </button>
-      </div>
-
-      <div class="divider"></div>
-
       <!-- List Section -->
       <div class="list-section">
-        {#if markedDlesList.length === 0 && !undoData}
+        {#if rows.length === 0 && !undoData}
           <div class="empty-state">No dles marked as played yet.</div>
         {:else}
           <div class="list-header">
@@ -124,37 +119,62 @@
               </button>
             {/if}
           </div>
-          <div class="results-container">
-            <div class="results">
-              {#each markedDlesList as dle, index (dle.id)}
-                <div
-                  class="result-item"
-                >
-                  <div class="dle-info">
-                    <div
-                      class="category-icon"
-                      style="background-color: {$categoryColors[dle.category]};"
-                    >
-                      <svelte:component this={categoryIcons[dle.category]} />
-                    </div>
-                    <div class="dle-details">
-                      <div class="dle-name">{dle.name}</div>
-                      <div class="dle-category">{dle.category}</div>
-                    </div>
-                  </div>
-                  <button
-                    class="action-btn unmark-btn"
-                    on:click={() => handleUnmark(dle)}
-                    title="Unmark as played"
-                  >
-                    <IconX />
-                  </button>
-                </div>
-              {/each}
-            </div>
-          </div>
+          <DleActionList
+            dles={rows}
+            section="played-modal"
+            actionLabel={(dle) =>
+              $playedDleIdsSet.has(dle.id)
+                ? `Unmark ${dle.name} as played`
+                : `Mark ${dle.name} as played again`}
+            rowClass={(dle) => ($playedDleIdsSet.has(dle.id) ? "" : "unmarked")}
+            on:action={(e) => toggleMarked(e.detail)}
+            let:dle
+          >
+            {#if $playedDleIdsSet.has(dle.id)}
+              <span class="unmark-icon"><IconX /></span>
+            {:else}
+              <span class="changed-message">
+                <span class="changed-text">Unmarked!</span>
+                <span>{$clickWord} to undo</span>
+              </span>
+            {/if}
+          </DleActionList>
         {/if}
       </div>
+
+      <ul class="group-card group-card-rows settings">
+        <li>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              checked={$autoMarkPlayed}
+              on:change={toggleAutoMarkPlayed}
+            />
+            <span>Mark as played when opened</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              checked={$autoResetPlayed}
+              on:change={toggleAutoResetPlayed}
+            />
+            <span>Auto-reset at midnight</span>
+          </label>
+        </li>
+      </ul>
+    </div>
+    <div class="mobile-close">
+      <Button
+        variant="secondary"
+        size="md"
+        fullWidth
+        uppercase
+        on:click={onClose}
+      >
+        Close
+      </Button>
     </div>
   </div>
 </Modal>
@@ -173,36 +193,12 @@
     min-height: 0;
   }
 
-  .settings-section {
-    @apply flex flex-col gap-2;
+  .settings {
+    @apply flex-shrink-0;
   }
 
-  .toggle-btn {
-    @apply flex items-center justify-between px-3 py-2.5 text-sm rounded-lg border border-colorNeutralSoft bg-colorCardC hover:bg-colorCardB transition-colors cursor-pointer;
-  }
-
-  .toggle-btn.active {
-    @apply bg-green-100 border-green-500 dark:bg-green-900/40 dark:border-green-600;
-  }
-
-  .toggle-label {
-    @apply text-colorText;
-  }
-
-  .toggle-status {
-    @apply text-xs font-bold uppercase;
-  }
-
-  .toggle-btn.active .toggle-status {
-    @apply text-green-700 dark:text-green-300;
-  }
-
-  .toggle-btn:not(.active) .toggle-status {
-    @apply text-colorTextSofter;
-  }
-
-  .divider {
-    @apply border-t border-colorNeutralSofter;
+  .check-row input {
+    @apply cursor-pointer;
   }
 
   .undo-message {
@@ -210,7 +206,7 @@
   }
 
   .undo-btn {
-    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .list-section {
@@ -228,68 +224,62 @@
   }
 
   .unmark-all-btn {
-    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .empty-state {
     @apply text-center text-colorTextSoft py-8 text-sm;
   }
 
-  .results-container {
-    @apply overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC flex-1;
-    min-height: 150px;
+  .list-section :global(.results-container) {
+    @apply flex-1;
+    min-height: 0;
     max-height: 300px;
   }
 
-  .results {
-    @apply flex flex-col;
+  .changed-message {
+    @apply flex flex-col text-right text-xs leading-tight text-colorText;
   }
 
-  .result-item {
-    @apply flex items-center justify-between p-2 pr-3 gap-2;
+  .changed-text {
+    @apply font-bold;
   }
 
-  .result-item + .result-item {
-    @apply border-t border-colorNeutralSofter;
+  .list-section :global(.rows > .row.unmarked .dle-info) {
+    @apply opacity-50;
   }
 
-  .dle-info {
-    @apply flex items-center gap-2 flex-1 min-w-0;
+  .unmark-icon {
+    @apply flex rounded-md p-1 text-colorTextSofter transition-colors;
   }
 
-  .category-icon {
-    @apply p-1 rounded flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorText;
+  :global(.row:hover) .unmark-icon {
+    @apply text-colorText;
   }
 
-  .dle-details {
-    @apply flex-1 min-w-0;
+  .unmark-icon :global(svg) {
+    @apply h-5 w-5;
+    stroke-width: 2;
   }
 
-  .dle-name {
-    @apply font-medium text-colorText text-sm leading-tight truncate;
+  .mobile-close {
+    @apply hidden;
   }
 
-  .dle-category {
-    @apply text-xs text-colorTextSoft truncate;
-  }
+  @media (max-width: 767.98px) {
+    .modal-container {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+    }
 
-  .action-btn {
-    @apply p-1.5 rounded-md border-[1.5px] border-colorTextSofter transition-colors flex-shrink-0;
-  }
+    .list-section :global(.results-container) {
+      max-height: none;
+    }
 
-  .action-btn :global(svg) {
-    @apply w-4 h-4;
-  }
-
-  .unmark-btn {
-    @apply bg-colorCardC hover:bg-colorCardA;
-  }
-
-  :global(.dark) .unmark-btn {
-    @apply bg-zinc-900 text-zinc-300 border-zinc-700;
-  }
-
-  :global(.dark) .unmark-btn:hover {
-    @apply bg-zinc-800 text-zinc-200 border-zinc-600;
+    .mobile-close {
+      @apply block flex-shrink-0 px-3 pt-1;
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
   }
 </style>

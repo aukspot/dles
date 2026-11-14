@@ -54,11 +54,11 @@
   }
 
   .btn-cancel {
-    @apply bg-colorCardC text-colorText border-colorTextSofter hover:border-colorText hover:bg-colorCardB;
+    @apply bg-colorCardC text-colorText border-colorTextSofter hover:border-colorText hover:bg-hover active:bg-pressed;
   }
 
   .btn-confirm {
-    @apply bg-orange-300 text-zinc-900 border-colorText font-bold hover:brightness-95
+    @apply bg-orange-300 text-zinc-900 border-colorBorder font-bold hover:brightness-95
            dark:bg-orange-800 dark:text-white;
   }
 </style>

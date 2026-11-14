@@ -1,4 +1,5 @@
 <script>
+  import { clickWord } from "$lib/js/clickWord"
   import { dles, hiddenDleIds, hiddenDleIdsSet } from "$lib/stores"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { categoryColors } from "$lib/stores"
@@ -7,8 +8,7 @@
   import ModalHeader from "../ModalHeader.svelte"
   import SearchInput from "../SearchInput.svelte"
   import Button from "../Button.svelte"
-  import IconEye from "../Icons/IconEye.svelte"
-  import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
+  import DleActionList from "./DleActionList.svelte"
 
   export let onClose
 
@@ -25,8 +25,17 @@
     .filter((dle) => $hiddenDleIdsSet.has(dle.id))
     .sort((a, b) => a.name.localeCompare(b.name))
 
+  $: shownCount = $dles.length - hiddenDlesList.length
+
+  let justUnhidden = new Set()
+  let justHidden = new Set()
+
+  $: hiddenRows = $dles
+    .filter((dle) => $hiddenDleIdsSet.has(dle.id) || justUnhidden.has(dle.id))
+    .sort((a, b) => a.name.localeCompare(b.name))
+
   $: visibleDles = $dles
-    .filter((dle) => !$hiddenDleIdsSet.has(dle.id))
+    .filter((dle) => !$hiddenDleIdsSet.has(dle.id) || justHidden.has(dle.id))
     .filter((dle) => {
       if (!searchQuery.trim()) return true
       const query = searchQuery.toLowerCase()
@@ -37,16 +46,21 @@
     })
     .sort((a, b) => a.name.localeCompare(b.name))
 
-  function handleHide(dle) {
-    hiddenDlesComposable.hideDle(dle)
-  }
+  $: visibleCount = visibleDles.filter(
+    (dle) => !$hiddenDleIdsSet.has(dle.id),
+  ).length
 
-  function handleUnhide(dle) {
-    hiddenDlesComposable.unhideDle(dle)
+  function toggleHidden(dle, stickySet) {
+    if ($hiddenDleIdsSet.has(dle.id)) hiddenDlesComposable.unhideDle(dle)
+    else hiddenDlesComposable.hideDle(dle)
+    stickySet.add(dle.id)
+    justUnhidden = justUnhidden
+    justHidden = justHidden
   }
 
   function handleUnhideAll() {
     const previousHiddenDles = hiddenDlesComposable.resetHiddenDles()
+    justUnhidden = new Set()
     const count = previousHiddenDles.length
 
     if (count > 0) {
@@ -81,14 +95,14 @@
           class:active={activeTab === "all"}
           on:click={() => (activeTab = "all")}
         >
-          All Dles
+          Shown ({shownCount})
         </button>
       </div>
 
       {#if activeTab === "hidden"}
         <!-- Hidden Dles List -->
         <div class="list-section">
-          {#if hiddenDlesList.length === 0 && !undoData}
+          {#if hiddenRows.length === 0 && !undoData}
             <div class="empty-state">
               No dles hidden yet. Hide dles from the other tab or their popup.
             </div>
@@ -111,35 +125,25 @@
                 </button>
               {/if}
             </div>
-            <div class="results-container">
-              <div class="results">
-                {#each hiddenDlesList as dle, index (dle.id)}
-                  <div class="result-item">
-                    <div class="dle-info">
-                      <div
-                        class="category-icon"
-                        style="background-color: {$categoryColors[
-                          dle.category
-                        ]};"
-                      >
-                        <svelte:component this={categoryIcons[dle.category]} />
-                      </div>
-                      <div class="dle-details">
-                        <div class="dle-name">{dle.name}</div>
-                        <div class="dle-category">{dle.category}</div>
-                      </div>
-                    </div>
-                    <button
-                      class="action-btn show-btn"
-                      on:click={() => handleUnhide(dle)}
-                      title="Unhide dle"
-                    >
-                      <IconEye />
-                    </button>
-                  </div>
-                {/each}
-              </div>
-            </div>
+            <DleActionList
+              dles={hiddenRows}
+              section="hidden-modal"
+              actionLabel={(dle) =>
+                `${$hiddenDleIdsSet.has(dle.id) ? "Unhide" : "Hide"} ${dle.name}`}
+              rowClass={(dle) =>
+                $hiddenDleIdsSet.has(dle.id) ? "" : "changed now-shown"}
+              on:action={(e) => toggleHidden(e.detail, justUnhidden)}
+              let:dle
+            >
+              {#if $hiddenDleIdsSet.has(dle.id)}
+                <span class="action-text show-text">Unhide</span>
+              {:else}
+                <span class="changed-message">
+                  <span class="changed-text">Unhidden!</span>
+                  <span>{$clickWord} to undo</span>
+                </span>
+              {/if}
+            </DleActionList>
           {/if}
         </div>
       {:else}
@@ -147,36 +151,28 @@
         <div class="list-section">
           <SearchInput bind:value={searchQuery} size="sm" />
           <div class="list-count">
-            {visibleDles.length}
-            {visibleDles.length === 1 ? "dle" : "dles"}
+            {visibleCount}
+            {visibleCount === 1 ? "dle" : "dles"}
           </div>
-          <div class="results-container">
-            <div class="results">
-              {#each visibleDles as dle, index (dle.id)}
-                <div class="result-item">
-                  <div class="dle-info">
-                    <div
-                      class="category-icon"
-                      style="background-color: {$categoryColors[dle.category]};"
-                    >
-                      <svelte:component this={categoryIcons[dle.category]} />
-                    </div>
-                    <div class="dle-details">
-                      <div class="dle-name">{dle.name}</div>
-                      <div class="dle-category">{dle.category}</div>
-                    </div>
-                  </div>
-                  <button
-                    class="action-btn hide-btn"
-                    on:click={() => handleHide(dle)}
-                    title="Hide dle"
-                  >
-                    <IconEyeSlash />
-                  </button>
-                </div>
-              {/each}
-            </div>
-          </div>
+          <DleActionList
+            dles={visibleDles}
+            section="hidden-modal"
+            actionLabel={(dle) =>
+              `${$hiddenDleIdsSet.has(dle.id) ? "Unhide" : "Hide"} ${dle.name}`}
+            rowClass={(dle) =>
+              $hiddenDleIdsSet.has(dle.id) ? "changed now-hidden" : ""}
+            on:action={(e) => toggleHidden(e.detail, justHidden)}
+            let:dle
+          >
+            {#if $hiddenDleIdsSet.has(dle.id)}
+              <span class="changed-message">
+                <span class="changed-text">Hidden!</span>
+                <span>{$clickWord} to undo</span>
+              </span>
+            {:else}
+              <span class="action-text hide-text">Hide</span>
+            {/if}
+          </DleActionList>
         </div>
       {/if}
     </div>
@@ -213,7 +209,7 @@
   }
 
   .undo-btn {
-    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .tabs {
@@ -221,7 +217,7 @@
   }
 
   .tab {
-    @apply flex-1 bg-colorCardC px-3 py-2 text-sm font-medium text-colorText transition-colors hover:bg-colorCardB;
+    @apply flex-1 bg-colorCardC px-3 py-2 text-sm font-medium text-colorText transition-colors hover:bg-hover active:bg-pressed;
   }
 
   .tab + .tab {
@@ -247,21 +243,21 @@
   }
 
   .unhide-all-btn {
-    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-colorCardB transition-colors;
+    @apply px-2.5 py-1 text-xs font-medium rounded-md bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter hover:border-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .empty-state {
     @apply text-center text-colorTextSoft py-8 text-sm;
   }
 
-  .results-container {
-    @apply overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC flex-1;
+  .list-section :global(.results-container) {
+    @apply flex-1;
     min-height: 200px;
     max-height: 350px;
   }
 
   @media (min-width: 768px) {
-    .results-container {
+    .list-section :global(.results-container) {
       max-height: calc(8 * 49.5px + 2px);
     }
   }
@@ -277,7 +273,7 @@
       max-height: none;
     }
 
-    .results-container {
+    .list-section :global(.results-container) {
       max-height: none;
     }
 
@@ -287,59 +283,63 @@
     }
   }
 
-  .results {
-    @apply flex flex-col;
+  .action-text {
+    @apply text-xs font-semibold text-colorTextSofter transition-colors;
   }
 
-  .result-item {
-    @apply flex items-center justify-between p-2 pr-3;
+  :global(.row:hover) .show-text {
+    @apply text-blue-700;
   }
 
-  .result-item + .result-item {
-    @apply border-t border-colorNeutralSofter;
+  :global(.row:hover) .hide-text {
+    @apply text-orange-700;
   }
 
-  .dle-info {
-    @apply flex items-center gap-2 flex-1 min-w-0;
+  :global(.dark .row:hover) .show-text {
+    @apply text-blue-300;
   }
 
-  .category-icon {
-    @apply p-1 rounded flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorText;
+  :global(.dark .row:hover) .hide-text {
+    @apply text-orange-300;
   }
 
-  .dle-details {
-    @apply flex-1 min-w-0;
+  .changed-message {
+    @apply flex flex-col text-right text-xs leading-tight text-colorText;
   }
 
-  .dle-name {
-    @apply font-medium text-colorText text-sm leading-tight truncate;
+  .changed-text {
+    @apply font-bold;
   }
 
-  .dle-category {
-    @apply text-xs text-colorTextSoft truncate;
+  .list-section :global(.rows > .row.now-shown) {
+    @apply bg-blue-100;
   }
 
-  .action-btn {
-    @apply p-1.5 rounded-md border-[1.5px] border-colorTextSofter transition-colors flex-shrink-0;
+  .list-section :global(.rows > .row.now-shown:hover) {
+    @apply bg-blue-200;
   }
 
-  .action-btn :global(svg) {
-    @apply w-4 h-4;
+  .list-section :global(.rows > .row.now-hidden) {
+    @apply bg-orange-100;
   }
 
-  .show-btn {
-    @apply bg-colorCardB text-colorTextSoft hover:bg-blue-100 hover:text-blue-700 hover:border-blue-300;
+  .list-section :global(.rows > .row.now-hidden:hover) {
+    @apply bg-orange-200;
   }
 
-  :global(.dark) .show-btn:hover {
-    @apply bg-blue-900 text-blue-300 border-blue-700;
+  :global(.dark) .list-section :global(.rows > .row.now-shown) {
+    @apply bg-blue-900/40;
   }
 
-  .hide-btn {
-    @apply bg-colorCardB text-colorTextSofter hover:bg-orange-100 hover:text-orange-700 hover:border-orange-300;
+  :global(.dark) .list-section :global(.rows > .row.now-shown:hover) {
+    @apply bg-blue-800/50;
   }
 
-  :global(.dark) .hide-btn:hover {
-    @apply bg-orange-900 text-orange-300 border-orange-700;
+  :global(.dark) .list-section :global(.rows > .row.now-hidden) {
+    @apply bg-orange-900/40;
+  }
+
+  :global(.dark) .list-section :global(.rows > .row.now-hidden:hover) {
+    @apply bg-orange-800/50;
   }
 </style>

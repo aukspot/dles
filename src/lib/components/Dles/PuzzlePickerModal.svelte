@@ -242,7 +242,7 @@
 
   .tab {
     @apply bg-colorCardC text-colorText flex-1 cursor-pointer px-2 py-2 text-xs
-           font-medium transition-colors hover:bg-colorCardB;
+           font-medium transition-colors hover:bg-hover active:bg-pressed;
   }
 
   .tab + .tab {
@@ -280,7 +280,7 @@
   .tool-btn {
     @apply text-colorText bg-colorCardC border-colorTextSofter cursor-pointer rounded-md
            border-[1.5px] px-2.5 py-1 text-xs font-medium transition-colors
-           hover:border-colorText hover:bg-colorCardB;
+           hover:border-colorText hover:bg-hover active:bg-pressed;
   }
 
   .confirm {
@@ -354,7 +354,7 @@
   .day-card {
     @apply text-colorText bg-colorCardB border-colorNeutralSoft cursor-pointer rounded border
            py-1.5 text-center font-mono text-sm no-underline transition-colors
-           hover:border-colorText hover:bg-colorCardC hover:text-colorText;
+           hover:border-colorText hover:bg-hover active:bg-pressed hover:text-colorText;
   }
 
   .day-card.played {

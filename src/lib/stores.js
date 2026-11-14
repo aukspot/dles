@@ -9,7 +9,6 @@ export let changelog = writable([])
 export let numColumns = writable(2)
 export let toolbarSelection = writable("")
 export let settings = writable({})
-export let randomCategories = writable([])
 export let favoriteIds = writable([])
 export let favorites = derived(
   [favoriteIds, filteredDles],
@@ -25,9 +24,26 @@ export let playedDleIdsSet = derived(
   playedDleIds,
   ($playedDleIds) => new Set($playedDleIds)
 )
-export let autoMarkPlayed = writable(false)
+export let autoMarkPlayed = writable(true)
 export let autoResetPlayed = writable(true)
 export let poppedUpDle = writable("")
+
+export const lingeringFavorite = writable(null)
+poppedUpDle.subscribe((key) => {
+  lingeringFavorite.update((l) => (l && l.key !== key ? null : l))
+})
+
+export const favoritesShown = derived(
+  [favorites, lingeringFavorite],
+  ([$favorites, $lingering]) => {
+    if (!$lingering || $favorites.some((d) => d.id === $lingering.dle.id)) {
+      return $favorites
+    }
+    const shown = [...$favorites]
+    shown.splice(Math.min($lingering.index, shown.length), 0, $lingering.dle)
+    return shown
+  },
+)
 export let searchQuery = writable("")
 export let categorizedDles = writable({})
 export let categories = readable([
@@ -51,28 +67,29 @@ export let categories = readable([
   "Miscellaneous",
   "Words",
 ])
+import { accent } from "$lib/js/accent"
 export let categoryColors = readable({
-  Arcade: "hsl(0, 90%, 50%, 45%)",
-  "Card/Board Games": "hsl(12, 90%, 50%, 45%)",
-  Colors: "hsl(24, 90%, 50%, 45%)",
-  Estimation: "hsl(48, 90%, 50%, 45%)",
-  Food: "hsl(72, 90%, 50%, 45%)",
-  "Geography": "hsl(96, 90%, 50%, 45%)",
-  "History": "hsl(108, 90%, 50%, 45%)",
-  "Math/Logic": "hsl(120, 90%, 50%, 45%)",
-  "Movies/TV": "hsl(144, 90%, 50%, 45%)",
-  Music: "hsl(168, 90%, 50%, 45%)",
-  New: "hsl(180, 90%, 40%, 45%)",
-  Novelty: "hsl(184, 90%, 50%, 45%)",
-  "Science/Nature": "hsl(192, 90%, 50%, 45%)",
-  "Shapes/Patterns": "hsl(216, 90%, 50%, 45%)",
-  Sponsors: "hsl(226, 90%, 50%, 45%)",
-  Sports: "hsl(240, 90%, 50%, 45%)",
-  Trivia: "hsl(264, 90%, 50%, 45%)",
-  Vehicles: "hsl(288, 90%, 50%, 45%)",
-  "Video Games": "hsl(312, 90%, 50%, 45%)",
-  Words: "hsl(336, 90%, 50%, 45%)",
-  Miscellaneous: "hsl(0, 0%, 49%, 45%)",
+  Arcade: accent(0, 90, 50),
+  "Card/Board Games": accent(12, 90, 50),
+  Colors: accent(24, 90, 50),
+  Estimation: accent(48, 90, 50),
+  Food: accent(72, 90, 50),
+  "Geography": accent(96, 90, 50),
+  "History": accent(108, 90, 50),
+  "Math/Logic": accent(120, 90, 50),
+  "Movies/TV": accent(144, 90, 50),
+  Music: accent(168, 90, 50),
+  New: accent(180, 90, 40),
+  Novelty: accent(184, 90, 50),
+  "Science/Nature": accent(192, 90, 50),
+  "Shapes/Patterns": accent(216, 90, 50),
+  Sponsors: accent(226, 90, 50),
+  Sports: accent(240, 90, 50),
+  Trivia: accent(264, 90, 50),
+  Vehicles: accent(288, 90, 50),
+  "Video Games": accent(312, 90, 50),
+  Words: accent(336, 90, 50),
+  Miscellaneous: accent(0, 0, 49),
 })
 
 import sponsorsData from "$lib/data/sponsors.json"
@@ -86,94 +103,35 @@ export { completelyHiddenSections } from "$lib/js/completelyHiddenSections"
 export let hideDiscord = writable(false)
 export { pollResponses, getActivePolls, allPolls } from "$lib/js/polls"
 
-function createActivePanelStore() {
-  const isBrowser = typeof window !== 'undefined'
-  const isLocalStorageAvailable = isBrowser && typeof localStorage !== 'undefined'
-
-  // Search and Settings used to be inline panels; they are modals now, so a
-  // stored value naming either one would never match and should be discarded.
-  const RETIRED_PANELS = ["search", "settings"]
-
-  let stored = isLocalStorageAvailable ? localStorage.activePanel : null
-  if (stored && RETIRED_PANELS.includes(stored)) {
-    localStorage.removeItem('activePanel')
-    stored = null
-  }
-
-  const initialValue = stored || null
-
-  const { subscribe, set, update } = writable(initialValue)
-
-  return {
-    subscribe,
-    set: (value) => {
-      if (isLocalStorageAvailable) {
-        if (value === null) {
-          localStorage.removeItem('activePanel')
-        } else {
-          localStorage.activePanel = value
-        }
-      }
-      set(value)
-    },
-    update: (fn) => {
-      update((currentValue) => {
-        const newValue = fn(currentValue)
-        if (isLocalStorageAvailable) {
-          if (newValue === null) {
-            localStorage.removeItem('activePanel')
-          } else {
-            localStorage.activePanel = newValue
-          }
-        }
-        return newValue
-      })
-    }
-  }
-}
-
-export let activePanelStore = createActivePanelStore()
-
-// Favorites view mode store (synced with localStorage)
-function createFavoritesViewStore() {
-  const isBrowser = typeof window !== 'undefined'
-  const isLocalStorageAvailable = isBrowser && typeof localStorage !== 'undefined'
-
-  const initialViewMode = isLocalStorageAvailable
-    ? (localStorage.getItem('favoritesViewMode') || 'row')
-    : 'row'
-  const initialToggleSeen = isLocalStorageAvailable
-    ? !!localStorage.getItem('favoritesViewToggleSeen')
-    : false
-
-  const viewMode = writable(initialViewMode)
-  const showNewBadge = writable(!initialToggleSeen)
-
-  function toggle() {
-    viewMode.update((current) => {
-      const next = current === 'row' ? 'grid' : 'row'
-      if (isLocalStorageAvailable) {
-        localStorage.setItem('favoritesViewMode', next)
-      }
-      return next
-    })
-    showNewBadge.update((current) => {
-      if (current && isLocalStorageAvailable) {
-        localStorage.setItem('favoritesViewToggleSeen', 'true')
-      }
-      return false
-    })
-  }
-
-  return { viewMode, showNewBadge, toggle }
-}
-
-export const favoritesView = createFavoritesViewStore()
 
 // Modal visibility stores
 export let showHiddenDlesModal = writable(false)
+export const feedbackDle = writable(null)
 export let showMarkedDlesModal = writable(false)
-export let showFavoritesSettingsModal = writable(false)
 
 export let showSearchModal = writable(false)
+
+export let pageScope = writable(null)
+export let searchAllGames = writable(false)
+
+function createSearchShowHidden() {
+  const KEY = "searchShowHidden"
+  let initial = false
+  if (typeof localStorage !== "undefined") {
+    try {
+      initial = localStorage.getItem(KEY) === "true"
+    } catch { }
+  }
+  const store = writable(initial)
+  store.subscribe((value) => {
+    if (typeof localStorage === "undefined") return
+    try {
+      localStorage.setItem(KEY, String(value))
+    } catch { }
+  })
+  return store
+}
+export const searchShowHidden = createSearchShowHidden()
+export let randomAllGames = writable(false)
 export let showSettingsModal = writable(false)
+export let showCategoriesModal = writable(false)

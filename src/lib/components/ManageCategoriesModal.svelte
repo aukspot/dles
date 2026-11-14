@@ -1,4 +1,5 @@
 <script>
+  import { clickWord } from "$lib/js/clickWord"
   import {
     categories,
     categoryRanks,
@@ -126,7 +127,7 @@
     <div class="modal-content">
       <section class="section">
         <h3 class="section-subtitle">Special sections</h3>
-        <p class="section-hint">Click to hide or show a section</p>
+        <p class="section-hint">{$clickWord} to hide or show a section</p>
         <div class="special-sections-grid">
           <button
             class="special-section-card"
@@ -309,7 +310,7 @@
   }
 
   .reorder-toggle-btn {
-    @apply px-3 py-1.5 text-xs font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter rounded-md hover:border-colorText hover:bg-colorCardB transition-colors;
+    @apply px-3 py-1.5 text-xs font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter rounded-md hover:border-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .reorder-toggle-btn.active {
@@ -322,7 +323,7 @@
 
   .special-section-card {
     @apply flex items-center justify-center gap-1.5 rounded-md px-2 py-2 bg-colorCardC border-[1.5px] border-colorTextSofter
-           hover:border-colorText hover:bg-colorCardB cursor-pointer transition-colors;
+           hover:border-colorText hover:bg-hover active:bg-pressed cursor-pointer transition-colors;
   }
 
   .special-section-card.section-hidden {
@@ -368,7 +369,7 @@
 
   .category-box {
     @apply flex items-center gap-2 px-2.5 py-1.5 bg-colorCardC border-b border-colorNeutralSofter relative
-           hover:bg-colorCardB;
+           hover:bg-hover active:bg-pressed;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -431,7 +432,7 @@
   }
 
   .category-rank-badge {
-    @apply bg-colorTextSoft text-colorText text-tiny font-bold flex items-center justify-center flex-shrink-0 w-5 h-5 rounded border border-colorText;
+    @apply bg-colorTextSoft text-colorText text-tiny font-bold flex items-center justify-center flex-shrink-0 w-5 h-5 rounded border border-colorBorder;
   }
 
   .category-info {
@@ -443,7 +444,7 @@
   }
 
   .eye-toggle-btn {
-    @apply p-1.5 hover:bg-colorCardB rounded-md text-colorTextSofter hover:text-colorText border-[1.5px] border-transparent hover:border-colorTextSofter flex-shrink-0 flex items-center justify-center self-center;
+    @apply p-1.5 hover:bg-hover active:bg-pressed rounded-md text-colorTextSofter hover:text-colorText border-[1.5px] border-transparent hover:border-colorTextSofter flex-shrink-0 flex items-center justify-center self-center;
     cursor: pointer;
     border-style: solid;
   }
@@ -458,7 +459,7 @@
 
   .reset-btn {
     @apply rounded-md px-4 py-2 text-sm font-medium text-colorText bg-colorCardC border-[1.5px] border-colorTextSofter
-           hover:border-colorText hover:bg-colorCardB transition-colors cursor-pointer;
+           hover:border-colorText hover:bg-hover active:bg-pressed transition-colors cursor-pointer;
   }
 
   .mobile-close {
