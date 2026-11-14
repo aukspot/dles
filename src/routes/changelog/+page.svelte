@@ -1,71 +1,20 @@
 <script>
+  import GameIcon from "$lib/components/Dles/GameIcon.svelte"
   import { base } from "$app/paths"
-  import { changelog, dles, poppedUpDle } from "$lib/stores"
-  import BackArrow from "$lib/components/Buttons/BackArrow.svelte"
-  import GoBackHome from "$lib/components/GoBackHome.svelte"
-  import IconPlus from "$lib/components/Icons/IconPlus.svelte"
-  import IconMinus from "$lib/components/Icons/IconMinus.svelte"
-  import IconInfo from "$lib/components/Icons/IconInfo.svelte"
-  import DlePopUp from "$lib/components/Dles/DlePopUp.svelte"
+  import { changelog } from "$lib/stores"
+  import PageIntro from "$lib/components/PageIntro.svelte"
+  import SectionHeader from "$lib/components/SectionHeader.svelte"
   import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
 
-  // Create a map of dle id -> full dle data for quick lookup
-  $: dlesById = new Map($dles.map((d) => [d.id, d]))
-
-  // Check if a dle still exists in the current list
-  function getDleData(changelogDle) {
-    return dlesById.get(changelogDle.id)
-  }
-
-  let referenceElements = {}
-
-  function handleDleClick(e, dle, popupKey) {
-    e.preventDefault()
-    const fullDle = getDleData(dle)
-    if (fullDle) {
-      $poppedUpDle === popupKey
-        ? ($poppedUpDle = "")
-        : ($poppedUpDle = popupKey)
-    }
-  }
-
-  function handleClickOutside(event) {
-    const originalEvent = event.detail?.originalEvent
-    const target = originalEvent?.target
-    if (target && target.closest(".dlePopUp")) {
-      return
-    }
-    $poppedUpDle = ""
-  }
+  export let data
 
   function formatDate(dateStr) {
-    const date = new Date(dateStr + "T00:00:00")
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-
-    const diffTime = today - date
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
-
-    if (diffDays === 0) return "Today"
-    if (diffDays === 1) return "Yesterday"
-    if (diffDays < 7) return `${diffDays} days ago`
-
-    return date.toLocaleDateString("en-US", {
+    return new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",
       year: "numeric",
     })
   }
-
-  // Count totals
-  $: totalAdded = $changelog.reduce(
-    (sum, log) => sum + (log["dles added"]?.length || 0),
-    0,
-  )
-  $: totalRemoved = $changelog.reduce(
-    (sum, log) => sum + activeRemoved(log).length,
-    0,
-  )
 
   function activeRemoved(log) {
     return (log["dles removed"] ?? []).filter((dle) => !dle.from_archive)
@@ -73,10 +22,7 @@
 
   function archiveChanges(log) {
     return [
-      {
-        label: "Moved to the archive",
-        dles: log["dles archived"] ?? [],
-      },
+      { label: "Moved to the archive", dles: log["dles archived"] ?? [] },
       {
         label: "Removed from the archive",
         dles: (log["dles removed"] ?? []).filter((dle) => dle.from_archive),
@@ -84,24 +30,18 @@
     ].filter((change) => change.dles.length > 0)
   }
 
-  // Parse description into bullet points, excluding add/remove mentions
+  // The add/remove counts are already shown, so drop them from the notes
   function parseDescription(description) {
     if (!description) return []
     return description
       .split(/<br\s*\/?>/i)
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0)
-      .map((part) => {
-        // Strip "Add X dles." and "Remove X dles." from the beginning
-        return part
+      .map((part) =>
+        part
+          .trim()
           .replace(
             /^((add|remove|archive)\s+\d+\s+(archived\s+)?dles?\.\s*)+/gi,
             "",
           )
-          .trim()
-      })
-      .map((part) =>
-        part
           .replace(
             /^<a [^>]*\/archived"[^>]*>View all archived dles<\/a>\.\s*/i,
             "",
@@ -110,384 +50,245 @@
       )
       .filter((part) => part.length > 0)
   }
+
+  $: entries = $changelog.map((log) => ({
+    date: log.date,
+    groups: [
+      { kind: "added", label: "Added", dles: log["dles added"] ?? [] },
+      { kind: "removed", label: "Removed", dles: activeRemoved(log) },
+    ].filter((group) => group.dles.length),
+    added: log["dles added"]?.length ?? 0,
+    removed: activeRemoved(log).length,
+    archive: archiveChanges(log),
+    notes: parseDescription(log.description),
+  }))
+
+  $: totalAdded = $changelog.reduce(
+    (sum, log) => sum + (log["dles added"]?.length ?? 0),
+    0,
+  )
+  $: totalRemoved = $changelog.reduce(
+    (sum, log) => sum + activeRemoved(log).length,
+    0,
+  )
 </script>
 
 <svelte:head>
   <title>Changelog - The Dles</title>
-  <meta name="description" content="Changelog for The Dles." />
+  <meta
+    name="description"
+    content="Every game added to and removed from The Dles, by date."
+  />
+  <link rel="canonical" href="https://dles.aukspot.com/changelog/" />
 </svelte:head>
 
-<div class="changelog-container">
-  <div class="changelog-header">
-    <BackArrow />
-    <div class="header-center">
-      <h1 class="changelog-title">Changelog</h1>
-      <span class="header-count">{$changelog.length} updates</span>
-    </div>
-    <div class="header-spacer"></div>
-  </div>
+<PageIntro
+  title="Changelog"
+  count="{$changelog.length} updates"
+  hideToolbarOnMobile
+>
+  <p class="intro-sub">
+    <span class="total added">+{totalAdded}</span> /
+    <span class="total removed">−{totalRemoved}</span> games
+  </p>
+</PageIntro>
 
-  <div class="stats-bar">
-    <span class="stat added">+{totalAdded} dles</span> /
-    <span class="stat removed">-{totalRemoved} dles</span>
-  </div>
+<div class="page">
+  {#each entries as entry (entry.date)}
+    <section class="dle-card">
+      <SectionHeader title={formatDate(entry.date)}>
+        {#if entry.groups.length}
+          <span class="counts">
+            <span class="total added">+{entry.added}</span>
+            /
+            <span class="total removed">−{entry.removed}</span>
+          </span>
+        {/if}
+      </SectionHeader>
 
-  <div class="changelog-list">
-    {#each $changelog as log, index}
-      <div class="date-group">
-        <div class="date-header">
-          <span class="date-text">{formatDate(log.date)} </span>
-          {#if log["dles added"]?.length > 0 || activeRemoved(log).length > 0}
-            <div>
-              <span class="stat added">+{log["dles added"]?.length ?? 0}</span>
-              /
-              <span class="stat removed">-{activeRemoved(log).length}</span>
-            </div>
-          {/if}
-        </div>
-
-        {#if log["dles added"]?.length > 0 || activeRemoved(log).length > 0}
-          <div class="dles-columns">
-            <div
-              class="dles-section added-section"
-              class:empty-section={!log["dles added"]?.length}
-            >
-              <div class="section-label added">
-                <IconPlus />
-                <span>Added ({log["dles added"]?.length || 0})</span>
-              </div>
-              {#if log["dles added"]?.length > 0}
-                {#each log["dles added"] as dle, i}
-                  {@const fullDle = getDleData(dle)}
-                  {@const popupKey = `changelog-${log.date}-${dle.id}`}
-                  {#if fullDle}
-                    <div
-                      class="dle-item"
-                      class:even-row={i % 2 === 0}
-                      class:odd-row={i % 2 !== 0}
-                    >
-                      <span class="dle-indicator added">+</span>
-                      <div class="dle-details">
-                        <div class="dle-name">{dle.name}</div>
-                        <div class="dle-url">{fullDle.url}</div>
-                      </div>
-                      <button
-                        class="info-btn"
-                        bind:this={referenceElements[popupKey]}
-                        on:click={(e) => handleDleClick(e, dle, popupKey)}
-                        aria-label="Show info for {dle.name}"
-                      >
-                        <IconInfo />
-                      </button>
-                    </div>
-                    {#if $poppedUpDle === popupKey}
-                      <DlePopUp
-                        dle={fullDle}
-                        {handleClickOutside}
-                        section="changelog"
-                        position={i}
-                        referenceEl={referenceElements[popupKey]}
-                      />
-                    {/if}
-                  {:else}
-                    <div
-                      class="dle-item discontinued"
-                      class:even-row={i % 2 === 0}
-                      class:odd-row={i % 2 !== 0}
-                    >
-                      <span class="dle-indicator added">+</span>
-                      <div class="dle-details">
-                        <div class="dle-name">{dle.name}</div>
-                        <div class="dle-meta">No longer available</div>
-                      </div>
-                    </div>
-                  {/if}
-                {/each}
-              {:else}
-                <div class="dle-item empty-message">
-                  <span class="empty-text">No dles added</span>
-                </div>
-              {/if}
-            </div>
-
-            <div
-              class="dles-section removed-section"
-              class:empty-section={!activeRemoved(log).length}
-            >
-              <div class="section-label removed">
-                <IconMinus />
-                <span>Removed ({activeRemoved(log).length})</span>
-              </div>
-              {#if activeRemoved(log).length > 0}
-                {#each activeRemoved(log) as dle, i}
-                  <div
-                    class="dle-item removed"
-                    class:even-row={i % 2 === 0}
-                    class:odd-row={i % 2 !== 0}
+      {#each entry.groups as group (group.kind)}
+        <h3 class="strip {group.kind}">
+          {group.label}
+          <span class="strip-count">{group.dles.length}</span>
+        </h3>
+        <ul class="rows">
+          {#each group.dles as dle (dle.id ?? dle.name)}
+            {@const slug = data.slugs[dle.id]}
+            <li class="row {group.kind}">
+              {#if dle.id}<GameIcon
+                  dle={{ ...dle, category: data.categories[dle.id] }}
+                  placeholder
+                />{/if}
+              <div class="game-text">
+                {#if slug}
+                  <a class="game-name" href="{base}/games/{slug}/"
+                    >{dle.name}</a
                   >
-                    <span class="dle-indicator removed">−</span>
-                    <div class="dle-details">
-                      <div class="dle-name">{dle.name}</div>
-                      <div class="dle-url">{dle.url}</div>
-                      {#if dle.reason}
-                        <div class="dle-reason">{dle.reason}</div>
-                      {/if}
-                    </div>
-                  </div>
-                {/each}
-              {:else}
-                <div class="dle-item empty-message">
-                  <span class="empty-text">No dles removed</span>
-                </div>
-              {/if}
-            </div>
-          </div>
-        {/if}
+                {:else}
+                  <span class="game-name">{dle.name}</span>
+                {/if}
+                {#if dle.reason}
+                  <span class="game-reason">{dle.reason}</span>
+                {/if}
+              </div>
+            </li>
+          {/each}
+        </ul>
+      {/each}
 
-        {#if archiveChanges(log).length > 0 || parseDescription(log.description).length > 0}
-          <div class="updates-section">
-            <div class="section-label updates">
-              <span>Updates</span>
-            </div>
-            <ul class="updates-list">
-              {#each archiveChanges(log) as change}
-                <li class="update-item">
-                  <span class="archive-label">{change.label}:</span>
-                  {change.dles.map((dle) => dle.name).join(", ")}
-                  (<a href="{base}/archived">view all archived dles</a>)
-                </li>
-              {/each}
-              {#each parseDescription(log.description) as update}
-                <li class="update-item">{@html update}</li>
-              {/each}
-            </ul>
-          </div>
-        {/if}
-      </div>
-    {/each}
-  </div>
-
-  <GoBackHome />
-  <BackToTopButton />
+      {#if entry.archive.length || entry.notes.length}
+        <h3 class="strip notes">Notes</h3>
+        <ul class="rows">
+          {#each entry.archive as change}
+            <li class="row note">
+              <span>
+                <strong>{change.label}:</strong>
+                {change.dles.map((dle) => dle.name).join(", ")}
+                (<a href="{base}/archived/">view all archived games</a>)
+              </span>
+            </li>
+          {/each}
+          {#each entry.notes as note}
+            <li class="row note"><span>{@html note}</span></li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+  {/each}
 </div>
 
+<BackToTopButton />
+
 <style lang="postcss">
-  .changelog-container {
-    @apply max-w-lg md:max-w-3xl mx-auto px-3 py-4;
+  .page {
+    @apply flex max-w-3xl flex-col gap-3 px-2 pb-5;
   }
 
-  .changelog-header {
-    @apply flex items-center justify-between gap-2 mb-4;
+  .total {
+    @apply font-mono font-semibold;
   }
 
-  .header-center {
-    @apply flex items-center justify-center gap-2;
+  .total.added {
+    @apply text-green-700 dark:text-green-400;
   }
 
-  .header-spacer {
-    @apply w-6;
+  .total.removed {
+    @apply text-red-700 dark:text-red-400;
   }
 
-  .changelog-title {
-    @apply text-xl font-bold text-colorText m-0;
+  .counts {
+    @apply text-sm text-colorTextSoft;
   }
 
-  .stats-bar {
-    @apply flex justify-center gap-4 mb-4 text-sm font-mono;
+  .strip {
+    @apply m-0 flex items-center gap-1.5 border-b border-colorNeutralSoft px-3 py-1 text-sm font-bold text-colorText;
   }
 
-  .stat.added {
-    @apply text-green-600 dark:text-green-400;
+  .rows + .strip {
+    @apply border-t;
   }
 
-  .stat.removed {
-    @apply text-red-600 dark:text-red-400;
+  .strip.added {
+    @apply bg-green-200/70 dark:bg-green-900/50;
   }
 
-  .changelog-list {
-    @apply flex flex-col border-b-2 border-colorTextSofter;
+  .strip.removed {
+    @apply bg-red-200/70 dark:bg-red-900/50;
   }
 
-  .date-group {
-    @apply border border-colorTextSofter border-t-2 border-b-0;
+  .strip.notes {
+    @apply bg-blue-200/70 dark:bg-blue-900/50;
   }
 
-  .date-header {
-    @apply px-2 py-2 text-sm font-medium text-colorText bg-colorCardC flex items-center justify-between;
+  .strip-count {
+    @apply font-mono font-normal text-colorTextSoft;
   }
 
-  .date-text {
-    @apply font-bold;
+  .rows {
+    @apply m-0 list-none p-0;
   }
 
-  .dles-columns {
-    @apply border-t border-colorNeutralSoft;
+  .row {
+    @apply flex min-w-0 items-start gap-2 px-2 py-1 odd:bg-colorCardC even:bg-colorCardB;
   }
 
-  @media (min-width: 768px) {
-    .dles-columns {
-      @apply flex;
-    }
-
-    .dles-columns .dles-section {
-      @apply border-t-0;
-      flex: 1 1 50%;
-      width: 50%;
-    }
-
-    .dles-columns .removed-section {
-      @apply border-l border-colorNeutralSoft;
-    }
-  }
-
-  .dles-section {
-    @apply border-t border-colorNeutralSoft;
-  }
-
-  .dles-columns .dles-section {
-    @apply border-t-0;
-  }
-
-  .dles-columns .dles-section:not(:first-child) {
-    @apply border-t border-colorNeutralSoft;
-  }
-
-  @media (min-width: 768px) {
-    .dles-columns .dles-section:not(:first-child) {
-      @apply border-t-0;
-    }
-  }
-
-  .section-label {
-    @apply px-2 py-1 text-xs font-bold uppercase tracking-wide flex items-center gap-1;
-  }
-
-  .section-label.added {
-    @apply text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20;
-  }
-
-  .section-label.removed {
-    @apply text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20;
-  }
-
-  .section-label :global(svg) {
-    @apply w-3 h-3;
-  }
-
-  .dle-item {
-    @apply flex items-center p-2 pr-2 no-underline w-full;
-    transition: background-color 0.15s ease;
-  }
-
-  .dle-item.even-row {
+  :global(.dark) .row:nth-child(odd) {
     @apply bg-colorCardB;
   }
 
-  .dle-item.odd-row {
+  :global(.dark) .row:nth-child(even) {
     @apply bg-colorCardA;
   }
 
-  .dle-item:hover {
-    @apply bg-colorCardC;
+  /* Two columns on wide screens, striped by row rather than by cell */
+  @media (min-width: 48em) {
+    .rows:not(:has(.note)) {
+      @apply grid grid-cols-2;
+    }
+
+    .rows .row:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .rows:not(:has(.note)) .row:nth-child(4n + 1),
+    .rows:not(:has(.note)) .row:nth-child(4n + 2) {
+      @apply bg-colorCardC;
+    }
+
+    .rows:not(:has(.note)) .row:nth-child(4n + 3),
+    .rows:not(:has(.note)) .row:nth-child(4n) {
+      @apply bg-colorCardB;
+    }
+
+    :global(.dark) .rows:not(:has(.note)) .row:nth-child(4n + 1),
+    :global(.dark) .rows:not(:has(.note)) .row:nth-child(4n + 2) {
+      @apply bg-colorCardB;
+    }
+
+    :global(.dark) .rows:not(:has(.note)) .row:nth-child(4n + 3),
+    :global(.dark) .rows:not(:has(.note)) .row:nth-child(4n) {
+      @apply bg-colorCardA;
+    }
   }
 
-  .dle-item.removed {
-    @apply opacity-70;
+
+
+
+  .row > :global(.game-icon) {
+    margin-top: 0.1875rem;
   }
 
-  .dle-item.discontinued {
-    @apply opacity-50 cursor-default;
+  .game-text {
+    @apply flex min-w-0 flex-col;
   }
 
-  .dle-item.discontinued:hover {
-    @apply bg-colorCardB;
-  }
-
-  .dle-item.discontinued.odd-row:hover {
-    @apply bg-colorCardA;
-  }
-
-  .dle-indicator {
-    @apply flex-shrink-0 w-5 text-center font-bold text-lg leading-none mr-2;
-  }
-
-  .dle-indicator.added {
-    @apply text-green-600 dark:text-green-400;
-  }
-
-  .dle-indicator.removed {
-    @apply text-red-600 dark:text-red-400;
-  }
-
-  .dle-details {
-    @apply flex-1 min-w-0;
-  }
-
-  .info-btn {
-    @apply flex-shrink-0 ml-2 p-1 border-none bg-transparent cursor-pointer text-colorTextSofter hover:text-colorTextSoft transition-colors;
-  }
-
-  .info-btn :global(svg) {
-    @apply w-5 h-5;
-  }
-
-  .dle-name {
-    @apply font-medium text-colorText text-sm md:text-base leading-tight truncate;
-  }
-
-  .dle-url {
-    @apply text-xs text-colorTextSoft;
+  .game-name {
+    @apply text-base leading-snug text-colorText;
     overflow-wrap: anywhere;
   }
 
-  .dle-meta {
-    @apply text-xs text-colorTextSofter italic;
+  a.game-name {
+    @apply underline decoration-colorTextSoftest hover:text-colorTextSoft hover:decoration-colorTextSoft;
+    text-decoration-thickness: 2px;
   }
 
-  .dle-reason {
-    @apply text-xs text-colorTextSofter italic mt-0.5;
+  .game-reason {
+    @apply text-xs italic text-colorTextSoft;
   }
 
-  .dle-item.empty-message {
-    @apply justify-center bg-colorCardA;
+  .row.note {
+    @apply px-3 py-1.5 text-sm text-colorText;
   }
 
-  .empty-text {
-    @apply text-sm text-colorTextSofter italic;
+  .row.note :global(a) {
+    @apply underline;
   }
 
-  .dles-section.empty-section {
-    @apply hidden;
+  .row.note strong {
+    @apply font-semibold;
   }
 
-  @media (min-width: 768px) {
-    .dles-section.empty-section {
-      @apply block;
-    }
-  }
-
-  .updates-section {
-    @apply border-t border-colorNeutralSoft;
-  }
-
-  .section-label.updates {
-    @apply text-colorTextSoft bg-colorCardB;
-  }
-
-  .updates-list {
-    @apply list-none m-0 p-0;
-  }
-
-  .update-item {
-    @apply px-3 py-1.5 text-sm text-colorTextSoft bg-colorCardC border-b border-colorNeutralSoft last:border-b-0;
-  }
-
-  .archive-label {
-    @apply font-semibold text-colorText;
-  }
-
-  .update-item::before {
-    content: "•";
-    @apply mr-2 text-colorTextSofter;
+  a:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 </style>
