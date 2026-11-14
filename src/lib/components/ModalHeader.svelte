@@ -4,10 +4,11 @@
   export let title
   export let onClose
   export let variant = "inline" // 'inline' or 'section'
+  export let tone = "neutral" // 'neutral' or 'orange'
 </script>
 
 {#if variant === "section"}
-  <div class="modal-header-section">
+  <div class="modal-header-section" class:orange={tone === "orange"}>
     <h2 class="modal-title">{title}</h2>
     <div class="modal-header-actions">
       <!-- Extra controls before the close button (e.g. a view toggle) -->
@@ -44,6 +45,10 @@
            border-colorNeutral bg-colorCardC py-2 pl-4 pr-2;
   }
 
+  .modal-header-section.orange {
+    @apply border-b-2 border-colorBorder bg-orange-300 dark:bg-orange-800;
+  }
+
   .modal-title {
     @apply m-0 text-lg font-bold text-colorText;
   }
@@ -60,7 +65,7 @@
   }
 
   .close-button:hover {
-    @apply border-colorText bg-colorCardB;
+    @apply border-colorText bg-hover;
   }
 
   .close-button:focus-visible {

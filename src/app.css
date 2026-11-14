@@ -8,19 +8,19 @@
 
 :root {
   --font-size-offset: 0px;
-  --dle-played-opacity: 0.35;
-  font-size: calc(14px + var(--font-size-offset));
+  --pastel: 0.667;
+  font-size: calc(16px + var(--font-size-offset));
 }
 
 @media (min-width: 360px) {
   :root {
-    font-size: calc(15px + var(--font-size-offset));
+    font-size: calc(17px + var(--font-size-offset));
   }
 }
 
 @media (min-width: 640px) {
   :root {
-    font-size: calc(16px + var(--font-size-offset));
+    font-size: calc(18px + var(--font-size-offset));
   }
 }
 
@@ -47,7 +47,7 @@ body {
 }
 
 .modal-frame {
-  @apply flex flex-col overflow-hidden rounded-lg border-2 border-colorText bg-colorBackground shadow-xl;
+  @apply flex flex-col overflow-hidden rounded-lg border-2 border-colorBorder bg-colorBackground shadow-xl;
 }
 
 @media (max-width: 47.99em) {
@@ -92,6 +92,46 @@ body {
   @apply border-t border-colorNeutralSofter;
 }
 
+.card-container {
+  container-type: inline-size;
+}
+
+.group-card-cells {
+  @apply grid;
+  margin: 0 0 -1px -1px;
+}
+
+.group-card-cells>li {
+  @apply border-b border-l border-colorNeutralSofter;
+}
+
+.group-card-cells>li+li {
+  @apply border-t-0;
+}
+
+@container (min-width: 24rem) {
+  .group-card-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 30rem) {
+  .group-card-cells.wide-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A checkbox followed by its label, so the two read together */
+.check-row {
+  @apply flex w-full cursor-pointer items-center gap-2.5 px-3 py-1 text-sm text-colorText hover:bg-hover active:bg-pressed;
+  min-height: 2.125rem;
+}
+
+.check-row input {
+  @apply m-0 h-4 w-4 flex-shrink-0 cursor-pointer;
+  accent-color: currentColor;
+}
+
 .modal-list {
   @apply m-0 list-none overflow-hidden rounded-lg border border-colorNeutralSoft bg-colorCardC p-0;
 }
@@ -106,7 +146,7 @@ body {
 }
 
 .modal-btn:hover:not(:disabled) {
-  @apply border-colorText bg-colorCardB;
+  @apply border-colorText bg-hover;
 }
 
 .modal-btn:disabled {
@@ -114,7 +154,7 @@ body {
 }
 
 .modal-btn.primary {
-  @apply border-colorText bg-colorText text-colorBackground;
+  @apply border-colorBorder bg-colorText text-colorBackground;
 }
 
 .modal-btn.primary:hover:not(:disabled) {
@@ -146,7 +186,7 @@ body {
 }
 
 .modal-tabs>button:hover {
-  @apply bg-colorCardB;
+  @apply bg-hover;
 }
 
 .modal-tabs>button.active,
@@ -155,7 +195,7 @@ body {
 }
 
 .dle-card-bar {
-  @apply flex items-center justify-center gap-2 border-t border-colorNeutralSofter bg-colorCardC px-2 py-1.5 text-xs text-colorTextSoft;
+  @apply flex flex-wrap items-center justify-center gap-2 border-t border-colorNeutralSofter bg-colorCardC px-2 py-1.5 text-xs text-colorTextSoft;
 }
 
 .card-btn {
@@ -165,7 +205,7 @@ body {
 }
 
 .card-btn:hover:not(:disabled) {
-  @apply border-colorText bg-colorCardB text-colorText;
+  @apply border-colorText bg-hover text-colorText;
 }
 
 .card-btn:disabled {
@@ -308,20 +348,20 @@ a {
 
 .rainbow-gradient {
   background: repeating-linear-gradient(60deg,
-      hsl(0, 90%, 70%, 0.8) 0% 20%,
-      hsl(72, 90%, 70%, 0.8) 20% 40%,
-      hsl(144, 90%, 70%, 0.8) 40% 60%,
-      hsl(216, 90%, 70%, 0.8) 60% 80%,
-      hsl(288, 90%, 70%, 0.8) 80% 100%);
+      hsl(0 calc(90% * var(--pastel)) 70% / 0.8) 0% 20%,
+      hsl(72 calc(90% * var(--pastel)) 70% / 0.8) 20% 40%,
+      hsl(144 calc(90% * var(--pastel)) 70% / 0.8) 40% 60%,
+      hsl(216 calc(90% * var(--pastel)) 70% / 0.8) 60% 80%,
+      hsl(288 calc(90% * var(--pastel)) 70% / 0.8) 80% 100%);
 }
 
 .dark .rainbow-gradient {
   background: repeating-linear-gradient(60deg,
-      hsl(0, 90%, 30%, 0.9) 0% 20%,
-      hsl(72, 90%, 30%, 0.9) 20% 40%,
-      hsl(144, 90%, 30%, 0.9) 40% 60%,
-      hsl(216, 90%, 30%, 0.9) 60% 80%,
-      hsl(288, 90%, 30%, 0.9) 80% 100%);
+      hsl(0 calc(90% * var(--pastel)) 30% / 0.9) 0% 20%,
+      hsl(72 calc(90% * var(--pastel)) 30% / 0.9) 20% 40%,
+      hsl(144 calc(90% * var(--pastel)) 30% / 0.9) 40% 60%,
+      hsl(216 calc(90% * var(--pastel)) 30% / 0.9) 60% 80%,
+      hsl(288 calc(90% * var(--pastel)) 30% / 0.9) 80% 100%);
 }
 
 .btn {
@@ -346,11 +386,11 @@ a {
 }
 
 .btn-menu-item {
-  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-colorCardB;
+  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-hover active:bg-pressed;
 }
 
 .btn-settings {
-  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-colorCardB;
+  @apply text-colorText bg-colorCardC fill-colorTextSoft flex items-center justify-center gap-1 rounded-md border-[1.5px] border-colorTextSofter p-1 hover:border-colorText hover:bg-hover active:bg-pressed;
 }
 
 .btn-toolbar {
@@ -372,7 +412,7 @@ a {
 
 .btn-action:hover,
 .btn-action-big:hover {
-  @apply bg-colorCardB border-colorText;
+  @apply bg-hover border-colorText;
 }
 
 :is(.dark .btn-action):hover {
@@ -388,15 +428,15 @@ a {
 }
 
 .btn-primary {
-  @apply flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-bold text-colorBackground bg-colorText hover:bg-colorTextSoft border-[1.5px] border-colorText transition-colors cursor-pointer;
+  @apply flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-bold text-colorBackground bg-colorText hover:bg-colorTextSoft border-[1.5px] border-colorBorder transition-colors cursor-pointer;
 }
 
 .btn-secondary {
-  @apply flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-colorText bg-colorCardC hover:bg-colorCardB border-[1.5px] border-colorTextSofter hover:border-colorText transition-colors stroke-colorTextSoft cursor-pointer;
+  @apply flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-colorText bg-colorCardC hover:bg-hover active:bg-pressed border-[1.5px] border-colorTextSofter hover:border-colorText transition-colors stroke-colorTextSoft cursor-pointer;
 }
 
 .btn-poll-option {
-  @apply rounded-md p-2 bg-colorCardC border-[1.5px] border-colorTextSofter hover:bg-colorCardB hover:border-colorText transition-colors font-medium text-colorText text-sm md:text-base leading-tight min-w-16;
+  @apply rounded-md p-2 bg-colorCardC border-[1.5px] border-colorTextSofter hover:bg-hover active:bg-pressed hover:border-colorText transition-colors font-medium text-colorText text-sm md:text-base leading-tight min-w-16;
   min-height: 2.5rem;
 }
 
@@ -428,11 +468,11 @@ a {
 }
 
 .btn-toggle {
-  @apply cursor-pointer flex items-center justify-center select-none rounded-md text-xs px-1.5 bg-colorCardB border-[1.5px] border-colorNeutral hover:bg-colorCardC transition-colors font-medium;
+  @apply cursor-pointer flex items-center justify-center select-none rounded-md text-xs px-1.5 bg-colorCardB border-[1.5px] border-colorNeutral hover:bg-hover active:bg-pressed transition-colors font-medium;
 }
 
 .btn-toggle.active {
-  @apply bg-colorCardC border-colorTextSofter hover:bg-colorCardB;
+  @apply bg-colorCardC border-colorTextSofter hover:bg-hover active:bg-pressed;
 }
 
 .btn-toggle input[type="checkbox"] {
@@ -571,11 +611,6 @@ td {
     @apply text-sm font-mono font-bold text-colorTextSoft bg-colorCardB px-2 py-0.5 rounded-sm border border-colorTextSoftest;
   }
 
-  /* Played dle state - reduces opacity to indicate completion */
-  .dle-played {
-    opacity: var(--dle-played-opacity);
-  }
-
   /* Divider utilities */
   .or-divider {
     @apply flex items-center justify-center my-1;
@@ -610,4 +645,103 @@ td {
 div[aria-dropeffect] {
   outline: none !important;
   box-shadow: none !important;
+}
+
+.dark {
+  --pastel: 0.8;
+  --accent-sat: 0.65;
+  --accent-alpha: 0.45;
+}
+
+.dark :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
+  filter: saturate(0.6);
+}
+
+.dark.palette-classic {
+  --colors-colorText: 242 242 242;
+  --colors-colorTextSoft: 210 210 210;
+  --colors-colorTextSofter: 194 194 194;
+  --colors-colorTextSoftest: hsl(0 0% 95% / 50%);
+  --colors-colorBorder: 242 242 242;
+  --colors-colorBackground: 33 35 40;
+  --colors-colorPage: 24 25 28;
+  --colors-colorLink: 153 204 255;
+  --colors-colorLinkHover: 194 255 195;
+  --colors-colorLinkActive: 170 205 244;
+  --colors-colorNeutral: 153 153 153;
+  --colors-colorNeutralSoft: 89 93 102;
+  --colors-colorNeutralSofter: 67 69 76;
+  --colors-colorCardA: 44 46 51;
+  --colors-colorCardB: 33 34 38;
+  --colors-colorCardC: 27 29 31;
+  --colors-colorError: 255 153 153;
+  --colors-colorPopupHeader: 30 58 138;
+  --colors-colorPlay: 24 56 38;
+  --colors-colorPlayBorder: 242 242 242;
+  --accent-sat: 1;
+  --accent-alpha: 0.45;
+}
+
+.dark.palette-classic :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
+  filter: none;
+}
+
+.dark.palette-slate {
+  --colors-colorText: 221 228 236;
+  --colors-colorTextSoft: 174 185 198;
+  --colors-colorTextSofter: 143 156 171;
+  --colors-colorTextSoftest: hsl(212 25% 88% / 40%);
+  --colors-colorBorder: 124 138 154;
+  --colors-colorBackground: 24 32 42;
+  --colors-colorPage: 16 22 29;
+  --colors-colorLink: 143 184 232;
+  --colors-colorLinkHover: 181 208 240;
+  --colors-colorLinkActive: 143 184 232;
+  --colors-colorNeutral: 110 122 136;
+  --colors-colorNeutralSoft: 52 63 76;
+  --colors-colorNeutralSofter: 40 49 60;
+  --colors-colorCardA: 38 48 60;
+  --colors-colorCardB: 28 37 48;
+  --colors-colorCardC: 20 27 35;
+  --colors-colorError: 242 160 160;
+  --accent-sat: 0.6;
+  --accent-alpha: 0.42;
+}
+
+.dark.palette-slate-plus {
+  --colors-colorText: 232 238 244;
+  --colors-colorTextSoft: 186 198 211;
+  --colors-colorTextSofter: 152 166 182;
+  --colors-colorTextSoftest: hsl(212 25% 90% / 45%);
+  --colors-colorBorder: 140 154 170;
+  --colors-colorBackground: 18 24 32;
+  --colors-colorPage: 11 16 22;
+  --colors-colorLink: 150 192 240;
+  --colors-colorLinkHover: 188 214 245;
+  --colors-colorLinkActive: 150 192 240;
+  --colors-colorNeutral: 116 128 142;
+  --colors-colorNeutralSoft: 56 68 82;
+  --colors-colorNeutralSofter: 42 52 64;
+  --colors-colorCardA: 34 44 57;
+  --colors-colorCardB: 22 29 39;
+  --colors-colorCardC: 13 18 25;
+  --colors-colorError: 245 165 165;
+  --accent-sat: 0.62;
+  --accent-alpha: 0.45;
+}
+
+:root.vivid {
+  --pastel: 1;
+}
+
+/* The ⠿ grip on reorderable rows, also shown inline in "Drag ⠿ to reorder".
+   Sized in em so it follows the text around it. */
+.drag-grip {
+  @apply inline-flex items-center justify-center;
+  vertical-align: middle;
+}
+
+.drag-grip svg {
+  width: 1em;
+  height: 1em;
 }

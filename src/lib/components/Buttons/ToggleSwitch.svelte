@@ -3,9 +3,11 @@
   export let label // Accessible name, e.g. "Dark mode"
   export let onLabel = "On"
   export let offLabel = "Off"
+  export let id = undefined
 </script>
 
 <button
+  {id}
   type="button"
   role="switch"
   aria-checked={checked}
@@ -45,7 +47,7 @@
   }
 
   .on .track {
-    @apply border-blue-500 bg-blue-100 dark:bg-blue-900/40;
+    @apply border-colorText bg-colorText;
   }
 
   .knob {
@@ -54,12 +56,13 @@
     height: 1.5rem;
     left: 0.125rem;
     transform: translateX(0);
-    transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1),
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1),
       background-color 0.2s ease;
   }
 
   .on .knob {
-    @apply bg-blue-500;
+    @apply bg-colorBackground;
     /* track 4.5rem - 2*0.125rem inset - 2*0.125rem border - knob 1.5rem */
     transform: translateX(2.5rem);
   }
@@ -76,7 +79,7 @@
   .state-on {
     left: 0.55rem;
     opacity: 0;
-    @apply text-blue-700 dark:text-blue-300;
+    @apply text-colorBackground;
   }
 
   .on .state-off {

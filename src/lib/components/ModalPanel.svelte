@@ -10,7 +10,6 @@
   // or Escape meant for the child closes this one out from under it.
   export let closeOnEscape = true
   export let closeOnClickOutside = true
-  // Cap the shell to its content; 40rem matches PanelWrapper's old max-width.
   export let maxWidth = "40rem"
   export let align = "center"
   export let fullscreenMobile = false
@@ -73,6 +72,10 @@
     :global(.sheet-mobile) .modal-panel {
       width: 100%;
       max-height: 92vh;
+    }
+
+    :global(.sheet-mobile) .modal-panel-body {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     }
 
     .modal-panel.fullscreen-mobile {

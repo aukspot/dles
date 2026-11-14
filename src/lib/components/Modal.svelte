@@ -91,6 +91,22 @@
     @apply w-full;
   }
 
+  @media (min-width: 768px) {
+    .modal-overlay:not(.align-top):not(.align-bottom) {
+      @apply flex-col;
+    }
+
+    .modal-overlay:not(.align-top):not(.align-bottom)::before,
+    .modal-overlay:not(.align-top):not(.align-bottom)::after {
+      content: "";
+      flex: 1 1 0;
+    }
+
+    .modal-overlay:not(.align-top):not(.align-bottom)::after {
+      flex-grow: 2;
+    }
+  }
+
   /* Focus lands here only when the dialog has nothing focusable inside */
   .modal-overlay-content:focus {
     outline: none;

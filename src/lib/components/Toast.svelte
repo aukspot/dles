@@ -1,6 +1,8 @@
 <script>
   import { toasts } from "$lib/stores/toastStore.js"
-  import { fly, slide } from "svelte/transition"
+  import { fly, fade, slide } from "svelte/transition"
+  import { flip } from "svelte/animate"
+  import { cubicOut } from "svelte/easing"
 </script>
 
 <div class="toast-container">
@@ -9,7 +11,8 @@
       class="toast toast-{toast.type}"
       role="alert"
       in:fly={{ y: 50, duration: 300 }}
-      out:fly={{ y: 50, duration: 200 }}
+      out:fade={{ duration: 450, easing: cubicOut }}
+      animate:flip={{ duration: 300, easing: cubicOut }}
       on:mouseenter={() => toasts.pause(toast.id)}
       on:mouseleave={() => toasts.resume(toast.id)}
     >
@@ -66,15 +69,15 @@
   }
 
   .toast-success {
-    @apply bg-green-600 text-colorTextSoft;
+    @apply bg-green-200 text-colorText dark:bg-green-900;
   }
 
   .toast-warning {
-    @apply bg-orange-500 text-colorTextSoft;
+    @apply bg-orange-200 text-colorText dark:bg-orange-900;
   }
 
   .toast-error {
-    @apply bg-red-600 text-colorTextSoft;
+    @apply bg-red-200 text-colorText dark:bg-red-900;
   }
 
   .toast-message {

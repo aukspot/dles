@@ -1,4 +1,124 @@
 /** @type {import('tailwindcss').Config} */
+const defaultColors = require("tailwindcss/colors")
+
+const PASTEL_LIGHT = 2 / 3
+const PASTEL_DARK = 0.8
+
+const CHROMATIC = [
+  "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal",
+  "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose",
+]
+
+function hexToHsl(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  const d = max - min
+  if (!d) return [0, 0, l * 100]
+  const s = d / (1 - Math.abs(2 * l - 1))
+  const h =
+    max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return [(h * 60 + 360) % 360, s * 100, l * 100]
+}
+
+const round = (n) => Math.round(n * 10) / 10
+
+const hueScale = (scale) =>
+  Object.fromEntries(
+    Object.entries(scale).map(([shade, hex]) => {
+      const [h, s, l] = hexToHsl(hex)
+      return [
+        shade,
+        `hsl(${round(h)} calc(${round(s)}% * var(--pastel, 1)) ${round(l)}% / <alpha-value>)`,
+      ]
+    }),
+  )
+
+const pastelHues = Object.fromEntries(
+  CHROMATIC.map((name) => [name, hueScale(defaultColors[name])]),
+)
+
+const SOFTENED = [
+  "colorPopupHeader", "colorPlay", "colorPlayBorder", "colorHover",
+  "colorPressed", "colorLink", "colorLinkHover", "colorLinkActive",
+  "colorError", "colorHighlight",
+]
+
+function soften(color, factor) {
+  if (/^#[0-9a-f]{6}$/i.test(color)) {
+    const [h, s, l] = hexToHsl(color)
+    return `hsl(${round(h)}, ${round(s * factor)}%, ${round(l)}%)`
+  }
+  const m = color.match(/^hsl\((\d+), (\d+)%, (\d+)%, (\d+)%\)$/)
+  if (m) return `hsl(${m[1]}, ${round(m[2] * factor)}%, ${m[3]}%, ${m[4]}%)`
+  return color
+}
+
+const pastel = (colors, factor) =>
+  Object.fromEntries(
+    Object.entries(colors).map(([key, value]) => [
+      key,
+      SOFTENED.includes(key) ? soften(value, factor) : value,
+    ]),
+  )
+
+const vividLight = {
+  colorText: "#223344",
+  colorTextSoft: "#445566",
+  colorTextSofter: "#556677",
+  colorTextSoftest: "HSL(210, 17%, 30%, 35%)",
+  colorBorder: "#223344",
+  colorPopupHeader: "#BFDBFE",
+  colorPlay: "#BBF7D0",
+  colorPlayBorder: "#223344",
+  colorHover: "hsl(220, 90%, 50%, 14%)",
+  colorPressed: "hsl(220, 90%, 50%, 24%)",
+  colorBackground: "#EDEDED",
+  colorPage: "#DCDCDC",
+  colorLink: "#0003C2",
+  colorLinkHover: "#075b2d",
+  colorLinkActive: "#2300ba",
+  colorNeutral: "#999999",
+  colorNeutralSoft: "#CDCDCD",
+  colorNeutralSofter: "#DFDFDF",
+  colorNeutralContrasted: "purple",
+  colorCardA: "#D9D9D9",
+  colorCardB: "#E7E7E7",
+  colorCardC: "#F3F3F3",
+  colorError: "#AF2020",
+  colorSuccess: "green",
+  colorHighlight: "#5f4d00",
+}
+
+const vividDark = {
+  colorText: "#E8EEF6",
+  colorTextSoft: "#B6C4D8",
+  colorTextSofter: "#94A4BC",
+  colorTextSoftest: "HSL(218, 35%, 90%, 45%)",
+  colorBorder: "#8092AC",
+  colorPopupHeader: "#2D4D76",
+  colorPlay: "#1E4D36",
+  colorPlayBorder: "#53C68C",
+  colorHover: "hsl(215, 100%, 72%, 18%)",
+  colorPressed: "hsl(215, 100%, 72%, 28%)",
+  colorBackground: "#0E1421",
+  colorPage: "#080C15",
+  colorLink: "#8CBEFF",
+  colorLinkHover: "#B6D6FF",
+  colorLinkActive: "#8CBEFF",
+  colorNeutral: "#6A7890",
+  colorNeutralSoft: "#303C52",
+  colorNeutralSofter: "#242E40",
+  colorNeutralContrasted: "purple",
+  colorCardA: "#1F2A3F",
+  colorCardB: "#131B2A",
+  colorCardC: "#0A0F1A",
+  colorError: "#F5A5A5",
+  colorSuccess: "green",
+  colorHighlight: "#E2DEA3",
+}
+
 export default {
   content: ["./src/**/*.{html,js,svelte,ts}"],
   darkMode: "class",
@@ -12,6 +132,13 @@ export default {
     extend: {
       colors: {
         colorTextTag: "#223344",
+        ...pastelHues,
+      },
+      backgroundImage: {
+        hover:
+          "linear-gradient(var(--colors-colorHover), var(--colors-colorHover))",
+        pressed:
+          "linear-gradient(var(--colors-colorPressed), var(--colors-colorPressed))",
       },
       fontSize: {
         'tiny': '0.625rem',
@@ -35,57 +162,18 @@ export default {
   },
   plugins: [
     require("tailwindcss-themer")({
-      defaultTheme: {
-        extend: {
-          colors: {
-            colorText: "#223344",
-            colorTextSoft: "#445566",
-            colorTextSofter: "#556677",
-            colorTextSoftest: "HSL(210, 17%, 30%, 35%)",
-            colorBackground: "#EDEDED",
-            colorPage: "#DCDCDC",
-            colorLink: "#0003C2",
-            colorLinkHover: "#075b2d",
-            colorLinkActive: "#2300ba",
-            colorNeutral: "#999999",
-            colorNeutralSoft: "#CDCDCD",
-            colorNeutralSofter: "#DFDFDF",
-            colorNeutralContrasted: "purple",
-            colorCardA: "#D9D9D9",
-            colorCardB: "#E7E7E7",
-            colorCardC: "#F3F3F3",
-            colorError: "#AF2020",
-            colorSuccess: "green",
-            colorHighlight: "#5f4d00",
-          },
-        },
-      },
+      defaultTheme: { extend: { colors: pastel(vividLight, PASTEL_LIGHT) } },
       themes: [
+        { name: "dark", extend: { colors: pastel(vividDark, PASTEL_DARK) } },
         {
-          name: "dark",
-          extend: {
-            colors: {
-              colorText: "#F2F2F2",
-              colorTextSoft: "#D2D2D2",
-              colorTextSofter: "#C2C2C2",
-              colorTextSoftest: "HSL(0, 0%, 95%, 50%)",
-              colorBackground: "#212328",
-              colorPage: "#18191C",
-              colorLink: "#99CCFF",
-              colorLinkHover: "#c2ffc3",
-              colorLinkActive: "#aacdf4",
-              colorNeutral: "#999999",
-              colorNeutralSoft: "#595d66",
-              colorNeutralSofter: "#43454C",
-              colorNeutralContrasted: "purple",
-              colorCardA: "#2C2E33",
-              colorCardB: "#212226",
-              colorCardC: "#1B1D1F",
-              colorError: "#FF9999",
-              colorSuccess: "green",
-              colorHighlight: "#E2DEA3",
-            },
-          },
+          name: "vivid",
+          selectors: [":root.vivid"],
+          extend: { colors: vividLight },
+        },
+        {
+          name: "vivid-dark",
+          selectors: [":root.dark.vivid"],
+          extend: { colors: vividDark },
         },
       ],
     }),
