@@ -1,25 +1,36 @@
 <script>
+  import GameIcon from "./GameIcon.svelte"
+  import { onDestroy, onMount, tick } from "svelte"
+  import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import {
     favorites,
+    favoritesShown,
     favoriteIds,
     categoryColors,
     poppedUpDle,
     playedDleIdsSet,
   } from "$lib/stores"
-  import { playRandom, openInNewTab } from "$lib/js/utilities"
-  import Button from "../Button.svelte"
-  import IconRandom from "../Icons/IconRandom.svelte"
+  import { openInNewTab } from "$lib/js/utilities"
+  import { categoryIcons } from "$lib/js/categoryIcons"
+  import HeaderIcon from "../Header/HeaderIcon.svelte"
   import IconDragHandle from "../Icons/IconDragHandle.svelte"
   import IconPlus from "../Icons/IconPlus.svelte"
   import DlePopUp from "./DlePopUp.svelte"
   import SearchModal from "./SearchModal.svelte"
+  import FavoritesTransferModal from "./FavoritesTransferModal.svelte"
+  import IconUpload from "../Icons/IconUpload.svelte"
   import { usePlayedDles } from "$lib/composables/usePlayedDles"
   import { countClick } from "$lib/js/counter.js"
   import { dndzone } from "svelte-dnd-action"
+  import { touchDragHandle } from "$lib/js/touchDragHandle"
   import { preventDragScroll } from "$lib/js/dndTransform.js"
+  import { getLocalStorage, setLocalStorage } from "$lib/js/localStorage.js"
+  import { clickOutside } from "$lib/js/clickOutside"
+  import { clickWord } from "$lib/js/clickWord"
 
   export let section = "favorites"
   export let showCategory = false
+  export let showGameIcons = false
   export let searchModalZIndex = 1100
   export let viewMode = "row"
 
@@ -27,19 +38,64 @@
   let items = []
   let referenceElements = {}
   let undoStack = []
-  let showSortDropdown = false
   let showSearchModal = false
   const MAX_UNDO_HISTORY = 10
+  let touchOffHandle = false
 
-  $: items = $favorites.map((fav) => ({ ...fav, id: fav.id }))
+  $: items = $favoritesShown.map((fav) => ({ ...fav, id: fav.id }))
   $: canUndo = undoStack.length > 0
-
-  function toggleSortDropdown() {
-    showSortDropdown = !showSortDropdown
+  // Until someone picks a number, "auto" fits as many columns as there's room for
+  const COLUMN_CHOICES = [1, 2, 3]
+  let columnChoice = "auto"
+  onMount(() => {
+    const saved = Number(getLocalStorage("favoritesColumns"))
+    if (COLUMN_CHOICES.includes(saved)) columnChoice = String(saved)
+  })
+  function chooseColumns(count) {
+    columnChoice = String(count)
+    setLocalStorage("favoritesColumns", columnChoice)
   }
 
-  function closeSortDropdown() {
-    showSortDropdown = false
+  // Dragging across multiple columns is awkward, so reorder in one column
+  $: columns = viewMode === "grid" && !dragEnabled && columnChoice !== "1"
+  $: columnMin =
+    columnChoice === "auto"
+      ? "16rem"
+      : `max(var(--col-floor), calc(100% / ${columnChoice} - 1px))`
+
+  let listEl
+  let columnCount = 1
+  let maxColumns = 1
+  function measureColumns() {
+    if (!listEl) return
+    columnCount = columns
+      ? getComputedStyle(listEl).gridTemplateColumns.split(" ").filter(Boolean)
+          .length || 1
+      : 1
+    // Matches --col-floor in the styles below
+    const desktop = matchMedia("(min-width: 48em)").matches
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const floor = (desktop ? 12 : 6) * rem
+    maxColumns = Math.min(
+      COLUMN_CHOICES.length,
+      Math.max(1, Math.floor((listEl.clientWidth + 1) / floor)),
+    )
+  }
+  let resizeObserver
+  $: columns, columnChoice, listEl, tick().then(measureColumns)
+  $: if (listEl && typeof ResizeObserver !== "undefined") {
+    resizeObserver?.disconnect()
+    resizeObserver = new ResizeObserver(measureColumns)
+    resizeObserver.observe(listEl)
+  }
+  onDestroy(() => resizeObserver?.disconnect())
+
+  let menuOpen = false
+  let showTransferModal = false
+
+  function openTransfer() {
+    menuOpen = false
+    showTransferModal = true
   }
 
   function saveToHistory() {
@@ -55,10 +111,8 @@
   }
 
   function toggleDragMode() {
+    menuOpen = false
     dragEnabled = !dragEnabled
-    if (!dragEnabled) {
-      closeSortDropdown()
-    }
   }
 
   function handleDndConsider(e) {
@@ -98,7 +152,7 @@
   }
 
   function sortByCategory() {
-    closeSortDropdown()
+    menuOpen = false
     const previousIds = items.map((item) => item.id)
     const sortedItems = [...items].sort((a, b) => {
       return a.category.toLowerCase().localeCompare(b.category.toLowerCase())
@@ -112,7 +166,7 @@
   }
 
   function sortAlphabetically() {
-    closeSortDropdown()
+    menuOpen = false
     const previousIds = items.map((item) => item.id)
     const sortedItems = [...items].sort((a, b) => {
       return a.name.toLowerCase().localeCompare(b.name.toLowerCase())
@@ -127,10 +181,24 @@
 
   const playedDles = usePlayedDles()
 
-  function handleOpen(favorite) {
+  function recordOpen(favorite) {
     countClick(favorite.id, section)
     playedDles.markAsPlayed(favorite)
+  }
+
+  function handleOpen(favorite) {
+    recordOpen(favorite)
     openInNewTab(favorite.url)
+  }
+
+  let dismissTap = false
+  function notePopupOpen() {
+    dismissTap = Boolean($poppedUpDle)
+  }
+  function consumeDismissTap() {
+    const was = dismissTap
+    dismissTap = false
+    return was
   }
 
   function handleNameClick(e, favorite) {
@@ -151,12 +219,6 @@
     $poppedUpDle = ""
   }
 
-  function handlePlayRandomFavorite() {
-    const unplayed = $favorites.filter((f) => !$playedDleIdsSet.has(f.id))
-    const pool = unplayed.length > 0 ? unplayed : $favorites
-    playRandom(pool, "favorites", playedDles.markAsPlayed)
-  }
-
   function openSearchModal() {
     showSearchModal = true
   }
@@ -171,290 +233,247 @@
 </script>
 
 <div class="favorites-list-container">
-  {#if $favorites.length > 0}
-    <div class="actions-bar">
-      <Button
-        size="sm"
-        color="green"
-        icon={IconPlus}
-        on:click={openSearchModal}
-      >
-        Add
-      </Button>
-      <Button
-        size="sm"
-        color="blue"
-        class={dragEnabled ? "reorder-active" : ""}
-        on:click={toggleDragMode}
-      >
-        {dragEnabled ? "Done" : "Reorder"}
-      </Button>
-      <div class="sort-dropdown-container">
-        <Button
-          size="sm"
-          color="blue"
-          class="sort-button"
-          on:click={toggleSortDropdown}
-        >
-          Sort
-          <svg
-            class="sort-chevron"
-            class:open={showSortDropdown}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-              clip-rule="evenodd"
-            />
-          </svg>
-        </Button>
-        <div class="sort-dropdown" class:hidden={!showSortDropdown}>
-          <button class="sort-option" on:click={sortAlphabetically}>
-            A-Z by Name
-          </button>
-          <button class="sort-option" on:click={sortByCategory}>
-            A-Z by Category
-          </button>
-        </div>
+  {#if $favorites.length === 0}
+    <div class="dle-card empty-state">
+      <p class="empty-message">No favorites yet.</p>
+      <div class="empty-actions">
+        <button class="card-btn" on:click={openSearchModal}>
+          <IconPlus /> Add a favorite
+        </button>
+        <button class="card-btn" on:click={openTransfer}>
+          <IconUpload /> Import
+        </button>
       </div>
-      <Button
-        size="sm"
-        color="orange"
-        icon={IconRandom}
-        on:click={handlePlayRandomFavorite}
-      >
-        Random
-      </Button>
-      {#if canUndo}
-        <Button size="sm" color="neutral" on:click={undo}>Undo</Button>
-      {/if}
     </div>
-  {/if}
-
-  <div class="list-content">
-    {#if $favorites.length === 0}
-      <div class="empty-state">
-        <p class="empty-message">No favorites yet.</p>
-        <Button
-          size="sm"
-          color="green"
-          icon={IconPlus}
-          on:click={openSearchModal}
-        >
-          Add Favorite
-        </Button>
-      </div>
-    {:else}
-      {#if viewMode === "row"}
-        <div class="reorder-wrapper" class:reorder-mode={dragEnabled}>
-          <div
-            class="favorites-list"
-            use:dndzone={{
-              items,
-              dragDisabled: !dragEnabled,
-              dropTargetStyle: {},
-              type: section,
-              transformDraggedElement: (el) => {
-                preventDragScroll(el)
-                el.style.willChange = "transform"
-                el.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)"
-                el.style.opacity = "0.95"
-              },
-            }}
-            on:consider={handleDndConsider}
-            on:finalize={handleDndFinalize}
-          >
-            {#each items as favorite, index (favorite.id)}
-              {@const popupKey = `${section}-${favorite.id}`}
-              <div
-                class="favorite-item"
-                class:even-row={index % 2 === 0}
-                class:odd-row={index % 2 !== 0}
-                class:drag-enabled={dragEnabled}
-                class:played={$playedDleIdsSet.has(favorite.id)}
+  {:else}
+    <div class="dle-card fav-card">
+      <div
+        class="slim-bar"
+        class:edit-mode={dragEnabled}
+        use:clickOutside
+        on:click_outside={() => (menuOpen = false)}
+      >
+        <span class="slim-status">
+          {#if dragEnabled}
+            <span class="edit-mode-text"
+              >Drag <span class="drag-grip"><IconDragHandle /></span> to reorder</span
+            >
+          {:else}
+            <span class="slim-hint"
+              >{$favorites.length === 1
+                ? "1 favorite"
+                : `${$favorites.length} favorites`}, {$clickWord.toLowerCase()} a
+              {columnCount === 1 ? "line" : "cell"} to play</span
+            >
+          {/if}
+        </span>
+        <div class="slim-actions">
+          {#if canUndo}
+            <button type="button" class="ghost-btn" on:click={undo}>Undo</button>
+          {/if}
+          {#if dragEnabled}
+            <button
+              type="button"
+              class="ghost-btn done-btn"
+              on:click={toggleDragMode}>Done</button
+            >
+          {:else}
+            <div class="menu-anchor">
+              <button
+                type="button"
+                class="ghost-btn"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                on:click={() => (menuOpen = !menuOpen)}
               >
-                <div class="dle-info">
-                  <div
-                    class="position-number"
-                    style="--category-color: {$categoryColors[
-                      favorite.category
-                    ]};"
+                Options
+                <span class="chevron" class:open={menuOpen}
+                  ><HeaderIcon name="chevronDown" size={14} /></span
+                >
+              </button>
+              {#if menuOpen}
+                <div class="slim-menu">
+                  <button type="button" on:click={toggleDragMode}
+                    >Reorder</button
                   >
-                    {index + 1}
-                  </div>
-                  <div class="dle-details">
-                    {#if dragEnabled}
-                      <span
-                        class="dle-name-btn drag-mode"
-                        bind:this={referenceElements[popupKey]}
-                      >
-                        {favorite.name}
-                      </span>
-                    {:else}
-                      <!-- svelte-ignore a11y-click-events-have-key-events -->
-                      <span
-                        class="dle-name-btn"
-                        role="button"
-                        tabindex="0"
-                        bind:this={referenceElements[popupKey]}
-                        on:click={(e) => handleNameClick(e, favorite)}
-                        on:auxclick={() => handleOpen(favorite)}
-                      >
-                        {favorite.name}
-                      </span>
-                    {/if}
-                    {#if showCategory}
-                      <div class="dle-category">{favorite.category}</div>
-                    {/if}
-                  </div>
-                </div>
-                <div class="favorite-actions">
-                  {#if dragEnabled}
-                    <button
-                      class="move-btn"
-                      on:click={() => moveToTop(index)}
-                      disabled={index === 0}
-                      title="Move to top"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        class="rotate-180"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10.53 15.28a.75.75 0 0 1-1.06 0l-4.25-4.25a.75.75 0 1 1 1.06-1.06L10 13.69l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25ZM14.78 5.47a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 6.53a.75.75 0 0 1 1.06-1.06L10 9.19l3.72-3.72a.75.75 0 0 1 1.06 0Z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </button>
-                    <button
-                      class="move-btn"
-                      on:click={() => moveToBottom(index)}
-                      disabled={index === items.length - 1}
-                      title="Move to bottom"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M10.53 15.28a.75.75 0 0 1-1.06 0l-4.25-4.25a.75.75 0 1 1 1.06-1.06L10 13.69l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25ZM14.78 5.47a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 6.53a.75.75 0 0 1 1.06-1.06L10 9.19l3.72-3.72a.75.75 0 0 1 1.06 0Z"
-                          clip-rule="evenodd"
-                        />
-                      </svg>
-                    </button>
-                    <div class="drag-handle">
-                      <IconDragHandle />
+                  <button type="button" on:click={sortAlphabetically}
+                    >Sort A-Z by name</button
+                  >
+                  <button type="button" on:click={sortByCategory}
+                    >Sort A-Z by category</button
+                  >
+                  <button type="button" on:click={openTransfer}
+                    >Import/Export...</button
+                  >
+                  {#if viewMode === "grid"}
+                    <div class="menu-row">
+                      <span class="menu-label">Columns</span>
+                      <div class="menu-columns" role="group" aria-label="Columns">
+                        {#each COLUMN_CHOICES as count}
+                          <button
+                            type="button"
+                            aria-pressed={columnCount === count}
+                            aria-label="{count} column{count === 1 ? '' : 's'}"
+                            disabled={count > maxColumns}
+                            title={count > maxColumns
+                              ? "Not enough room"
+                              : undefined}
+                            on:click={() => chooseColumns(count)}
+                            >{count}</button
+                          >
+                        {/each}
+                      </div>
                     </div>
-                  {:else}
-                    <button
-                      class="play-btn"
-                      on:click={() => handleOpen(favorite)}
-                    >
-                      Play
-                    </button>
                   {/if}
                 </div>
-              </div>
-            {/each}
-          </div>
+              {/if}
+            </div>
+          {/if}
         </div>
-      {:else}
-        <!-- Grid view -->
-        <div class="reorder-wrapper" class:reorder-mode={dragEnabled}>
-          <div
-            class="favorites-grid"
-            use:dndzone={{
-              items,
-              dragDisabled: !dragEnabled,
-              dropTargetStyle: {},
-              type: section,
-              transformDraggedElement: preventDragScroll,
-            }}
-            on:consider={handleDndConsider}
-            on:finalize={handleDndFinalize}
+      </div>
+
+      <ol
+        class="fav-rows"
+        bind:this={listEl}
+        class:columns
+        class:multi={columns && columnCount >= 2}
+        class:three={columns && columnCount >= 3}
+        style="--col-min: {columnMin}"
+        class:reorder-mode={dragEnabled}
+        use:dndzone={{
+          items,
+          dragDisabled: !dragEnabled || touchOffHandle,
+          dropTargetStyle: {},
+          type: section,
+          transformDraggedElement: (el) => {
+            preventDragScroll(el)
+            el.style.willChange = "transform"
+            el.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)"
+            el.style.opacity = "0.95"
+          },
+        }}
+        use:touchDragHandle={{ onChange: (v) => (touchOffHandle = v) }}
+        on:consider={handleDndConsider}
+        on:finalize={handleDndFinalize}
+      >
+        {#each items as favorite, index (favorite.id)}
+          {@const popupKey = `${section}-${favorite.id}`}
+          <li
+            class="fav-row"
+            class:alt={Math.floor(index / columnCount) % 2 === 0}
+            class:drag-enabled={dragEnabled}
           >
-            {#each items as favorite, index (favorite.id)}
-              {@const popupKey = `${section}-${favorite.id}`}
-              <div
-                class="grid-card"
-                class:drag-enabled={dragEnabled}
-                class:played={$playedDleIdsSet.has(favorite.id)}
+            {#if dragEnabled}
+              <span class="position">{index + 1}</span>
+              {#if showGameIcons}<GameIcon dle={favorite} placeholder />{/if}
+              <span class="name-line">
+                <span
+                  class="name drag-mode"
+                  bind:this={referenceElements[popupKey]}>{favorite.name}</span
+                >{#if showCategory && categoryIcons[favorite.category]}<span
+                    class="category-icon"
+                    title={favorite.category}
+                    ><svelte:component
+                      this={categoryIcons[favorite.category]}
+                    /></span
+                  >{/if}
+              </span>
+              <span class="row-end">
+                <button
+                  class="move-btn"
+                  on:click={() => moveToTop(index)}
+                  disabled={index === 0}
+                  title="Move to top"
+                  aria-label="Move {favorite.name} to top"
+                >
+                  <span class="rotate-180 flex"
+                    ><HeaderIcon name="chevronDown" size={18} /></span
+                  >
+                </button>
+                <button
+                  class="move-btn"
+                  on:click={() => moveToBottom(index)}
+                  disabled={index === items.length - 1}
+                  title="Move to bottom"
+                  aria-label="Move {favorite.name} to bottom"
+                >
+                  <HeaderIcon name="chevronDown" size={18} />
+                </button>
+                <span class="drag-handle"
+                  ><span class="drag-grip"><IconDragHandle /></span></span
+                >
+              </span>
+            {:else}
+              <a
+                class="row-link"
+                href={favorite.url}
+                target="_blank"
+                rel="noopener"
+                aria-label="Play {favorite.name} (opens in a new tab)"
+                on:pointerdown={notePopupOpen}
+                on:click={(e) => {
+                  if (consumeDismissTap()) e.preventDefault()
+                  else recordOpen(favorite)
+                }}
+                on:auxclick={() => recordOpen(favorite)}
+                on:contextmenu={() => playedDles.markAsPlayed(favorite)}
+              ></a>
+              {#if showGameIcons}<GameIcon dle={favorite} placeholder />{/if}
+              <span
+                class="name-line hit"
+                role="button"
+                tabindex="0"
+                aria-label="{favorite.name} - show details"
+                bind:this={referenceElements[popupKey]}
+                on:click={(e) => handleNameClick(e, favorite)}
+                on:auxclick={() => handleOpen(favorite)}
+                on:keydown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    handleNameClick(e, favorite)
+                  }
+                }}
               >
-                <div class="grid-card-inner">
-                  <div
-                    class="position-number"
-                    style="--category-color: {$categoryColors[
-                      favorite.category
-                    ]};"
-                  >
-                    {index + 1}
-                  </div>
-                  <div class="grid-card-details">
-                    {#if dragEnabled}
-                      <span
-                        class="dle-name-btn grid-name drag-mode"
-                        bind:this={referenceElements[popupKey]}
-                      >
-                        {favorite.name}
-                      </span>
-                    {:else}
-                      <!-- svelte-ignore a11y-click-events-have-key-events -->
-                      <span
-                        class="dle-name-btn grid-name"
-                        role="button"
-                        tabindex="0"
-                        bind:this={referenceElements[popupKey]}
-                        on:click={(e) => handleNameClick(e, favorite)}
-                        on:auxclick={() => handleOpen(favorite)}
-                      >
-                        {favorite.name}
-                      </span>
-                    {/if}
-                    {#if showCategory}
-                      <div class="dle-category">{favorite.category}</div>
-                    {/if}
-                  </div>
-                </div>
-                {#if dragEnabled}
-                  <div class="drag-handle">
-                    <IconDragHandle />
-                  </div>
-                {:else}
-                  <button
-                    class="play-btn"
-                    on:click={() => handleOpen(favorite)}
-                  >
-                    Play
-                  </button>
-                {/if}
-              </div>
-            {/each}
-          </div>
-        </div>
+                <span class="name-text"
+                  ><span class="name">{favorite.name}</span
+                  >{#if $playedDleIdsSet.has(favorite.id)}<span
+                      class="played-check"
+                      role="img"
+                      aria-label="Played"
+                      title="Played"><IconCheckBold /></span
+                    >{:else if showCategory && categoryIcons[favorite.category]}<span
+                      class="category-icon"
+                      title={favorite.category}
+                      ><svelte:component
+                        this={categoryIcons[favorite.category]}
+                      /></span
+                    >{/if}</span
+                >
+              </span>
+            {/if}
+          </li>
+        {/each}
+      </ol>
+    </div>
+
+    {#each items as favorite (favorite.id)}
+      {@const popupKey = `${section}-${favorite.id}`}
+      {#if $poppedUpDle === popupKey}
+        <DlePopUp
+          dle={favorite}
+          {handleClickOutside}
+          {section}
+          position={items.findIndex((f) => f.id === favorite.id)}
+          referenceEl={referenceElements[popupKey]}
+        />
       {/if}
-      {#each items as favorite (favorite.id)}
-        {@const popupKey = `${section}-${favorite.id}`}
-        {#if $poppedUpDle === popupKey}
-          <DlePopUp
-            dle={favorite}
-            {handleClickOutside}
-            {section}
-            position={items.findIndex((f) => f.id === favorite.id)}
-            referenceEl={referenceElements[popupKey]}
-          />
-        {/if}
-      {/each}
-    {/if}
-  </div>
+    {/each}
+  {/if}
 </div>
+
+{#if showTransferModal}
+  <FavoritesTransferModal onClose={() => (showTransferModal = false)} />
+{/if}
 
 {#if showSearchModal}
   <SearchModal onClose={closeSearchModal} zIndex={searchModalZIndex} />
@@ -465,267 +484,302 @@
     @apply flex flex-col;
     flex: 1;
     min-height: 0;
-    overflow: hidden;
   }
 
-  .actions-bar {
-    @apply flex justify-center gap-1.5 flex-wrap p-2 border-b border-colorNeutralSofter;
-    flex-shrink: 0;
-  }
-
-  .sort-dropdown-container {
-    @apply relative flex;
-  }
-
-  :global(.sort-button) {
-    @apply px-3;
-  }
-
-  .sort-chevron {
-    @apply w-3.5 h-3.5 ml-1 transition-transform duration-150;
-  }
-
-  .sort-chevron.open {
-    @apply rotate-180;
-  }
-
-  .sort-dropdown {
-    @apply absolute top-full left-0 mt-1 overflow-hidden bg-colorCardC border-[1.5px] border-colorText shadow-lg rounded-md z-10 min-w-max;
-  }
-
-  .sort-dropdown.hidden {
-    @apply invisible pointer-events-none;
-  }
-
-  .sort-option {
-    @apply block w-full text-left px-3 py-1.5 text-xs font-medium text-colorText hover:bg-colorCardC transition-colors cursor-pointer border-none bg-transparent;
-  }
-
-  .sort-option:first-child {
-    @apply rounded-t-sm;
-  }
-
-  .sort-option:last-child {
-    @apply rounded-b-sm;
-  }
-
-  .list-content {
-    @apply p-2 flex flex-col gap-2 overflow-y-auto;
-    flex: 1;
+  .fav-card {
+    @apply flex flex-col;
     min-height: 0;
+  }
+
+  /* The card clips its corners, which would cut off an open menu */
+  .fav-card:has(.slim-menu) {
+    overflow: visible;
+  }
+
+  .slim-bar {
+    @apply flex items-center justify-between gap-2 border-b border-colorNeutralSofter py-0.5 pl-3 pr-1;
+    --btn-h: 1.75rem;
+  }
+
+  @media (pointer: coarse) {
+    .slim-bar {
+      --btn-h: 40px;
+    }
+  }
+
+  .slim-bar.edit-mode {
+    @apply bg-blue-50 dark:bg-blue-900/30;
+  }
+
+  .slim-status {
+    @apply flex min-w-0 items-baseline whitespace-nowrap text-xs text-colorTextSoft;
+  }
+
+  .slim-hint {
+    @apply min-w-0 overflow-hidden text-ellipsis;
+  }
+
+  .slim-actions {
+    @apply flex items-center gap-0.5;
+  }
+
+  .menu-anchor {
+    @apply relative;
+  }
+
+  .ghost-btn {
+    @apply flex cursor-pointer items-center gap-1 rounded-md border-none bg-transparent px-2
+           text-xs font-medium text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
+    height: var(--btn-h);
+  }
+
+  .ghost-btn[aria-expanded="true"] {
+    @apply bg-hover text-colorText;
+  }
+
+  .ghost-btn.done-btn {
+    @apply font-bold text-blue-700 dark:text-blue-300;
+  }
+
+  .ghost-btn:focus-visible,
+  .slim-menu button:focus-visible {
+    @apply outline outline-2 -outline-offset-2 outline-blue-500;
+  }
+
+  .slim-menu {
+    @apply absolute right-0 top-full z-20 mt-1 flex min-w-max flex-col overflow-hidden rounded-md
+           border-[1.5px] border-colorBorder bg-colorCardC py-1 shadow-lg;
+  }
+
+  .slim-menu > button {
+    @apply block w-full cursor-pointer border-none bg-transparent px-3 py-2 text-left text-sm
+           text-colorText hover:bg-hover active:bg-pressed;
+  }
+
+  .menu-row {
+    @apply flex items-center justify-between gap-3 border-t border-colorNeutralSofter px-3 pb-1 pt-2;
+  }
+
+
+  .menu-label {
+    @apply text-xs font-medium text-colorTextSoft;
+  }
+
+
+  .menu-columns {
+    @apply flex overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
+  }
+
+  .menu-columns button {
+    @apply flex h-8 min-w-[2.25rem] flex-1 cursor-pointer items-center justify-center border-0
+           bg-colorCardC text-sm tabular-nums text-colorTextSoft;
+  }
+
+  .menu-columns button + button {
+    @apply border-l border-colorTextSofter;
+  }
+
+  .menu-columns button:hover:not(:disabled):not([aria-pressed="true"]) {
+    @apply bg-hover text-colorText;
+  }
+
+  .menu-columns button[aria-pressed="true"] {
+    @apply bg-colorText font-bold text-colorBackground;
+  }
+
+  .menu-columns button:disabled {
+    @apply cursor-default opacity-30;
   }
 
   .empty-state {
     @apply flex flex-col items-center gap-3 py-6;
   }
 
+  .empty-actions {
+    @apply flex flex-wrap justify-center gap-2;
+  }
+
   .empty-message {
-    @apply text-center text-sm text-colorTextSoft;
+    @apply m-0 text-center text-sm text-colorTextSoft;
   }
 
-  .reorder-wrapper {
-    @apply transition-all duration-200;
+  .empty-state :global(svg) {
+    @apply h-4 w-4;
   }
 
-  .reorder-wrapper.reorder-mode {
-    @apply bg-blue-100 dark:bg-blue-900/30 border-2 border-blue-400 dark:border-blue-600 rounded-md p-2;
-    overflow: visible;
+  .fav-rows {
+    @apply m-0 list-none overflow-y-auto p-0;
+    min-height: 0;
   }
 
-  @media (pointer: coarse) {
-    .reorder-wrapper.reorder-mode {
-      @apply pr-12;
+  /* Fills rows left to right, so the top favorites stay on the first line
+     however many columns fit. The negative margins tuck the outer divider
+     lines under the card's edge. */
+  .fav-rows.columns {
+    @apply -mb-px -ml-px grid overflow-hidden;
+    grid-template-columns: repeat(auto-fill, minmax(var(--col-min), 1fr));
+    /* Narrowest a chosen column may get before the grid drops one */
+    --col-floor: 6rem;
+  }
+
+  @media (min-width: 48em) {
+    .fav-rows.columns {
+      --col-floor: 12rem;
     }
   }
 
-  .reorder-wrapper.reorder-mode .favorite-item {
-    will-change: transform;
+  .fav-rows.reorder-mode {
+    @apply bg-blue-50 dark:bg-blue-900/20;
   }
 
-  .favorites-list {
-    @apply rounded-lg border border-colorNeutralSoft overflow-hidden;
-  }
-
-  .favorite-item {
-    @apply flex items-center justify-between p-2 md:p-1 pr-1.5 border-none w-full text-left;
+  .fav-row {
+    @apply relative flex items-center gap-1.5 bg-colorCardC px-2 py-1;
+    min-height: 2.25rem;
+    break-inside: avoid;
     transition: background-color 0.15s ease;
   }
 
-  .favorite-item.even-row {
+  .fav-row.alt {
     @apply bg-colorCardB;
   }
 
-  .favorite-item.odd-row {
+  :global(.dark) .fav-row {
+    @apply bg-colorCardB;
+  }
+
+  :global(.dark) .fav-row.alt {
     @apply bg-colorCardA;
   }
 
-  .favorite-item.played {
-    opacity: var(--dle-played-opacity);
+  .columns .fav-row {
+    @apply border-b border-l border-colorNeutralSofter;
   }
 
-  .favorite-item.drag-enabled,
-  .favorite-item.drag-enabled *:not(.move-btn):not(.move-btn *),
-  .favorite-item.drag-enabled:hover,
-  .favorite-item.drag-enabled *:not(.move-btn):not(.move-btn *):hover {
-    cursor: grab !important;
+  .fav-row:not(.drag-enabled):hover {
+    @apply bg-hover;
   }
 
-  .favorite-item.drag-enabled:active,
-  .favorite-item.drag-enabled *:not(.move-btn):not(.move-btn *):active {
-    cursor: grabbing !important;
+  :global(.dark) .fav-row:not(.drag-enabled):hover {
+    @apply bg-hover;
   }
 
-  .favorite-item.drag-enabled {
-    touch-action: none;
-    user-select: none;
+  .played-check {
+    @apply ml-1 inline-block text-green-700 dark:text-green-400;
   }
 
-  .dle-info {
-    @apply flex items-center gap-2 flex-1 min-w-0;
+  .played-check :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
+    vertical-align: baseline;
   }
 
-  .position-number {
-    @apply ml-1.5 rounded flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorText text-xs font-bold border border-colorTextSofter relative overflow-hidden;
-    isolation: isolate;
-  }
-
-  .position-number::before {
-    content: "";
+  .row-link {
     @apply absolute inset-0;
-    background-color: var(--category-color);
-    opacity: 0.5;
-    z-index: -1;
   }
 
-  :global(.dark) .position-number::before {
-    opacity: 1;
+
+  .row-link:focus-visible {
+    @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }
 
-  .dle-details {
-    @apply flex-1 min-w-0;
+
+
+
+
+
+  /* Three columns on a phone: smaller names so they fit */
+  @media (max-width: 47.99em) {
+
+
+    .three .fav-row:not(.drag-enabled) {
+      @apply px-1.5;
+    }
+
+    .three .name {
+      @apply text-sm;
+      overflow-wrap: break-word;
+    }
+
+    .three .category-icon :global(svg) {
+      width: 1rem;
+      height: 1rem;
+    }
   }
 
-  .dle-name-btn {
-    @apply font-medium text-colorText text-base md:text-lg leading-tight inline text-left;
-    @apply underline decoration-colorTextSoftest hover:text-colorTextSoft hover:decoration-colorTextSoft transition-colors cursor-pointer;
-    @apply bg-transparent border-none p-0 m-0;
-    text-decoration-thickness: 1px;
+  /* Inline so the category icon wraps along with the name's last word;
+     only the name itself takes clicks, the rest falls through to the row */
+  .name-line {
+    @apply pointer-events-none relative z-[1] min-w-0 leading-snug;
   }
 
-  .dle-name-btn.drag-mode {
-    @apply no-underline cursor-grab;
+  /* The popup target spans the row's full height (and a little past the
+     text), so clicks just above or below the name don't open the game */
+  .name-line.hit {
+    @apply pointer-events-auto -mx-1 -my-1 flex cursor-pointer items-center self-stretch px-1 py-1;
   }
 
-  .dle-name-btn.drag-mode:active {
-    @apply cursor-grabbing;
-  }
-
-  .dle-category {
-    @apply text-tiny md:text-xs text-colorTextSoft;
-  }
-
-  .favorite-actions {
-    @apply flex-shrink-0 ml-1.5 flex items-center gap-1;
-  }
-
-  .play-btn {
-    @apply mr-1.5 px-2.5 py-1 text-xs font-medium cursor-pointer rounded-md;
-    @apply bg-colorCardC text-colorText border-[1.5px] border-colorTextSofter;
-    @apply hover:border-colorText hover:bg-colorCardB transition-colors;
-  }
-
-  .move-btn {
-    @apply p-1 bg-transparent border-none cursor-pointer text-colorTextSofter hover:text-colorText transition-colors;
-  }
-
-  .move-btn:disabled {
-    @apply opacity-30 cursor-default;
-  }
-
-  .move-btn svg {
-    @apply w-5 h-5;
-  }
-
-  .drag-handle {
-    @apply text-colorTextSofter flex items-center px-0.5 ml-1;
-  }
-
-  .drag-handle :global(svg) {
-    @apply w-3.5 h-3.5;
-  }
-
-  :global(.reorder-active) {
-    background-color: rgb(191 219 254) !important; /* blue-200 */
-    border-color: rgb(96 165 250) !important; /* blue-400 */
-  }
-
-  :global(.reorder-active:hover) {
-    background-color: rgb(147 197 253) !important; /* blue-300 */
-  }
-
-  :global(.dark .reorder-active) {
-    background-color: rgb(29 78 216) !important; /* blue-700 */
-    border-color: rgb(59 130 246) !important; /* blue-500 */
-  }
-
-  :global(.dark .reorder-active:hover) {
-    background-color: rgb(37 99 235) !important; /* blue-600 */
-  }
-
-  /* Grid view styles */
-  .favorites-grid {
-    @apply grid grid-cols-2 lg:grid-cols-3 gap-1.5;
-  }
-
-  .grid-card {
-    @apply flex flex-wrap items-center justify-between p-2 gap-1.5 rounded-md border border-colorNeutralSoft bg-colorCardC;
-    transition: background-color 0.15s ease;
-  }
-
-  .grid-card:nth-child(even) {
-    @apply bg-colorCardA;
-  }
-
-  .grid-card.played {
-    opacity: var(--dle-played-opacity);
-  }
-
-  .grid-card.drag-enabled,
-  .grid-card.drag-enabled *:not(.play-btn),
-  .grid-card.drag-enabled:hover,
-  .grid-card.drag-enabled *:not(.play-btn):hover {
-    cursor: grab !important;
-  }
-
-  .grid-card.drag-enabled:active,
-  .grid-card.drag-enabled *:not(.play-btn):active {
-    cursor: grabbing !important;
-  }
-
-  .grid-card-inner {
-    @apply flex items-center gap-2 min-w-0;
-    flex: 999 1 8rem;
-  }
-
-  .grid-card-details {
-    @apply flex-1 min-w-0;
-  }
-
-  .dle-name-btn.grid-name {
-    @apply text-base leading-tight;
+  .name {
+    @apply text-left text-base text-colorText underline decoration-colorTextSoftest;
+    text-decoration-thickness: 2px;
     overflow-wrap: anywhere;
   }
 
-  .grid-card .dle-category {
-    @apply text-tiny truncate;
+  .name-line.hit:hover .name {
+    @apply text-colorTextSoft decoration-colorTextSoft;
   }
 
-  .grid-card .play-btn {
-    @apply text-xs px-1 py-0.5;
-    flex: 1 0 auto;
+  .name-line.hit:focus-visible {
+    @apply rounded-sm outline outline-2 -outline-offset-2 outline-blue-500;
   }
 
-  .grid-card .drag-handle {
-    @apply flex-shrink-0;
+  .name.drag-mode {
+    @apply no-underline;
+  }
+
+  .category-icon {
+    @apply ml-1 inline-block align-middle opacity-25;
+  }
+
+  .category-icon :global(svg) {
+    @apply inline-block align-[-0.2em];
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .position {
+    @apply w-6 shrink-0 text-right font-mono text-xs text-colorTextSoft;
+  }
+
+  .row-end {
+    @apply order-last ml-auto flex shrink-0 items-center gap-0.5;
+  }
+
+  .move-btn {
+    @apply flex cursor-pointer border-none bg-transparent p-1 text-colorTextSofter hover:text-colorText;
+  }
+
+  .move-btn:disabled {
+    @apply cursor-default opacity-30;
+  }
+
+  /* Touch drags start only here (see touchDragHandle), so the hit area
+     reaches past the icon */
+  .drag-handle {
+    @apply -my-1 ml-1 mr-1 flex items-center self-stretch px-2 text-sm text-colorTextSofter;
+    touch-action: none;
+  }
+
+  .fav-row.drag-enabled {
+    user-select: none;
+  }
+
+  .fav-row.drag-enabled,
+  .fav-row.drag-enabled *:not(.move-btn):not(.move-btn *) {
+    cursor: grab !important;
+  }
+
+  .fav-row.drag-enabled:active,
+  .fav-row.drag-enabled *:not(.move-btn):not(.move-btn *):active {
+    cursor: grabbing !important;
   }
 </style>

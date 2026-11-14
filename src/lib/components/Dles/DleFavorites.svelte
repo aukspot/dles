@@ -1,84 +1,100 @@
 <script>
-  import { favorites, favoritesView } from "$lib/stores"
-  import BackArrow from "../Buttons/BackArrow.svelte"
+  import { favorites, pageScope } from "$lib/stores"
+  import PageIntro from "../PageIntro.svelte"
   import FavoritesList from "./FavoritesList.svelte"
-  import ViewModeToggle from "./ViewModeToggle.svelte"
-  import { onMount } from "svelte"
+  import FavoritesInsights from "./FavoritesInsights.svelte"
+  import SearchModal from "./SearchModal.svelte"
+  import IconPlus from "../Icons/IconPlus.svelte"
+  import { onMount, onDestroy } from "svelte"
 
-  const { viewMode } = favoritesView
   let mounted = false
+  let showSearchModal = false
 
   onMount(() => {
     mounted = true
   })
+
+  $: $pageScope = { label: "your favorites", dles: $favorites }
+  onDestroy(() => ($pageScope = null))
 </script>
 
-<div class="favorites-container" class:wide={$viewMode === "grid"}>
-  <div class="favorites-header">
-    <BackArrow />
-    <div class="header-center">
-      <h1 class="favorites-title">Favorites</h1>
-      {#if $favorites.length > 0}
-        <span class="header-count">{$favorites.length} total</span>
-      {/if}
-    </div>
+<PageIntro title="Your favorites">
+  <svelte:fragment slot="actions">
     {#if mounted}
-      <ViewModeToggle showBadge={true} />
+      <button
+        type="button"
+        class="card-btn add-btn"
+        on:click={() => (showSearchModal = true)}
+        title="Add a game to favorites"
+      >
+        <IconPlus /> Add
+      </button>
+    {/if}
+  </svelte:fragment>
+</PageIntro>
+
+{#if showSearchModal}
+  <SearchModal onClose={() => (showSearchModal = false)} zIndex={1100} />
+{/if}
+
+<div class="favorites-layout">
+  <div class="favorites-container">
+    {#if !mounted}
+      <div class="loading-container js-only">
+        <span class="loading-text">LOADING</span>
+      </div>
+      <noscript>
+        <p class="noscript-note">
+          Favorites are stored in your browser, so this page needs JavaScript to
+          show them.
+        </p>
+      </noscript>
     {:else}
-      <div class="toggle-placeholder"></div>
+      <FavoritesList
+        section="favorites-page"
+        showCategory={true}
+        showGameIcons
+        viewMode="grid"
+      />
     {/if}
   </div>
-
-  {#if !mounted}
-    <div class="loading-container js-only">
-      <span class="loading-text">LOADING</span>
-    </div>
-    <noscript>
-      <p class="noscript-note">
-        Favorites are stored in your browser, so this page needs JavaScript to
-        show them.
-      </p>
-    </noscript>
-  {:else}
-    <FavoritesList
-      section="favorites-page"
-      showCategory={true}
-      viewMode={$viewMode}
-    />
+  {#if mounted && $favorites.length > 0}
+    <aside class="favorites-side" aria-label="Favorites overview">
+      <FavoritesInsights />
+    </aside>
   {/if}
 </div>
 
 <style lang="postcss">
+  .add-btn {
+    @apply text-sm;
+  }
+
+  .add-btn :global(svg) {
+    @apply h-4 w-4 shrink-0;
+  }
+
+  .favorites-layout {
+    @apply flex flex-col gap-4 px-0 pb-4;
+  }
+
   .favorites-container {
-    @apply max-w-lg mx-auto px-3 py-4 transition-all duration-200;
+    @apply w-full;
+  }
+
+  .favorites-side {
+    @apply w-full max-w-lg;
+  }
+
+  @media (min-width: 64em) {
+    .favorites-layout {
+      @apply grid items-start gap-6;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
   }
 
   .noscript-note {
     @apply text-center text-sm text-colorTextSoft px-4;
-  }
-
-  .favorites-container.wide {
-    @apply max-w-4xl;
-  }
-
-  .favorites-header {
-    @apply flex items-center justify-between gap-2 mb-4;
-  }
-
-  .header-center {
-    @apply flex items-center justify-center gap-2;
-  }
-
-  .toggle-placeholder {
-    @apply w-5 h-5;
-  }
-
-  .favorites-title {
-    @apply text-xl font-bold text-colorText m-0;
-  }
-
-  .header-count {
-    @apply text-sm text-colorTextSoft;
   }
 
   .loading-container {

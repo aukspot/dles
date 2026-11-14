@@ -3,8 +3,11 @@
   import {
     favoriteIds,
     poppedUpDle,
-    showFavoritesSettingsModal,
+    lingeringFavorite,
   } from "$lib/stores"
+  import { goto } from "$app/navigation"
+  import { base } from "$app/paths"
+  import { page } from "$app/stores"
   import { useFavorites } from "$lib/composables/useFavorites.js"
   import { toasts, toastName } from "$lib/stores/toastStore.js"
   import IconFavoriteOutline from "../Icons/IconFavoriteOutline.svelte"
@@ -13,6 +16,7 @@
   export let dle
   export let size = "normal" // "normal" or "small"
   export let label = "" // optional text shown beside the icon
+  export let section = ""
 
   const favorites = useFavorites()
 
@@ -34,49 +38,64 @@
     favoriteFill = isFavorited ? favoriteColor : unFavoriteColor
   }
 
-  function toggleFavorite() {
-    const result = favorites.toggleFavorite(dle)
+  // No point linking to the page you're already on
+  $: onFavoritesPage = $page.url.pathname.startsWith(`${base}/favorites`)
+  $: manageActions = onFavoritesPage
+    ? []
+    : [{ label: "Manage", onClick: () => goto(`${base}/favorites/`) }]
 
-    if (result.success) {
-      setFill(!result.wasInFavorites)
+  // One toast per game: favoriting and unfavoriting replace each other
+  function showAddedToast() {
+    toasts.show(`${toastName(dle.name)} added to favorites`, {
+      key: `favorite-${dle.id}`,
+      type: "info",
+      duration: 5000,
+      actions: [
+        { label: "Undo", onClick: () => favorites.removeFromFavorites(dle) },
+        ...manageActions,
+      ],
+    })
+  }
 
-      const manageAction = {
-        label: "Manage",
-        onClick: () => {
-          $showFavoritesSettingsModal = true
+  function showRemovedToast(previousIndex) {
+    toasts.show(`${toastName(dle.name)} removed from favorites`, {
+      key: `favorite-${dle.id}`,
+      type: "info",
+      duration: 5000,
+      actions: [
+        {
+          label: "Undo",
+          onClick: () => favorites.insertFavoriteAt(dle, previousIndex),
         },
-      }
+        ...manageActions,
+      ],
+    })
+  }
 
-      if (result.action === "favorite") {
-        toasts.show(`${toastName(dle.name)} added to favorites`, {
-          type: "info",
-          duration: 5000,
-          actions: [
-            {
-              label: "Undo",
-              onClick: () => favorites.removeFromFavorites(dle),
-            },
-            manageAction,
-          ],
-        })
-      } else {
-        // Close popup when unfavoriting to prevent stale reference issues
-        $poppedUpDle = ""
+  function toggleFavorite() {
+    if (!isFavorited && $lingeringFavorite?.dle.id === dle.id) {
+      favorites.insertFavoriteAt(dle, $lingeringFavorite.index)
+      showAddedToast()
+      return
+    }
 
-        const previousIndex = result.previousIndex
-        toasts.show(`${toastName(dle.name)} removed from favorites`, {
-          type: "info",
-          duration: 5000,
-          actions: [
-            {
-              label: "Undo",
-              onClick: () => favorites.insertFavoriteAt(dle, previousIndex),
-            },
-            manageAction,
-          ],
-        })
+    const result = favorites.toggleFavorite(dle)
+    if (!result.success) return
+    setFill(!result.wasInFavorites)
+
+    if (result.action === "favorite") {
+      showAddedToast()
+      return
+    }
+
+    if (section.startsWith("favorites") && $poppedUpDle) {
+      $lingeringFavorite = {
+        dle,
+        index: result.previousIndex,
+        key: $poppedUpDle,
       }
     }
+    showRemovedToast(result.previousIndex)
   }
 </script>
 

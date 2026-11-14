@@ -6,37 +6,37 @@
     poppedUpDle,
     dlesOfTheWeek,
     favorites,
+    favoritesShown,
     searchQuery,
     sponsors,
     categoryRanks,
     completelyHiddenSections,
     hiddenDleIds,
-    showFavoritesSettingsModal,
   } from "$lib/stores"
 
   import SectionHeader from "../SectionHeader.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
-  import { themesByCategory } from "$lib/js/themes"
+  import { categorySlug } from "$lib/js/categoryPages"
   import { base } from "$app/paths"
+  import { accent } from "$lib/js/accent"
   import IconCalendarHeart from "../Icons/IconCalendarHeart.svelte"
   import IconFavoriteFilled from "../Icons/IconFavoriteFilled.svelte"
   import IconPlus from "../Icons/IconPlus.svelte"
-  import IconGear from "../Icons/IconGear.svelte"
   import IconEdit from "../Icons/IconEdit.svelte"
-  import IconDownload from "../Icons/IconDownload.svelte"
   import IconUpload from "../Icons/IconUpload.svelte"
+  import HeaderIcon from "../Header/HeaderIcon.svelte"
   import DleGroup from "./DleGroup.svelte"
   import DleGrid from "./DleGrid.svelte"
   import SearchModal from "./SearchModal.svelte"
-  import FavoritesImportExportModal from "./FavoritesImportExportModal.svelte"
+  import FavoritesTransferModal from "./FavoritesTransferModal.svelte"
   import Sponsors from "../Sponsors.svelte"
   import NewDles from "../NewDles.svelte"
+  import IconDragHandle from "../Icons/IconDragHandle.svelte"
 
   let allCards = []
   let favoriteCardIndex = -1
   let showSearchModal = false
-  let showImportExportModal = false
-  let importExportMode = "export" // "export" or "import"
+  let showTransferModal = false
   let editMode = false
   let lastWindowWidth = 0
   let lastWindowHeight = 0
@@ -62,11 +62,8 @@
       if (showSearchModal) {
         showSearchModal = false
       }
-      if (showImportExportModal) {
-        showImportExportModal = false
-      }
-      if ($showFavoritesSettingsModal) {
-        $showFavoritesSettingsModal = false
+      if (showTransferModal) {
+        showTransferModal = false
       }
     }
   }
@@ -79,27 +76,10 @@
     showSearchModal = false
   }
 
-  function openFavoritesSettingsModal() {
-    $showFavoritesSettingsModal = true
-  }
-
   function toggleEditMode() {
     editMode = !editMode
   }
 
-  function openExportModal() {
-    importExportMode = "export"
-    showImportExportModal = true
-  }
-
-  function openImportModal() {
-    importExportMode = "import"
-    showImportExportModal = true
-  }
-
-  function closeImportExportModal() {
-    showImportExportModal = false
-  }
 
   function buildCards() {
     const cards = []
@@ -131,7 +111,7 @@
       cards.push({
         id: "favorites",
         type: "favorites",
-        data: $favorites,
+        data: $favoritesShown,
       })
       currentIndex++
     }
@@ -191,6 +171,7 @@
   $: {
     $dlesOfTheWeek
     $favorites
+    $favoritesShown
     $categorizedDles
     $categories
     $categoryRanks
@@ -227,23 +208,27 @@
         <SectionHeader
           title="Favorites"
           icon={IconFavoriteFilled}
-          color="hsl(320, 90%, 50%, 45%)"
-        />
+          color={accent(320, 90, 50)}
+        >
+          <a
+            href="{base}/favorites/"
+            class="header-arrow"
+            data-sveltekit-reload
+            aria-label="Go to the favorites page"
+            title="Go to the favorites page"
+            ><HeaderIcon name="arrowRight" size={18} /></a
+          >
+        </SectionHeader>
         <div class="dle-card-bar favorites-bar" class:edit-mode={editMode}>
           <span class="favorites-status">
             {#if editMode}
-              <span class="edit-mode-text">Drag to reorder!</span>
+              <span class="edit-mode-text"
+                >Drag <span class="drag-grip"><IconDragHandle /></span> to reorder</span
+              >
             {:else if card.data.length === 0}
               No favorites
             {:else}
-              <a
-                href="{base}/favorites/"
-                class="favorites-page-link"
-                data-sveltekit-reload
-                title="Go to the favorites page"
-              >
-                {card.data.length} favorite{card.data.length !== 1 ? "s" : ""}
-              </a>
+              {$favorites.length} favorite{$favorites.length !== 1 ? "s" : ""}
             {/if}
           </span>
           <div class="favorites-buttons">
@@ -274,16 +259,6 @@
                 {/if}
               </button>
             {/if}
-            {#if !editMode && card.data.length > 0}
-              <button
-                class="card-btn icon-btn"
-                on:click={openFavoritesSettingsModal}
-                aria-label="Manage favorites"
-                title="Manage favorites"
-              >
-                <IconGear />
-              </button>
-            {/if}
           </div>
         </div>
         {#if card.data.length > 0}
@@ -297,20 +272,11 @@
         <div class="dle-card-bar">
           <button
             class="card-btn"
-            on:click={openImportModal}
-            title="Import favorites from file"
+            on:click={() => (showTransferModal = true)}
+            title="Import or export favorites"
           >
             <IconUpload />
-            <span>Import</span>
-          </button>
-          <button
-            class="card-btn"
-            on:click={openExportModal}
-            title="Export favorites to file"
-            disabled={card.data.length === 0}
-          >
-            <IconDownload />
-            <span>Export</span>
+            <span>Import/Export</span>
           </button>
         </div>
       </div>
@@ -328,15 +294,15 @@
             title={card.category}
             icon={categoryIcons[card.category]}
             color={$categoryColors[card.category]}
-          />
-          {#if themesByCategory[card.category]}
+          >
             <a
-              class="dle-card-bar browse-themes"
-              href="{base}/categories/{card.category.toLowerCase()}/"
+              href="{base}/categories/{categorySlug(card.category)}/"
+              class="header-arrow"
+              aria-label="Go to the {card.category} page"
+              title="Go to the {card.category} page"
+              ><HeaderIcon name="arrowRight" size={18} /></a
             >
-              Browse subcategories &rarr;
-            </a>
-          {/if}
+          </SectionHeader>
           <DleGroup dleGroup={visibleDles} />
         </div>
       {/if}
@@ -348,25 +314,17 @@
   <SearchModal onClose={closeSearchModal} />
 {/if}
 
-{#if showImportExportModal}
-  <FavoritesImportExportModal
-    mode={importExportMode}
-    onClose={closeImportExportModal}
-  />
+{#if showTransferModal}
+  <FavoritesTransferModal onClose={() => (showTransferModal = false)} />
 {/if}
 
 <style lang="postcss">
-  .browse-themes {
-    @apply border-t-0 border-b border-colorNeutralSofter text-sm font-medium
-           text-colorLink underline underline-offset-2;
-  }
-
-  .browse-themes:hover {
-    @apply bg-colorCardB text-colorLinkHover;
-  }
-
+  /* Everything in the bar is sized off --u, which shrinks with the card's
+     width so the row stays on one line instead of wrapping */
   .favorites-bar {
-    @apply justify-between border-t-0 py-1 pl-3 pr-1.5;
+    @apply flex-nowrap justify-between border-t-0 py-1 pl-2.5 pr-1;
+    container-type: inline-size;
+    --u: min(1rem, calc((100cqi - 12px) / 10.3));
   }
 
   .favorites-bar.edit-mode {
@@ -374,7 +332,9 @@
   }
 
   .favorites-status {
-    @apply whitespace-nowrap text-sm;
+    @apply whitespace-nowrap;
+    font-size: calc(var(--u) * 0.75);
+    padding-right: calc(var(--u) * 0.25);
   }
 
   .edit-mode-text {
@@ -382,20 +342,24 @@
   }
 
   .favorites-buttons {
-    @apply flex items-center gap-1;
+    @apply ml-auto flex items-center;
+    gap: calc(var(--u) * 0.375);
   }
 
   .icon-btn {
-    @apply p-1 stroke-colorTextSoft;
+    @apply border-transparent bg-transparent py-1 stroke-colorTextSoft;
+    padding-inline: calc(var(--u) * 0.125);
+    min-width: calc(var(--u) * 1.5);
+    font-size: calc(var(--u) * 0.75);
   }
 
-  .icon-btn :global(svg) {
-    @apply h-5 w-5;
+  .icon-btn:hover:not(:disabled) {
+    @apply border-transparent;
   }
 
-  /* IconGear is drawn with fill rather than stroke */
-  .icon-btn :global(svg[fill="currentColor"]) {
-    @apply fill-colorTextSoft;
+  .favorites-bar .icon-btn :global(svg) {
+    width: calc(var(--u) * 1.25);
+    height: calc(var(--u) * 1.25);
   }
 
   .card-btn.active {
@@ -406,7 +370,15 @@
     @apply h-4 w-4 stroke-colorTextSoft;
   }
 
-  .favorites-page-link {
-    @apply font-medium underline underline-offset-2;
+  .header-arrow {
+    @apply -my-1 -mr-2 flex flex-shrink-0 rounded-md p-1 text-colorText;
+  }
+
+  .header-arrow:hover {
+    @apply bg-black/10 text-colorText;
+  }
+
+  .header-arrow:focus-visible {
+    @apply outline outline-2 outline-blue-500;
   }
 </style>
