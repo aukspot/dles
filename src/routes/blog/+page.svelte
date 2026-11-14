@@ -1,4 +1,5 @@
 <script>
+  import PageIntro from "$lib/components/PageIntro.svelte"
   import { base } from "$app/paths"
   import { blogPosts } from "$lib/js/blog"
   import { SITE_LINKS, formatDate } from "$lib/js/siteLinks"
@@ -17,8 +18,9 @@
   {/if}
 </svelte:head>
 
+<PageIntro title="Blog" />
+
 <div class="page">
-  <h1>Blog</h1>
 
   {#if blogPosts.length}
     <ul class="posts">
@@ -36,19 +38,12 @@
 
 <style lang="postcss">
   .page {
-    @apply mx-auto flex max-w-2xl flex-col gap-3 px-3 py-5;
+    @apply flex max-w-2xl flex-col gap-3 px-2 pb-5;
   }
 
-  h1 {
-    @apply m-0 text-2xl font-bold;
-  }
 
   p {
     @apply m-0 leading-relaxed;
-  }
-
-  p a {
-    @apply underline;
   }
 
   .posts {

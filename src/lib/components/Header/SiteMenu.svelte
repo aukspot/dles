@@ -2,7 +2,7 @@
   import { base } from "$app/paths"
   import { changelog } from "$lib/stores"
   import { SITE_LINKS, formatDate } from "$lib/js/siteLinks"
-  import { latestBlogPost } from "$lib/js/blog"
+  import { BLOG_ENABLED, latestBlogPost } from "$lib/js/blog"
   import HeaderIcon from "./HeaderIcon.svelte"
 
   // Shows a dot on Polls while there's a poll the visitor hasn't answered
@@ -20,7 +20,7 @@
 </script>
 
 <div class="site-menu">
-  {#if latestBlogPost}
+  {#if BLOG_ENABLED && latestBlogPost}
     <a class="blog-card" href="{base}/blog/{latestBlogPost.slug}/">
       <span class="eyebrow">Latest on the blog</span>
       <span class="blog-title">{latestBlogPost.title}</span>
@@ -38,9 +38,13 @@
           Archived games<HeaderIcon name="chevronRight" size={16} />
         </a>
       </li>
-      <li>
-        <a href="{base}/blog/">Blog<HeaderIcon name="chevronRight" size={16} /></a>
-      </li>
+      {#if BLOG_ENABLED}
+        <li>
+          <a href="{base}/blog/"
+            >Blog<HeaderIcon name="chevronRight" size={16} /></a
+          >
+        </li>
+      {/if}
       <li>
         <a href="{base}/changelog/">
           Changelog
@@ -105,7 +109,7 @@
 
 
   .blog-card {
-    @apply flex flex-col gap-1 rounded-lg border-2 border-colorText bg-colorCardC
+    @apply flex flex-col gap-1 rounded-lg border-2 border-colorBorder bg-colorCardC
            px-3.5 py-3 text-colorText no-underline;
   }
 
@@ -124,7 +128,7 @@
   }
 
   .link-list a:hover {
-    @apply bg-colorCardB text-colorText;
+    @apply bg-hover text-colorText;
   }
 
   .link-list :global(.header-icon) {
@@ -141,7 +145,7 @@
 
   .community-btn {
     @apply relative flex items-center justify-center rounded-md border-[1.5px]
-           border-colorText text-sm font-bold text-zinc-900 no-underline dark:text-white;
+           border-colorBorder text-sm font-bold text-zinc-900 no-underline dark:text-white;
     min-height: 2.75rem;
   }
 
@@ -158,7 +162,7 @@
   }
 
   .badge {
-    @apply absolute right-2 top-2 h-2.5 w-2.5 rounded-full border border-colorText bg-red-500;
+    @apply absolute right-2 top-2 h-2.5 w-2.5 rounded-full border border-colorBorder bg-red-500;
   }
 
   a:focus-visible {

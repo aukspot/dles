@@ -1,8 +1,6 @@
 <script>
   import { base } from "$app/paths"
 
-  // Only the homepage renders the logo as its <h1>; every other page has a
-  // heading of its own (game, category, blog post, etc.)
   export let heading = false
 
   const tiles = [
@@ -20,9 +18,11 @@
     aria-label={heading ? "The Dles" : undefined}
   >
     <span class="the" aria-hidden="true">THE</span>
-    {#each tiles as { letter, color }}
-      <span class="tile {color}" aria-hidden="true">{letter}</span>
-    {/each}
+    <span class="tiles">
+      {#each tiles as { letter, color }}
+        <span class="tile {color}" aria-hidden="true">{letter}</span>
+      {/each}
+    </span>
   </svelte:element>
 </a>
 
@@ -40,7 +40,12 @@
   }
 
   .logo {
-    @apply m-0 flex items-center font-mono font-bold;
+    @apply m-0 flex flex-col items-start font-mono font-bold;
+    gap: 0.1875rem;
+  }
+
+  .tiles {
+    @apply flex;
     gap: 0.125rem;
   }
 
@@ -48,11 +53,10 @@
     @apply leading-none;
     font-size: 0.625rem;
     letter-spacing: 0.08em;
-    margin-right: 0.1875rem;
   }
 
   .tile {
-    @apply flex items-center justify-center border-colorText
+    @apply flex items-center justify-center border-colorBorder
            text-zinc-900 dark:text-white leading-none;
     width: 1.5rem;
     height: 1.5rem;
@@ -62,13 +66,12 @@
   }
 
   @media (min-width: 48em) {
-    .logo {
+    .tiles {
       gap: 0.1875rem;
     }
 
     .the {
       font-size: 0.6875rem;
-      margin-right: 0.25rem;
     }
 
     .tile {

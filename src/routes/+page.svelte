@@ -1,7 +1,14 @@
 <script>
   export const params = undefined
 
+  import { base } from "$app/paths"
+  import { changelog, dles } from "$lib/stores"
+  import { formatDate } from "$lib/js/siteLinks"
+  import { BLOG_ENABLED } from "$lib/js/blog"
   import DleList from "$lib/components/Dles/DleList.svelte"
+  import PageIntro from "$lib/components/PageIntro.svelte"
+
+  $: lastUpdated = $changelog[0]?.date
 </script>
 
 <svelte:head>
@@ -54,4 +61,43 @@
 }
 </script>`}
 </svelte:head>
+<PageIntro>
+  <svelte:fragment slot="lead">
+    <p class="lead">
+      Discover {$dles.length} free daily games.
+      <a class="new-here" href="{base}/about/">New here?</a>
+    </p>
+    <p class="sub">
+      Last updated
+      {#if lastUpdated}
+        <a href="{base}/changelog/">{formatDate(lastUpdated)}</a>
+      {/if}
+      {#if BLOG_ENABLED}- <a href="{base}/blog/">Blog</a>{/if}
+    </p>
+  </svelte:fragment>
+</PageIntro>
 <DleList />
+
+<style lang="postcss">
+  p {
+    @apply m-0;
+  }
+
+  .lead {
+    @apply text-base font-medium leading-snug;
+  }
+
+  .new-here {
+    @apply whitespace-nowrap text-xs font-normal;
+  }
+
+  .sub {
+    @apply text-xs text-colorTextSoft;
+  }
+
+  @media (min-width: 48em) {
+    .lead {
+      @apply text-lg;
+    }
+  }
+</style>

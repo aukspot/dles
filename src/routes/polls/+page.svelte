@@ -1,6 +1,6 @@
 <script>
   import { allPolls } from "$lib/stores"
-  import BackArrow from "$lib/components/Buttons/BackArrow.svelte"
+  import PageIntro from "$lib/components/PageIntro.svelte"
   import GoBackHome from "$lib/components/GoBackHome.svelte"
   import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
   import CurrentPolls from "$lib/components/CurrentPolls.svelte"
@@ -128,14 +128,9 @@
   />
 </svelte:head>
 
+<PageIntro title="Polls" />
+
 <div class="polls-container">
-  <div class="polls-header">
-    <BackArrow />
-    <div class="header-center">
-      <h1 class="polls-title">Polls</h1>
-    </div>
-    <div class="header-spacer"></div>
-  </div>
 
   <section class="current-polls" aria-labelledby="current-polls-title">
     <h2 id="current-polls-title" class="section-title">Current polls</h2>
@@ -233,21 +228,9 @@
     @apply max-w-lg lg:max-w-4xl mx-auto px-3 py-4;
   }
 
-  .polls-header {
-    @apply flex items-center justify-between gap-2 mb-4;
-  }
 
-  .header-center {
-    @apply flex items-center justify-center gap-2;
-  }
 
-  .header-spacer {
-    @apply w-6;
-  }
 
-  .polls-title {
-    @apply text-xl font-bold text-colorText m-0;
-  }
 
   .header-count {
     @apply text-sm text-colorTextSoft;

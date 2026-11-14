@@ -1,17 +1,13 @@
 <script>
+  import { clickWord } from "$lib/js/clickWord"
   import { dles, favoriteIds } from "$lib/stores"
-  import { categoryIcons } from "$lib/js/categoryIcons"
-  import { categoryColors } from "$lib/stores"
   import { useFavorites } from "$lib/composables/useFavorites.js"
   import { onMount } from "svelte"
   import ModalPanel from "../ModalPanel.svelte"
   import SearchInput from "../SearchInput.svelte"
-  import {
-    searchNames,
-    searchMatch,
-    compareSearchResults,
-  } from "$lib/js/utilities.js"
+  import { searchEntry, searchDles } from "$lib/js/utilities.js"
   import IconPlus from "../Icons/IconPlus.svelte"
+  import DleActionList from "./DleActionList.svelte"
 
   export let onClose
   export let zIndex = 100
@@ -26,7 +22,7 @@
   let favoriteIdsSet = new Set()
   let prevFavoriteIds = []
   let searchRaf = null
-  let resultsContainer
+  let resultsList
   let prevSearchQuery = ""
 
   // Rows the user has acted on this session. Their only job is to keep a row
@@ -39,7 +35,7 @@
     const newCache = new Map()
     for (const dle of $dles) {
       if (dle?.id && dle?.name) {
-        newCache.set(dle.id, { dle, names: searchNames(dle) })
+        newCache.set(dle.id, searchEntry(dle))
       }
     }
     dlesCache = newCache
@@ -70,18 +66,11 @@
       return
     }
 
-    const queryLower = query.toLowerCase().trim()
-    const results = []
-
-    for (const dle of allCandidates) {
-      const names = dlesCache.get(dle.id)?.names ?? searchNames(dle)
-      const match = searchMatch(names, "", queryLower)
-      if (match) results.push({ dle, match, name: dle.name })
-    }
-
-    results.sort(compareSearchResults)
-
-    filteredDles = results.map((r) => r.dle)
+    // Same matching and ranking as the main search
+    filteredDles = searchDles(
+      allCandidates.map((dle) => dlesCache.get(dle.id) ?? searchEntry(dle)),
+      query,
+    )
   }
 
   // Use RAF to batch search updates and prevent UI freezing
@@ -91,8 +80,8 @@
     const queryChanged = searchQuery !== prevSearchQuery
     searchRaf = requestAnimationFrame(() => {
       performSearch(searchQuery)
-      if (queryChanged && resultsContainer) {
-        resultsContainer.scrollTop = 0
+      if (queryChanged && resultsList) {
+        resultsList.scrollToTop()
         prevSearchQuery = searchQuery
       }
       searchRaf = null
@@ -124,6 +113,7 @@
   fullscreenMobile
 >
   <div class="search-content">
+    <p class="hint">{$clickWord} on dles you want to add to your favorites.</p>
     <div class="search-header">
       <SearchInput bind:value={searchQuery} autoFocus />
     </div>
@@ -139,54 +129,36 @@
       </div>
     {/if}
 
-    <div class="results-container" bind:this={resultsContainer}>
-      {#if filteredDles.length === 0}
-        <div class="no-results">
-          {searchQuery.trim()
-            ? "No dles found."
-            : "Everything is already in your favorites!"}
-        </div>
+    <DleActionList
+      bind:this={resultsList}
+      dles={filteredDles}
+      section="add-favorites"
+      actionLabel={(dle) =>
+        favoriteIdsSet.has(dle.id)
+          ? `Remove ${dle.name} from favorites`
+          : `Add ${dle.name} to favorites`}
+      rowClass={(dle) => (favoriteIdsSet.has(dle.id) ? "favorited" : "")}
+      on:action={(e) => toggleFavorite(e.detail)}
+      let:dle
+    >
+      <svelte:fragment slot="empty">
+        {#if filteredDles.length === 0}
+          <div class="no-results">
+            {searchQuery.trim()
+              ? "No dles found."
+              : "Everything is already in your favorites!"}
+          </div>
+        {/if}
+      </svelte:fragment>
+      {#if favoriteIdsSet.has(dle.id)}
+        <span class="favorite-message">
+          <span class="favorite-text">Added!</span>
+          <span class="favorite-subtext">{$clickWord} to remove</span>
+        </span>
       {:else}
-        <div class="results">
-          {#each filteredDles as dle, index (dle.id)}
-            {@const isFavorited = favoriteIdsSet.has(dle.id)}
-            <button
-              class="result-item"
-              class:favorited={isFavorited}
-              class:even-row={index % 2 === 0}
-              class:odd-row={index % 2 !== 0}
-              on:click={() => toggleFavorite(dle)}
-              title={isFavorited
-                ? `Remove ${dle.name} from favorites`
-                : `Add ${dle.name} to favorites`}
-            >
-              <div class="dle-info">
-                <div
-                  class="category-icon"
-                  style="background-color: {$categoryColors[dle.category]};"
-                >
-                  <svelte:component this={categoryIcons[dle.category]} />
-                </div>
-                <div class="dle-details">
-                  <div class="dle-name">{dle.name}</div>
-                  <div class="dle-category">{dle.category}</div>
-                </div>
-              </div>
-              {#if isFavorited}
-                <div class="favorite-message">
-                  <div class="favorite-text">Added!</div>
-                  <div class="favorite-subtext">Click to remove</div>
-                </div>
-              {:else if !isTouchDevice}
-                <div class="plus-icon">
-                  <IconPlus />
-                </div>
-              {/if}
-            </button>
-          {/each}
-        </div>
+        <span class="plus-icon" class:touch={isTouchDevice}><IconPlus /></span>
       {/if}
-    </div>
+    </DleActionList>
   </div>
 </ModalPanel>
 
@@ -197,6 +169,10 @@
     margin: 0 auto;
   }
 
+  .hint {
+    @apply m-0 mb-2 w-full text-center text-sm text-colorTextSoft;
+  }
+
   .search-header {
     @apply w-full mb-3;
   }
@@ -205,13 +181,12 @@
     @apply text-xs text-center text-colorTextSoft mb-2;
   }
 
-  .results-container {
-    @apply w-full overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC;
+  .search-content :global(.results-container) {
     max-height: 300px;
   }
 
   @media (min-width: 768px) {
-    .results-container {
+    .search-content :global(.results-container) {
       max-height: calc(8 * 49.5px + 2px);
     }
   }
@@ -223,7 +198,7 @@
       min-height: 0;
     }
 
-    .results-container {
+    .search-content :global(.results-container) {
       @apply flex-1;
       max-height: none;
       min-height: 0;
@@ -231,71 +206,43 @@
   }
 
   .no-results {
-    @apply text-center text-colorTextSoft py-4 text-sm;
+    @apply py-4 text-center text-sm text-colorTextSoft;
   }
 
-  .results {
-    @apply flex flex-col;
+  .search-content :global(.rows > .row.favorited) {
+    @apply bg-green-200;
   }
 
-  .result-item {
-    @apply flex items-center justify-between p-2 pr-3 cursor-pointer border-none w-full text-left;
-    transition: background-color 0.15s ease;
+  .search-content :global(.rows > .row.favorited:hover) {
+    @apply bg-green-300;
   }
 
-  .result-item.even-row {
-    @apply bg-colorCardB;
+  :global(.dark) .search-content :global(.rows > .row.favorited) {
+    @apply bg-green-900/40;
   }
 
-  .result-item.odd-row {
-    @apply bg-colorCardA;
-  }
-
-  .result-item:hover {
-    @apply bg-colorCardC;
-  }
-
-  .result-item.favorited {
-    @apply bg-green-200 hover:bg-green-300 dark:bg-green-900/20 dark:hover:bg-green-800/30;
-  }
-
-  .result-item.favorited .favorite-text {
-    @apply text-xs font-bold text-green-900 dark:text-green-200;
-  }
-
-  .result-item.favorited .favorite-subtext {
-    @apply text-xs text-green-800 dark:text-green-100;
+  :global(.dark) .search-content :global(.rows > .row.favorited:hover) {
+    @apply bg-green-800/50;
   }
 
   .favorite-message {
-    @apply text-right flex-shrink-0 pl-2;
+    @apply flex flex-col text-right text-xs leading-tight;
   }
 
-  .dle-info {
-    @apply flex items-center gap-2 flex-1 min-w-0;
+  .favorite-text {
+    @apply font-bold text-green-900 dark:text-green-200;
   }
 
-  .category-icon {
-    @apply p-1 rounded flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorText;
-  }
-
-  .dle-details {
-    @apply flex-1 min-w-0;
-  }
-
-  .dle-name {
-    @apply font-medium text-colorText text-sm leading-tight truncate;
-  }
-
-  .dle-category {
-    @apply text-xs text-colorTextSoft truncate;
+  .favorite-subtext {
+    @apply text-green-800 dark:text-green-100;
   }
 
   .plus-icon {
-    @apply opacity-0 flex items-center flex-shrink-0 text-colorTextSofter;
+    @apply flex text-colorTextSofter opacity-0 transition-opacity;
   }
 
-  .result-item:hover .plus-icon {
-    @apply opacity-100;
+  .plus-icon.touch,
+  :global(.row:hover) .plus-icon {
+    @apply opacity-50;
   }
 </style>

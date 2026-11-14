@@ -1,315 +1,59 @@
 <script>
-  import { dles, favoriteIds, poppedUpDle } from "$lib/stores"
-  import { categoryIcons } from "$lib/js/categoryIcons"
-  import { categoryColors } from "$lib/stores"
-  import { onMount, onDestroy } from "svelte"
-  import { browser } from "$app/environment"
+  import { pageScope, searchAllGames } from "$lib/stores"
   import ModalPanel from "./ModalPanel.svelte"
-  import { searchNames, searchMatch, compareSearchResults } from "$lib/js/utilities.js"
   import SearchInput from "./SearchInput.svelte"
-  import DlePopUp from "./Dles/DlePopUp.svelte"
-  import IconFavoriteFilled from "./Icons/IconFavoriteFilled.svelte"
+  import SearchResults from "./SearchResults.svelte"
+  import SearchScopeToggle from "./SearchScopeToggle.svelte"
 
   export let onClose
 
   let searchQuery = ""
-  let filteredDles = []
-  let dlesCache = new Map()
-  let allDlesSorted = []
-  let favoriteIdsSet = new Set()
-  let prevFavoriteIds = []
-  let searchRaf = null
-  let referenceElements = {}
-  let resultsContainer
-  let prevSearchQuery = ""
 
-  // Build cache once on mount
-  function buildCache() {
-    const newCache = new Map()
-    const sortedDles = []
-    for (const dle of $dles) {
-      if (dle?.id && dle?.name) {
-        newCache.set(dle.id, {
-          dle,
-          names: searchNames(dle),
-          descLower: dle.description?.toLowerCase() || "",
-        })
-        sortedDles.push(dle)
-      }
-    }
-    // Sort alphabetically for initial display
-    sortedDles.sort((a, b) => a.name.localeCompare(b.name))
-    allDlesSorted = sortedDles
-    dlesCache = newCache
-  }
-
-  // Update favoriteIdsSet only when $favoriteIds actually changes
-  $: {
-    if ($favoriteIds !== prevFavoriteIds) {
-      favoriteIdsSet = new Set($favoriteIds)
-      prevFavoriteIds = $favoriteIds
-    }
-  }
-
-  // Optimized search function
-  function performSearch(query) {
-    if (!query.trim()) {
-      // Show all dles alphabetically when no search query
-      filteredDles = allDlesSorted
-      return
-    }
-
-    const queryLower = query.toLowerCase().trim()
-    const results = []
-
-    for (const { dle, names, descLower } of dlesCache.values()) {
-      const match = searchMatch(names, descLower, queryLower)
-      if (match) results.push({ dle, match, name: dle.name })
-    }
-
-    results.sort(compareSearchResults)
-
-    filteredDles = results.map((r) => r.dle)
-  }
-
-  // Use RAF to batch search updates (only in browser)
-  $: if (browser) {
-    if (searchRaf) {
-      cancelAnimationFrame(searchRaf)
-    }
-    const queryChanged = searchQuery !== prevSearchQuery
-    searchRaf = requestAnimationFrame(() => {
-      performSearch(searchQuery)
-      // Reset scroll position only when search query actually changes
-      if (queryChanged && resultsContainer) {
-        resultsContainer.scrollTop = 0
-        prevSearchQuery = searchQuery
-      }
-      searchRaf = null
-    })
-  }
-
-  function handleDleClick(dle) {
-    const popupKey = `search-${dle.id}`
-    if ($poppedUpDle === popupKey) {
-      $poppedUpDle = ""
-    } else {
-      $poppedUpDle = popupKey
-    }
-  }
-
-  function handleClickOutside(event) {
-    const originalEvent = event.detail?.originalEvent
-    const target = originalEvent?.target
-
-    // Don't close if clicking inside the popup
-    if (target && target.closest(".dlePopUp")) {
-      return
-    }
-
-    $poppedUpDle = ""
-  }
-
-  function handleResultsScroll() {
-    // Close popup when user scrolls the results to avoid position issues
-    if ($poppedUpDle) {
-      $poppedUpDle = ""
-    }
-  }
-
-  onMount(() => {
-    buildCache()
-  })
-
-  onDestroy(() => {
-    if (searchRaf) cancelAnimationFrame(searchRaf)
-    $poppedUpDle = ""
-  })
+  $: placeholder =
+    $pageScope && !$searchAllGames ? `Search ${$pageScope.label}...` : "Search dles..."
 </script>
 
-<!--
-  The popup renders outside this modal's DOM node, so a click on it reads as a
-  click outside. Suppressing the outside-close while a popup is open means the
-  first click dismisses the popup and a second closes the modal.
--->
 <ModalPanel
-  title="Search dles"
+  title="Search"
   {onClose}
   maxWidth="24rem"
   align="top"
   fullscreenMobile
-  closeOnClickOutside={!$poppedUpDle}
 >
   <div class="search-content">
-    <div class="search-header">
-      <SearchInput bind:value={searchQuery} autoFocus />
-    </div>
-
-    {#if filteredDles.length > 0}
-      <div class="results-count">
-        {#if searchQuery.trim()}
-          Found <strong>{filteredDles.length}</strong>
-          {filteredDles.length === 1 ? "dle" : "dles"}
-        {:else}
-          Showing all <strong>{filteredDles.length}</strong> dles
-        {/if}
-      </div>
+    {#if $pageScope}
+      <div class="scope"><SearchScopeToggle /></div>
     {/if}
-
-    <div
-      class="results-container"
-      bind:this={resultsContainer}
-      on:scroll={handleResultsScroll}
-    >
-      {#if searchQuery.trim() && filteredDles.length === 0}
-        <div class="no-results">No dles found.</div>
-      {:else if filteredDles.length > 0}
-        <div class="results">
-          {#each filteredDles as dle, index (dle.id)}
-            {@const isFavorited = favoriteIdsSet.has(dle.id)}
-            <div class="result-wrapper">
-              <button
-                bind:this={referenceElements[dle.id]}
-                class="result-item"
-                class:favorited={isFavorited}
-                class:even-row={index % 2 === 0}
-                class:odd-row={index % 2 !== 0}
-                on:click={() => handleDleClick(dle)}
-              >
-                <div class="dle-info">
-                  <div
-                    class="category-icon"
-                    style="background-color: {$categoryColors[dle.category]};"
-                  >
-                    <svelte:component this={categoryIcons[dle.category]} />
-                  </div>
-                  <div class="dle-details">
-                    <div class="dle-name">{dle.name}</div>
-                    <div class="dle-category">{dle.category}</div>
-                  </div>
-                </div>
-                {#if isFavorited}
-                  <div class="favorite-badge">
-                    <IconFavoriteFilled />
-                  </div>
-                {/if}
-              </button>
-            </div>
-          {/each}
-        </div>
-      {/if}
+    <div class="search-header">
+      <SearchInput bind:value={searchQuery} {placeholder} autoFocus />
     </div>
+    <SearchResults query={searchQuery} />
   </div>
 </ModalPanel>
 
-<!-- Render popup outside the scrollable container so it isn't clipped -->
-{#each filteredDles as dle, index (dle.id)}
-  {@const popupKey = `search-${dle.id}`}
-  {#if $poppedUpDle === popupKey}
-    <DlePopUp
-      {dle}
-      {handleClickOutside}
-      section="search"
-      position={index}
-      referenceEl={referenceElements[dle.id]}
-    />
-  {/if}
-{/each}
-
 <style lang="postcss">
   .search-content {
-    @apply flex flex-col items-center w-full;
+    @apply mx-auto flex w-full flex-col items-center;
     max-width: 300px;
-    margin: 0 auto;
+    --results-max-height: 300px;
   }
 
+  .scope,
   .search-header {
-    @apply w-full mb-3;
-  }
-
-  .results-container {
-    @apply w-full overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC;
-    max-height: 300px;
+    @apply mb-3 w-full;
   }
 
   @media (min-width: 768px) {
-    .results-container {
-      max-height: calc(8 * 49.5px + 2px);
+    .search-content {
+      --results-max-height: calc(8 * 49.5px + 2px);
     }
   }
 
   @media (max-width: 767.98px) {
     .search-content {
-      @apply flex-1;
+      @apply min-h-0 flex-1;
       max-width: none;
-      min-height: 0;
+      --results-max-height: none;
     }
-
-    .results-container {
-      @apply flex-1;
-      max-height: none;
-      min-height: 0;
-    }
-  }
-
-  .results-count {
-    @apply text-xs text-center text-colorTextSoft mb-2;
-  }
-
-  .no-results {
-    @apply text-center text-colorTextSoft py-4 text-sm;
-  }
-
-  .results {
-    @apply flex flex-col;
-  }
-
-  .result-wrapper {
-    @apply relative;
-  }
-
-  .result-item {
-    @apply flex items-center justify-between p-2 pr-3 cursor-pointer border-none w-full text-left;
-    transition: background-color 0.15s ease;
-  }
-
-  .result-item.even-row {
-    @apply bg-colorCardB;
-  }
-
-  .result-item.odd-row {
-    @apply bg-colorCardA;
-  }
-
-  .result-item:hover {
-    @apply bg-colorCardC;
-  }
-
-  .dle-info {
-    @apply flex items-center gap-2 flex-1 min-w-0;
-  }
-
-  .category-icon {
-    @apply p-1 rounded flex items-center justify-center flex-shrink-0 w-6 h-6 text-colorText;
-  }
-
-  .dle-details {
-    @apply flex-1 min-w-0;
-  }
-
-  .dle-name {
-    @apply font-medium text-colorText text-sm leading-tight truncate;
-  }
-
-  .dle-category {
-    @apply text-xs text-colorTextSoft truncate;
-  }
-
-  .favorite-badge {
-    @apply flex-shrink-0 text-colorTextSofter pr-2;
-  }
-
-  .favorite-badge :global(svg) {
-    @apply w-full h-full;
   }
 </style>

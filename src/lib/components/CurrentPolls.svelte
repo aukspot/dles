@@ -271,7 +271,7 @@
 
   .nav-arrow {
     @apply w-8 h-8 flex items-center justify-center bg-colorCardC border border-colorTextSofter
-           hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors rounded text-xl font-bold text-colorText;
+           hover:bg-hover active:bg-pressed transition-colors rounded text-xl font-bold text-colorText;
   }
 
   .poll-counter {
@@ -301,7 +301,7 @@
 
   .poll-option-btn {
     @apply p-2 bg-colorCardC border border-colorTextSofter
-           hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors
+           hover:bg-hover active:bg-pressed transition-colors
            font-medium text-colorText text-sm md:text-base uppercase leading-tight min-w-16;
     min-height: 2.5rem;
   }

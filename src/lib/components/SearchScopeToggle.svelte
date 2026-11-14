@@ -1,0 +1,53 @@
+<script>
+  import { dles, pageScope, searchAllGames } from "$lib/stores"
+</script>
+
+{#if $pageScope}
+  <div class="scope-toggle" role="group" aria-label="What to search">
+    <button
+      type="button"
+      class="scope-btn"
+      aria-pressed={!$searchAllGames}
+      on:click={() => ($searchAllGames = false)}
+    >
+      {$pageScope.label[0].toUpperCase() + $pageScope.label.slice(1)}
+      <span class="scope-count">{$pageScope.dles.length}</span>
+    </button>
+    <button
+      type="button"
+      class="scope-btn"
+      aria-pressed={$searchAllGames}
+      on:click={() => ($searchAllGames = true)}
+    >
+      All games <span class="scope-count">{$dles.length}</span>
+    </button>
+  </div>
+{/if}
+
+<style lang="postcss">
+  .scope-toggle {
+    @apply flex w-full overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
+  }
+
+  .scope-btn {
+    @apply flex flex-1 items-center justify-center gap-1.5 bg-colorCardC px-2 py-1.5 text-sm
+           font-medium text-colorText transition-colors hover:bg-hover active:bg-pressed;
+    min-height: 2.25rem;
+  }
+
+  .scope-btn + .scope-btn {
+    @apply border-l border-colorTextSofter;
+  }
+
+  .scope-btn[aria-pressed="true"] {
+    @apply bg-colorText text-colorBackground hover:bg-colorText;
+  }
+
+  .scope-btn:focus-visible {
+    @apply outline outline-2 -outline-offset-2 outline-blue-500;
+  }
+
+  .scope-count {
+    @apply text-xs font-normal opacity-70;
+  }
+</style>

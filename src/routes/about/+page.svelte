@@ -1,10 +1,11 @@
 <script>
+  import PageIntro from "$lib/components/PageIntro.svelte"
   import { dles } from "$lib/stores"
   import { SITE_LINKS } from "$lib/js/siteLinks"
 </script>
 
 <svelte:head>
-  <title>What's a dle? - About The Dles</title>
+  <title>About - The Dles</title>
   <meta
     name="description"
     content="The Dles is a curated collection of {$dles.length} free daily games: puzzle, word, trivia, logic, and geography games that change every day. No account needed."
@@ -12,16 +13,14 @@
   <link rel="canonical" href="https://dles.aukspot.com/about/" />
 </svelte:head>
 
-<article class="page">
-  <h1>About The Dles</h1>
+<PageIntro title="About the DLES" hideToolbarOnMobile />
 
+<article class="page">
   <section>
-    <h2>What is this?</h2>
     <p>
-      A curated collection of {$dles.length} free games that are updated daily: puzzle
-      games, word games, trivia games, logic games, geography games and more! All
-      games are completely free and
-      <em>do not require an account or subscription.</em>
+      The DLES is a curated collection of {$dles.length} free games that are updated
+      daily: puzzle games, word games, trivia games, logic games, geography games,
+      and more!
     </p>
   </section>
 
@@ -35,7 +34,16 @@
         href="https://en.wikipedia.org/wiki/Wordle"
         target="_blank"
         rel="noopener noreferrer">Wor<strong>dle</strong></a
-      >.
+      >. Dles are completely free and
+      <em>do not require an account or subscription.</em>
+    </p>
+  </section>
+  <section>
+    <h2>Who adds the dles?</h2>
+    <p>
+      <a href={SITE_LINKS.aukspot}>aukspot</a> does, they are the singular person
+      responsible for adding and removing dles on the site. They test each game extensively
+      before adding it, nothing is automated by AI.
     </p>
   </section>
 
@@ -58,10 +66,10 @@
       <a href={SITE_LINKS.github} target="_blank" rel="noopener noreferrer"
         >look at the code on GitHub</a
       >
-      and propose changes, as this project is open source. And come say hi on
+      and propose changes, as this project is open source. Lastly, we have a
       <a href={SITE_LINKS.discord} target="_blank" rel="noopener noreferrer"
         >Discord</a
-      >.
+      > if you'd like to say hi or discuss daily games.
     </p>
   </section>
 
@@ -74,11 +82,7 @@
 
 <style lang="postcss">
   .page {
-    @apply mx-auto flex max-w-2xl flex-col gap-5 px-3 py-5;
-  }
-
-  h1 {
-    @apply m-0 text-2xl font-bold;
+    @apply flex max-w-2xl flex-col gap-5 px-2 pb-5;
   }
 
   section {

@@ -2,14 +2,15 @@
   import { base } from "$app/paths"
   import { dles } from "$lib/stores"
   import { SITE_LINKS } from "$lib/js/siteLinks"
+  import { BLOG_ENABLED } from "$lib/js/blog"
 
   const groups = [
     {
       title: "About",
       color: "orange",
       links: [
-        { label: "What's a dle?", href: `${base}/about/` },
-        { label: "Blog", href: `${base}/blog/` },
+        { label: "What's this site?", href: `${base}/about/` },
+        ...(BLOG_ENABLED ? [{ label: "Blog", href: `${base}/blog/` }] : []),
         { label: "Changelog", href: `${base}/changelog/` },
         { label: "All categories", href: `${base}/categories/` },
         { label: "Archived games", href: `${base}/archived/` },
@@ -98,7 +99,7 @@
   }
 
   h2 {
-    @apply m-0 mb-1 text-sm font-bold;
+    @apply m-0 mb-1.5 text-lg font-bold;
   }
 
   h2.orange {

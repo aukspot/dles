@@ -19,14 +19,15 @@
     autoMarkPlayed,
     autoResetPlayed,
     filteredDles,
-    randomCategories,
     dlesOfTheWeek,
-    activePanelStore,
     showHiddenDlesModal,
+    feedbackDle,
     showMarkedDlesModal,
     showSearchModal,
     showSettingsModal,
-    showFavoritesSettingsModal,
+    showCategoriesModal,
+    searchAllGames,
+    randomAllGames,
   } from "$lib/stores"
 
   import Header from "$lib/components/Header.svelte"
@@ -35,8 +36,10 @@
   import Footer from "$lib/components/Footer.svelte"
   import Sidebar from "$lib/components/Sidebar.svelte"
   import StickyFooter from "$lib/components/StickyFooter.svelte"
-  import RandomPanel from "$lib/components/RandomPanel.svelte"
+  import RandomModal from "$lib/components/RandomModal.svelte"
+  import { showRandomModal } from "$lib/js/random"
   import SettingsModal from "$lib/components/SettingsModal.svelte"
+  import CategoriesModal from "$lib/components/CategoriesModal.svelte"
   import SearchModalPanel from "$lib/components/SearchModalPanel.svelte"
   import {
     getCurrentDlesOfTheWeek,
@@ -47,9 +50,11 @@
     needsFavoritesMigration,
   } from "$lib/js/favoritesMigration"
   import Toast from "$lib/components/Toast.svelte"
+  import PaletteSwitcher from "$lib/components/PaletteSwitcher.svelte"
+  import { dev } from "$app/environment"
   import HiddenDlesModal from "$lib/components/Dles/HiddenDlesModal.svelte"
+  import GameFeedbackModal from "$lib/components/Dles/GameFeedbackModal.svelte"
   import MarkedDlesModal from "$lib/components/Dles/MarkedDlesModal.svelte"
-  import FavoritesSettingsModal from "$lib/components/Dles/FavoritesSettingsModal.svelte"
 
   function initializeDles() {
     $dles = dles_json
@@ -71,10 +76,13 @@
   initializeChangelog()
 
   afterNavigate(({ from }) => {
+    $searchAllGames = false
+    $randomAllGames = false
     if (!from) return
-    $activePanelStore = null
     $showSearchModal = false
+    $showRandomModal = false
     $showSettingsModal = false
+    $showCategoriesModal = false
   })
 
   onMount(() => {
@@ -116,7 +124,7 @@
       $playedDleIds = JSON.parse(localStorage.playedDles || "[]")
 
       // Load auto-mark played setting
-      $autoMarkPlayed = localStorage.autoMarkPlayed === "true"
+      $autoMarkPlayed = localStorage.autoMarkPlayed !== "false"
 
       // Load auto-reset played setting and check for midnight reset
       $autoResetPlayed = localStorage.autoResetPlayed !== "false"
@@ -155,12 +163,6 @@
   $: $dlesOfTheWeek = $filteredDles.filter((dle) =>
     currentDlesOfTheWeek["dle_ids"].includes(dle.id),
   )
-
-  let loading = true
-
-  onMount(() => {
-    loading = false
-  })
 </script>
 
 <svelte:head>
@@ -180,9 +182,6 @@
     .js-only {
       display: none !important;
     }
-    .js-panels {
-      display: none !important;
-    }
   </style>
 </noscript>
 
@@ -197,14 +196,6 @@
         class="flex flex-col flex-1 justify-between px-1.5 py-2 lg:px-3 lg:py-3 min-h-screen w-full mx-auto box-border"
       >
         <div>
-          <div
-            class="js-panels"
-            class:hidden={loading}
-            class:p-2={$activePanelStore}
-            class:my-2={$activePanelStore}
-          >
-            <RandomPanel open={$activePanelStore === "random"} />
-          </div>
           <slot />
         </div>
       </main>
@@ -217,13 +208,29 @@
 </div>
 
 <Toast />
+{#if dev}<PaletteSwitcher />{/if}
 
 {#if $showSearchModal}
   <SearchModalPanel onClose={() => ($showSearchModal = false)} />
 {/if}
 
+{#if $showRandomModal}
+  <RandomModal onClose={() => ($showRandomModal = false)} />
+{/if}
+
 {#if $showSettingsModal}
   <SettingsModal onClose={() => ($showSettingsModal = false)} />
+{/if}
+
+{#if $showCategoriesModal}
+  <CategoriesModal onClose={() => ($showCategoriesModal = false)} />
+{/if}
+
+{#if $feedbackDle}
+  <GameFeedbackModal
+    dle={$feedbackDle}
+    onClose={() => ($feedbackDle = null)}
+  />
 {/if}
 
 {#if $showHiddenDlesModal}
@@ -237,12 +244,6 @@
   <MarkedDlesModal
     onClose={() => ($showMarkedDlesModal = false)}
     lockScroll={!$showSettingsModal}
-  />
-{/if}
-
-{#if $showFavoritesSettingsModal}
-  <FavoritesSettingsModal
-    onClose={() => ($showFavoritesSettingsModal = false)}
   />
 {/if}
 

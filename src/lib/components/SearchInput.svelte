@@ -5,7 +5,7 @@
   export let value = ""
   export let placeholder = "Search dles..."
   export let autoFocus = false
-  export let size = "md" // "md" | "sm"
+  export let size = "md"
 
   let input
 
@@ -62,7 +62,7 @@
   }
 
   .btn-clear {
-    @apply absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded text-colorTextSoft hover:text-colorText hover:bg-colorCardC transition-colors;
+    @apply absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded text-colorTextSoft hover:text-colorText hover:bg-hover active:bg-pressed transition-colors;
   }
 
   .search-input.sm + .btn-clear {
