@@ -1,6 +1,7 @@
 <script>
   import { poppedUpDle, favoriteIds } from "$lib/stores"
   import DlePopUp from "./DlePopUp.svelte"
+  import GameIcon from "./GameIcon.svelte"
   import IconFavoriteFilled from "../Icons/IconFavoriteFilled.svelte"
 
   // Each dle needs id, slug, name, description, url, category
@@ -28,19 +29,22 @@
 <ul class="name-list">
   {#each dles as dle, i (dle.slug)}
     <li>
-      <a
-        class="name-link"
-        href="/games/{dle.slug}/"
-        bind:this={anchors[dle.id]}
-        on:click={(event) => handleClick(event, dle)}
-      >
-        {dle.name}
-      </a>
-      {#if favorited.has(dle.id)}
-        <span class="favorite-mark" title="In your favorites">
-          <IconFavoriteFilled />
-        </span>
-      {/if}
+      <GameIcon {dle} placeholder />
+      <span class="name-wrap">
+        <a
+          class="name-link"
+          href="/games/{dle.slug}/"
+          bind:this={anchors[dle.id]}
+          on:click={(event) => handleClick(event, dle)}
+        >
+          {dle.name}
+        </a>
+        {#if favorited.has(dle.id)}
+          <span class="favorite-mark" title="In your favorites">
+            <IconFavoriteFilled />
+          </span>
+        {/if}
+      </span>
       {#if $poppedUpDle === popupKey(dle)}
         <DlePopUp
           {dle}
@@ -59,7 +63,15 @@
   }
 
   .name-list li {
-    @apply min-w-0 break-words;
+    @apply flex min-w-0 items-start gap-1.5 break-words;
+  }
+
+  .name-list li > :global(.game-icon) {
+    margin-top: 0.25em;
+  }
+
+  .name-wrap {
+    @apply min-w-0;
   }
 
   .favorite-mark {

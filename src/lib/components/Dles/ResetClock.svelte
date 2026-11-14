@@ -6,6 +6,7 @@
 
   // "stacked": ring over a short countdown (popup side column)
   // "inline": ring beside a full sentence (details page)
+  // "text": just "resets in 3h 12m"
   export let layout = "stacked"
 
   const DAY = 86400
@@ -88,31 +89,36 @@
 <div
   class="reset-clock"
   class:inline={layout === "inline"}
+  class:text={layout === "text"}
   class:urgent
   class:pending={!mounted}
   {title}
   aria-label={title}
   role="img"
 >
-  <svg viewBox="0 0 32 32">
-    <circle class="track" cx="16" cy="16" r={R} />
-    <circle
-      class="remaining"
-      cx="16"
-      cy="16"
-      r={R}
-      stroke-dasharray={CIRC}
-      stroke-dashoffset={CIRC * (1 - fractionLeft)}
-    />
-    <!-- clock hands -->
-    <path class="hands" d="M16 9.5V16l4 2.5" />
-  </svg>
+  {#if layout === "text"}
+    resets in {label}
+  {:else}
+    <svg viewBox="0 0 32 32">
+      <circle class="track" cx="16" cy="16" r={R} />
+      <circle
+        class="remaining"
+        cx="16"
+        cy="16"
+        r={R}
+        stroke-dasharray={CIRC}
+        stroke-dashoffset={CIRC * (1 - fractionLeft)}
+      />
+      <!-- clock hands -->
+      <path class="hands" d="M16 9.5V16l4 2.5" />
+    </svg>
+  {/if}
   {#if layout === "inline"}
     <span class="sentence">
       Resets in <strong>{label}</strong>
       <span class="resets-at">({localResetTime} your time)</span>
     </span>
-  {:else}
+  {:else if layout !== "text"}
     <span class="label">{label}</span>
   {/if}
 </div>
@@ -174,6 +180,11 @@
 
   .resets-at {
     @apply text-colorTextSofter;
+  }
+
+  .text {
+    display: block;
+    color: inherit;
   }
 
   .label {

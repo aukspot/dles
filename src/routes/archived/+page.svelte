@@ -1,6 +1,7 @@
 <script>
-  import { archivedDles, categories } from "$lib/stores"
-  import BackArrow from "$lib/components/Buttons/BackArrow.svelte"
+  import { archivedDles, categories, pageScope } from "$lib/stores"
+  import { onDestroy } from "svelte"
+  import PageIntro from "$lib/components/PageIntro.svelte"
   import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
   import DleGrid from "$lib/components/Dles/DleGrid.svelte"
   import ArchivedCategoryCard from "$lib/components/Dles/ArchivedCategoryCard.svelte"
@@ -10,6 +11,13 @@
   const FALLBACK_CATEGORY = "Miscellaneous"
 
   let pickerDle = null
+
+  $: $pageScope = {
+    label: "archived games",
+    dles: $archivedDles,
+    random: false,
+  }
+  onDestroy(() => ($pageScope = null))
 
   $: groups = $categories
     .map((category) => ({
@@ -43,19 +51,15 @@
 </svelte:head>
 
 <div class="w-full mx-auto">
-  <div class="intro">
-    <div class="page-header">
-      <BackArrow />
-      <div class="header-center">
-        <h1 class="page-title">Archived</h1>
-        <span class="header-count">{$archivedDles.length} games</span>
-      </div>
-      <div class="header-spacer"></div>
-    </div>
-    <p class="count">
+  <PageIntro
+    title="Archived"
+    count="{$archivedDles.length} games"
+    hideToolbarOnMobile
+  >
+    <p class="intro-sub">
       These games no longer update daily, but can still be played
     </p>
-  </div>
+  </PageIntro>
 
   <div class="px-1">
     <DleGrid {cards} cardsVersion={cards.length} maxColumns={4} let:card>
@@ -91,34 +95,6 @@
 <BackToTopButton />
 
 <style lang="postcss">
-  .intro {
-    @apply px-3 py-4 max-w-3xl mx-auto text-center;
-  }
-
-  .page-header {
-    @apply flex items-center justify-between gap-2;
-  }
-
-  .header-center {
-    @apply flex items-center justify-center gap-2;
-  }
-
-  .header-spacer {
-    @apply w-6;
-  }
-
-  .page-title {
-    @apply text-xl font-bold text-colorText m-0;
-  }
-
-  .header-count {
-    @apply text-sm text-colorTextSoft;
-  }
-
-  .count {
-    @apply text-sm text-colorTextSoft mt-2;
-  }
-
   .noscript-grid {
     columns: 4;
   }

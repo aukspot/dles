@@ -1,16 +1,27 @@
 <script>
-  import { poppedUpDle } from "$lib/stores"
+  import {
+    poppedUpDle,
+    playedDleIdsSet,
+    hiddenDleIds,
+    favoriteIds,
+    showHiddenDlesModal,
+    feedbackDle,
+  } from "$lib/stores"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
+  import { useHiddenDles } from "$lib/composables/useHiddenDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
-  import { dleSlug } from "$lib/js/utilities.js"
-  import IconClose from "../Icons/IconClose.svelte"
-  import IconBug from "../Icons/IconBug.svelte"
+  import { dleSlug, isLocalStorageAvailable } from "$lib/js/utilities.js"
+  import IconFeedback from "../Icons/IconFeedback.svelte"
+  import IconEye from "../Icons/IconEye.svelte"
+  import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
   import DleFavorite from "../Buttons/FavoriteButton.svelte"
-  import HideButton from "../Buttons/HideButton.svelte"
   import PlayedButton from "../Buttons/PlayedButton.svelte"
+  import PlayButton from "../Buttons/PlayButton.svelte"
+  import HeaderIcon from "../Header/HeaderIcon.svelte"
   import ResetClock from "./ResetClock.svelte"
+  import GameIcon from "./GameIcon.svelte"
   import { clickOutside } from "$lib/js/clickOutside"
-  import { onMount } from "svelte"
+  import { onMount, onDestroy } from "svelte"
   import {
     computePosition,
     offset,
@@ -23,40 +34,64 @@
   export let section = "regular"
   export let position = null
 
-  const playedDles = usePlayedDles()
-  let popupEl
-  let cleanup
+  export let onPlay = null
 
-  // Dragging across the link selects its text instead of dragging the link;
-  // don't open it when the click just ended a selection.
-  function handleUrlClick(e) {
-    const selection = window.getSelection()
-    if (
-      selection &&
-      !selection.isCollapsed &&
-      e.currentTarget.contains(selection.anchorNode)
-    ) {
-      e.preventDefault()
-      return
-    }
-    handleClick()
+  const playedDles = usePlayedDles()
+  const hiddenDles = useHiddenDles()
+  let popupEl
+
+  $: isFavorited = $favoriteIds.includes(dle.id)
+  $: isPlayed = $playedDleIdsSet.has(dle.id)
+  $: isHidden = $hiddenDleIds.includes(dle.id)
+
+  let hidePending = false
+  $: showsHidden = isHidden || hidePending
+
+  function toggleHide() {
+    if (isHidden) hiddenDles.unhideDle(dle)
+    else hidePending = !hidePending
   }
 
-  function handleClick() {
+  function openFeedback() {
+    closePopup()
+    $feedbackDle = dle
+  }
+
+  function seeHiddenGames() {
+    closePopup()
+    $showHiddenDlesModal = true
+  }
+
+  onDestroy(() => {
+    if (!hidePending) return
+    hiddenDles.hideDle(dle)
+    if (isLocalStorageAvailable()) localStorage.setItem("hasHiddenDle", "true")
+  })
+  let cleanup
+
+  function handlePlay() {
     countClick(
       dle.id,
       section === "regular" ? slugifySection(dle.category) : section,
     )
     playedDles.markAsPlayed(dle)
+    onPlay?.(dle)
   }
 
   onMount(() => {
     if (referenceEl && popupEl) {
+      let placement = null
       cleanup = autoUpdate(referenceEl, popupEl, () => {
         computePosition(referenceEl, popupEl, {
-          placement: "top",
-          middleware: [offset(-10), flip(), shift({ padding: 10 })],
-        }).then(({ x, y }) => {
+          placement: placement ?? "top",
+          middleware: [
+            offset(-10),
+            ...(placement ? [] : [flip()]),
+            shift({ padding: 10, crossAxis: true }),
+          ],
+        }).then((result) => {
+          placement ??= result.placement
+          const { x, y } = result
           Object.assign(popupEl.style, {
             left: `${x}px`,
             top: `${y}px`,
@@ -76,149 +111,208 @@
 </script>
 
 <div
-  class="dlePopUp bevel"
+  class="dlePopUp"
+  role="dialog"
+  aria-label={dle.name}
   bind:this={popupEl}
   use:clickOutside
   on:click_outside={handleClickOutside}
 >
-  <div class="corner-favorite">
-    <DleFavorite {dle} {section} {position} />
-  </div>
-
-  <button class="close-btn" on:click={closePopup} title="Close">
-    <IconClose />
-  </button>
-
-  <div class="popup-title">{dle.name}</div>
-
-  <a
-    class="details-link"
-    href="/games/{dleSlug(dle.name)}/"
-    on:click={closePopup}
-    title="Game info & feedback"
-  >
-    Details
-  </a>
-
-  <div class="description">{dle.description}</div>
-
-  <div class="url-row">
-    <div class="side-actions">
-      <!-- HideButton closes the popup itself after hiding (and may show a confirm modal first) -->
-      <HideButton {dle} />
-      <a
-        class="side-btn"
-        href="https://tally.so/r/wQpPpY"
-        target="_blank"
-        title="Report game"
-      >
-        <IconBug />
-      </a>
-    </div>
-    <div class="url-box">
-      <a
-        class="url-link"
-        href={dle.url}
-        target="_blank"
-        draggable="false"
-        on:click={handleUrlClick}
-        on:auxclick={handleClick}
-        on:contextmenu={() => playedDles.markAsPlayed(dle)}
-      >
-        {dle.url}
-      </a>
-    </div>
-    <div class="side-actions">
-      <PlayedButton {dle} />
+  <div class="strip">
+    <GameIcon {dle} size={24} />
+    <div class="heading">
+      <h2 class="popup-title">{dle.name}</h2>
       {#if dle.reset}
-        <ResetClock reset={dle.reset} />
+        <ResetClock reset={dle.reset} layout="text" />
       {/if}
     </div>
+    <button
+      class="close-btn"
+      on:click={closePopup}
+      title="Close"
+      aria-label="Close"
+    >
+      <HeaderIcon name="close" size={18} />
+    </button>
+  </div>
+
+  <p class="description">{dle.description}</p>
+
+  {#if showsHidden}
+    <p class="hidden-note" role="status">
+      {hidePending
+        ? "Now hidden! You won't see this game anymore."
+        : "This game is hidden."}
+      <button class="note-link" on:click={seeHiddenGames}>
+        See all hidden games
+      </button>
+    </p>
+  {/if}
+
+  <div class="action-row">
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      title="Send feedback about {dle.name}"
+      on:click={openFeedback}
+    >
+      <IconFeedback />
+      <span>Feedback</span>
+    </button>
+    <button
+      class="hide-btn"
+      class:on={showsHidden}
+      aria-pressed={showsHidden}
+      on:click={toggleHide}
+    >
+      {#if showsHidden}<IconEye />{:else}<IconEyeSlash />{/if}
+      <span>{showsHidden ? "Unhide" : "Hide"}</span>
+    </button>
+    <PlayedButton {dle} label={isPlayed ? "Played" : "Played?"} />
+    <DleFavorite
+      {dle}
+      {section}
+      {position}
+      label={isFavorited ? "Favorited" : "Favorite"}
+    />
+  </div>
+
+  <div class="footer">
+    <a
+      class="details-btn"
+      href="/games/{dleSlug(dle.name)}/"
+      on:click={closePopup}
+    >
+      Details
+    </a>
+    <PlayButton
+      {dle}
+      on:click={handlePlay}
+      on:auxclick={handlePlay}
+      on:contextmenu={() => playedDles.markAsPlayed(dle)}
+    />
   </div>
 </div>
 
 <style lang="postcss">
   .dlePopUp {
-    @apply absolute p-4 flex flex-col gap-3 bg-colorCardC rounded-lg shadow-md shadow-colorTextSoftest z-[130] dark:shadow-sm;
-    width: min(24rem, calc(100vw - 20px));
+    @apply absolute z-[130] flex flex-col overflow-hidden rounded-lg border-2 border-colorBorder
+           bg-colorBackground text-left shadow-lg;
+    width: min(22rem, calc(100vw - 20px));
     top: 0;
     left: 0;
   }
 
-  .close-btn {
-    @apply absolute top-2.5 right-2.5 z-10 flex items-center justify-center w-8 h-8 p-0
-           border border-colorTextSoftest text-colorTextSoft hover:text-colorText transition-colors;
+  .strip {
+    @apply flex items-center gap-2 border-b-2 border-colorBorder bg-colorPopupHeader py-1.5 pl-3.5
+           pr-1.5;
   }
 
-  .close-btn :global(svg) {
-    @apply w-full h-full;
+  .heading {
+    @apply flex min-w-0 flex-1 flex-col gap-px;
   }
 
   .popup-title {
-    @apply -mt-1 text-center text-xl font-bold px-9;
+    @apply m-0 text-lg font-extrabold leading-tight text-zinc-900 dark:text-white;
+    overflow-wrap: anywhere;
   }
 
-  .details-link {
-    @apply -mt-2.5 self-center text-xs text-colorTextSoft hover:text-colorText
-           underline underline-offset-2 transition-colors;
+  .heading :global(.reset-clock) {
+    @apply font-mono text-[0.6875rem] text-zinc-700 dark:text-zinc-300;
+  }
+
+  .close-btn {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-none bg-transparent p-0
+           text-zinc-900 hover:bg-hover active:bg-pressed dark:text-white;
   }
 
   .description {
-    @apply text-center text-base text-colorTextSoft px-2;
+    @apply m-0 bg-colorCardC px-4 py-3.5 text-[0.9375rem] leading-snug text-colorText
+           dark:bg-colorCardA;
   }
 
-  .url-row {
-    @apply flex items-center gap-3;
+  .action-row {
+    @apply grid grid-cols-4 border-t border-colorNeutralSoft;
   }
 
-  .side-actions {
-    @apply flex flex-col items-center gap-3 flex-shrink-0;
-  }
-
-  .side-actions > .side-btn,
-  .side-actions > :global(.hide-button),
-  .side-actions > :global(.played-button) {
-    @apply flex items-center justify-center w-8 h-8 rounded-md
-           text-colorTextSofter hover:text-colorText hover:bg-colorTextSoft/10 transition-colors;
+  .action-row > :global(*) {
+    @apply flex h-auto w-full items-center justify-center gap-1 border-none bg-transparent
+           px-1 text-[0.6875rem] text-colorTextSoft no-underline
+           hover:bg-hover active:bg-pressed hover:text-colorText transition-colors;
+    min-height: 2.25rem;
     transform: none;
   }
 
-  .side-actions :global(svg) {
-    @apply w-5 h-5;
+  .action-row > :global(* + *) {
+    @apply border-0 border-l border-solid border-colorNeutralSoft;
   }
 
-  .side-btn :global(svg) {
-    fill: currentColor;
+  .action-row :global(svg) {
+    @apply h-[0.9375rem] w-[0.9375rem] shrink-0;
   }
 
-  /* Eye-slash path fills its whole viewBox, so it reads larger than the others */
-  .side-actions :global(.hide-button svg) {
-    @apply w-[1.125rem] h-[1.125rem];
+  .hidden-note {
+    @apply m-0 border-t border-colorNeutralSoft bg-colorCardB px-4 py-2 text-xs text-colorTextSoft;
   }
 
-  .url-box {
-    @apply flex-1 self-stretch flex items-center justify-center rounded-md px-1.5 py-1.5 text-center
-           bg-colorLink/[0.02] dark:bg-colorLink/10 border border-colorLink/25
-           hover:border-colorLink/50 dark:hover:bg-colorLink/15 transition-colors;
+  .note-link {
+    @apply inline border-none bg-transparent p-0 text-xs text-colorLink underline underline-offset-2;
   }
 
-  .url-link {
-    @apply text-base text-colorLink hover:text-colorLink underline underline-offset-2;
-    word-break: break-word;
-    user-select: text;
-    -webkit-user-select: text;
-    -webkit-user-drag: none;
+  .action-row > .hide-btn.on,
+  .action-row > :global(.played-button.checked),
+  .action-row :global(.favorite-button.is-favorited) {
+    @apply font-bold;
   }
 
-  .corner-favorite {
-    @apply absolute top-2.5 left-2.5 z-10;
+  .action-row > :global(.played-button.checked) {
+    @apply bg-green-100 text-green-900 hover:text-green-900;
   }
 
-  .corner-favorite :global(.favorite-button) {
-    @apply w-8 h-8;
+  .action-row > .hide-btn.on {
+    @apply bg-orange-100 text-orange-900 hover:text-orange-900;
   }
 
-  .corner-favorite :global(.favorite-button svg) {
-    @apply w-7 h-7;
+  .action-row :global(.favorite-button.is-favorited) {
+    @apply bg-pink-100 text-pink-900 hover:text-pink-900;
+  }
+
+  .action-row :global(.played-button.checked svg) {
+    @apply text-green-700;
+  }
+
+  :global(.dark) .action-row > :global(.played-button.checked) {
+    @apply bg-green-900/40 text-green-200;
+  }
+
+  :global(.dark) .action-row > .hide-btn.on {
+    @apply bg-orange-900/40 text-orange-200;
+  }
+
+  :global(.dark) .action-row :global(.favorite-button.is-favorited) {
+    @apply bg-pink-900/40 text-pink-200;
+  }
+
+  :global(.dark) .action-row :global(.played-button.checked svg) {
+    @apply text-green-400;
+  }
+
+  .footer {
+    @apply grid border-t-2 border-colorBorder;
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .details-btn {
+    @apply flex items-center justify-center bg-colorCardC text-sm font-medium text-colorText no-underline
+           hover:bg-hover active:bg-pressed hover:text-colorText;
+    min-height: 2.75rem;
+  }
+
+  .footer :global(.play-button) {
+    @apply rounded-none border-0 border-l-2 border-colorBorder;
+  }
+
+  .dlePopUp :is(a, button):focus-visible {
+    @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }
 </style>

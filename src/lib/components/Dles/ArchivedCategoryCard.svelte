@@ -72,7 +72,7 @@
   .action {
     @apply text-colorText bg-colorCardC border-colorTextSofter mt-1 cursor-pointer
            self-start rounded-md border-[1.5px] px-2.5 py-1.5 text-xs font-semibold
-           no-underline transition-colors hover:border-colorText hover:bg-colorCardB
+           no-underline transition-colors hover:border-colorText hover:bg-hover active:bg-pressed
            hover:text-colorText;
   }
 

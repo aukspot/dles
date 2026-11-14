@@ -22,6 +22,7 @@
     if (isPlayed) {
       playedDles.unmarkAsPlayed(dle)
       toasts.show(`${toastName(dle.name)} marked as not played`, {
+        key: `played-${dle.id}`,
         duration: 5000,
         actions: [
           { label: "Undo", onClick: () => playedDles.markAsPlayed(dle, true) },
@@ -32,6 +33,7 @@
       // Directly mark without checking autoMarkPlayed setting
       playedDles.markAsPlayed(dle, true)
       toasts.show(`${toastName(dle.name)} marked as played`, {
+        key: `played-${dle.id}`,
         duration: 5000,
         actions: [
           { label: "Undo", onClick: () => playedDles.unmarkAsPlayed(dle) },

@@ -1,16 +1,25 @@
 <script>
-  import BackArrow from "$lib/components/Buttons/BackArrow.svelte"
+  import PageIntro from "$lib/components/PageIntro.svelte"
   import DleFavorite from "$lib/components/Buttons/FavoriteButton.svelte"
   import HideButton from "$lib/components/Buttons/HideButton.svelte"
   import PlayedButton from "$lib/components/Buttons/PlayedButton.svelte"
+  import PlayButton from "$lib/components/Buttons/PlayButton.svelte"
   import IconBug from "$lib/components/Icons/IconBug.svelte"
+  import IconFeedback from "$lib/components/Icons/IconFeedback.svelte"
+  import GameIcon from "$lib/components/Dles/GameIcon.svelte"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
-  import { hiddenDleIds, hiddenDleIdsSet, playedDleIdsSet } from "$lib/stores"
+  import {
+    hiddenDleIds,
+    hiddenDleIdsSet,
+    playedDleIdsSet,
+    feedbackDle,
+  } from "$lib/stores"
   import { dev } from "$app/environment"
   import DleNameList from "$lib/components/Dles/DleNameList.svelte"
   import ResetClock from "$lib/components/Dles/ResetClock.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
+  import { CATEGORY_PAGES, categorySlug } from "$lib/js/categoryPages"
 
   export let data
 
@@ -26,6 +35,14 @@
   }
 
   $: dle = data.dle
+  $: dleCategorySlug = categorySlug(dle.category ?? "")
+  $: crumbs = [
+    { label: "Home", href: "/" },
+    { label: "Categories", href: "/categories/" },
+    ...(CATEGORY_PAGES[dleCategorySlug]
+      ? [{ label: dle.category, href: `/categories/${dleCategorySlug}/` }]
+      : []),
+  ]
   $: isActive = dle.status === "active"
   $: isRemoved = dle.status === "removed"
   $: history = [...(dle.history ?? [])].sort((a, b) =>
@@ -40,9 +57,6 @@
     .map((group) => ({ ...group, dles: notHidden(group.dles) }))
     .filter((group) => group.dles.length)
   $: sameCategory = related.length ? [] : notHidden(data.sameCategory)
-  $: hasFacts = Boolean(
-    dev || dle.archive_url || dle.previous_names?.length || dle.notes,
-  )
 
   function handlePlay() {
     countClick(dle.id, slugifySection(dle.category))
@@ -60,58 +74,92 @@
 
 <svelte:head>
   <title>{dle.name} - The Dles</title>
-  <meta name="description" content={dle.description} />
+  <meta
+    name="description"
+    content={dle.description ?? `${dle.name}, a daily game on The Dles.`}
+  />
   <link rel="canonical" href="https://dles.aukspot.com/games/{dle.slug}/" />
   {#if isRemoved}
     <meta name="robots" content="noindex" />
   {/if}
 </svelte:head>
 
-<div class="page">
-  <div class="page-header">
-    <BackArrow />
-    <h2 class="page-title">{dle.name}</h2>
+<PageIntro
+  title={dle.name}
+  toolbarFirst
+  actionsBesideTitle
+  {crumbs}
+  crumbsCurrent={{ label: dle.name, href: `/games/${dle.slug}/` }}
+>
+  <svelte:fragment slot="icon">
+    <GameIcon {dle} size={28} />
+  </svelte:fragment>
+  <svelte:fragment slot="actions">
+    {#if !isActive}
+      <span class="status-badge {dle.status}">{EVENT_LABELS[dle.status]}</span>
+    {/if}
     {#if isActive}
       <div class="header-favorite">
         <DleFavorite {dle} size="small" />
       </div>
-    {:else}
-      <div class="header-spacer"></div>
     {/if}
-  </div>
-
-  {#if !isActive}
-    <p class="status-note">
-      {isRemoved
-        ? "This game was removed from The Dles."
-        : "This game has been archived."}
-    </p>
-  {/if}
-
-  <section class="card bevel">
-    <p class="description">{dle.description}</p>
-
-    <div class="url" class:live={!isRemoved}>
-      {#if isRemoved}
-        <span class="dead-url">{dle.url}</span>
-      {:else}
-        <a
-          href={dle.url}
-          target="_blank"
+    {#if !isRemoved}
+      <div class="header-play">
+        <PlayButton
+          {dle}
           on:click={handlePlay}
           on:auxclick={handlePlay}
           on:contextmenu={() => playedDles.markAsPlayed(dle)}
-        >
-          {dle.url}
-        </a>
-      {/if}
-    </div>
-
-    {#if isActive && dle.reset}
-      <div class="-mt-2">
-        <ResetClock reset={dle.reset} layout="inline" />
+        />
       </div>
     {/if}
+    <button
+      type="button"
+      class="feedback-btn"
+      aria-haspopup="dialog"
+      title="Send feedback about {dle.name}"
+      on:click={() => ($feedbackDle = dle)}
+    >
+      <IconFeedback /><span class="feedback-label">Feedback</span>
+    </button>
+  </svelte:fragment>
+
+  {#if dle.description}
+    <p class="intro-description">{dle.description}</p>
+  {/if}
+  {#if !isRemoved}
+    <div class="intro-play">
+      <PlayButton
+        {dle}
+        on:click={handlePlay}
+        on:auxclick={handlePlay}
+        on:contextmenu={() => playedDles.markAsPlayed(dle)}
+      />
+    </div>
+  {/if}
+  {#if isActive && dle.reset}
+    <div class="intro-reset">
+      <ResetClock reset={dle.reset} layout="inline" />
+    </div>
+  {/if}
+</PageIntro>
+
+<div class="page">
+  <section class="card bevel details-card">
+    <h2 class="section-title">
+      <svg
+        class="section-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        ><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5h.01" /></svg
+      >
+      Details
+    </h2>
 
     {#if dle.screenshot}
       <figure class="screenshot">
@@ -123,73 +171,84 @@
       </figure>
     {/if}
 
-    {#if isActive || hasFacts}
-      <div class="card-footer">
-        {#if isActive}
-          <div class="actions" class:divided={hasFacts}>
-            <div class="action">
-              <a
-                class="report"
-                href="{REPORT_URL}?dle={encodeURIComponent(
-                  dle.name,
-                )}&id={dle.id}"
-                target="_blank"
-                title="Report a problem with {dle.name}"
-              >
-                <IconBug />
-                <span>Report</span>
-              </a>
-            </div>
-            <div class="action" class:on={isHidden}>
-              <HideButton
-                {dle}
-                size="small"
-                label={isHidden ? "Hidden" : "Hide"}
-              />
-            </div>
-            <div class="action played" class:on={isPlayed}>
-              <PlayedButton
-                {dle}
-                label={isPlayed ? "Played" : "Mark as played"}
-              />
-            </div>
-          </div>
+    <dl class="facts">
+      <dt>Website</dt>
+      <dd class="break-words">
+        {#if isRemoved}
+          <span class="dead-url">{dle.url}</span>
+        {:else}
+          <a
+            href={dle.url}
+            target="_blank"
+            on:click={handlePlay}
+            on:auxclick={handlePlay}
+            on:contextmenu={() => playedDles.markAsPlayed(dle)}
+          >
+            {dle.url}
+          </a>
         {/if}
+      </dd>
 
-        {#if hasFacts}
-          <dl class="facts">
-            {#if dle.archive_url}
-              <dt>Archive</dt>
-              <dd class="break-words">
-                {#if isRemoved}
-                  <span class="dead-url">{dle.archive_url}</span>
-                {:else}
-                  <a href={dle.archive_url} target="_blank">{dle.archive_url}</a
-                  >
-                {/if}
-              </dd>
-            {/if}
+      {#if dle.archive_url}
+        <dt>Archive</dt>
+        <dd class="break-words">
+          {#if isRemoved}
+            <span class="dead-url">{dle.archive_url}</span>
+          {:else}
+            <a href={dle.archive_url} target="_blank">{dle.archive_url}</a
+            >
+          {/if}
+        </dd>
+      {/if}
 
-            <!-- Category and themes: only while developing, not in production yet -->
-            {#if dev}
-              <dt class="dev-only">Category</dt>
-              <dd>{dle.category}</dd>
+      <!-- Category and themes: only while developing, not in production yet -->
+      {#if dev}
+        <dt class="dev-only">Category</dt>
+        <dd>{dle.category ?? "None"}</dd>
 
-              <dt class="dev-only">Themes</dt>
-              <dd>{dle.themes?.length ? dle.themes.join(", ") : "None"}</dd>
-            {/if}
+        <dt class="dev-only">Themes</dt>
+        <dd>{dle.themes?.length ? dle.themes.join(", ") : "None"}</dd>
+      {/if}
 
-            {#if dle.previous_names?.length}
-              <dt>Formerly</dt>
-              <dd>{dle.previous_names.join(", ")}</dd>
-            {/if}
+      {#if dle.previous_names?.length}
+        <dt>Formerly</dt>
+        <dd>{dle.previous_names.join(", ")}</dd>
+      {/if}
 
-            {#if dle.notes}
-              <dt>Notes</dt>
-              <dd>{dle.notes}</dd>
-            {/if}
-          </dl>
-        {/if}
+      {#if dle.notes}
+        <dt>Notes</dt>
+        <dd>{dle.notes}</dd>
+      {/if}
+    </dl>
+
+    {#if isActive}
+      <div class="actions">
+        <div class="action">
+          <a
+            class="report"
+            href="{REPORT_URL}?dle={encodeURIComponent(
+              dle.name,
+            )}&id={dle.id}"
+            target="_blank"
+            title="Report a problem with {dle.name}"
+          >
+            <IconBug />
+            <span>Report</span>
+          </a>
+        </div>
+        <div class="action" class:on={isHidden}>
+          <HideButton
+            {dle}
+            size="small"
+            label={isHidden ? "Hidden" : "Hide"}
+          />
+        </div>
+        <div class="action played" class:on={isPlayed}>
+          <PlayedButton
+            {dle}
+            label={isPlayed ? "Played" : "Mark as played"}
+          />
+        </div>
       </div>
     {/if}
   </section>
@@ -303,18 +362,45 @@
 </div>
 
 <style lang="postcss">
+  .feedback-btn {
+    @apply ml-auto flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-[1.5px]
+           border-colorNeutralSoft bg-transparent px-2.5 text-sm font-semibold text-colorTextSoft
+           hover:border-colorBorder hover:text-colorText;
+    min-height: 2.25rem;
+  }
+
+  .feedback-btn :global(svg) {
+    @apply h-5 w-5;
+  }
+
+  @media (max-width: 47.99em) {
+    .feedback-label {
+      @apply sr-only;
+    }
+  }
+
   .page {
-    @apply w-full max-w-xl mx-auto px-1.5 py-4 flex flex-col gap-4;
+    @apply w-full max-w-xl px-2 pb-4 flex flex-col gap-4;
   }
 
-  .page-header {
-    @apply px-2 flex items-center justify-between gap-4;
+  @media (min-width: 64em) {
+    .page {
+      @apply grid max-w-none items-start gap-x-6;
+      grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    }
+
+    .page > :global(*) {
+      grid-column: 1;
+    }
+
+    .page > .more-card {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
   }
 
-  .page-header > :global(.back-arrow),
-  .header-spacer,
   .header-favorite {
-    @apply w-7 h-7 shrink-0;
+    @apply flex w-7 h-7 shrink-0 items-center justify-center;
   }
 
   .header-favorite :global(.favorite-button),
@@ -322,20 +408,55 @@
     @apply w-7 h-7;
   }
 
-  .header-favorite {
-    @apply flex items-center justify-center;
+  .header-play :global(.play-button) {
+    @apply w-auto px-4 text-sm;
+    min-height: 2.25rem;
   }
 
-  .page-title {
-    @apply flex-1 min-w-0 text-xl font-bold text-colorText m-0 text-center break-words;
+  /* Phones get the play button under the description instead of in the toolbar */
+  .header-play {
+    @apply hidden lg:block;
   }
 
-  .status-note {
-    @apply text-center text-sm text-colorTextSoft;
+  .intro-play {
+    @apply mt-3 lg:hidden;
+  }
+
+  .intro-play :global(.play-button) {
+    @apply w-full text-base;
+    min-height: 2.75rem;
+  }
+
+  .intro-description {
+    @apply m-0 mt-1 max-w-2xl text-base text-colorText;
+  }
+
+  .intro-reset {
+    @apply mt-1.5;
+  }
+
+  .intro-reset :global(.reset-clock) {
+    @apply justify-start;
+  }
+
+  .status-badge {
+    @apply rounded-md border border-colorBorder px-2 py-0.5 text-sm font-bold text-colorText;
+  }
+
+  .status-badge.removed {
+    @apply bg-red-200/70 dark:bg-red-900/50;
+  }
+
+  .status-badge.archived {
+    @apply bg-amber-200/70 dark:bg-amber-900/50;
   }
 
   .card {
     @apply p-4 bg-colorCardC rounded-sm flex flex-col gap-4;
+  }
+
+  .details-card > .section-title {
+    @apply -mt-4 mb-0 rounded-t-sm;
   }
 
   .screenshot {
@@ -347,35 +468,8 @@
     @apply w-full h-full object-cover object-top;
   }
 
-  .description {
-    @apply text-center text-base text-colorText;
-  }
-
-  .url {
-    @apply text-center text-lg break-words;
-  }
-
-  .url.live {
-    @apply rounded-md px-3 py-3
-           bg-colorLink/[0.025] dark:bg-colorLink/10 border border-colorLink/25
-           hover:border-colorLink/50 dark:hover:bg-colorLink/15 transition-colors;
-  }
-
-  .url a {
-    @apply text-colorLink hover:text-colorLink underline underline-offset-2;
-  }
-
-  .card-footer {
-    @apply -mx-4 -mb-4 px-4 py-3 flex flex-col gap-3
-           bg-colorCardB border-t border-colorTextSoftest rounded-b-sm;
-  }
-
   .actions {
-    @apply flex items-center gap-2;
-  }
-
-  .actions.divided {
-    @apply pb-3 border-b border-colorTextSoftest;
+    @apply flex items-center gap-2 pt-3 border-t border-colorTextSoftest;
   }
 
   .played {
@@ -431,7 +525,7 @@
   }
 
   .facts a {
-    @apply underline;
+    @apply text-colorLink underline underline-offset-2;
   }
 
   .dead-url {

@@ -42,6 +42,7 @@
     if (isHidden) {
       if (hiddenDles.unhideDle(dle)) {
         toasts.show(`${toastName(dle.name)} unhidden`, {
+          key: `hide-${dle.id}`,
           type: "info",
           duration: 5000,
           actions: [
@@ -79,6 +80,7 @@
 
       const previousFavoriteIndex = result.previousFavoriteIndex
       toasts.show(message, {
+        key: `hide-${dle.id}`,
         type: "info",
         duration: 5000,
         actions: [

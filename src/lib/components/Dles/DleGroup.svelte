@@ -1,4 +1,5 @@
 <script>
+  import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import {
     poppedUpDle,
     newDles,
@@ -10,10 +11,12 @@
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
   import DlePopUp from "./DlePopUp.svelte"
+  import GameIcon from "./GameIcon.svelte"
   import IconNew from "../Icons/IconNew.svelte"
   import FavoriteButton from "../Buttons/FavoriteButton.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import IconDragHandle from "../Icons/IconDragHandle.svelte"
+  import { touchDragHandle } from "$lib/js/touchDragHandle"
   import { dndzone } from "svelte-dnd-action"
   import { preventDragScroll } from "$lib/js/dndTransform.js"
   import { flip } from "svelte/animate"
@@ -23,6 +26,7 @@
   export let reorderable = false
   export let editMode = false
   export let showCategoryIcon = false
+  export let showGameIcons = false
 
   const playedDles = usePlayedDles()
 
@@ -48,6 +52,8 @@
 
     $poppedUpDle = ""
   }
+
+  let touchOffHandle = false
 
   function handleDndConsider(e) {
     items = e.detail.items
@@ -82,17 +88,19 @@
     class="dleList"
     use:dndzone={{
       items,
-      dragDisabled: !(reorderable && editMode),
+      dragDisabled: !(reorderable && editMode) || touchOffHandle,
       dropTargetStyle: {},
       transformDraggedElement: preventDragScroll,
     }}
+    use:touchDragHandle={{ onChange: (v) => (touchOffHandle = v) }}
     on:consider={handleDndConsider}
     on:finalize={handleDndFinalize}
   >
     {#each items as dle, j (dle.id || dle.name)}
-      <li class="dleContainer" class:played={$playedDleIdsSet.has(dle.id)}>
+      <li class="dleContainer">
         <div class="dleTop" class:draggable-row={reorderable && editMode}>
           <div class="dleLeft">
+            {#if showGameIcons}<GameIcon {dle} placeholder />{/if}
             <div class="dle-name-container">
               <!-- svelte-ignore a11y-click-events-have-key-events -->
               <span
@@ -118,19 +126,26 @@
               >
                 {dle.name}
               </span>
-              {#if showCategoryIcon && dle.category && categoryIcons[dle.category]}
-                <span class="category-icon">
-                  <svelte:component this={categoryIcons[dle.category]} />
-                </span>
-              {/if}
-              {#if section !== "new" && isNewDle(dle)}
-                <IconNew />
+              {#if $playedDleIdsSet.has(dle.id)}<span
+                  class="played-check"
+                  role="img"
+                  aria-label="Played"
+                  title="Played"><IconCheckBold /></span
+                >{:else}
+                {#if showCategoryIcon && dle.category && categoryIcons[dle.category]}
+                  <span class="category-icon">
+                    <svelte:component this={categoryIcons[dle.category]} />
+                  </span>
+                {/if}
+                {#if section !== "new" && isNewDle(dle)}
+                  <IconNew />
+                {/if}
               {/if}
             </div>
           </div>
           {#if reorderable && editMode}
             <div class="drag-handle">
-              <IconDragHandle />
+              <span class="drag-grip"><IconDragHandle /></span>
             </div>
           {:else}
             <div
@@ -165,8 +180,14 @@
       border-color 200ms ease;
   }
 
-  .dleContainer.played .dleTop {
-    opacity: var(--dle-played-opacity);
+  .played-check {
+    @apply ml-1 inline-block text-green-700 dark:text-green-400;
+  }
+
+  .played-check :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
+    vertical-align: baseline;
   }
 
   :global(.dark) .dleContainer:nth-child(odd) {
@@ -206,6 +227,10 @@
     overflow: hidden;
   }
 
+  .dleLeft > :global(.game-icon) {
+    @apply mr-1;
+  }
+
   .dle-name-container {
     min-width: 0;
     display: inline;
@@ -229,8 +254,12 @@
     height: 1.2rem;
   }
 
+  /* Touch drags start only here (see touchDragHandle), so the hit area
+     reaches past the icon */
   .drag-handle {
-    @apply text-colorTextSofter transition-colors flex items-center flex-shrink-0;
+    @apply text-colorTextSofter transition-colors flex items-center flex-shrink-0
+           -my-1 mr-1 self-stretch px-2;
+    touch-action: none;
   }
 
   .dleName {

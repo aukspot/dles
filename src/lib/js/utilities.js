@@ -105,6 +105,30 @@ export function compareSearchResults(a, b) {
   )
 }
 
+/** What search needs from a dle, worked out once per dle and cached. */
+export function searchEntry(dle) {
+  return {
+    dle,
+    names: searchNames(dle),
+    descLower: dle.description?.toLowerCase() || "",
+  }
+}
+
+/**
+ * Dles from `entries` (made by searchEntry) matching `query`, best first.
+ * Every search box uses this, so they all find and rank the same way.
+ */
+export function searchDles(entries, query) {
+  const queryLower = query.toLowerCase().trim()
+  const results = []
+  for (const { dle, names, descLower } of entries) {
+    const match = searchMatch(names, descLower, queryLower)
+    if (match) results.push({ dle, match, name: dle.name })
+  }
+  results.sort(compareSearchResults)
+  return results.map((r) => r.dle)
+}
+
 export function dleSlug(name) {
   return name
     .toLowerCase()
