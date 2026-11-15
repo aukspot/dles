@@ -4,6 +4,8 @@
     hiddenDleIds,
     pageScope,
     categoryColors,
+    newDles,
+    playedDleIdsSet,
   } from "$lib/stores"
   import { onDestroy, tick } from "svelte"
   import { base } from "$app/paths"
@@ -16,7 +18,11 @@
   import ThemeCard from "$lib/components/Dles/ThemeCard.svelte"
   import DleGroup from "$lib/components/Dles/DleGroup.svelte"
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
+  import DleNameLink from "$lib/components/Dles/DleNameLink.svelte"
   import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
+  import IconNew from "$lib/components/Icons/IconNew.svelte"
+  import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
+  import HeaderIcon from "$lib/components/Header/HeaderIcon.svelte"
 
   export let data
 
@@ -28,6 +34,7 @@
 
   $: groups = data.themes ? groupByTheme(inCategory, data.themes) : []
   $: alphabetical = [...inCategory].sort((a, b) => a.name.localeCompare(b.name))
+  $: newUrls = new Set($newDles.map((d) => d.url))
   const themeCardLayout = false
   const COLLAPSED_COUNT = 6
   const SHADES = ["100%", "72%", "50%"]
@@ -42,14 +49,33 @@
   // SvelteKit restores snapshots after it restores scroll, when the groups
   // were still collapsed, so the scroll position is reapplied here
   export const snapshot = {
-    capture: () => ({ expanded: [...expandedThemes], y: scrollY }),
-    restore: async ({ expanded, y }) => {
-      if (!expanded.length) return
+    capture: () => ({
+      expanded: [...expandedThemes],
+      collapsed: [...collapsedSections],
+      y: scrollY,
+    }),
+    restore: async ({ expanded, collapsed = [], y }) => {
+      if (!expanded.length && !collapsed.length) return
       expandedThemes = new Set(expanded)
+      collapsedSections = new Set(collapsed)
       await tick()
       scrollTo(0, y)
     },
   }
+  // Every visit starts expanded; the snapshot below keeps collapses across back/forward
+  let collapsedSections = new Set()
+  function setSection(id, collapsed) {
+    collapsed ? collapsedSections.add(id) : collapsedSections.delete(id)
+    collapsedSections = collapsedSections
+  }
+  const toggleSection = (id) => setSection(id, !collapsedSections.has(id))
+  // SvelteKit reuses this component between categories, so start each one fresh
+  let sectionsSlug
+  $: if (data.slug !== sectionsSlug) {
+    sectionsSlug = data.slug
+    collapsedSections = new Set()
+  }
+
   // Collapsing to hide only one or two games saves too little to be worth a click
   const collapsible = (group) => group.dles.length > COLLAPSED_COUNT + 2
   $: useThemeCards = themeCardLayout && data.themes
@@ -134,9 +160,23 @@
         style="--category-color: {$categoryColors[data.category]}"
       >
         <ul class="toc-sections">
-          {#if themeGroups.length}<li><a href="#by-theme">By theme</a></li>{/if}
-          <li><a href="#by-name">By name</a></li>
-          <li><a href="#about-games">About each game</a></li>
+          {#if themeGroups.length}<li>
+              <a href="#by-theme" on:click={() => setSection("by-theme", false)}
+                >By theme</a
+              >
+            </li>{/if}
+          <li>
+            <a href="#by-name" on:click={() => setSection("by-name", false)}
+              >By name</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about-games"
+              on:click={() => setSection("about-games", false)}
+              >About each game</a
+            >
+          </li>
         </ul>
         {#if themeGroups.length}
           <ul class="toc-themes">
@@ -144,6 +184,7 @@
               <li>
                 <a
                   href="#theme-{slugifySection(group.theme)}"
+                  on:click={() => setSection("by-theme", false)}
                   class:other={group.other}
                   style={shade(i)}
                   >{group.theme} <span class="toc-count">{group.dles.length}</span></a
@@ -160,71 +201,139 @@
           aria-labelledby="by-theme"
           style="--category-color: {$categoryColors[data.category]}"
         >
-          <h2 id="by-theme" class="about-title">{GamesLabel} by theme</h2>
-          <div class="theme-columns">
-            {#each themeGroups as group, i (group.theme)}
-              <section
-                class="theme-group"
-                class:other={group.other}
-                id="theme-{slugifySection(group.theme)}"
-                style={shade(i)}
+          <h2 id="by-theme" class="about-title">
+            <button
+              type="button"
+              class="section-toggle"
+              aria-expanded={!collapsedSections.has("by-theme")}
+              on:click={() => toggleSection("by-theme")}
+            >
+              {GamesLabel} by theme
+              <span
+                class="chevron"
+                class:collapsed={collapsedSections.has("by-theme")}
+                aria-hidden="true"
+                ><HeaderIcon name="chevronDown" size={16} /></span
               >
-                <h3 class="theme-head">
-                  <span>{group.theme}</span>
-                  <span class="theme-count">{group.dles.length}</span>
-                </h3>
-                <ul class="theme-games">
-                  {#each collapsible(group) && !expandedThemes.has(group.theme) ? group.dles.slice(0, COLLAPSED_COUNT) : group.dles as dle (dle.id)}
-                    <li>
-                      <GameIcon {dle} placeholder />
-                      <a href="{base}/games/{dleSlug(dle.name)}/">{dle.name}</a>
-                    </li>
-                  {/each}
-                </ul>
-                {#if collapsible(group)}
-                  <button
-                    type="button"
-                    class="theme-toggle"
-                    aria-expanded={expandedThemes.has(group.theme)}
-                    on:click={() => toggleTheme(group.theme)}
-                  >
-                    {expandedThemes.has(group.theme)
-                      ? "Show fewer"
-                      : `Show all ${group.dles.length}`}
-                  </button>
-                {/if}
-              </section>
-            {/each}
-          </div>
+            </button>
+          </h2>
+          {#if !collapsedSections.has("by-theme")}
+            <div class="theme-columns">
+              {#each themeGroups as group, i (group.theme)}
+                <section
+                  class="theme-group"
+                  class:other={group.other}
+                  id="theme-{slugifySection(group.theme)}"
+                  style={shade(i)}
+                >
+                  <h3 class="theme-head">
+                    <span>{group.theme}</span>
+                    <span class="theme-count">{group.dles.length}</span>
+                  </h3>
+                  <ul class="theme-games">
+                    {#each collapsible(group) && !expandedThemes.has(group.theme) ? group.dles.slice(0, COLLAPSED_COUNT) : group.dles as dle (dle.id)}
+                      <li>
+                        <GameIcon {dle} placeholder />
+                        <DleNameLink
+                          {dle}
+                          section="category-{data.slug}"
+                        />
+                        {#if $playedDleIdsSet.has(dle.id)}<span
+                            class="played-check"
+                            role="img"
+                            aria-label="Played"
+                            title="Played"><IconCheckBold /></span
+                          >{:else if newUrls.has(dle.url)}<IconNew />{/if}
+                      </li>
+                    {/each}
+                  </ul>
+                  {#if collapsible(group)}
+                    <button
+                      type="button"
+                      class="theme-toggle"
+                      aria-expanded={expandedThemes.has(group.theme)}
+                      on:click={() => toggleTheme(group.theme)}
+                    >
+                      {expandedThemes.has(group.theme)
+                        ? "Show fewer"
+                        : `Show all ${group.dles.length}`}
+                    </button>
+                  {/if}
+                </section>
+              {/each}
+            </div>
+          {/if}
         </section>
       {/if}
 
       <section aria-labelledby="by-name">
-        <h2 id="by-name" class="about-title">{GamesLabel} by name</h2>
-        <div class="column-list dle-card">
-          <DleGroup
-            dleGroup={alphabetical}
-            section="category-{data.slug}"
-            showGameIcons
-          />
-        </div>
+        <h2 id="by-name" class="about-title">
+          <button
+            type="button"
+            class="section-toggle"
+            aria-expanded={!collapsedSections.has("by-name")}
+            on:click={() => toggleSection("by-name")}
+          >
+            {GamesLabel} by name
+            <span
+              class="chevron"
+              class:collapsed={collapsedSections.has("by-name")}
+              aria-hidden="true"
+              ><HeaderIcon name="chevronDown" size={16} /></span
+            >
+          </button>
+        </h2>
+        {#if !collapsedSections.has("by-name")}
+          <div class="column-list dle-card">
+            <DleGroup
+              dleGroup={alphabetical}
+              section="category-{data.slug}"
+              showGameIcons
+            />
+          </div>
+        {/if}
       </section>
 
       <section class="about" aria-labelledby="about-games">
-        <h2 id="about-games" class="about-title">About each {gameLabel}</h2>
-        <ul class="about-list">
-          {#each alphabetical as dle (dle.id)}
-            <li>
-              <GameIcon {dle} size={18} />
-              <a class="about-name" href="{base}/games/{dleSlug(dle.name)}/"
-                >{dle.name}</a
-              >
-              {#if dle.description}
-                <p class="about-desc">{dle.description}</p>
-              {/if}
-            </li>
-          {/each}
-        </ul>
+        <h2 id="about-games" class="about-title">
+          <button
+            type="button"
+            class="section-toggle"
+            aria-expanded={!collapsedSections.has("about-games")}
+            on:click={() => toggleSection("about-games")}
+          >
+            About each {gameLabel}
+            <span
+              class="chevron"
+              class:collapsed={collapsedSections.has("about-games")}
+              aria-hidden="true"
+              ><HeaderIcon name="chevronDown" size={16} /></span
+            >
+          </button>
+        </h2>
+        {#if !collapsedSections.has("about-games")}
+          <ul class="about-list">
+            {#each alphabetical as dle (dle.id)}
+              <li>
+                <GameIcon {dle} size={18} />
+                <a class="about-name" href="{base}/games/{dleSlug(dle.name)}/"
+                  >{dle.name}</a
+                >
+                {#if $playedDleIdsSet.has(dle.id)}<span
+                    class="played-check"
+                    role="img"
+                    aria-label="Played"
+                    title="Played"><IconCheckBold /></span
+                  >{:else if newUrls.has(dle.url)}<span class="about-new"
+                    ><IconNew /></span
+                  >{/if}
+                {#if dle.description}
+                  <p class="about-desc">{dle.description}</p>
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        {/if}
       </section>
     </div>
   {:else}
@@ -284,6 +393,28 @@
     @apply m-0 mb-2 text-lg font-bold text-colorText;
   }
 
+  .section-toggle {
+    @apply -mx-1 flex cursor-pointer items-center gap-1.5 rounded border-0 bg-transparent px-1
+           text-left font-bold text-colorText;
+    font-size: inherit;
+  }
+
+  .section-toggle:focus-visible {
+    @apply outline outline-2 outline-blue-500;
+  }
+
+  .section-toggle .chevron {
+    @apply flex text-colorTextSoft transition-transform;
+  }
+
+  .section-toggle:hover .chevron {
+    @apply text-colorText;
+  }
+
+  .chevron.collapsed {
+    transform: rotate(-90deg);
+  }
+
   .about-list {
     @apply m-0 grid list-none gap-x-6 gap-y-3 p-0;
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
@@ -296,6 +427,21 @@
 
   .about-name {
     @apply font-semibold text-colorLink underline;
+  }
+
+  .about-new :global(svg) {
+    @apply ml-1;
+    vertical-align: -0.15em;
+  }
+
+  .played-check {
+    @apply ml-1 inline-block text-green-700 dark:text-green-400;
+  }
+
+  .played-check :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
+    vertical-align: baseline;
   }
 
   .about-desc {
@@ -417,7 +563,7 @@
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }
 
-  .theme-games a {
+  .theme-games :global(.name-link) {
     @apply text-base text-colorText underline decoration-colorTextSoftest underline-offset-2
            hover:decoration-colorText;
   }

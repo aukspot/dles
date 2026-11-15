@@ -64,7 +64,6 @@
 <ModalPanel title="Feedback for {dle.name}?" {onClose} maxWidth="28rem">
   <div class="feedback">
     {#if !step}
-      <p class="note">What would you like to tell us?</p>
       <div class="steps">
         {#each STEPS as option (option.id)}
           <button

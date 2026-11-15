@@ -14,8 +14,8 @@
     hiddenDleIdsSet,
     playedDleIdsSet,
     feedbackDle,
+    favoriteIds,
   } from "$lib/stores"
-  import { dev } from "$app/environment"
   import DleNameList from "$lib/components/Dles/DleNameList.svelte"
   import ResetClock from "$lib/components/Dles/ResetClock.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
@@ -50,6 +50,7 @@
   )
   $: isHidden = $hiddenDleIds.includes(dle.id)
   $: isPlayed = $playedDleIdsSet.has(dle.id)
+  $: isFavorited = $favoriteIds.includes(dle.id)
 
   $: notHidden = (list) => list.filter((d) => !$hiddenDleIdsSet.has(d.id))
   $: sameSiteDles = notHidden(data.sameSite.dles)
@@ -85,341 +86,451 @@
 </svelte:head>
 
 <PageIntro
-  title={dle.name}
+  showIntro={false}
   toolbarFirst
-  actionsBesideTitle
   {crumbs}
   crumbsCurrent={{ label: dle.name, href: `/games/${dle.slug}/` }}
->
-  <svelte:fragment slot="icon">
-    <GameIcon {dle} size={28} />
-  </svelte:fragment>
-  <svelte:fragment slot="actions">
-    {#if !isActive}
-      <span class="status-badge {dle.status}">{EVENT_LABELS[dle.status]}</span>
-    {/if}
-    {#if isActive}
-      <div class="header-favorite">
-        <DleFavorite {dle} size="small" />
-      </div>
-    {/if}
-    {#if !isRemoved}
-      <div class="header-play">
-        <PlayButton
-          {dle}
-          on:click={handlePlay}
-          on:auxclick={handlePlay}
-          on:contextmenu={() => playedDles.markAsPlayed(dle)}
-        />
-      </div>
-    {/if}
-    <button
-      type="button"
-      class="feedback-btn"
-      aria-haspopup="dialog"
-      title="Send feedback about {dle.name}"
-      on:click={() => ($feedbackDle = dle)}
-    >
-      <IconFeedback /><span class="feedback-label">Feedback</span>
-    </button>
-  </svelte:fragment>
+/>
 
-  {#if dle.description}
-    <p class="intro-description">{dle.description}</p>
-  {/if}
-  {#if !isRemoved}
-    <div class="intro-play">
-      <PlayButton
-        {dle}
-        on:click={handlePlay}
-        on:auxclick={handlePlay}
-        on:contextmenu={() => playedDles.markAsPlayed(dle)}
-      />
-    </div>
-  {/if}
-  {#if isActive && dle.reset}
-    <div class="intro-reset">
-      <ResetClock reset={dle.reset} layout="inline" />
-    </div>
-  {/if}
-</PageIntro>
-
-<div class="page">
-  <section class="card bevel details-card">
-    <h2 class="section-title">
-      <svg
-        class="section-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        ><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5h.01" /></svg
-      >
-      Details
-    </h2>
-
-    {#if dle.screenshot}
-      <figure class="screenshot">
-        <img
-          src={dle.screenshot}
-          alt="Screenshot of {dle.name}"
-          loading="lazy"
-        />
-      </figure>
-    {/if}
-
-    <dl class="facts">
-      <dt>Website</dt>
-      <dd class="break-words">
-        {#if isRemoved}
-          <span class="dead-url">{dle.url}</span>
-        {:else}
-          <a
-            href={dle.url}
-            target="_blank"
-            on:click={handlePlay}
-            on:auxclick={handlePlay}
-            on:contextmenu={() => playedDles.markAsPlayed(dle)}
-          >
-            {dle.url}
-          </a>
-        {/if}
-      </dd>
-
-      {#if dle.archive_url}
-        <dt>Archive</dt>
-        <dd class="break-words">
-          {#if isRemoved}
-            <span class="dead-url">{dle.archive_url}</span>
-          {:else}
-            <a href={dle.archive_url} target="_blank">{dle.archive_url}</a>
+<div class="page-wrap">
+  <div class="page" class:is-hidden={isHidden} inert={isHidden}>
+    <div class="main-col">
+      <div class="main-inner">
+        <header class="game-head">
+          <div class="title-line">
+            <GameIcon {dle} size={40} />
+            <!-- Before the title so it can float beside it on phones -->
+            {#if !isRemoved}
+              <div class="title-play">
+                <PlayButton
+                  {dle}
+                  on:click={handlePlay}
+                  on:auxclick={handlePlay}
+                  on:contextmenu={() => playedDles.markAsPlayed(dle)}
+                />
+              </div>
+            {/if}
+            <h1>{dle.name}</h1>
+            {#if !isActive}
+              <span class="status-badge {dle.status}"
+                >{EVENT_LABELS[dle.status]}</span
+              >
+            {/if}
+          </div>
+          {#if dle.description}
+            <p class="intro-description">{dle.description}</p>
           {/if}
-        </dd>
-      {/if}
-
-      <!-- Category and themes: only while developing, not in production yet -->
-      {#if dev}
-        <dt class="dev-only">Category</dt>
-        <dd>{dle.category ?? "None"}</dd>
-
-        <dt class="dev-only">Themes</dt>
-        <dd>{dle.themes?.length ? dle.themes.join(", ") : "None"}</dd>
-      {/if}
-
-      {#if dle.previous_names?.length}
-        <dt>Formerly</dt>
-        <dd>{dle.previous_names.join(", ")}</dd>
-      {/if}
-
-      {#if dle.notes}
-        <dt>Notes</dt>
-        <dd>{dle.notes}</dd>
-      {/if}
-    </dl>
-
-    {#if isActive}
-      <div class="actions">
-        <div class="action">
-          <a
-            class="report"
-            href="{REPORT_URL}?dle={encodeURIComponent(dle.name)}&id={dle.id}"
-            target="_blank"
-            title="Report a problem with {dle.name}"
-          >
-            <IconBug />
-            <span>Report</span>
-          </a>
-        </div>
-        <div class="action" class:on={isHidden}>
-          <HideButton {dle} size="small" label={isHidden ? "Hidden" : "Hide"} />
-        </div>
-        <div class="action played" class:on={isPlayed}>
-          <PlayedButton {dle} label={isPlayed ? "Played" : "Mark as played"} />
-        </div>
-      </div>
-    {/if}
-  </section>
-
-  {#if history.length || sameSiteDles.length || related.length || sameCategory.length}
-    <div class="card bevel more-card">
-      {#if sameSiteDles.length}
-        <section class="sub-section">
-          <h3 class="section-title">
-            <svg
-              class="section-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              ><circle cx="12" cy="12" r="9" /><path
-                d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
-              /></svg
-            >
-            More from <span class="site">{data.sameSite.site}</span>
-          </h3>
-          <DleNameList dles={sameSiteDles} />
-        </section>
-      {/if}
-
-      {#if related.length}
-        <section class="sub-section">
-          <h3 class="section-title">
-            <svg
-              class="section-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              ><path d="m12 3-9 5 9 5 9-5-9-5Z" /><path
-                d="m3 13 9 5 9-5"
-              /></svg
-            >
-            Similar dles
-          </h3>
-          {#each related as group (group.label)}
-            <div class="related-group">
-              {#if related.length > 1}
-                <div class="group-label">
-                  {#each group.themes as theme, t}
-                    {#if t > 0}<span class="plus">+</span>{/if}
-                    <span class="theme-chip">{theme}</span>
-                  {/each}
-                  {#if group.otherCategory}
-                    <span>other categories</span>
-                  {/if}
+          <div class="intro-buttons">
+            <div class="secondary-buttons">
+              <button
+                type="button"
+                class="pill-btn"
+                aria-haspopup="dialog"
+                title="Send feedback about {dle.name}"
+                on:click={() => ($feedbackDle = dle)}
+              >
+                <IconFeedback /><span>Feedback</span>
+              </button>
+              {#if isActive}
+                <div class="pill-btn fav-pill">
+                  <DleFavorite
+                    {dle}
+                    size="small"
+                    label={isFavorited ? "Favorited" : "Favorite"}
+                  />
                 </div>
               {/if}
-              <DleNameList dles={group.dles} />
             </div>
-          {/each}
-        </section>
-      {/if}
+          </div>
+          {#if isActive && dle.reset}
+            <div class="intro-reset">
+              <ResetClock reset={dle.reset} layout="inline" />
+            </div>
+          {/if}
+        </header>
 
-      {#if sameCategory.length}
-        <section class="sub-section">
-          <h3 class="section-title">
-            <span class="section-icon">
-              <svelte:component this={categoryIcons[dle.category]} />
-            </span>
-            More from <span class="site">{dle.category}</span>
-          </h3>
-          <DleNameList dles={sameCategory} />
-        </section>
-      {/if}
+        {#if dle.screenshot}
+          <figure class="screenshot mobile-shot">
+            <img
+              src={dle.screenshot}
+              alt="Screenshot of {dle.name}"
+              loading="lazy"
+            />
+          </figure>
+        {/if}
 
-      {#if history.length}
-        <section class="sub-section">
-          <h3 class="section-title">
-            <svg
-              class="section-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              ><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg
-            >
-            History
-          </h3>
-          <ol class="history">
-            {#each history as event}
-              <li>
-                <span class="event"
-                  >{EVENT_LABELS[event.event] ?? event.event}</span
+        <section class="details" aria-label="Details">
+          <dl class="facts">
+            <dt>Website</dt>
+            <dd class="break-words">
+              {#if isRemoved}
+                <span class="dead-url">{dle.url}</span>
+              {:else}
+                <a
+                  href={dle.url}
+                  target="_blank"
+                  on:click={handlePlay}
+                  on:auxclick={handlePlay}
+                  on:contextmenu={() => playedDles.markAsPlayed(dle)}
                 >
-                <span class="date">{formatDate(event.date)}</span>
-                {#if event.reason}
-                  <div class="reason">{event.reason}</div>
+                  {dle.url}
+                </a>
+              {/if}
+            </dd>
+
+            {#if dle.archive_url}
+              <dt>Archive</dt>
+              <dd class="break-words">
+                {#if isRemoved}
+                  <span class="dead-url">{dle.archive_url}</span>
+                {:else}
+                  <a href={dle.archive_url} target="_blank">{dle.archive_url}</a>
                 {/if}
-              </li>
-            {/each}
-          </ol>
+              </dd>
+            {/if}
+
+            {#if dle.previous_names?.length}
+              <dt>Formerly</dt>
+              <dd>{dle.previous_names.join(", ")}</dd>
+            {/if}
+
+            {#if dle.notes}
+              <dt>Notes</dt>
+              <dd>{dle.notes}</dd>
+            {/if}
+
+            {#if history.length}
+              <dt>History</dt>
+              <dd>
+                <ol class="history">
+                  {#each history as event}
+                    <li>
+                      <span class="event"
+                        >{EVENT_LABELS[event.event] ?? event.event}</span
+                      >
+                      <span class="date">{formatDate(event.date)}</span>
+                      {#if event.reason}
+                        <div class="reason">{event.reason}</div>
+                      {/if}
+                    </li>
+                  {/each}
+                </ol>
+              </dd>
+            {/if}
+          </dl>
+
+          {#if isActive}
+            <div class="actions">
+              <div class="action">
+                <a
+                  class="report"
+                  href="{REPORT_URL}?dle={encodeURIComponent(
+                    dle.name,
+                  )}&id={dle.id}"
+                  target="_blank"
+                  title="Report a problem with {dle.name}"
+                >
+                  <IconBug />
+                  <span>Report</span>
+                </a>
+              </div>
+              <div class="action" class:on={isHidden}>
+                <HideButton
+                  {dle}
+                  size="small"
+                  label={isHidden ? "Hidden" : "Hide"}
+                />
+              </div>
+              <div class="action played" class:on={isPlayed}>
+                <PlayedButton
+                  {dle}
+                  label={isPlayed ? "Played" : "Mark as played"}
+                />
+              </div>
+            </div>
+          {/if}
         </section>
+      </div>
+    </div>
+
+    <aside class="side-col">
+      {#if dle.screenshot}
+        <figure class="screenshot desktop-shot">
+          <img
+            src={dle.screenshot}
+            alt="Screenshot of {dle.name}"
+            loading="lazy"
+          />
+        </figure>
       {/if}
+
+      {#if sameSiteDles.length || related.length || sameCategory.length}
+        <div class="card bevel more-card">
+          {#if sameSiteDles.length}
+            <section class="sub-section">
+              <h3 class="section-title">
+                <svg
+                  class="section-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  ><circle cx="12" cy="12" r="9" /><path
+                    d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
+                  /></svg
+                >
+                More from <span class="site">{data.sameSite.site}</span>
+              </h3>
+              <DleNameList dles={sameSiteDles} />
+            </section>
+          {/if}
+
+          {#if related.length}
+            <section class="sub-section">
+              <h3 class="section-title">
+                <svg
+                  class="section-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  ><path d="m12 3-9 5 9 5 9-5-9-5Z" /><path
+                    d="m3 13 9 5 9-5"
+                  /></svg
+                >
+                Similar dles
+              </h3>
+              {#each related as group (group.label)}
+                <div class="related-group">
+                  {#if related.length > 1}
+                    <div class="group-label">
+                      {#each group.themes as theme, t}
+                        {#if t > 0}<span class="plus">+</span>{/if}
+                        <span class="theme-chip">{theme}</span>
+                      {/each}
+                      {#if group.otherCategory}
+                        <span>other categories</span>
+                      {/if}
+                    </div>
+                  {/if}
+                  <DleNameList dles={group.dles} />
+                </div>
+              {/each}
+            </section>
+          {/if}
+
+          {#if sameCategory.length}
+            <section class="sub-section">
+              <h3 class="section-title">
+                <span class="section-icon">
+                  <svelte:component this={categoryIcons[dle.category]} />
+                </span>
+                More from <span class="site">{dle.category}</span>
+              </h3>
+              <DleNameList dles={sameCategory} />
+            </section>
+          {/if}
+        </div>
+      {/if}
+    </aside>
+  </div>
+  {#if isHidden}
+    <div class="hidden-overlay" role="status">
+      <div class="hidden-box">
+        <p class="hidden-title">You've hidden this game</p>
+        <div class="hidden-unhide">
+          <HideButton {dle} size="small" label="Unhide" />
+        </div>
+      </div>
     </div>
   {/if}
 </div>
 
 <style lang="postcss">
-  .feedback-btn {
-    @apply ml-auto flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-[1.5px]
+  .pill-btn {
+    @apply flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-[1.5px]
            border-colorNeutralSoft bg-transparent px-2.5 text-sm font-semibold text-colorTextSoft
            hover:border-colorBorder hover:text-colorText;
     min-height: 2.25rem;
   }
 
-  .feedback-btn :global(svg) {
+  .pill-btn :global(svg) {
     @apply h-5 w-5;
   }
 
-  @media (max-width: 47.99em) {
-    .feedback-label {
-      @apply sr-only;
+  .page {
+    @apply w-full max-w-xl px-0 pb-4 flex flex-col gap-4 md:px-2;
+  }
+
+  .main-col {
+    @apply relative min-w-0 rounded-sm bg-colorCardC px-3 py-4 md:p-4;
+  }
+
+  .main-inner,
+  .side-col {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .mobile-shot {
+    @apply lg:hidden;
+  }
+
+  .desktop-shot {
+    @apply hidden lg:block;
+  }
+
+  .page-wrap {
+    @apply relative;
+  }
+
+  .page.is-hidden {
+    @apply select-none opacity-10 grayscale;
+  }
+
+  .hidden-overlay {
+    @apply absolute inset-0 flex justify-center p-4 text-center;
+  }
+
+  .hidden-box {
+    @apply flex h-fit flex-col items-center gap-3;
+    margin-top: 4rem;
+  }
+
+  /* The single-column phone layout is long, so keep the message in view there */
+  @media (max-width: 63.99em) {
+    .hidden-box {
+      @apply sticky;
+      top: 30vh;
     }
   }
 
-  .page {
-    @apply w-full max-w-xl px-2 pb-4 flex flex-col gap-4;
+  .hidden-title {
+    @apply m-0 text-xl font-bold text-colorText;
   }
 
   @media (min-width: 64em) {
     .page {
       @apply grid max-w-none items-start gap-x-6;
-      grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
-    }
-
-    .page > :global(*) {
-      grid-column: 1;
-    }
-
-    .page > .more-card {
-      grid-column: 2;
-      grid-row: 1 / span 3;
+      grid-template-columns: minmax(0, 1fr) 28rem;
     }
   }
 
-  .header-favorite {
-    @apply flex w-7 shrink-0 items-center justify-center;
-    height: 2.25rem;
+  .fav-pill {
+    @apply p-0;
   }
 
-  .header-favorite :global(.favorite-button),
-  .header-favorite :global(.favorite-button svg) {
-    @apply w-7 h-7;
-  }
-
-  .header-play :global(.play-button) {
-    @apply w-auto px-4 text-sm;
+  .fav-pill :global(.favorite-button) {
+    @apply h-full px-2.5 text-sm font-semibold;
     min-height: 2.25rem;
   }
 
-  /* Phones get the play button under the description instead of in the toolbar */
-  .header-play {
-    @apply hidden lg:block;
+  .fav-pill :global(.favorite-button:hover) {
+    transform: none;
   }
 
-  .intro-play {
-    @apply mt-3 lg:hidden;
+  .intro-buttons {
+    @apply mt-3 flex max-w-[24rem] flex-col gap-2;
   }
 
-  .intro-play :global(.play-button) {
-    @apply w-full text-base;
-    min-height: 2.75rem;
+  .title-play {
+    @apply order-last ml-auto shrink-0;
+  }
+
+  .title-play :global(.play-button) {
+    @apply w-auto px-6;
+  }
+
+  .secondary-buttons {
+    @apply grid grid-cols-2 gap-2;
+  }
+
+  .secondary-buttons .pill-btn {
+    @apply justify-center;
+  }
+
+  .fav-pill :global(.favorite-button) {
+    @apply w-full;
+  }
+
+  .hidden-unhide :global(button) {
+    @apply gap-1.5 rounded-md border-[1.5px] border-colorBorder bg-colorCardC px-4 py-2
+           text-base font-semibold;
+    transform: none;
+  }
+
+  .hidden-unhide :global(svg) {
+    @apply h-5 w-5;
+  }
+
+  .title-line {
+    @apply flex min-w-0 items-center gap-2.5;
+  }
+
+  h1 {
+    @apply m-0 text-3xl font-bold leading-tight text-colorText;
+    overflow-wrap: break-word;
+  }
+
+  /* On phones the title wraps around the Play button instead of squeezing beside it */
+  @media (max-width: 47.99em) {
+    /* Not a flow-root, so the Play float spills into the description and it wraps too */
+    .title-line {
+      @apply relative block text-2xl leading-tight;
+    }
+
+    /* Some games have no icon, and then the title shouldn't be indented */
+    .game-head :global(.title-line:has(> .game-icon)) {
+      padding-left: calc(28px + 0.5rem);
+    }
+
+    .intro-buttons {
+      clear: right;
+    }
+
+    /* Zero-width spacer pushes Play down a line so the title's first line runs above it */
+    .title-line::before {
+      content: "";
+      float: right;
+      height: 2.75rem;
+    }
+
+    .title-play {
+      @apply float-right mb-1 ml-2 mt-1;
+      clear: right;
+    }
+
+    .title-play :global(.play-button) {
+      @apply px-4;
+    }
+
+    /* Hangs in the left padding so wrapped title lines never run under it */
+    .title-line > :global(.game-icon) {
+      @apply absolute left-0;
+      top: 0.4rem;
+      /* Overrides GameIcon's inline size, which is set for desktop */
+      width: 28px !important;
+      height: 28px !important;
+      font-size: 20px !important;
+    }
+
+    h1 {
+      @apply inline text-2xl;
+      hyphens: auto;
+    }
+
+    .title-line .status-badge {
+      @apply ml-2 inline-block align-middle;
+    }
   }
 
   .intro-description {
-    @apply m-0 mt-1 max-w-2xl text-base text-colorText;
+    @apply m-0 mt-1.5 max-w-2xl text-lg text-colorText;
   }
 
   .intro-reset {
@@ -446,8 +557,8 @@
     @apply p-4 bg-colorCardC rounded-sm flex flex-col gap-4;
   }
 
-  .details-card > .section-title {
-    @apply -mt-4 mb-0 rounded-t-sm;
+  .details {
+    @apply flex flex-col gap-4;
   }
 
   .screenshot {
@@ -499,16 +610,6 @@
 
   .facts dt {
     @apply font-bold text-colorTextSoft;
-  }
-
-  /* Rows only shown in development */
-  .facts dt.dev-only {
-    @apply italic;
-  }
-
-  .facts dt.dev-only::after {
-    content: " (dev)";
-    @apply font-normal text-colorTextSofter;
   }
 
   .facts dd {

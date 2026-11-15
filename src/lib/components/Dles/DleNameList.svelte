@@ -1,29 +1,14 @@
 <script>
-  import { poppedUpDle, favoriteIds } from "$lib/stores"
-  import DlePopUp from "./DlePopUp.svelte"
+  import { favoriteIds } from "$lib/stores"
   import GameIcon from "./GameIcon.svelte"
+  import DleNameLink from "./DleNameLink.svelte"
   import IconFavoriteFilled from "../Icons/IconFavoriteFilled.svelte"
 
   // Each dle needs id, slug, name, description, url, category
   export let dles = []
-
-  let anchors = {}
+  export let section = "game-page"
 
   $: favorited = new Set($favoriteIds)
-
-  const popupKey = (dle) => `name-list-${dle.id}`
-
-  function handleClick(event, dle) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    $poppedUpDle = $poppedUpDle === popupKey(dle) ? "" : popupKey(dle)
-  }
-
-  function handleClickOutside(event) {
-    const target = event.detail?.originalEvent?.target
-    if (target?.closest(".dlePopUp") || target?.closest(".name-link")) return
-    $poppedUpDle = ""
-  }
 </script>
 
 <ul class="name-list">
@@ -31,28 +16,13 @@
     <li>
       <GameIcon {dle} placeholder />
       <span class="name-wrap">
-        <a
-          class="name-link"
-          href="/games/{dle.slug}/"
-          bind:this={anchors[dle.id]}
-          on:click={(event) => handleClick(event, dle)}
-        >
-          {dle.name}
-        </a>
+        <DleNameLink {dle} {section} position={i} />
         {#if favorited.has(dle.id)}
           <span class="favorite-mark" title="In your favorites">
             <IconFavoriteFilled />
           </span>
         {/if}
       </span>
-      {#if $poppedUpDle === popupKey(dle)}
-        <DlePopUp
-          {dle}
-          {handleClickOutside}
-          position={i}
-          referenceEl={anchors[dle.id]}
-        />
-      {/if}
     </li>
   {/each}
 </ul>
@@ -83,8 +53,7 @@
     @apply block w-[1.25em] h-[1.25em];
   }
 
-  .name-link {
-    @apply text-colorText hover:text-colorText underline decoration-2 decoration-colorTextSoftest
-           underline-offset-[3px] hover:decoration-colorText transition-colors;
+  .name-wrap :global(.name-link) {
+    @apply text-colorText no-underline decoration-2 underline-offset-[3px] hover:underline;
   }
 </style>

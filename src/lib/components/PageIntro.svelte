@@ -14,6 +14,7 @@
   export let titleColor = null
   export let crumbsCurrent = null
   export let actionsBesideTitle = false
+  export let showIntro = true
 
   let search
   let searchOpen = false
@@ -35,26 +36,28 @@
       <Breadcrumbs items={crumbs} current={crumbsCurrent} />
     </div>
   {/if}
-  <div class="intro-text">
-    {#if $$slots.lead}
-      <slot name="lead" />
-    {:else}
-      <div class="title-line" class:actions-beside={actionsBesideTitle}>
-        <div
-          class="title-badge"
-          class:colored={titleColor}
-          style={titleColor ? `background-color: ${titleColor}` : null}
-        >
-          <slot name="icon" />
-          <h1>{title}</h1>
-          {#if count && titleColor}<span class="count">{count}</span>{/if}
+  {#if showIntro}
+    <div class="intro-text">
+      {#if $$slots.lead}
+        <slot name="lead" />
+      {:else}
+        <div class="title-line" class:actions-beside={actionsBesideTitle}>
+          <div
+            class="title-badge"
+            class:colored={titleColor}
+            style={titleColor ? `background-color: ${titleColor}` : null}
+          >
+            <slot name="icon" />
+            <h1>{title}</h1>
+            {#if count && titleColor}<span class="count">{count}</span>{/if}
+          </div>
+          {#if count && !titleColor}<span class="count">{count}</span>{/if}
+          <slot name="actions" />
         </div>
-        {#if count && !titleColor}<span class="count">{count}</span>{/if}
-        <slot name="actions" />
-      </div>
-      <slot />
-    {/if}
-  </div>
+        <slot />
+      {/if}
+    </div>
+  {/if}
 
   <div class="toolbar js-only" class:mobile-hidden={hideToolbarOnMobile}>
     <InlineSearch
