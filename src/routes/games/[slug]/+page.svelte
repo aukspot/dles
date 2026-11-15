@@ -195,8 +195,7 @@
           {#if isRemoved}
             <span class="dead-url">{dle.archive_url}</span>
           {:else}
-            <a href={dle.archive_url} target="_blank">{dle.archive_url}</a
-            >
+            <a href={dle.archive_url} target="_blank">{dle.archive_url}</a>
           {/if}
         </dd>
       {/if}
@@ -226,9 +225,7 @@
         <div class="action">
           <a
             class="report"
-            href="{REPORT_URL}?dle={encodeURIComponent(
-              dle.name,
-            )}&id={dle.id}"
+            href="{REPORT_URL}?dle={encodeURIComponent(dle.name)}&id={dle.id}"
             target="_blank"
             title="Report a problem with {dle.name}"
           >
@@ -237,17 +234,10 @@
           </a>
         </div>
         <div class="action" class:on={isHidden}>
-          <HideButton
-            {dle}
-            size="small"
-            label={isHidden ? "Hidden" : "Hide"}
-          />
+          <HideButton {dle} size="small" label={isHidden ? "Hidden" : "Hide"} />
         </div>
         <div class="action played" class:on={isPlayed}>
-          <PlayedButton
-            {dle}
-            label={isPlayed ? "Played" : "Mark as played"}
-          />
+          <PlayedButton {dle} label={isPlayed ? "Played" : "Mark as played"} />
         </div>
       </div>
     {/if}
@@ -400,7 +390,8 @@
   }
 
   .header-favorite {
-    @apply flex w-7 h-7 shrink-0 items-center justify-center;
+    @apply flex w-7 shrink-0 items-center justify-center;
+    height: 2.25rem;
   }
 
   .header-favorite :global(.favorite-button),

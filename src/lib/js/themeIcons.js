@@ -35,5 +35,5 @@ export const themeIcons = {
   "Word Ladders": IconThemeWordLadders,
   "Word Searches": IconThemeWordSearch,
   "Wordle-likes": IconThemeWordleLike,
-  "Miscellaneous": IconMiscellaneous
+  Other: IconMiscellaneous
 }

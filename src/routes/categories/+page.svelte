@@ -25,10 +25,7 @@
 </svelte:head>
 
 <PageIntro title="Categories" toolbarFirstOnMobile>
-  <p class="intro-sub">
-    Categories group similar daily games together! Every game has a category
-    that best represents it. {$clickWord} a category to see
-  </p>
+  <p class="intro-sub">Browse dles by category!</p>
 </PageIntro>
 
 <div class="page">

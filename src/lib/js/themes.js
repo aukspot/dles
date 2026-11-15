@@ -56,7 +56,7 @@ export function themeColor(theme, themes = wordsThemes) {
   return accent(hue.toFixed(0), 90, 50)
 }
 
-export const UNTHEMED_SECTION = "Miscellaneous"
+export const UNTHEMED_SECTION = "Other"
 export const UNTHEMED_DESCRIPTION =
   "Games without a subcategory."
 
@@ -83,10 +83,21 @@ export function groupByTheme(dles, themes = wordsThemes) {
   return groups
 }
 
+// Too narrow to browse by, but still used to recommend similar dles
+export const similarityOnlyThemes = new Set([
+  "Capturing",
+  "Chess Puzzles",
+  "Chess Variants",
+  "Piece Placement",
+])
+
+const browsableThemes = (dle) =>
+  (dle.themes ?? []).filter((theme) => !similarityOnlyThemes.has(theme))
+
 export function groupByTagged(dles) {
   const byTheme = new Map()
   for (const dle of dles) {
-    for (const theme of dle.themes ?? []) {
+    for (const theme of browsableThemes(dle)) {
       if (!byTheme.has(theme)) byTheme.set(theme, [])
       byTheme.get(theme).push(dle)
     }
@@ -96,7 +107,7 @@ export function groupByTagged(dles) {
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .map(([theme, members]) => ({ theme, dles: members }))
 
-  const other = dles.filter((dle) => !dle.themes?.length)
+  const other = dles.filter((dle) => !browsableThemes(dle).length)
   if (other.length) groups.push({ theme: "Other", dles: other, other: true })
 
   return groups

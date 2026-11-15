@@ -241,7 +241,7 @@
   }
 
   .panel :global(.results-count) {
-    @apply mb-0;
+    @apply mb-0 py-1.5;
   }
 
   .panel :global(.results-container) {

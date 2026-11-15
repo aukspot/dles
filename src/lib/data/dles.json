@@ -918,6 +918,7 @@
     "description": "Connect the two movie actors in the fewest links possible.",
     "category": "Movies/TV",
     "themes": [
+      "Movies",
       "Actors",
       "Connecting"
     ],
@@ -7040,8 +7041,7 @@
     "description": "Guess how many given objects it takes to balance the scale, 5 rounds every day.",
     "category": "Estimation",
     "themes": [
-      "Weight",
-      "Counting"
+      "Weight"
     ],
     "id": 842
   },
@@ -7524,8 +7524,7 @@
     "description": "Guess how many things it takes to balance the other thing on the scale.",
     "category": "Estimation",
     "themes": [
-      "Weight",
-      "Counting"
+      "Weight"
     ],
     "id": 856
   },

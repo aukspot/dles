@@ -204,7 +204,7 @@
 
 <style lang="postcss">
   .grid-container {
-    @apply pb-3 mb-2 gap-2 lg:gap-3;
+    @apply pb-3 mb-2 gap-1.5;
     display: grid;
     grid-template-columns: repeat(var(--num-columns), 1fr);
     width: 100%;

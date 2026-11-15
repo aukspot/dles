@@ -10,8 +10,17 @@
   import { dleSlug } from "$lib/js/utilities"
   import { recommendFromFavorites, categoryBreakdown } from "$lib/js/recommend"
   import FavoriteButton from "../Buttons/FavoriteButton.svelte"
+  import HeaderIcon from "../Header/HeaderIcon.svelte"
 
-  $: breakdown = categoryBreakdown($favorites)
+  export let highlightCategories = null
+
+  let showAll = false
+  $: grouped = categoryBreakdown($favorites)
+  $: canExpand = grouped.some((r) => r.other)
+  $: breakdown =
+    showAll && canExpand
+      ? categoryBreakdown($favorites, { maxRows: Infinity })
+      : grouped
   $: slices = pieSlices(breakdown, $favorites.length, $categoryColors)
   $: pieLabel = breakdown
     .map((r) => `${r.category}: ${r.count}`)
@@ -20,6 +29,19 @@
   $: recommendations = recommendFromFavorites($favorites, $dles, {
     hiddenIds: $hiddenDleIdsSet,
   })
+
+  let selected = null
+  function select(slice) {
+    selected = slice && slice.category !== selected ? slice.category : null
+    highlightCategories = selected
+      ? new Set(slice.other ? slice.rest : [slice.category])
+      : null
+  }
+
+  function toggleShowAll() {
+    showAll = !showAll
+    select(null)
+  }
 
   // Below this share there's no room for an icon inside the slice
   const MIN_ICON_SWEEP = 0.55
@@ -67,13 +89,33 @@
       <div class="pie">
         <!-- The category colours are translucent, so they sit on the same
              base as the section headers on the homepage -->
-        <svg viewBox="-1 -1 2 2" role="img" aria-label={pieLabel}>
-          <circle class="pie-base" r="1" />
+        <!-- Slices are a pointer shortcut; the legend buttons are the
+             keyboard-accessible way to pick a category -->
+        <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+        <svg
+          viewBox="-1 -1 2 2"
+          role="img"
+          aria-label={pieLabel}
+          class:has-selection={selected}
+        >
+          <circle class="pie-base" r="1" on:click={() => select(null)} />
           {#each slices as slice (slice.category)}
             {#if slice.full}
-              <circle r="1" fill={slice.color}><title>{slice.title}</title></circle>
+              <circle
+                r="1"
+                fill={slice.color}
+                class:active={selected === slice.category}
+                on:click={() => select(slice)}
+                ><title>{slice.title}</title></circle
+              >
             {:else}
-              <path d={slice.d} fill={slice.color}><title>{slice.title}</title></path>
+              <path
+                d={slice.d}
+                fill={slice.color}
+                class:active={selected === slice.category}
+                on:click={() => select(slice)}
+                ><title>{slice.title}</title></path
+              >
             {/if}
           {/each}
         </svg>
@@ -88,18 +130,45 @@
           {/if}
         {/each}
       </div>
-      <ul class="legend">
+      <ul class="legend" class:has-selection={selected}>
         {#each slices as slice (slice.category)}
-          <li class="legend-row" title={slice.title}>
-            <span
-              class="swatch"
-              style="background-image: linear-gradient({slice.color}, {slice.color})"
-            ></span>
-            <span class="legend-name">{slice.category}</span>
-            <span class="legend-value">{slice.count}</span>
-            <span class="legend-percent">{slice.percent}%</span>
+          <li class="legend-row">
+            <button
+              type="button"
+              class="legend-btn"
+              class:active={selected === slice.category}
+              aria-pressed={selected === slice.category}
+              title={slice.title}
+              on:click={() => select(slice)}
+            >
+              <span
+                class="swatch"
+                style="background-image: linear-gradient({slice.color}, {slice.color})"
+              ></span>
+              <span class="legend-name"
+                >{slice.other ? `Other (${slice.rest.length})` : slice.category}</span
+              >
+              <span class="legend-value">{slice.count}</span>
+              <span class="legend-percent">{slice.percent}%</span>
+            </button>
           </li>
         {/each}
+        {#if canExpand}
+          <li class="legend-row">
+            <button
+              type="button"
+              class="show-all"
+              aria-expanded={showAll}
+              on:click={toggleShowAll}
+              >{showAll ? "Show fewer" : `Show all ${categoryCount}`}<span
+                class="chevron"
+                class:up={showAll}
+                aria-hidden="true"
+                ><HeaderIcon name="chevronDown" size={14} /></span
+              ></button
+            >
+          </li>
+        {/if}
       </ul>
     </div>
   </section>
@@ -161,8 +230,29 @@
     stroke-linejoin: round;
   }
 
-  .pie svg :is(path, circle):not(.pie-base):hover {
-    opacity: 0.8;
+  .pie svg :is(path, circle):not(.pie-base) {
+    @apply cursor-pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .has-selection :is(path, circle):not(.pie-base, .active),
+  .legend.has-selection .legend-btn:not(.active) {
+    opacity: 0.4;
+  }
+
+  .show-all {
+    @apply inline-flex cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-left
+           text-xs text-colorTextSoft underline decoration-dotted underline-offset-2
+           hover:text-colorText;
+    grid-column: 2 / -1;
+  }
+
+  .chevron {
+    @apply flex text-colorTextSoft;
+  }
+
+  .chevron.up {
+    transform: rotate(180deg);
   }
 
   .slice-icon {
@@ -180,12 +270,25 @@
     grid-template-columns: auto minmax(0, auto) auto auto;
   }
 
-  .legend-row {
-    @apply grid items-center text-sm text-colorText;
+  .legend-row,
+  .legend-btn {
+    @apply grid items-center;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     column-gap: 0.375rem;
     min-height: 1.5rem;
+  }
+
+  .legend-btn {
+    @apply -mx-1 cursor-pointer rounded border-none bg-transparent px-1 text-left text-sm
+           text-colorText hover:bg-hover;
+    transition:
+      opacity 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .legend-btn.active {
+    @apply bg-hover;
   }
 
   .swatch {

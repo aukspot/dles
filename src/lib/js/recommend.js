@@ -64,6 +64,7 @@ export function categoryBreakdown(favorites, { maxRows = 6 } = {}) {
       category: `Other (${rest.length} categories)`,
       count: rest.reduce((n, r) => n + r.count, 0),
       other: true,
+      rest: rest.map((r) => r.category),
     },
   ]
 }

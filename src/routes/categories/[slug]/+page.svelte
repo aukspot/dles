@@ -135,7 +135,7 @@
       >
         <ul class="toc-sections">
           {#if themeGroups.length}<li><a href="#by-theme">By theme</a></li>{/if}
-          <li><a href="#all-games">All games</a></li>
+          <li><a href="#by-name">By name</a></li>
           <li><a href="#about-games">About each game</a></li>
         </ul>
         {#if themeGroups.length}
@@ -199,8 +199,8 @@
         </section>
       {/if}
 
-      <section aria-labelledby="all-games">
-        <h2 id="all-games" class="about-title">All {gamesLabel}</h2>
+      <section aria-labelledby="by-name">
+        <h2 id="by-name" class="about-title">{GamesLabel} by name</h2>
         <div class="column-list dle-card">
           <DleGroup
             dleGroup={alphabetical}

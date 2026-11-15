@@ -9,6 +9,7 @@
 
   let mounted = false
   let showSearchModal = false
+  let highlightCategories = null
 
   onMount(() => {
     mounted = true
@@ -55,12 +56,13 @@
         showCategory={true}
         showGameIcons
         viewMode="grid"
+        {highlightCategories}
       />
     {/if}
   </div>
   {#if mounted && $favorites.length > 0}
     <aside class="favorites-side" aria-label="Favorites overview">
-      <FavoritesInsights />
+      <FavoritesInsights bind:highlightCategories />
     </aside>
   {/if}
 </div>
@@ -88,8 +90,8 @@
 
   @media (min-width: 64em) {
     .favorites-layout {
-      @apply grid items-start gap-6;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      @apply grid items-start gap-6 pr-2;
+      grid-template-columns: minmax(0, 1fr) 28rem;
     }
   }
 

@@ -33,6 +33,8 @@
   export let showGameIcons = false
   export let searchModalZIndex = 1100
   export let viewMode = "row"
+  /** Set of category names to emphasise; the rest of the rows fade back */
+  export let highlightCategories = null
 
   export let dragEnabled = false
   let items = []
@@ -367,6 +369,9 @@
             class="fav-row"
             class:alt={Math.floor(index / columnCount) % 2 === 0}
             class:drag-enabled={dragEnabled}
+            class:faded={highlightCategories &&
+              !highlightCategories.has(favorite.category)}
+            class:highlighted={highlightCategories?.has(favorite.category)}
           >
             {#if dragEnabled}
               <span class="position">{index + 1}</span>
@@ -459,6 +464,9 @@
                     >{/if}</span
                 >
               </span>
+              <span class="open-hint" aria-hidden="true"
+                ><HeaderIcon name="external" size={16} /></span
+              >
             {/if}
           </li>
         {/each}
@@ -643,7 +651,17 @@
     @apply relative flex items-center gap-1.5 bg-colorCardC px-2 py-1;
     min-height: 2.25rem;
     break-inside: avoid;
-    transition: background-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      opacity 0.15s ease;
+  }
+
+  .fav-row.faded {
+    opacity: 0.3;
+  }
+
+  .fav-row.highlighted {
+    box-shadow: inset 3px 0 0 rgb(var(--colors-colorText) / 0.7);
   }
 
   .fav-row.alt {
@@ -686,6 +704,22 @@
 
   .row-link:focus-visible {
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
+  }
+
+  /* Hovering the name opens the details popup instead, so the hint hides there */
+  .open-hint {
+    @apply pointer-events-none order-last ml-auto flex shrink-0 pl-1 text-colorTextSoft opacity-0;
+    transition: opacity 0.15s ease;
+  }
+
+  @media (hover: hover) {
+    .fav-row:hover:not(:has(.name-line.hit:hover)) .open-hint {
+      @apply opacity-100;
+    }
+  }
+
+  .fav-row:has(.row-link:focus-visible) .open-hint {
+    @apply opacity-100;
   }
 
   /* Three columns on a phone: smaller names so they fit */
