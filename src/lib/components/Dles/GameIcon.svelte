@@ -1,7 +1,10 @@
 <script>
   import { base } from "$app/paths"
   import favicons from "$lib/data/favicons.json"
+  import lightTileIds from "$lib/data/faviconLightTile.json"
   import { categoryColors } from "$lib/stores"
+
+  const lightTile = new Set(lightTileIds)
 
   export let dle
   export let size = 16
@@ -16,6 +19,7 @@
 {#if file}
   <img
     class="game-icon"
+    class:light-tile={lightTile.has(dle.id)}
     src="{base}/favicons/{file}"
     width={size}
     height={size}
@@ -48,7 +52,11 @@
   }
 
   :global(.dark) img.game-icon {
-    @apply bg-white/90;
+    background-color: #1e2433;
     padding: 1px;
+  }
+
+  :global(.dark) img.game-icon.light-tile {
+    @apply bg-white/90;
   }
 </style>

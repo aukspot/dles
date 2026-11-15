@@ -269,7 +269,8 @@
         </span>
         <div class="slim-actions">
           {#if canUndo}
-            <button type="button" class="ghost-btn" on:click={undo}>Undo</button>
+            <button type="button" class="ghost-btn" on:click={undo}>Undo</button
+            >
           {/if}
           {#if dragEnabled}
             <button
@@ -308,7 +309,11 @@
                   {#if viewMode === "grid"}
                     <div class="menu-row">
                       <span class="menu-label">Columns</span>
-                      <div class="menu-columns" role="group" aria-label="Columns">
+                      <div
+                        class="menu-columns"
+                        role="group"
+                        aria-label="Columns"
+                      >
                         {#each COLUMN_CHOICES as count}
                           <button
                             type="button"
@@ -418,7 +423,11 @@
                 on:auxclick={() => recordOpen(favorite)}
                 on:contextmenu={() => playedDles.markAsPlayed(favorite)}
               ></a>
-              {#if showGameIcons}<GameIcon dle={favorite} placeholder />{/if}
+              {#if showGameIcons}<GameIcon
+                  size="22"
+                  dle={favorite}
+                  placeholder
+                />{/if}
               <span
                 class="name-line hit"
                 role="button"
@@ -560,11 +569,9 @@
     @apply flex items-center justify-between gap-3 border-t border-colorNeutralSofter px-3 pb-1 pt-2;
   }
 
-
   .menu-label {
     @apply text-xs font-medium text-colorTextSoft;
   }
-
 
   .menu-columns {
     @apply flex overflow-hidden rounded-md border-[1.5px] border-colorTextSofter;
@@ -677,20 +684,12 @@
     @apply absolute inset-0;
   }
 
-
   .row-link:focus-visible {
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }
 
-
-
-
-
-
   /* Three columns on a phone: smaller names so they fit */
   @media (max-width: 47.99em) {
-
-
     .three .fav-row:not(.drag-enabled) {
       @apply px-1.5;
     }
@@ -719,7 +718,7 @@
   }
 
   .name {
-    @apply text-left text-base text-colorText underline decoration-colorTextSoftest;
+    @apply text-left text-lg text-colorText underline decoration-colorTextSoftest;
     text-decoration-thickness: 2px;
     overflow-wrap: anywhere;
   }
