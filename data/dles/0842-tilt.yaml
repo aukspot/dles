@@ -5,7 +5,6 @@ description: Guess how many given objects it takes to balance the scale, 5 round
 category: Estimation
 themes:
 - Weight
-- Counting
 status: active
 history:
 - date: '2026-09-27'
