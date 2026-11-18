@@ -3,6 +3,8 @@ name: Seedle
 url: https://seedle.io
 description: Grow the perfect garden by properly placing tiles that complement each other.
 category: Miscellaneous
+themes:
+- Optimization
 status: active
 history:
 - date: '2026-05-18'

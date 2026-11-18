@@ -3,8 +3,6 @@ name: Shaple
 url: https://swag.github.io/shaple
 description: Choose the shape that matches the top shape.
 category: Shapes/Patterns
-themes:
-- Sets/Matching
 status: active
 history:
 - date: '2024-09-18'

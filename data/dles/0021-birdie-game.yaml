@@ -1,7 +1,7 @@
 id: 21
 name: Birdie Game
 url: https://birdiegame.net
-description: Guess the bird from cropped images and audio.
+description: Guess the North American bird from cropped images and audio.
 category: Science/Nature
 themes:
 - Birds

@@ -5,7 +5,7 @@ description: Guess the year each music video came out, 5 rounds daily.
 category: Music
 themes:
 - Music Videos
-- Release Year
+- Guess the year
 status: active
 history:
 - date: '2026-08-26'

@@ -5,7 +5,7 @@ description: Guess the year given three songs that were released that year.
 category: Music
 themes:
 - Songs
-- Release Year
+- Guess the year
 status: active
 history:
 - date: '2024-02-27'

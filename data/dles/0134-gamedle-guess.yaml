@@ -5,7 +5,7 @@ description: Guess the video game by its specifications.
 category: Video Games
 themes:
 - Any games
-- Attributes
+- Narrowing Down
 status: active
 history:
 - date: '2024-02-13'

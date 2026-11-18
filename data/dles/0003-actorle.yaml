@@ -5,7 +5,7 @@ description: Guess the movie actor based on the given information, with each gue
 category: Movies/TV
 themes:
 - Actors
-- Attributes
+- Narrowing Down
 status: active
 history:
 - date: '2024-05-28'

@@ -5,6 +5,7 @@ description: Guess the year and location of the given photo.
 category: Geography
 themes:
 - Time/Place
+- Photos/Streetview
 status: active
 history:
 - date: '2024-05-28'

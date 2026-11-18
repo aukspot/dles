@@ -5,7 +5,7 @@ description: Guess the MLB season based on a single game's box score.
 category: Sports
 themes:
 - Baseball
-- Timelines
+- Guess the year
 status: active
 history:
 - date: '2026-08-26'

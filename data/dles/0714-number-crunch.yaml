@@ -4,7 +4,7 @@ url: https://numbercrunch.fun
 description: Clear the board by efficiently matching digits. Clicking a number increments it, except for 9 which wraps around to 1.
 category: Shapes/Patterns
 themes:
-- Arranging
+- Sets/Matching
 status: active
 history:
 - date: '2026-03-06'

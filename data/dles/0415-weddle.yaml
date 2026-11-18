@@ -5,7 +5,7 @@ description: Guess the NFL player within 8 guesses.
 category: Sports
 themes:
 - American Football
-- Player Guessing
+- Narrowing Down
 status: active
 history:
 - date: '2025-04-02'

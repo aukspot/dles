@@ -5,6 +5,7 @@ description: Guess the right time and location of each historical photo.
 category: Geography
 themes:
 - Time/Place
+- Photos/Streetview
 status: active
 history:
 - date: '2024-02-13'
