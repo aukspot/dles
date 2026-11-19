@@ -134,7 +134,7 @@
     <div class="brand">
       <Logo heading={isHome} />
       <span class="by">
-        by <a href={SITE_LINKS.aukspot}>aukspot</a>
+        by <a href={SITE_LINKS.aukspot} target="_blank">aukspot</a>
       </span>
     </div>
 

@@ -12,6 +12,9 @@
   --font-mono: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-size-offset: 0px;
   --pastel: 0.667;
+  --text-tiny: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
   font-size: calc(16px + var(--font-size-offset));
 }
 
@@ -27,9 +30,13 @@
   }
 }
 
+/* Outfit's small x-height reads tiny at the 16px desktop root */
 @media (min-width: 48em) {
   :root {
     font-size: 16px;
+    --text-tiny: 0.6875rem;
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
   }
 }
 

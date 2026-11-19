@@ -443,7 +443,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ### Science/Nature (15)
 
-- [Birdie Game](https://birdiegame.net) - Guess the bird from cropped images and audio.
+- [Birdie Game](https://birdiegame.net) - Guess the North American bird from cropped images and audio.
 - [Birdle](https://www.play-birdle.com) - Identify today's bird in 6 guesses or less.
 - [Chemdle](https://www.chemdle.com) - Solve the daily organic chemistry problem.
 - [Disordle](https://disordle.com) - Diagnose the patient with a disorder based on their symptoms.
@@ -718,7 +718,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Connections Game](https://connectionsgame.org) - Group words that share a common thread. Basically a copy of NYT Connections but with 3 difficulty modes and a good archive.
 - [Contexto](https://contexto.me) - Guess words to see how close they are to the secret word in terms of context, eventually guessing the secret word.
 - [Couples](https://www.couples.game) - Guess the chained word pairs in 3 tries.
-- [CraftWord](https://craftword.game) - Get from the starting word to the ending word in as few words as possible. At each step you can either add a letter, remove a letter, change a letter, or rearrange letters.
+- [CraftWord](https://craftword.game) - Get to the target word in as few steps as you can. At each step, you can add, remove, change, or rearrange letters.
 - [Crossflip](https://puzzmallow.com/crossflip) - Flip letter tiles to create words that fit today's theme.
 - [Crosshare](https://crosshare.org) - Daily mini crossword from an open-source community of crossword makers.
 - [Crossherd](https://crossherd.clevergoat.com) - A daily mini crossword from Clever Goat.

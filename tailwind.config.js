@@ -145,9 +145,9 @@ export default {
         mono: ["var(--font-mono)"],
       },
       fontSize: {
-        'tiny': '0.625rem',
-        'xs': '0.75rem',
-        'sm': '0.875rem',
+        'tiny': 'var(--text-tiny)',
+        'xs': 'var(--text-xs)',
+        'sm': 'var(--text-sm)',
         'base': '1rem',
         'lg': '1.125rem',
         'xl': '1.25rem',
