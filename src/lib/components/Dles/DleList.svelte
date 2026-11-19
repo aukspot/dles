@@ -15,10 +15,22 @@
   })
 </script>
 
-<DlesByCategory />
+<div class="home-list">
+  <DlesByCategory />
 
-<noscript>
-  <DlesByCategoryNoScript />
-</noscript>
+  <noscript>
+    <DlesByCategoryNoScript />
+  </noscript>
+</div>
 
 <BackToTopButton />
+
+<style>
+  .home-list {
+    display: contents;
+  }
+
+  .home-list :global(.dle-card) {
+    border: none;
+  }
+</style>

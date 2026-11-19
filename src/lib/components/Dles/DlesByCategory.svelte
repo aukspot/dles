@@ -80,7 +80,6 @@
     editMode = !editMode
   }
 
-
   function buildCards() {
     const cards = []
     let currentIndex = 0
@@ -216,7 +215,7 @@
             data-sveltekit-reload
             aria-label="Go to the favorites page"
             title="Go to the favorites page"
-            ><HeaderIcon name="arrowRight" size={18} /></a
+            ><HeaderIcon name="arrowRight" size={18} strokeWidth={1.75} /></a
           >
         </SectionHeader>
         <div class="dle-card-bar favorites-bar" class:edit-mode={editMode}>
@@ -300,7 +299,7 @@
               class="header-arrow"
               aria-label="Go to the {card.category} page"
               title="Go to the {card.category} page"
-              ><HeaderIcon name="arrowRight" size={18} /></a
+              ><HeaderIcon name="arrowRight" size={18} strokeWidth={1.75} /></a
             >
           </SectionHeader>
           <DleGroup dleGroup={visibleDles} />
@@ -325,6 +324,14 @@
     @apply flex-nowrap justify-between border-t-0 py-1 pl-2.5 pr-1;
     container-type: inline-size;
     --u: min(1rem, calc((100cqi - 12px) / 10.3));
+  }
+
+  .favorites-bar {
+    @apply bg-white;
+  }
+
+  :global(.dark) .favorites-bar {
+    @apply bg-colorCardC;
   }
 
   .favorites-bar.edit-mode {
@@ -371,7 +378,7 @@
   }
 
   .header-arrow {
-    @apply -my-1 -mr-2 flex flex-shrink-0 rounded-md p-1 text-colorText;
+    @apply -my-1 -mr-2 flex flex-shrink-0 rounded-md p-1 text-colorTextSoft transition-colors;
   }
 
   .header-arrow:hover {

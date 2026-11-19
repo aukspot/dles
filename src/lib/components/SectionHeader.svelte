@@ -6,22 +6,50 @@
 
   let className = ""
   export { className as class }
+
+  import { onMount, tick } from "svelte"
+
+  let container, label, text
+
+  function fit() {
+    if (!label || !text) return
+    label.style.setProperty("--fit-size", "var(--max)")
+    const available = text.getBoundingClientRect().width
+    if (!available) return
+    const range = document.createRange()
+    range.selectNodeContents(text)
+    const natural = range.getBoundingClientRect().width
+    if (natural <= available) return
+    const maxPx = parseFloat(getComputedStyle(label).fontSize)
+    const size = Math.floor(maxPx * (available / natural) * 10) / 10
+    label.style.setProperty("--fit-size", `${size}px`)
+  }
+
+  $: title, tick().then(fit)
+
+  onMount(() => {
+    const observer = new ResizeObserver(fit)
+    observer.observe(container)
+    document.fonts?.ready.then(fit)
+    return () => observer.disconnect()
+  })
 </script>
 
 <div
+  bind:this={container}
   class="labelContainer {rainbow ? 'rainbow-gradient' : ''} {className}"
   class:has-action={$$slots.default}
   style="--chars: {String(title).length};{!rainbow && color
     ? ` background-color: ${color}`
     : ''}"
 >
-  <h2 class="label">
+  <h2 class="label" bind:this={label}>
     {#if icon}
       <span class="section-icon" aria-hidden="true">
         <svelte:component this={icon} />
       </span>
     {/if}
-    <span>{title}</span>
+    <span class="label-text" bind:this={text}>{title}</span>
   </h2>
   <slot />
 </div>
@@ -39,12 +67,16 @@
   }
 
   .label {
-    @apply m-0 flex items-center gap-2 font-bold text-colorText whitespace-nowrap;
+    @apply m-0 flex min-w-0 flex-1 items-center gap-2 font-bold text-colorText whitespace-nowrap;
     line-height: 1.25;
-    font-size: min(
-      var(--max),
-      (100cqi - var(--reserved)) / (var(--chars) * 0.62)
+    font-size: var(
+      --fit-size,
+      min(var(--max), (100cqi - var(--reserved)) / (var(--chars) * 0.62))
     );
+  }
+
+  .label-text {
+    @apply min-w-0 flex-1 overflow-hidden;
   }
 
   .label .section-icon {

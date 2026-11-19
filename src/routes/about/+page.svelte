@@ -18,9 +18,9 @@
 <article class="page">
   <section>
     <p>
-      The DLES is a curated collection of {$dles.length} free games that are updated
-      daily: puzzle games, word games, trivia games, logic games, geography games,
-      and more!
+      The DLES is a curated collection of {$dles.length} free web games that are
+      updated daily: puzzle games, word games, trivia games, logic games, geography
+      games, and more!
     </p>
   </section>
 
@@ -39,7 +39,7 @@
     </p>
   </section>
   <section>
-    <h2>Who adds the dles?</h2>
+    <h2>Who adds the dles here?</h2>
     <p>
       <a href={SITE_LINKS.aukspot}>aukspot</a> does, they are the singular person
       responsible for adding and removing dles on the site. They test each game extensively

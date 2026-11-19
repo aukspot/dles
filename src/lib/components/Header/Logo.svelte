@@ -6,8 +6,8 @@
   const tiles = [
     { letter: "D", color: "red" },
     { letter: "L", color: "green" },
-    { letter: "E", color: "teal" },
-    { letter: "S", color: "blue" },
+    { letter: "E", color: "blue" },
+    { letter: "S", color: "purple" },
   ]
 </script>
 
@@ -88,10 +88,10 @@
   .tile.green {
     @apply bg-green-300 dark:bg-green-800;
   }
-  .tile.teal {
-    @apply bg-teal-300 dark:bg-teal-800;
-  }
   .tile.blue {
     @apply bg-blue-300 dark:bg-blue-800;
+  }
+  .tile.purple {
+    @apply bg-purple-300 dark:bg-purple-800;
   }
 </style>

@@ -277,17 +277,20 @@ def build_outputs(games, redirects):
     archived = sorted(by_status["archived"], key=lambda d: d["name"].lower())
     removed = sorted(by_status["removed"], key=lambda d: d["name"].lower())
 
+    def with_shot(d, fields):
+        shot = screenshots[slugify(d["name"])]
+        return {**project(d, fields), **({"screenshot": shot} if shot else {})}
+
     return {
-        DLES_FILE: [project(d, ACTIVE_FIELDS) for d in active],
-        ARCHIVED_DLES_FILE: [project(d, FULL_FIELDS) for d in archived],
-        REMOVED_DLES_FILE: [project(d, FULL_FIELDS) for d in removed],
+        DLES_FILE: [with_shot(d, ACTIVE_FIELDS) for d in active],
+        ARCHIVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in archived],
+        REMOVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in removed],
         DLE_PAGES_FILE: {
             "dles": [
                 {
                     "slug": slugify(d["name"]),
                     "status": d.get("status", "active"),
-                    **project(d, FULL_FIELDS),
-                    **({"screenshot": shot} if (shot := screenshots[slugify(d["name"])]) else {}),
+                    **with_shot(d, FULL_FIELDS),
                 }
                 for d in active + archived + removed
             ],

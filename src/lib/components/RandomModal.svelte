@@ -11,7 +11,7 @@
     showHiddenDlesModal,
     showMarkedDlesModal,
     showCategoriesModal,
-    completelyHiddenSections,
+    randomHiddenCategories,
     randomAllGames,
   } from "$lib/stores"
   import {
@@ -56,7 +56,7 @@
     $randomScope && !$randomAllGames
       ? $randomScope.label.replace(/^your /, "")
       : "games"
-  $: hiddenCategoryCount = Object.values($completelyHiddenSections).filter(
+  $: hiddenCategoryCount = Object.values($randomHiddenCategories).filter(
     Boolean,
   ).length
   $: changedCount = [

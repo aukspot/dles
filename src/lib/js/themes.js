@@ -83,6 +83,103 @@ export function groupByTheme(dles, themes = wordsThemes) {
   return groups
 }
 
+// Themes about how a game plays vs what it's about (Baseball, Anime, Pokemon).
+// All other themes are Topics.
+export const mechanicThemes = new Set([
+  // Words
+  "Wordle-likes",
+  "Multi-Board",
+  "Anagrams",
+  "Boggle-likes",
+  "Clues",
+  "Crosswords",
+  "Cryptics",
+  "Decoding",
+  "Letter Reveal",
+  "Scrabble-likes",
+  "Semantics",
+  "Rearranging",
+  "Word Ladders",
+  "Word Chains",
+  "Word Searches",
+  "Word Building",
+  "Hot/Cold",
+  "Vowels",
+  // Shared across categories
+  "Grouping",
+  "Grids",
+  "Timelines",
+  "Guess the year",
+  "Narrowing Down",
+  "Connecting",
+  "Ranking",
+  "Memory",
+  "Optimization",
+  // Music
+  "Listening",
+  "Heardle-likes",
+  "Ear Training",
+  // Movies/TV, Video Games, History, Misc
+  "Frames/Clips",
+  "Quotes",
+  "Screenshots/Art",
+  "Photos",
+  "Images",
+  "Drawing",
+  "Typing",
+  // Geography
+  "Pinpointing",
+  "Photos/Streetview",
+  "Satellite",
+  "Borders/Shapes",
+  "Statistics",
+  "Time/Place",
+  "Estimation",
+  // Trivia
+  "Quizzes",
+  "Guess the List",
+  "Riddles/Clues",
+  "Redacted Text",
+  "Real or Fake",
+  "Popular Answers",
+  "Unpopular Answers",
+  "Jeopardy",
+  // Math/Logic
+  "Arithmetic",
+  "Deduction",
+  "Sudoku",
+  "Grid Logic",
+  "Sum Puzzles",
+  "Number Guessing",
+  "Queens/Stars",
+  "Dominoes/Dice",
+  "Paths",
+  "Mental Math",
+  "Minesweeper",
+  "Nonograms",
+  // Estimation
+  "Perception",
+  "Counting",
+  "Timing",
+  // Shapes/Patterns
+  "Paths/Loops",
+  "Partitioning",
+  "Tile Swapping/Rotating",
+  "Packing/Tiling",
+  "Jigsaws",
+  "Sets/Matching",
+  "Arranging",
+  // Colors, Arcade, Novelty, Card/Board Games
+  "Color Mixing",
+  "Physics",
+  "Luck",
+  "Creative",
+  "Chess Puzzles",
+  "Chess Variants",
+  "Capturing",
+  "Piece Placement",
+])
+
 // Too narrow to browse by, but still used to recommend similar dles
 export const similarityOnlyThemes = new Set([
   "Capturing",
@@ -91,24 +188,58 @@ export const similarityOnlyThemes = new Set([
   "Piece Placement",
 ])
 
-const browsableThemes = (dle) =>
-  (dle.themes ?? []).filter((theme) => !similarityOnlyThemes.has(theme))
+const browsableThemes = (dle, include = () => true) =>
+  (dle.themes ?? []).filter(
+    (theme) => !similarityOnlyThemes.has(theme) && include(theme),
+  )
 
-export function groupByTagged(dles) {
+
+export function groupByTagged(dles, { include, first = [] } = {}) {
   const byTheme = new Map()
   for (const dle of dles) {
-    for (const theme of browsableThemes(dle)) {
+    for (const theme of browsableThemes(dle, include)) {
       if (!byTheme.has(theme)) byTheme.set(theme, [])
       byTheme.get(theme).push(dle)
     }
   }
 
+  const pinned = (theme) => {
+    const i = first.indexOf(theme)
+    return i === -1 ? first.length : i
+  }
   const groups = [...byTheme]
-    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .sort(
+      (a, b) =>
+        pinned(a[0]) - pinned(b[0]) ||
+        b[1].length - a[1].length ||
+        a[0].localeCompare(b[0]),
+    )
     .map(([theme, members]) => ({ theme, dles: members }))
 
-  const other = dles.filter((dle) => !browsableThemes(dle).length)
+  const other = dles.filter((dle) => !browsableThemes(dle, include).length)
   if (other.length) groups.push({ theme: "Other", dles: other, other: true })
 
   return groups
+}
+
+// How each category's themes are shown on its page:
+//   "all"    - one "Themes" row, everything together
+//   "topics" - one "Themes" row of topics only (which sport, which show)
+//   "split"  - a "Topics" row and a "How you play" row (the default)
+export const themeLayouts = {
+  Words: { show: "all" },
+  Trivia: { show: "all" },
+  Arcade: { show: "all" },
+  Colors: { show: "all" },
+  Estimation: { show: "all" },
+  "Math/Logic": { show: "all" },
+  "Shapes/Patterns": { show: "all" },
+  Novelty: { show: "all" },
+  "Science/Nature": { show: "all" },
+  Food: { show: "all" },
+  Vehicles: { show: "all" },
+  "Card/Board Games": { show: "topics" },
+  Sports: { show: "topics", first: ["All Sports"] },
+  "Movies/TV": { show: "topics" },
+  "Video Games": { show: "topics", first: ["Any games"] },
 }

@@ -48,7 +48,7 @@
             style={titleColor ? `background-color: ${titleColor}` : null}
           >
             <slot name="icon" />
-            <h1>{title}</h1>
+            <slot name="title"><h1>{title}</h1></slot>
             {#if count && titleColor}<span class="count">{count}</span>{/if}
           </div>
           {#if count && !titleColor}<span class="count">{count}</span>{/if}
@@ -96,7 +96,7 @@
   }
 
   .title-badge {
-    @apply flex min-w-0 items-center gap-2.5;
+    @apply relative flex min-w-0 items-center gap-2.5;
   }
 
   .title-badge.colored {

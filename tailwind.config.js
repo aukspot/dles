@@ -92,29 +92,29 @@ const vividLight = {
 }
 
 const vividDark = {
-  colorText: "#E8EEF6",
-  colorTextSoft: "#B6C4D8",
-  colorTextSofter: "#94A4BC",
-  colorTextSoftest: "HSL(218, 35%, 90%, 45%)",
-  colorBorder: "#8092AC",
+  colorText: "#ECEEF2",
+  colorTextSoft: "#BEC2CA",
+  colorTextSofter: "#9EA3AC",
+  colorTextSoftest: "HSL(220, 10%, 92%, 42%)",
+  colorBorder: "#787C84",
   colorPopupHeader: "#2D4D76",
   colorPlay: "#1E4D36",
   colorPlayBorder: "#53C68C",
   colorHover: "hsl(215, 100%, 72%, 18%)",
   colorPressed: "hsl(215, 100%, 72%, 28%)",
-  colorBackground: "#0E1421",
-  colorPage: "#080C15",
+  colorBackground: "#000000",
+  colorPage: "#000000",
   colorLink: "#8CBEFF",
-  colorLinkHover: "#B6D6FF",
+  colorLinkHover: "#B4D4FF",
   colorLinkActive: "#8CBEFF",
-  colorNeutral: "#6A7890",
-  colorNeutralSoft: "#303C52",
-  colorNeutralSofter: "#242E40",
+  colorNeutral: "#646870",
+  colorNeutralSoft: "#323439",
+  colorNeutralSofter: "#24262A",
   colorNeutralContrasted: "purple",
-  colorCardA: "#1F2A3F",
-  colorCardB: "#131B2A",
-  colorCardC: "#0A0F1A",
-  colorError: "#F5A5A5",
+  colorCardA: "#1E1F23",
+  colorCardB: "#121316",
+  colorCardC: "#08080A",
+  colorError: "#F5A0A0",
   colorSuccess: "green",
   colorHighlight: "#E2DEA3",
 }
@@ -140,6 +140,10 @@ export default {
         pressed:
           "linear-gradient(var(--colors-colorPressed), var(--colors-colorPressed))",
       },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
+      },
       fontSize: {
         'tiny': '0.625rem',
         'xs': '0.75rem',
@@ -164,7 +168,7 @@ export default {
     require("tailwindcss-themer")({
       defaultTheme: { extend: { colors: pastel(vividLight, PASTEL_LIGHT) } },
       themes: [
-        { name: "dark", extend: { colors: pastel(vividDark, PASTEL_DARK) } },
+        { name: "dark", extend: { colors: vividDark } },
         {
           name: "vivid",
           selectors: [":root.vivid"],
@@ -174,6 +178,11 @@ export default {
           name: "vivid-dark",
           selectors: [":root.dark.vivid"],
           extend: { colors: vividDark },
+        },
+        {
+          name: "pastel-dark",
+          selectors: [":root.dark.pastel-dark"],
+          extend: { colors: pastel(vividDark, PASTEL_DARK) },
         },
       ],
     }),

@@ -97,7 +97,7 @@
     <div class="main-col">
       <div class="main-inner">
         <header class="game-head">
-          <div class="title-line">
+          <div class="title-line" class:short-title={dle.name.length <= 14}>
             <GameIcon {dle} size={40} />
             <!-- Before the title so it can float beside it on phones -->
             {#if !isRemoved}
@@ -184,7 +184,8 @@
                 {#if isRemoved}
                   <span class="dead-url">{dle.archive_url}</span>
                 {:else}
-                  <a href={dle.archive_url} target="_blank">{dle.archive_url}</a>
+                  <a href={dle.archive_url} target="_blank">{dle.archive_url}</a
+                  >
                 {/if}
               </dd>
             {/if}
@@ -447,11 +448,16 @@
   }
 
   .secondary-buttons {
-    @apply grid grid-cols-2 gap-2;
+    @apply grid w-fit grid-cols-2 gap-2;
   }
 
   .secondary-buttons .pill-btn {
     @apply justify-center;
+  }
+
+  .secondary-buttons .pill-btn:not(.fav-pill),
+  .fav-pill :global(.favorite-button) {
+    @apply px-3;
   }
 
   .fav-pill :global(.favorite-button) {
@@ -501,12 +507,21 @@
     }
 
     .title-play {
-      @apply float-right mb-1 ml-2 mt-1;
+      /* Clearing below the float swallows the buttons' top margin, so the gap lives here */
+      @apply float-right mb-6 ml-2;
       clear: right;
     }
 
     .title-play :global(.play-button) {
       @apply px-4;
+    }
+
+    .title-line.short-title::before {
+      height: 0.875rem;
+    }
+
+    .short-title .title-play {
+      @apply mb-3;
     }
 
     /* Hangs in the left padding so wrapped title lines never run under it */

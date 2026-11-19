@@ -7,7 +7,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 1
+    "id": 1,
+    "screenshot": "/screenshots/0001-23-words.webp"
   },
   {
     "name": "3Doku",
@@ -27,7 +28,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 779
+    "id": 779,
+    "screenshot": "/screenshots/0779-4-x-3.webp"
   },
   {
     "name": "7 Little Words",
@@ -37,7 +39,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 530
+    "id": 530,
+    "screenshot": "/screenshots/0530-7-little-words.webp"
   },
   {
     "name": "Absurdle",
@@ -47,7 +50,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 2
+    "id": 2,
+    "screenshot": "/screenshots/0002-absurdle.webp"
   },
   {
     "name": "Ace Attorneydle",
@@ -66,9 +70,10 @@
     "category": "Movies/TV",
     "themes": [
       "Actors",
-      "Attributes"
+      "Narrowing Down"
     ],
-    "id": 3
+    "id": 3,
+    "screenshot": "/screenshots/0003-actorle.webp"
   },
   {
     "name": "Actorle - Fill The Grid",
@@ -79,7 +84,8 @@
       "Actors",
       "Grids"
     ],
-    "id": 4
+    "id": 4,
+    "screenshot": "/screenshots/0004-actorle-fill-the-grid.webp"
   },
   {
     "name": "Actorle - Storyboard",
@@ -90,7 +96,8 @@
       "Movies",
       "Timelines"
     ],
-    "id": 5
+    "id": 5,
+    "screenshot": "/screenshots/0005-actorle-storyboard.webp"
   },
   {
     "name": "Actorle TV",
@@ -99,9 +106,10 @@
     "category": "Movies/TV",
     "themes": [
       "Actors",
-      "Attributes"
+      "Narrowing Down"
     ],
-    "id": 6
+    "id": 6,
+    "screenshot": "/screenshots/0006-actorle-tv.webp"
   },
   {
     "name": "Adoptle",
@@ -111,7 +119,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 7
+    "id": 7,
+    "screenshot": "/screenshots/0007-adoptle.webp"
   },
   {
     "name": "Airport Guessr",
@@ -121,7 +130,8 @@
     "themes": [
       "Aviation"
     ],
-    "id": 8
+    "id": 8,
+    "screenshot": "/screenshots/0008-airport-guessr.webp"
   },
   {
     "name": "AITA Guesser",
@@ -141,7 +151,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 9
+    "id": 9,
+    "screenshot": "/screenshots/0009-alphalock.webp"
   },
   {
     "name": "Amountle",
@@ -161,7 +172,8 @@
     "themes": [
       "Perception"
     ],
-    "id": 10
+    "id": 10,
+    "screenshot": "/screenshots/0010-angle.webp"
   },
   {
     "name": "Anidle",
@@ -170,7 +182,7 @@
     "category": "Movies/TV",
     "themes": [
       "Anime",
-      "Attributes"
+      "Narrowing Down"
     ],
     "id": 458
   },
@@ -182,7 +194,8 @@
     "themes": [
       "Anime"
     ],
-    "id": 11
+    "id": 11,
+    "screenshot": "/screenshots/0011-aniguessr.webp"
   },
   {
     "name": "Animdle",
@@ -201,7 +214,9 @@
     "description": "Guess the right time and region in which each human artifact is from.",
     "category": "History",
     "themes": [
-      "Guess the year"
+      "Artifacts",
+      "Guess the year",
+      "Photos"
     ],
     "id": 780
   },
@@ -223,7 +238,8 @@
     "themes": [
       "Art"
     ],
-    "id": 12
+    "id": 12,
+    "screenshot": "/screenshots/0012-archiguessr.webp"
   },
   {
     "name": "Artle",
@@ -233,7 +249,8 @@
     "themes": [
       "Art"
     ],
-    "id": 13
+    "id": 13,
+    "screenshot": "/screenshots/0013-artle.webp"
   },
   {
     "name": "Auctimate",
@@ -284,7 +301,8 @@
     "themes": [
       "Balatro"
     ],
-    "id": 14
+    "id": 14,
+    "screenshot": "/screenshots/0014-balatrodle.webp"
   },
   {
     "name": "Ballot Blocks",
@@ -320,7 +338,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 15
+    "id": 15,
+    "screenshot": "/screenshots/0015-bandle.webp"
   },
   {
     "name": "Basketball 5",
@@ -330,7 +349,8 @@
     "themes": [
       "Basketball"
     ],
-    "id": 16
+    "id": 16,
+    "screenshot": "/screenshots/0016-basketball-5.webp"
   },
   {
     "name": "Batter Up",
@@ -338,8 +358,7 @@
     "description": "Based on a silhouette video of their batting stance, guess the MLB player.",
     "category": "Sports",
     "themes": [
-      "Baseball",
-      "Player Guessing"
+      "Baseball"
     ],
     "id": 539
   },
@@ -351,7 +370,8 @@
     "themes": [
       "The Bazaar"
     ],
-    "id": 17
+    "id": 17,
+    "screenshot": "/screenshots/0017-bazaar-doku.webp"
   },
   {
     "name": "Bean Sort",
@@ -392,7 +412,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 18
+    "id": 18,
+    "screenshot": "/screenshots/0018-bells-whistles.webp"
   },
   {
     "name": "Betweenle",
@@ -402,7 +423,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 19
+    "id": 19,
+    "screenshot": "/screenshots/0019-betweenle.webp"
   },
   {
     "name": "Bibdle",
@@ -417,12 +439,13 @@
   {
     "name": "Birdie Game",
     "url": "https://birdiegame.net",
-    "description": "Guess the bird from cropped images and audio.",
+    "description": "Guess the North American bird from cropped images and audio.",
     "category": "Science/Nature",
     "themes": [
       "Birds"
     ],
-    "id": 21
+    "id": 21,
+    "screenshot": "/screenshots/0021-birdie-game.webp"
   },
   {
     "name": "Birdle",
@@ -432,7 +455,8 @@
     "themes": [
       "Birds"
     ],
-    "id": 22
+    "id": 22,
+    "screenshot": "/screenshots/0022-birdle.webp"
   },
   {
     "name": "Blockle",
@@ -462,7 +486,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 24
+    "id": 24,
+    "screenshot": "/screenshots/0024-blunderwall.webp"
   },
   {
     "name": "Boggdle",
@@ -472,7 +497,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 25
+    "id": 25,
+    "screenshot": "/screenshots/0025-boggdle.webp"
   },
   {
     "name": "BopMatch",
@@ -513,7 +539,8 @@
     "themes": [
       "Movies"
     ],
-    "id": 26
+    "id": 26,
+    "screenshot": "/screenshots/0026-box-office-game.webp"
   },
   {
     "name": "Bracket City",
@@ -523,7 +550,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 27
+    "id": 27,
+    "screenshot": "/screenshots/0027-bracket-city.webp"
   },
   {
     "name": "BrainBashers Daily 30 Seconds",
@@ -534,14 +562,16 @@
       "Mental Math",
       "Arithmetic"
     ],
-    "id": 28
+    "id": 28,
+    "screenshot": "/screenshots/0028-brainbashers-daily-30-seconds.webp"
   },
   {
     "name": "BrainBashers Daily Puzzle",
     "url": "https://www.brainbashers.com/dailypuzzle.asp",
     "description": "A daily brainteaser from BrainBashers.",
     "category": "Math/Logic",
-    "id": 29
+    "id": 29,
+    "screenshot": "/screenshots/0029-brainbashers-daily-puzzle.webp"
   },
   {
     "name": "Brainer",
@@ -558,7 +588,8 @@
     "url": "https://breadle.us/Breadle_Home/Breadle_Classic/breadle-classic.html",
     "description": "Solve the daily 5-letter word that is related to food.",
     "category": "Food",
-    "id": 30
+    "id": 30,
+    "screenshot": "/screenshots/0030-breadle.webp"
   },
   {
     "name": "Brickdle",
@@ -568,7 +599,8 @@
     "themes": [
       "Counting"
     ],
-    "id": 31
+    "id": 31,
+    "screenshot": "/screenshots/0031-brickdle.webp"
   },
   {
     "name": "Buzzled",
@@ -578,7 +610,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 32
+    "id": 32,
+    "screenshot": "/screenshots/0032-buzzled.webp"
   },
   {
     "name": "Cadgy",
@@ -599,7 +632,8 @@
       "Arithmetic",
       "Number Guessing"
     ],
-    "id": 33
+    "id": 33,
+    "screenshot": "/screenshots/0033-calcle.webp"
   },
   {
     "name": "Cancelwise",
@@ -609,7 +643,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 34
+    "id": 34,
+    "screenshot": "/screenshots/0034-cancelwise.webp"
   },
   {
     "name": "Capitalibrate",
@@ -629,7 +664,8 @@
     "themes": [
       "Cars"
     ],
-    "id": 36
+    "id": 36,
+    "screenshot": "/screenshots/0036-cardle.webp"
   },
   {
     "name": "CarGuesser",
@@ -639,7 +675,8 @@
     "themes": [
       "Cars"
     ],
-    "id": 37
+    "id": 37,
+    "screenshot": "/screenshots/0037-carguesser.webp"
   },
   {
     "name": "Cartoonguessr",
@@ -649,7 +686,8 @@
     "themes": [
       "TV Shows"
     ],
-    "id": 38
+    "id": 38,
+    "screenshot": "/screenshots/0038-cartoonguessr.webp"
   },
   {
     "name": "Cascadle",
@@ -669,7 +707,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 39
+    "id": 39,
+    "screenshot": "/screenshots/0039-categories.webp"
   },
   {
     "name": "Catfishing",
@@ -679,7 +718,8 @@
     "themes": [
       "Wikipedia"
     ],
-    "id": 40
+    "id": 40,
+    "screenshot": "/screenshots/0040-catfishing.webp"
   },
   {
     "name": "Cell Tower",
@@ -689,7 +729,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 41
+    "id": 41,
+    "screenshot": "/screenshots/0041-cell-tower.webp"
   },
   {
     "name": "Celtix",
@@ -741,7 +782,8 @@
       "Word Ladders",
       "Anagrams"
     ],
-    "id": 42
+    "id": 42,
+    "screenshot": "/screenshots/0042-chainagram.webp"
   },
   {
     "name": "Chainle",
@@ -762,7 +804,8 @@
       "Countries",
       "Statistics"
     ],
-    "id": 541
+    "id": 541,
+    "screenshot": "/screenshots/0541-chartle.webp"
   },
   {
     "name": "Chemdle",
@@ -772,7 +815,8 @@
     "themes": [
       "Chemistry"
     ],
-    "id": 43
+    "id": 43,
+    "screenshot": "/screenshots/0043-chemdle.webp"
   },
   {
     "name": "Chess.com Daily Puzzle",
@@ -783,7 +827,8 @@
       "Chess",
       "Chess Puzzles"
     ],
-    "id": 44
+    "id": 44,
+    "screenshot": "/screenshots/0044-chess-com-daily-puzzle.webp"
   },
   {
     "name": "Chessguessr",
@@ -794,7 +839,8 @@
       "Chess",
       "Chess Puzzles"
     ],
-    "id": 45
+    "id": 45,
+    "screenshot": "/screenshots/0045-chessguessr.webp"
   },
   {
     "name": "Chessle",
@@ -805,7 +851,8 @@
       "Chess",
       "Chess Puzzles"
     ],
-    "id": 46
+    "id": 46,
+    "screenshot": "/screenshots/0046-chessle.webp"
   },
   {
     "name": "Chiddle",
@@ -815,7 +862,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 47
+    "id": 47,
+    "screenshot": "/screenshots/0047-chiddle.webp"
   },
   {
     "name": "CHN LNK",
@@ -845,7 +893,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 48
+    "id": 48,
+    "screenshot": "/screenshots/0048-chronle.webp"
   },
   {
     "name": "Chrono",
@@ -855,7 +904,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 49
+    "id": 49,
+    "screenshot": "/screenshots/0049-chrono.webp"
   },
   {
     "name": "Chrono NBA",
@@ -899,7 +949,8 @@
       "Photos",
       "Guess the year"
     ],
-    "id": 50
+    "id": 50,
+    "screenshot": "/screenshots/0050-chronophoto.webp"
   },
   {
     "name": "CineLine",
@@ -933,7 +984,8 @@
       "Movies",
       "Grids"
     ],
-    "id": 52
+    "id": 52,
+    "screenshot": "/screenshots/0052-cinematrix.webp"
   },
   {
     "name": "CineNerdle",
@@ -944,7 +996,8 @@
       "Movies",
       "Grouping"
     ],
-    "id": 51
+    "id": 51,
+    "screenshot": "/screenshots/0051-cinenerdle.webp"
   },
   {
     "name": "Circle Moon Puzzles",
@@ -971,7 +1024,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 54
+    "id": 54,
+    "screenshot": "/screenshots/0054-clickword.webp"
   },
   {
     "name": "Cliffhanger",
@@ -1011,7 +1065,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 55
+    "id": 55,
+    "screenshot": "/screenshots/0055-clues-by-sam.webp"
   },
   {
     "name": "Cluewords",
@@ -1021,7 +1076,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 56
+    "id": 56,
+    "screenshot": "/screenshots/0056-cluewords.webp"
   },
   {
     "name": "Coastle",
@@ -1048,7 +1104,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 57
+    "id": 57,
+    "screenshot": "/screenshots/0057-codenames-daily.webp"
   },
   {
     "name": "Coindle",
@@ -1088,7 +1145,8 @@
     "themes": [
       "Color Mixing"
     ],
-    "id": 59
+    "id": 59,
+    "screenshot": "/screenshots/0059-colorfle.webp"
   },
   {
     "name": "ColorGuesser",
@@ -1098,7 +1156,8 @@
     "themes": [
       "Color Names"
     ],
-    "id": 60
+    "id": 60,
+    "screenshot": "/screenshots/0060-colorguesser.webp"
   },
   {
     "name": "Combinations",
@@ -1108,7 +1167,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 61
+    "id": 61,
+    "screenshot": "/screenshots/0061-combinations.webp"
   },
   {
     "name": "Compound Your Joy",
@@ -1118,7 +1178,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 62
+    "id": 62,
+    "screenshot": "/screenshots/0062-compound-your-joy.webp"
   },
   {
     "name": "Concludle",
@@ -1128,7 +1189,8 @@
     "themes": [
       "Riddles/Clues"
     ],
-    "id": 63
+    "id": 63,
+    "screenshot": "/screenshots/0063-concludle.webp"
   },
   {
     "name": "Conexo",
@@ -1138,7 +1200,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 64
+    "id": 64,
+    "screenshot": "/screenshots/0064-conexo.webp"
   },
   {
     "name": "Connections Game",
@@ -1148,7 +1211,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 65
+    "id": 65,
+    "screenshot": "/screenshots/0065-connections-game.webp"
   },
   {
     "name": "Contexto",
@@ -1158,7 +1222,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 66
+    "id": 66,
+    "screenshot": "/screenshots/0066-contexto.webp"
   },
   {
     "name": "Cosmeredle",
@@ -1178,7 +1243,8 @@
     "themes": [
       "Prices"
     ],
-    "id": 67
+    "id": 67,
+    "screenshot": "/screenshots/0067-costcodle.webp"
   },
   {
     "name": "Countryle",
@@ -1188,7 +1254,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 68
+    "id": 68,
+    "screenshot": "/screenshots/0068-countryle.webp"
   },
   {
     "name": "Couples",
@@ -1198,7 +1265,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 69
+    "id": 69,
+    "screenshot": "/screenshots/0069-couples.webp"
   },
   {
     "name": "Cracked Sudoku",
@@ -1208,7 +1276,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 71
+    "id": 71,
+    "screenshot": "/screenshots/0071-cracked-sudoku.webp"
   },
   {
     "name": "Craft Connections",
@@ -1223,12 +1292,13 @@
   {
     "name": "CraftWord",
     "url": "https://craftword.game",
-    "description": "Get from the starting word to the ending word in as few words as possible. At each step you can either add a letter, remove a letter, change a letter, or rearrange letters.",
+    "description": "Get to the target word in as few steps as you can. At each step, you can add, remove, change, or rearrange letters.",
     "category": "Words",
     "themes": [
       "Word Ladders"
     ],
-    "id": 72
+    "id": 72,
+    "screenshot": "/screenshots/0072-craftword.webp"
   },
   {
     "name": "Cramdle",
@@ -1288,7 +1358,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 73
+    "id": 73,
+    "screenshot": "/screenshots/0073-crossherd.webp"
   },
   {
     "name": "Crosstune",
@@ -1299,7 +1370,8 @@
       "Listening",
       "Songs"
     ],
-    "id": 74
+    "id": 74,
+    "screenshot": "/screenshots/0074-crosstune.webp"
   },
   {
     "name": "Crossword Club Daily",
@@ -1319,7 +1391,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 75
+    "id": 75,
+    "screenshot": "/screenshots/0075-crosswordle.webp"
   },
   {
     "name": "crosswordle.com",
@@ -1330,7 +1403,8 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 76
+    "id": 76,
+    "screenshot": "/screenshots/0076-crosswordle-com.webp"
   },
   {
     "name": "crosswordle.org",
@@ -1340,7 +1414,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 77
+    "id": 77,
+    "screenshot": "/screenshots/0077-crosswordle-org.webp"
   },
   {
     "name": "Crowdle.gg",
@@ -1360,7 +1435,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 78
+    "id": 78,
+    "screenshot": "/screenshots/0078-cryptle.webp"
   },
   {
     "name": "Curdle",
@@ -1390,7 +1466,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 79
+    "id": 79,
+    "screenshot": "/screenshots/0079-cyphr.webp"
   },
   {
     "name": "Daily Akari",
@@ -1400,7 +1477,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 80
+    "id": 80,
+    "screenshot": "/screenshots/0080-daily-akari.webp"
   },
   {
     "name": "Daily Analogy",
@@ -1431,7 +1509,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 81
+    "id": 81,
+    "screenshot": "/screenshots/0081-daily-dozen-trivia.webp"
   },
   {
     "name": "Daily Fact or Fiction",
@@ -1441,7 +1520,8 @@
     "themes": [
       "Real or Fake"
     ],
-    "id": 82
+    "id": 82,
+    "screenshot": "/screenshots/0082-daily-fact-or-fiction.webp"
   },
   {
     "name": "Daily Fill-Ins",
@@ -1451,7 +1531,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 83
+    "id": 83,
+    "screenshot": "/screenshots/0083-daily-fill-ins.webp"
   },
   {
     "name": "Daily Gogen",
@@ -1472,7 +1553,8 @@
       "Listening",
       "Ear Training"
     ],
-    "id": 84
+    "id": 84,
+    "screenshot": "/screenshots/0084-daily-jingle.webp"
   },
   {
     "name": "Daily Orbs",
@@ -1502,7 +1584,8 @@
     "themes": [
       "Guess the List"
     ],
-    "id": 85
+    "id": 85,
+    "screenshot": "/screenshots/0085-daily-tens.webp"
   },
   {
     "name": "Daily Walkoff",
@@ -1519,7 +1602,8 @@
     "url": "https://vole.wtf/daybrix",
     "description": "Daily tetris-style falling blocks game.",
     "category": "Arcade",
-    "id": 86
+    "id": 86,
+    "screenshot": "/screenshots/0086-daybrix.webp"
   },
   {
     "name": "Daydle",
@@ -1530,7 +1614,8 @@
       "Guess the year",
       "On this day"
     ],
-    "id": 87
+    "id": 87,
+    "screenshot": "/screenshots/0087-daydle.webp"
   },
   {
     "name": "Daydoku",
@@ -1540,7 +1625,8 @@
     "themes": [
       "Packing/Tiling"
     ],
-    "id": 88
+    "id": 88,
+    "screenshot": "/screenshots/0088-daydoku.webp"
   },
   {
     "name": "Decipher",
@@ -1550,7 +1636,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 90
+    "id": 90,
+    "screenshot": "/screenshots/0090-decipher.webp"
   },
   {
     "name": "Decodex",
@@ -1560,7 +1647,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 91
+    "id": 91,
+    "screenshot": "/screenshots/0091-decodex.webp"
   },
   {
     "name": "Definitions",
@@ -1641,7 +1729,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 92
+    "id": 92,
+    "screenshot": "/screenshots/0092-disney-heardle.webp"
   },
   {
     "name": "Disorderly",
@@ -1651,7 +1740,8 @@
     "themes": [
       "Ranking"
     ],
-    "id": 93
+    "id": 93,
+    "screenshot": "/screenshots/0093-disorderly.webp"
   },
   {
     "name": "Disordle",
@@ -1661,7 +1751,8 @@
     "themes": [
       "Medicine"
     ],
-    "id": 94
+    "id": 94,
+    "screenshot": "/screenshots/0094-disordle.webp"
   },
   {
     "name": "Doctordle",
@@ -1681,7 +1772,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 95
+    "id": 95,
+    "screenshot": "/screenshots/0095-dodeku.webp"
   },
   {
     "name": "DOGDLE",
@@ -1714,7 +1806,8 @@
       "Dominoes/Dice",
       "Sum Puzzles"
     ],
-    "id": 96
+    "id": 96,
+    "screenshot": "/screenshots/0096-domino-fit.webp"
   },
   {
     "name": "Doople",
@@ -1725,7 +1818,8 @@
       "Word Chains",
       "Clues"
     ],
-    "id": 97
+    "id": 97,
+    "screenshot": "/screenshots/0097-doople.webp"
   },
   {
     "name": "Dordle",
@@ -1736,7 +1830,8 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 98
+    "id": 98,
+    "screenshot": "/screenshots/0098-dordle.webp"
   },
   {
     "name": "Dotadle",
@@ -1746,7 +1841,8 @@
     "themes": [
       "Dota"
     ],
-    "id": 99
+    "id": 99,
+    "screenshot": "/screenshots/0099-dotadle.webp"
   },
   {
     "name": "Dowsle",
@@ -1764,10 +1860,8 @@
     "url": "https://www.dungleon.com",
     "description": "Guess the dungeon's composition in 6 guesses.",
     "category": "Miscellaneous",
-    "themes": [
-      "Roguelikes"
-    ],
-    "id": 100
+    "id": 100,
+    "screenshot": "/screenshots/0100-dungleon.webp"
   },
   {
     "name": "Duolock Game",
@@ -1778,7 +1872,8 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 101
+    "id": 101,
+    "screenshot": "/screenshots/0101-duolock-game.webp"
   },
   {
     "name": "Duotrigordle",
@@ -1789,7 +1884,8 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 102
+    "id": 102,
+    "screenshot": "/screenshots/0102-duotrigordle.webp"
   },
   {
     "name": "Echo Chess",
@@ -1800,7 +1896,8 @@
       "Chess",
       "Capturing"
     ],
-    "id": 103
+    "id": 103,
+    "screenshot": "/screenshots/0103-echo-chess.webp"
   },
   {
     "name": "Eightile",
@@ -1810,7 +1907,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 104
+    "id": 104,
+    "screenshot": "/screenshots/0104-eightile.webp"
   },
   {
     "name": "Electle",
@@ -1842,7 +1940,8 @@
       "Wordle-likes",
       "Clues"
     ],
-    "id": 108
+    "id": 108,
+    "screenshot": "/screenshots/0108-emoji-test.webp"
   },
   {
     "name": "Enchant Worldle",
@@ -1852,13 +1951,17 @@
     "themes": [
       "Magic the Gathering"
     ],
-    "id": 109
+    "id": 109,
+    "screenshot": "/screenshots/0109-enchant-worldle.webp"
   },
   {
     "name": "enclose.horse",
     "url": "https://enclose.horse",
     "description": "Enclose the horse in the biggest possible pen.",
     "category": "Miscellaneous",
+    "themes": [
+      "Optimization"
+    ],
     "id": 603
   },
   {
@@ -1890,7 +1993,8 @@
     "themes": [
       "Guess the List"
     ],
-    "id": 110
+    "id": 110,
+    "screenshot": "/screenshots/0110-eruptle.webp"
   },
   {
     "name": "Estimania",
@@ -1914,7 +2018,8 @@
       "time": "00:00",
       "timezone": "America/New_York"
     },
-    "id": 112
+    "id": 112,
+    "screenshot": "/screenshots/0112-estimate-me.webp"
   },
   {
     "name": "Estimatle",
@@ -1924,7 +2029,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 804
+    "id": 804,
+    "screenshot": "/screenshots/0804-estimatle.webp"
   },
   {
     "name": "Exodle",
@@ -1944,7 +2050,8 @@
     "themes": [
       "Famous People"
     ],
-    "id": 113
+    "id": 113,
+    "screenshot": "/screenshots/0113-face-guessr.webp"
   },
   {
     "name": "Facedle",
@@ -1954,7 +2061,8 @@
     "themes": [
       "Famous People"
     ],
-    "id": 114
+    "id": 114,
+    "screenshot": "/screenshots/0114-facedle.webp"
   },
   {
     "name": "faces",
@@ -1964,7 +2072,8 @@
     "themes": [
       "Actors"
     ],
-    "id": 115
+    "id": 115,
+    "screenshot": "/screenshots/0115-faces.webp"
   },
   {
     "name": "Factle",
@@ -1974,7 +2083,8 @@
     "themes": [
       "Guess the List"
     ],
-    "id": 116
+    "id": 116,
+    "screenshot": "/screenshots/0116-factle.webp"
   },
   {
     "name": "Factle Sports",
@@ -1984,7 +2094,8 @@
     "themes": [
       "All Sports"
     ],
-    "id": 117
+    "id": 117,
+    "screenshot": "/screenshots/0117-factle-sports.webp"
   },
   {
     "name": "Far Out",
@@ -2015,7 +2126,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 810
+    "id": 810,
+    "screenshot": "/screenshots/0810-fermi.webp"
   },
   {
     "name": "Fibble",
@@ -2025,7 +2137,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 118
+    "id": 118,
+    "screenshot": "/screenshots/0118-fibble.webp"
   },
   {
     "name": "Fields",
@@ -2042,7 +2155,8 @@
     "url": "https://figure.game",
     "description": "Clear all of the tiles before running out of moves.",
     "category": "Math/Logic",
-    "id": 119
+    "id": 119,
+    "screenshot": "/screenshots/0119-figure.webp"
   },
   {
     "name": "FilmLink",
@@ -2084,7 +2198,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 121
+    "id": 121,
+    "screenshot": "/screenshots/0121-flagdle.webp"
   },
   {
     "name": "Flagdoku",
@@ -2095,7 +2210,8 @@
       "Flags",
       "Grids"
     ],
-    "id": 122
+    "id": 122,
+    "screenshot": "/screenshots/0122-flagdoku.webp"
   },
   {
     "name": "Flagged",
@@ -2115,7 +2231,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 123
+    "id": 123,
+    "screenshot": "/screenshots/0123-flagle.webp"
   },
   {
     "name": "Flagle Game",
@@ -2125,7 +2242,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 124
+    "id": 124,
+    "screenshot": "/screenshots/0124-flagle-game.webp"
   },
   {
     "name": "Flags Game",
@@ -2143,7 +2261,7 @@
     "description": "Traverse the grid while changing either shape or color, never both!",
     "category": "Shapes/Patterns",
     "themes": [
-      "Sets/Matching"
+      "Paths/Loops"
     ],
     "id": 468
   },
@@ -2156,7 +2274,8 @@
       "Movies",
       "Frames/Clips"
     ],
-    "id": 125
+    "id": 125,
+    "screenshot": "/screenshots/0125-flickle.webp"
   },
   {
     "name": "FlipList Daily",
@@ -2177,7 +2296,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 126
+    "id": 126,
+    "screenshot": "/screenshots/0126-flipple.webp"
   },
   {
     "name": "Flipsies",
@@ -2198,7 +2318,8 @@
       "Dishes",
       "Countries"
     ],
-    "id": 128
+    "id": 128,
+    "screenshot": "/screenshots/0128-foodguessr.webp"
   },
   {
     "name": "Forgeous",
@@ -2240,7 +2361,8 @@
       "Movies",
       "Frames/Clips"
     ],
-    "id": 129
+    "id": 129,
+    "screenshot": "/screenshots/0129-framed.webp"
   },
   {
     "name": "Framedle",
@@ -2269,7 +2391,8 @@
     "category": "Estimation",
     "themes": [
       "Perception",
-      "Timing"
+      "Timing",
+      "Counting"
     ],
     "id": 857
   },
@@ -2301,7 +2424,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 130
+    "id": 130,
+    "screenshot": "/screenshots/0130-fusele.webp"
   },
   {
     "name": "Futbol 11",
@@ -2322,7 +2446,8 @@
       "Soccer",
       "Grids"
     ],
-    "id": 131
+    "id": 131,
+    "screenshot": "/screenshots/0131-futdoku.webp"
   },
   {
     "name": "Gamedle Artwork",
@@ -2364,7 +2489,7 @@
     "category": "Video Games",
     "themes": [
       "Any games",
-      "Attributes"
+      "Narrowing Down"
     ],
     "id": 134
   },
@@ -3961,7 +4086,7 @@
     "category": "Sports",
     "themes": [
       "Disc Golf",
-      "Player Guessing"
+      "Narrowing Down"
     ],
     "id": 484
   },
@@ -4085,7 +4210,7 @@
     "category": "Sports",
     "themes": [
       "Baseball",
-      "Player Guessing"
+      "Narrowing Down"
     ],
     "id": 232
   },
@@ -4209,7 +4334,7 @@
     "category": "Movies/TV",
     "themes": [
       "Movies",
-      "Attributes"
+      "Narrowing Down"
     ],
     "id": 242
   },
@@ -4220,7 +4345,7 @@
     "category": "Movies/TV",
     "themes": [
       "Movies",
-      "Timelines"
+      "Guess the year"
     ],
     "id": 243
   },
@@ -4427,8 +4552,7 @@
     "description": "Place the New Yorker cartoons in chronological order.",
     "category": "History",
     "themes": [
-      "Timelines",
-      "News"
+      "Timelines"
     ],
     "id": 852
   },
@@ -4508,7 +4632,7 @@
     "description": "Clear the board by efficiently matching digits. Clicking a number increments it, except for 9 which wraps around to 1.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Arranging"
+      "Sets/Matching"
     ],
     "id": 714
   },
@@ -4896,7 +5020,8 @@
     "category": "Estimation",
     "themes": [
       "Perception",
-      "Timing"
+      "Timing",
+      "Counting"
     ],
     "id": 828
   },
@@ -5070,7 +5195,7 @@
     "category": "Sports",
     "themes": [
       "Basketball",
-      "Player Guessing"
+      "Narrowing Down"
     ],
     "id": 287
   },
@@ -5288,7 +5413,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 53
+    "id": 53,
+    "screenshot": "/screenshots/0053-puzzmo-circuits.webp"
   },
   {
     "name": "Puzzmo - Crossword",
@@ -5874,6 +6000,9 @@
     "url": "https://seadle.muhashi.com",
     "description": "Guess the sea of the day in as few attempts as possible.",
     "category": "Geography",
+    "themes": [
+      "Bodies of Water"
+    ],
     "id": 614
   },
   {
@@ -5902,6 +6031,9 @@
     "url": "https://seedle.io",
     "description": "Grow the perfect garden by properly placing tiles that complement each other.",
     "category": "Miscellaneous",
+    "themes": [
+      "Optimization"
+    ],
     "id": 762
   },
   {
@@ -5950,9 +6082,6 @@
     "url": "https://swag.github.io/shaple",
     "description": "Choose the shape that matches the top shape.",
     "category": "Shapes/Patterns",
-    "themes": [
-      "Sets/Matching"
-    ],
     "id": 339
   },
   {
@@ -5972,7 +6101,7 @@
     "category": "Movies/TV",
     "themes": [
       "TV Shows",
-      "Attributes"
+      "Narrowing Down"
     ],
     "id": 669
   },
@@ -6018,6 +6147,9 @@
     "url": "https://magnitudle.com/size-it-up/geography",
     "description": "Scale the geographical feature accurately based on the reference object, 5 rounds every day.",
     "category": "Geography",
+    "themes": [
+      "Estimation"
+    ],
     "id": 833
   },
   {
@@ -6078,7 +6210,7 @@
     "themes": [
       "Listening",
       "Songs",
-      "Release Year"
+      "Guess the year"
     ],
     "id": 729
   },
@@ -6089,7 +6221,7 @@
     "category": "Music",
     "themes": [
       "Songs",
-      "Release Year"
+      "Guess the year"
     ],
     "id": 345
   },
@@ -6112,7 +6244,7 @@
     "category": "Music",
     "themes": [
       "Songs",
-      "Release Year"
+      "Guess the year"
     ],
     "id": 578
   },
@@ -7082,7 +7214,7 @@
     "category": "Music",
     "themes": [
       "Listening",
-      "Release Year"
+      "Timelines"
     ],
     "id": 757
   },
@@ -7093,7 +7225,7 @@
     "category": "Sports",
     "themes": [
       "Baseball",
-      "Timelines"
+      "Guess the year"
     ],
     "id": 824
   },
@@ -7103,7 +7235,8 @@
     "description": "Guess the right time and location of each historical photo.",
     "category": "Geography",
     "themes": [
-      "Time/Place"
+      "Time/Place",
+      "Photos/Streetview"
     ],
     "id": 394
   },
@@ -7205,8 +7338,7 @@
     "description": "Connect the starting country to the ending country by naming countries in between them.",
     "category": "Geography",
     "themes": [
-      "Countries",
-      "Borders/Shapes"
+      "Countries"
     ],
     "id": 400
   },
@@ -7514,7 +7646,7 @@
     "category": "Sports",
     "themes": [
       "American Football",
-      "Player Guessing"
+      "Narrowing Down"
     ],
     "id": 415
   },
@@ -7545,7 +7677,8 @@
     "description": "Guess the year and location of the given photo.",
     "category": "Geography",
     "themes": [
-      "Time/Place"
+      "Time/Place",
+      "Photos/Streetview"
     ],
     "id": 416
   },
@@ -7555,7 +7688,8 @@
     "description": "Guess where and when the given movie scene was filmed.",
     "category": "Geography",
     "themes": [
-      "Time/Place"
+      "Time/Place",
+      "Photos/Streetview"
     ],
     "id": 417
   },
@@ -7973,7 +8107,7 @@
     "category": "Sports",
     "themes": [
       "Australian Football",
-      "Player Guessing"
+      "Narrowing Down"
     ],
     "id": 446
   },
@@ -8041,7 +8175,7 @@
     "category": "Music",
     "themes": [
       "Music Videos",
-      "Release Year"
+      "Guess the year"
     ],
     "id": 827
   },

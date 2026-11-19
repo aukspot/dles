@@ -2,7 +2,7 @@ import { derived, get, writable } from "svelte/store"
 import { browser } from "$app/environment"
 import {
   dles,
-  completelyHiddenSections,
+  randomHiddenCategories,
   hiddenDleIdsSet,
   playedDleIdsSet,
   pageScope,
@@ -65,7 +65,7 @@ export const randomPool = derived(
     dles,
     randomScope,
     randomAllGames,
-    completelyHiddenSections,
+    randomHiddenCategories,
     hiddenDleIdsSet,
     playedDleIdsSet,
     randomSettings,

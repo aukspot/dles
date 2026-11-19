@@ -1,9 +1,10 @@
 <script>
-  import { allPolls } from "$lib/stores"
+  import { allPolls, getActivePolls, pollResponses } from "$lib/stores"
+  import { formatDate } from "$lib/js/siteLinks"
   import PageIntro from "$lib/components/PageIntro.svelte"
-  import GoBackHome from "$lib/components/GoBackHome.svelte"
-  import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
   import CurrentPolls from "$lib/components/CurrentPolls.svelte"
+  import PollResults from "$lib/components/PollResults.svelte"
+  import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
   import { onMount } from "svelte"
 
   let pollResults = {}
@@ -24,6 +25,8 @@
     "poll-6": { music: 112, "movies-tv": 98 },
     "poll-7": { sports: 67, "video-games": 134 },
   }
+
+  const openCount = getActivePolls().length
 
   // Get completed polls (end date has passed), sorted by end date descending (most recent first)
   $: completedPolls = allPolls
@@ -92,12 +95,9 @@
     return { ...results, total, percentages }
   }
 
-  function formatDateRange(timeRange) {
-    const start = new Date(timeRange.start + "T00:00:00")
-    const end = new Date(timeRange.end + "T00:00:00")
-
-    const formatOptions = { month: "short", day: "numeric", year: "numeric" }
-    return `${start.toLocaleDateString("en-US", formatOptions)} - ${end.toLocaleDateString("en-US", formatOptions)}`
+  function formatDateRange({ start, end }) {
+    const sameYear = start.slice(0, 4) === end.slice(0, 4)
+    return `${formatDate(start, { year: !sameYear })} - ${formatDate(end)}`
   }
 
   function getWinner(poll, results) {
@@ -127,225 +127,141 @@
     content="Vote in the current poll and see results from past polls on The Dles."
   />
 </svelte:head>
+<PageIntro title="Polls" count="{allPolls.length} polls" hideToolbarOnMobile />
 
-<PageIntro title="Polls" />
-
-<div class="polls-container">
-
-  <section class="current-polls" aria-labelledby="current-polls-title">
-    <h2 id="current-polls-title" class="section-title">Current polls</h2>
+<div class="page">
+  <section aria-labelledby="current-polls">
+    <h2 id="current-polls" class="section-title">
+      {openCount === 1 ? "Current poll" : "Current polls"}
+    </h2>
     <CurrentPolls />
   </section>
 
-  <div class="section-heading">
-    <h2 class="section-title">Past polls</h2>
-    <span class="header-count">{completedPolls.length} total</span>
-  </div>
+  <section aria-labelledby="past-polls">
+    <h2 id="past-polls" class="section-title">
+      Past polls <span class="section-count">{completedPolls.length}</span>
+    </h2>
 
-  {#if completedPolls.length === 0}
-    <p class="empty-message">No completed polls yet.</p>
-  {:else}
-    <div class="polls-list">
-      {#each columns as column}
-        <div class="polls-column">
-          {#each column as { poll, index } (poll.id)}
-            {@const results = pollResults[poll.id]}
-            {@const winner = getWinner(poll, results)}
-            {@const isLoading = loadingPolls.has(poll.id)}
-            {@const error = errorPolls[poll.id]}
+    {#if completedPolls.length === 0}
+      <p class="empty-message">No finished polls yet.</p>
+    {:else}
+      <div class="polls-list">
+        {#each columns as column}
+          <div class="polls-column">
+            {#each column as { poll, index } (poll.id)}
+              {@const results = pollResults[poll.id]}
+              {@const winner = getWinner(poll, results)}
+              {@const isLoading = loadingPolls.has(poll.id)}
+              {@const error = errorPolls[poll.id]}
 
-            <article class="poll-card" style="order: {index}">
-              <header class="poll-header">
-                <h3 class="poll-question">{poll.question}</h3>
+              <article
+                class="group-card"
+                style="order: {index}"
+                aria-labelledby="{poll.id}-question"
+              >
+                <div class="group-card-head">
+                  <h3 id="{poll.id}-question" class="group-card-title">
+                    {poll.question}
+                  </h3>
+                  <span class="poll-number"
+                    >#{completedPolls.length - index}</span
+                  >
+                </div>
                 {#if poll.subtitle}
-                  <p class="poll-subtitle">{poll.subtitle}</p>
+                  <p class="group-card-note">{poll.subtitle}</p>
                 {/if}
-              </header>
 
-              <div class="poll-content">
-                {#if isLoading}
-                  <div class="loading-container">
-                    <span class="loading-text">Loading...</span>
-                  </div>
-                {:else if error}
-                  <div class="error-message">Failed to load results</div>
-                {:else if results}
-                  <ul class="poll-results">
-                    {#each poll.options as option}
-                      {@const count = results[option.id] || 0}
-                      {@const percentage = results.percentages[option.id] || 0}
-                      {@const isWinner = winner && winner.id === option.id}
-
-                      <li class="result-row" class:winner={isWinner}>
-                        <div class="result-info">
-                          <span class="result-label">
-                            {option.label}
-                            {#if isWinner}
-                              <span class="winner-icon" aria-label="Winner">
-                                <IconCheckBold />
-                              </span>
-                            {/if}
-                          </span>
-                          <span class="result-percentage">{percentage}%</span>
-                        </div>
-                        <div class="result-bar-container">
-                          <div
-                            class="result-bar"
-                            style="width: {percentage}%"
-                          ></div>
-                        </div>
-                        <span class="result-count">
-                          {count}
-                          {count === 1 ? "vote" : "votes"}
-                        </span>
-                      </li>
-                    {/each}
-                  </ul>
-                {/if}
-              </div>
-
-              <footer class="poll-footer">
-                <span>
-                  {#if results && !isLoading && !error}
-                    {results.total} total votes
+                <div class="poll-body">
+                  {#if isLoading}
+                    <p class="status-text">Loading...</p>
+                  {:else if error}
+                    <p class="status-text error">Couldn't load the results</p>
+                  {:else if results}
+                    <PollResults
+                      {poll}
+                      {results}
+                      winnerId={winner?.id}
+                      yourAnswer={$pollResponses[poll.id]}
+                    />
                   {/if}
-                </span>
-                <span class="poll-number">#{completedPolls.length - index}</span
-                >
-              </footer>
-            </article>
-          {/each}
-        </div>
-      {/each}
-    </div>
-  {/if}
+                </div>
 
-  <GoBackHome />
+                <footer class="poll-foot">
+                  <span>{formatDateRange(poll.timeRange)}</span>
+                  {#if results && !isLoading && !error}<span
+                      >{results.total} votes</span
+                    >{/if}
+                </footer>
+              </article>
+            {/each}
+          </div>
+        {/each}
+      </div>
+    {/if}
+  </section>
 </div>
 
+<BackToTopButton />
+
 <style lang="postcss">
-  .polls-container {
-    @apply max-w-lg lg:max-w-4xl mx-auto px-3 py-4;
+  .page {
+    @apply flex max-w-4xl flex-col gap-6 px-2 pb-5;
   }
 
-
-
-
-
-  .header-count {
-    @apply text-sm text-colorTextSoft;
+  section {
+    @apply flex flex-col gap-2;
   }
 
-  .current-polls {
-    @apply mb-6 rounded border-2 border-colorTextSoftest bg-colorCardC p-2;
-  }
-
-  .section-heading {
-    @apply mb-3 flex items-baseline gap-2;
+  section:first-child {
+    @apply max-w-xl;
   }
 
   .section-title {
-    @apply m-0 text-base font-bold text-colorText;
+    @apply m-0 flex items-baseline gap-2 text-lg font-bold text-colorText;
   }
 
-  .current-polls .section-title {
-    @apply mb-1 text-center;
+  .section-count {
+    @apply font-mono text-sm font-normal text-colorTextSoft;
   }
 
   .empty-message {
-    @apply text-center text-colorTextSoft py-8;
+    @apply m-0 text-sm text-colorTextSoft;
   }
 
   .polls-list {
-    @apply flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5;
+    @apply flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start;
   }
 
   .polls-column {
-    @apply contents lg:flex lg:flex-col lg:gap-5;
+    @apply contents lg:flex lg:flex-col lg:gap-3;
   }
 
-  .poll-card {
-    @apply flex flex-col border-2 border-colorTextSoftest rounded overflow-hidden bg-colorCardA;
+  .group-card-head {
+    @apply items-start py-2;
   }
 
-  .poll-header {
-    @apply px-3 py-2.5 bg-colorCardC border-b border-colorTextSoftest;
+  .group-card-title {
+    @apply leading-snug;
   }
 
   .poll-number {
-    @apply text-xs font-mono text-colorTextSofter;
+    @apply flex-shrink-0 font-mono text-xs leading-5 text-colorTextSoft;
   }
 
-  .poll-question {
-    @apply text-base font-semibold leading-snug text-colorText m-0;
-  }
-
-  .poll-subtitle {
-    @apply text-xs text-colorTextSoft mt-0.5 mb-0;
-  }
-
-  .poll-content {
+  .poll-body {
     @apply px-3 py-3;
   }
 
-  .loading-container {
-    @apply flex items-center justify-center py-4;
+  .status-text {
+    @apply m-0 py-2 text-center text-sm text-colorTextSoft;
   }
 
-  .loading-text {
-    @apply text-colorTextSoft text-sm uppercase tracking-wide;
+  .status-text.error {
+    @apply text-red-700 dark:text-red-400;
   }
 
-  .error-message {
-    @apply text-center text-red-600 dark:text-red-400 text-sm py-2;
-  }
-
-  .poll-results {
-    @apply flex flex-col gap-3.5 list-none m-0 p-0;
-  }
-
-  .result-row {
-    @apply flex flex-col gap-1;
-  }
-
-  .result-info {
-    @apply flex items-baseline justify-between gap-3;
-  }
-
-  .result-label {
-    @apply text-sm font-medium leading-snug text-colorText;
-  }
-
-  .winner-icon {
-    @apply inline-flex w-3 h-3 ml-0.5 align-[-0.05em];
-  }
-
-  .result-percentage {
-    @apply text-sm font-semibold tabular-nums text-colorText shrink-0;
-  }
-
-  .result-count {
-    @apply text-xs tabular-nums text-colorTextSofter;
-  }
-
-  .result-bar-container {
-    @apply w-full h-2.5 bg-zinc-400/50 dark:bg-zinc-600/60 rounded-full overflow-hidden;
-  }
-
-  .result-bar {
-    @apply h-full rounded-full bg-blue-500 dark:bg-blue-600 transition-all duration-300;
-  }
-
-  .winner .result-label,
-  .winner .result-percentage {
-    @apply text-green-700 dark:text-green-400 font-semibold;
-  }
-
-  .winner .result-bar {
-    @apply bg-green-500 dark:bg-green-600;
-  }
-
-  .poll-footer {
-    @apply flex items-center justify-between gap-2 px-3 py-2 text-xs text-colorTextSoft border-t border-colorTextSoftest bg-colorCardC;
+  .poll-foot {
+    @apply flex items-center justify-between gap-2 border-t border-colorNeutralSofter px-3 py-1.5
+           font-mono text-xs text-colorTextSoft;
   }
 </style>

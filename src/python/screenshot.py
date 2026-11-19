@@ -1,10 +1,21 @@
 """Add screenshots for games, ready for their /games/<slug> pages.
 
-One game:
+One game, using the newest image in ~/Pictures/tmp (moved to done/ after):
+    python3 screenshot.py <name, slug or id>
+
+One game, from a given image:
     python3 screenshot.py <name, slug or id> <image>
 
 A batch, matched in id order to the images in a folder, oldest first:
     python3 screenshot.py --range 1,100 --folder ~/Pictures/tmp
+
+The next games still missing a screenshot, a few at a time:
+    python3 screenshot.py --next 10 --folder ~/Pictures/tmp [--open]
+
+The first run lists the games (and with --open, opens them in browser tabs in
+the same order) and saves that list in the folder. Take the screenshots in that
+order, then run the same command again: it pairs them with the saved list,
+asks before saving, moves the used images into done/ and lists the next games.
 
 Removed games are skipped in a batch, since their sites are gone. The batch
 lists every pairing and asks before writing anything (--yes to skip that).
@@ -16,6 +27,7 @@ ImageMagick (brew install imagemagick). Re-run generate.py afterwards.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -24,6 +36,8 @@ from generate import SCREENSHOTS_DIR, read_yaml_files, slugify
 
 WIDTH, HEIGHT = 960, 720
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".heic")
+QUEUE_FILE = ".screenshot-queue.json"
+DEFAULT_FOLDER = "~/Pictures/tmp"
 
 
 def find_game(games, query):
@@ -88,12 +102,32 @@ def save_screenshot(image, filename):
     return out
 
 
-def run_single(games, query, image):
+def run_single(games, query, image, folder, yes):
     filename, dle = find_game(games, query)
     if not filename:
         print(f"No game matches '{query}'")
         return 1
+
+    from_folder = image is None
+    if from_folder:
+        images = images_in(folder) if os.path.isdir(folder) else []
+        if not images:
+            print(f"No images in {folder}")
+            return 1
+        image = images[-1]
+        note = " (replaces existing)" if os.path.exists(output_path(filename)) else ""
+        print(f"  {os.path.basename(image)} -> {dle['id']} {dle['name']}{note}")
+        # With several images it's easy to grab the wrong one, so check first
+        if len(images) > 1 and not yes:
+            if input(f"{len(images)} images in the folder, use the newest? [y/N] ").lower() != "y":
+                print("Nothing was saved.")
+                return 1
+
     out = save_screenshot(image, filename)
+    if from_folder:
+        done = os.path.join(folder, "done")
+        os.makedirs(done, exist_ok=True)
+        os.rename(image, os.path.join(done, os.path.basename(image)))
     print(f"Saved {dle['name']} screenshot to {os.path.relpath(out, '../..')}")
     return 0
 
@@ -127,6 +161,81 @@ def run_batch(games, first, last, folder, yes):
     return 0
 
 
+def confirm_and_save(pairs, yes):
+    """pairs is a list of ((filename, dle), image). Returns True if saved."""
+    for (filename, dle), image in pairs:
+        note = " (replaces existing)" if os.path.exists(output_path(filename)) else ""
+        print(f"  {os.path.basename(image)} -> {dle['id']} {dle['name']}{note}")
+    if not yes and input(f"Save {len(pairs)} screenshots? [y/N] ").lower() != "y":
+        print("Nothing was saved.")
+        return False
+    for (filename, dle), image in pairs:
+        save_screenshot(image, filename)
+    print(f"Saved {len(pairs)} screenshots to {os.path.relpath(SCREENSHOTS_DIR, '../..')}")
+    return True
+
+
+def show_queue(queue, open_urls, start=1):
+    print("Take screenshots of these games, in this order:")
+    for number, (_, dle) in enumerate(queue, start):
+        print(f"  {number:>2}. {dle['id']} {dle['name']} - {dle.get('url', '')}")
+    if open_urls:
+        for _, dle in queue:
+            if dle.get("url"):
+                subprocess.run(["open", dle["url"]])
+
+
+def run_next(games, count, folder, yes, open_urls):
+    queue_path = os.path.join(folder, QUEUE_FILE)
+    by_filename = dict(games)
+    images = images_in(folder)
+
+    if os.path.exists(queue_path):
+        with open(queue_path) as f:
+            queue = [(name, by_filename[name]) for name in json.load(f) if name in by_filename]
+
+        if len(images) < len(queue):
+            print(f"{len(images)} of {len(queue)} screenshots taken so far:")
+            for (_, dle), image in zip(queue, images):
+                print(f"  {os.path.basename(image)} -> {dle['id']} {dle['name']}")
+            print()
+            show_queue(queue[len(images):], open_urls, start=len(images) + 1)
+            return 0
+
+        if len(images) > len(queue):
+            print(f"ERROR: {len(images)} images but {len(queue)} games queued. Nothing was saved.")
+            for image in images[len(queue):]:
+                print(f"  no game for {os.path.basename(image)}")
+            return 1
+
+        if not confirm_and_save(list(zip(queue, images)), yes):
+            return 1
+
+        done = os.path.join(folder, "done")
+        os.makedirs(done, exist_ok=True)
+        for image in images:
+            os.rename(image, os.path.join(done, os.path.basename(image)))
+        os.remove(queue_path)
+        print()
+    elif images:
+        print(f"ERROR: {folder} already has images but no saved list. Move them out first.")
+        return 1
+
+    queue = [
+        (filename, dle)
+        for filename, dle in games
+        if dle.get("status", "active") != "removed" and not os.path.exists(output_path(filename))
+    ][:count]
+    if not queue:
+        print("Every game has a screenshot.")
+        return 0
+
+    with open(queue_path, "w") as f:
+        json.dump([filename for filename, _ in queue], f, indent=2)
+    show_queue(queue, open_urls)
+    return 0
+
+
 def parse_range(value):
     first, last = (int(part) for part in value.split(","))
     return first, last
@@ -137,9 +246,11 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("game", nargs="?", help="name, slug or id of one game")
-    parser.add_argument("image", nargs="?", help="screenshot of that game")
+    parser.add_argument("image", nargs="?", help="screenshot of that game (default: newest in --folder)")
     parser.add_argument("--range", type=parse_range, help="first,last ids")
-    parser.add_argument("--folder", help="folder of screenshots for --range")
+    parser.add_argument("--next", type=int, metavar="N", help="queue the next N games missing a screenshot")
+    parser.add_argument("--folder", default=DEFAULT_FOLDER, help=f"folder of screenshots (default: {DEFAULT_FOLDER})")
+    parser.add_argument("--open", action="store_true", help="with --next, open the queued games in the browser")
     parser.add_argument("--yes", action="store_true", help="save without asking")
     args = parser.parse_args()
 
@@ -148,10 +259,13 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     games = read_yaml_files()
 
-    if args.range and folder:
+    if args.next:
+        os.makedirs(folder, exist_ok=True)
+        return run_next(games, args.next, folder, args.yes, args.open)
+    if args.range:
         return run_batch(games, *args.range, folder, args.yes)
-    if args.game and image:
-        return run_single(games, args.game, image)
+    if args.game:
+        return run_single(games, args.game, image, folder, args.yes)
     parser.print_help()
     return 1
 

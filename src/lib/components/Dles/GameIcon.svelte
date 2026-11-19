@@ -2,9 +2,11 @@
   import { base } from "$app/paths"
   import favicons from "$lib/data/favicons.json"
   import lightTileIds from "$lib/data/faviconLightTile.json"
+  import darkTileIds from "$lib/data/faviconDarkTile.json"
   import { categoryColors } from "$lib/stores"
 
   const lightTile = new Set(lightTileIds)
+  const darkTile = new Set(darkTileIds)
 
   export let dle
   export let size = 16
@@ -20,6 +22,7 @@
   <img
     class="game-icon"
     class:light-tile={lightTile.has(dle.id)}
+    class:dark-tile={darkTile.has(dle.id)}
     src="{base}/favicons/{file}"
     width={size}
     height={size}
@@ -49,6 +52,11 @@
 
   .letter {
     @apply flex items-center justify-center font-bold leading-none text-colorText;
+  }
+
+  img.game-icon.dark-tile {
+    background-color: #1e2433;
+    padding: 1px;
   }
 
   :global(.dark) img.game-icon {

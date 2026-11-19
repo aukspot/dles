@@ -1,12 +1,14 @@
 <script>
   import { pollResponses, getActivePolls } from "$lib/stores"
+  import { formatDate } from "$lib/js/siteLinks"
+  import PollResults from "./PollResults.svelte"
+  import HeaderIcon from "./Header/HeaderIcon.svelte"
 
   let loadingPollId = null
   let errorPollId = null
   let errorMessage = ""
   let pollResults = {} // { pollId: { results, showResults } }
   let currentPollIndex = 0
-  let showAllPolls = false
 
   // Get active polls, sorted by answered status (unanswered first)
   $: activePolls = getActivePolls().sort((a, b) => {
@@ -17,7 +19,7 @@
   })
 
   // Reset to first unanswered poll when polls change
-  $: if (activePolls.length > 0 && !showAllPolls) {
+  $: if (activePolls.length > 0) {
     const firstUnanswered = activePolls.findIndex(
       (poll) => !hasAnswered(poll.id),
     )
@@ -42,10 +44,6 @@
 
   function goToNextPoll() {
     currentPollIndex = (currentPollIndex + 1) % activePolls.length
-  }
-
-  function toggleViewMode() {
-    showAllPolls = !showAllPolls
   }
 
   function hasAnswered(pollId) {
@@ -139,221 +137,142 @@
     }
     return { ...results, total, percentages }
   }
-
-  function toggleResults(poll) {
-    if (pollResults[poll.id]?.showResults) {
-      pollResults[poll.id].showResults = false
-    } else {
-      loadResults(poll)
-    }
-  }
 </script>
 
-<div class="polls-wrapper">
-  {#if activePolls.length === 0}
-    <p class="no-polls-message">No active polls.</p>
-  {:else}
-    <!-- Single poll view with navigation -->
-    {#if currentPoll}
-      {@const answered = hasAnswered(currentPoll.id)}
-      {@const userAnswer = getUserAnswer(currentPoll.id)}
-      {@const showingResults = pollResults[currentPoll.id]?.showResults}
-      {@const results = pollResults[currentPoll.id]?.results}
+{#if activePolls.length === 0}
+  <p class="no-polls">No polls are open right now.</p>
+{:else if currentPoll}
+  {@const answered = hasAnswered(currentPoll.id)}
+  {@const userAnswer = getUserAnswer(currentPoll.id)}
+  {@const showingResults = pollResults[currentPoll.id]?.showResults}
+  {@const results = pollResults[currentPoll.id]?.results}
 
-      <div class="single-poll-container">
-        <!-- Poll card -->
-        <h3 class="poll-question">
-          <div>
-            {currentPoll.question}
-          </div>
-        </h3>
-        {#if currentPoll.subtitle}
-          <p class="poll-subtitle">{currentPoll.subtitle}</p>
-        {/if}
-        <div class="poll-card">
-          {#if errorPollId === currentPoll.id}
-            <div class="error-message">
-              Error: {errorMessage}
-            </div>
-          {/if}
-
-          {#if loadingPollId === currentPoll.id}
-            <!-- Loading state -->
-            <div class="loading-container">
-              <p class="loading-text">Loading...</p>
-            </div>
-          {:else if !answered && !showingResults}
-            <!-- Voting UI -->
-            <div class="poll-options-container">
-              {#each currentPoll.options as option}
-                <button
-                  class="poll-option-btn"
-                  on:click={() => submitVote(currentPoll, option.id)}
-                  disabled={loadingPollId === currentPoll.id}
-                >
-                  {option.label}
-                </button>
-              {/each}
-            </div>
-          {:else if showingResults}
-            <!-- Results display -->
-            <div class="poll-results">
-              <div class="results-list">
-                {#each currentPoll.options as option}
-                  {@const count = results[option.id] || 0}
-                  {@const percentage = results.percentages[option.id] || 0}
-                  <div class="result-row max-w-48">
-                    <div class="mx-auto">
-                      <span class="result-label">{option.label}:</span>
-                      <span class="result-stats"> {count} ({percentage}%)</span>
-                    </div>
-                    <span class="result-stats"></span>
-                    <div class="result-bar-container">
-                      <div
-                        class="result-bar"
-                        style="width: {percentage}%"
-                      ></div>
-                    </div>
-                  </div>
-                {/each}
-              </div>
-              <p class="results-total">
-                <strong>{results.total}</strong> total votes
-              </p>
-            </div>
-          {:else}
-            <!-- Answered but results not loaded yet -->
-            <div class="loading-container">
-              <p class="loading-text">Loading...</p>
-            </div>
-          {/if}
+  <article class="group-card" aria-labelledby="current-poll-question">
+    <div class="group-card-head">
+      <h3 id="current-poll-question" class="group-card-title">
+        {currentPoll.question}
+      </h3>
+      {#if activePolls.length > 1}
+        <div class="poll-nav">
+          <button
+            type="button"
+            class="nav-btn flip"
+            on:click={goToPrevPoll}
+            aria-label="Previous poll"
+            ><HeaderIcon name="chevronRight" size={16} /></button
+          >
+          <span class="poll-counter"
+            >{currentPollIndex + 1} / {activePolls.length}</span
+          >
+          <button
+            type="button"
+            class="nav-btn"
+            on:click={goToNextPoll}
+            aria-label="Next poll"
+            ><HeaderIcon name="chevronRight" size={16} /></button
+          >
         </div>
-      </div>
+      {/if}
+    </div>
+    {#if currentPoll.subtitle}
+      <p class="group-card-note">{currentPoll.subtitle}</p>
     {/if}
 
-    <!-- Navigation arrows -->
-    {#if activePolls.length > 1}
-      <div class="poll-navigation">
-        <button
-          class="nav-arrow nav-arrow-left"
-          on:click={goToPrevPoll}
-          aria-label="Previous poll"
-        >
-          ←
-        </button>
-        <span class="poll-counter"
-          >{currentPollIndex + 1} / {activePolls.length}</span
-        >
-        <button
-          class="nav-arrow nav-arrow-right"
-          on:click={goToNextPoll}
-          aria-label="Next poll"
-        >
-          →
-        </button>
-      </div>
-    {/if}
-  {/if}
-</div>
+    <div class="poll-body" aria-live="polite">
+      {#if errorPollId === currentPoll.id}
+        <p class="error-message">{errorMessage}</p>
+      {/if}
+
+      {#if loadingPollId === currentPoll.id}
+        <p class="loading-text">Loading...</p>
+      {:else if !answered && !showingResults}
+        <ul class="options">
+          {#each currentPoll.options as option (option.id)}
+            <li>
+              <button
+                type="button"
+                class="modal-btn option-btn"
+                on:click={() => submitVote(currentPoll, option.id)}
+                disabled={loadingPollId === currentPoll.id}
+              >
+                {option.label}
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {:else if showingResults}
+        <PollResults poll={currentPoll} {results} yourAnswer={userAnswer} />
+      {:else}
+        <p class="loading-text">Loading...</p>
+      {/if}
+    </div>
+
+    <footer class="poll-foot">
+      <span>Open until {formatDate(currentPoll.timeRange.end)}</span>
+      {#if showingResults}<span>{results.total} votes</span>{/if}
+    </footer>
+  </article>
+{/if}
 
 <style lang="postcss">
-  .polls-wrapper {
-    @apply p-2;
+  .no-polls {
+    @apply m-0 text-sm text-colorTextSoft;
   }
 
-  .single-poll-container {
-    @apply flex flex-col gap-3;
+  .group-card-head {
+    @apply py-2;
   }
 
-  .poll-navigation {
-    @apply flex items-center justify-center gap-4 m-2;
+  .group-card-title {
+    @apply text-base leading-snug;
   }
 
-  .nav-arrow {
-    @apply w-8 h-8 flex items-center justify-center bg-colorCardC border border-colorTextSofter
-           hover:bg-hover active:bg-pressed transition-colors rounded text-xl font-bold text-colorText;
+  .poll-nav {
+    @apply -my-1 -mr-1.5 flex flex-shrink-0 items-center gap-1;
+  }
+
+  .nav-btn {
+    @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-none
+           bg-transparent p-0 text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
+  }
+
+  .nav-btn.flip {
+    @apply rotate-180;
+  }
+
+  .nav-btn:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 
   .poll-counter {
-    @apply text-sm font-medium text-colorTextSoft min-w-[3rem] text-center;
+    @apply min-w-[2.5rem] text-center font-mono text-xs text-colorTextSoft;
   }
 
-  .no-polls-message {
-    @apply text-center text-colorTextSoft py-6;
-    @apply md:col-span-2;
+  .poll-body {
+    @apply px-3 py-3;
   }
 
-  .poll-card {
-    @apply p-2 min-h-40 rounded flex flex-col gap-1 justify-around;
+  .options {
+    @apply m-0 grid list-none gap-2 p-0;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 
-  .poll-subtitle {
-    @apply text-center text-sm text-colorTextSoft -mt-1 mb-2;
-  }
-
-  .poll-question {
-    @apply flex justify-center text-center items-start gap-1 text-lg md:text-xl font-semibold text-colorText mb-2;
-  }
-
-  .poll-options-container {
-    @apply flex flex-wrap justify-center gap-3;
-  }
-
-  .poll-option-btn {
-    @apply p-2 bg-colorCardC border border-colorTextSofter
-           hover:bg-hover active:bg-pressed transition-colors
-           font-medium text-colorText text-sm md:text-base uppercase leading-tight min-w-16;
-    min-height: 2.5rem;
-  }
-
-  .poll-option-btn:disabled {
-    @apply opacity-50 cursor-not-allowed;
-  }
-
-  .loading-container {
-    @apply flex items-center justify-center py-8;
+  .option-btn {
+    @apply h-full w-full text-center leading-snug;
+    min-height: 2.75rem;
   }
 
   .loading-text {
-    @apply text-colorTextSoft text-lg uppercase tracking-wide;
+    @apply m-0 py-4 text-center text-sm text-colorTextSoft;
   }
 
   .error-message {
-    @apply bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700
-           text-red-700 dark:text-red-400 px-3 py-2 rounded mb-3 text-xs;
+    @apply m-0 mb-3 rounded-md border border-red-300 bg-red-100 px-3 py-2 text-xs text-red-700
+           dark:border-red-700 dark:bg-red-900/30 dark:text-red-400;
   }
 
-  .poll-results {
-    @apply flex flex-col gap-2;
-  }
-
-  .results-total {
-    @apply text-center text-xs text-colorTextSoft;
-  }
-
-  .results-list {
-    @apply flex gap-3 justify-center flex-wrap;
-  }
-
-  .result-row {
-    @apply grid grid-cols-[1fr_auto] gap-2 items-center;
-    flex: 1 1 200px; /* flex-grow: 1, flex-shrink: 1, flex-basis: 200px */
-    min-width: 200px;
-  }
-
-  .result-label {
-    @apply text-xs font-medium text-colorText font-mono;
-  }
-
-  .result-stats {
-    @apply text-xs text-colorTextSofter font-mono;
-  }
-
-  .result-bar-container {
-    @apply col-span-2 w-full h-4 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden border border-colorTextSoft;
-  }
-
-  .result-bar {
-    @apply h-full bg-blue-400 dark:bg-blue-600 transition-all duration-300;
+  .poll-foot {
+    @apply flex items-center justify-between gap-2 border-t border-colorNeutralSofter px-3 py-1.5
+           font-mono text-xs text-colorTextSoft;
   }
 </style>

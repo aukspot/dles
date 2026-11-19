@@ -1,32 +1,41 @@
 import { writable } from "svelte/store"
 import { browser } from "$app/environment"
 
-const STORAGE_KEY = "completelyHiddenSections"
+const HOME_SECTION_IDS = ["dlesOfTheWeek", "favorites", "new"]
 
-function createCompletelyHiddenSectionsStore() {
-  const initialValue = browser
-    ? JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
-    : {}
+function readStorage(key) {
+  if (!browser) return null
+  try {
+    const raw = localStorage.getItem(key)
+    return raw === null ? null : JSON.parse(raw)
+  } catch {
+    return null
+  }
+}
 
+function createHiddenStore(storageKey, initialValue) {
   const { subscribe, set, update } = writable(initialValue)
+
+  function persist(value) {
+    if (!browser) return
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(value))
+    } catch { }
+  }
 
   return {
     subscribe,
     completelyHide: (sectionId) => {
       update((sections) => {
         const newSections = { ...sections, [sectionId]: true }
-        if (browser) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(newSections))
-        }
+        persist(newSections)
         return newSections
       })
     },
     show: (sectionId) => {
       update((sections) => {
         const newSections = { ...sections, [sectionId]: false }
-        if (browser) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(newSections))
-        }
+        persist(newSections)
         return newSections
       })
     },
@@ -35,11 +44,29 @@ function createCompletelyHiddenSectionsStore() {
     },
     reset: () => {
       set({})
-      if (browser) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({}))
-      }
+      persist({})
     },
   }
 }
 
-export const completelyHiddenSections = createCompletelyHiddenSectionsStore()
+const homeInitial = readStorage("completelyHiddenSections") || {}
+
+export const completelyHiddenSections = createHiddenStore(
+  "completelyHiddenSections",
+  homeInitial,
+)
+
+function randomInitial() {
+  const saved = readStorage("randomHiddenCategories")
+  if (saved) return saved
+  return Object.fromEntries(
+    Object.entries(homeInitial).filter(
+      ([id, hidden]) => hidden && !HOME_SECTION_IDS.includes(id),
+    ),
+  )
+}
+
+export const randomHiddenCategories = createHiddenStore(
+  "randomHiddenCategories",
+  randomInitial(),
+)

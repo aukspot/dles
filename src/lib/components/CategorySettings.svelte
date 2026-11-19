@@ -7,6 +7,10 @@
 
   export let collapsible = false
   export let idPrefix = "categories"
+  export let hiddenStore = completelyHiddenSections
+  export let reorderable = true
+  export let note =
+    "Uncheck the categories you want to hide from the homepage."
 
   let expanded = false
   let reordering = false
@@ -14,12 +18,12 @@
 
   $: open = !collapsible || expanded
 
-  $: orderedCategories = Object.keys($categoryRanks).sort(
-    (a, b) => $categoryRanks[a] - $categoryRanks[b],
+  $: orderedCategories = Object.keys($categoryRanks).sort((a, b) =>
+    reorderable ? $categoryRanks[a] - $categoryRanks[b] : a.localeCompare(b),
   )
 
   $: hiddenCategoryCount = orderedCategories.filter(
-    (c) => $completelyHiddenSections[c],
+    (c) => $hiddenStore[c],
   ).length
 
   function toggleExpanded() {
@@ -54,11 +58,8 @@
   }
 
   function toggleCategory(category) {
-    if ($completelyHiddenSections[category]) {
-      completelyHiddenSections.show(category)
-    } else {
-      completelyHiddenSections.completelyHide(category)
-    }
+    if ($hiddenStore[category]) hiddenStore.show(category)
+    else hiddenStore.completelyHide(category)
   }
 </script>
 
@@ -95,26 +96,28 @@
           <p>
             {reordering
               ? "Drag the handles or use the arrows to set the order. Move your favorite categories to the top."
-              : "Uncheck the categories you want to hide, they'll be left out on the homepage and when rolling a random dle."}
+              : note}
           </p>
-          <div class="note-actions">
-            {#if reordering}
-              <button type="button" class="text-button" on:click={resetOrder}>
-                Reset
-              </button>
-              <button
-                type="button"
-                class="head-btn"
-                on:click={() => (reordering = false)}
-              >
-                Done
-              </button>
-            {:else}
-              <button type="button" class="head-btn" on:click={startReorder}>
-                Reorder
-              </button>
-            {/if}
-          </div>
+          {#if reorderable}
+            <div class="note-actions">
+              {#if reordering}
+                <button type="button" class="text-button" on:click={resetOrder}>
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  class="head-btn"
+                  on:click={() => (reordering = false)}
+                >
+                  Done
+                </button>
+              {:else}
+                <button type="button" class="head-btn" on:click={startReorder}>
+                  Reorder
+                </button>
+              {/if}
+            </div>
+          {/if}
         </div>
         {#if reordering}
           <ol
@@ -132,7 +135,7 @@
             {#each reorderItems as item, i (item.id)}
               <li
                 class="reorder-row"
-                class:dimmed={$completelyHiddenSections[item.id]}
+                class:dimmed={$hiddenStore[item.id]}
               >
                 <span
                   class="handle"
@@ -177,7 +180,7 @@
                 <label class="check-row">
                   <input
                     type="checkbox"
-                    checked={!$completelyHiddenSections[category]}
+                    checked={!$hiddenStore[category]}
                     on:change={() => toggleCategory(category)}
                   />
                   <span class="row-label">{category}</span>

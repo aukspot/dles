@@ -1,4 +1,4 @@
-@import "@fontsource/fira-mono";
+@import "@fontsource-variable/outfit";
 
 @tailwind base;
 
@@ -7,6 +7,9 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-size-offset: 0px;
   --pastel: 0.667;
   font-size: calc(16px + var(--font-size-offset));
@@ -648,16 +651,16 @@ div[aria-dropeffect] {
 }
 
 .dark {
-  --pastel: 0.8;
-  --accent-sat: 0.65;
-  --accent-alpha: 0.45;
+  --pastel: 1;
+  --accent-sat: 0.6;
+  --accent-alpha: 0.4;
 }
 
 .dark :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
   filter: saturate(0.6);
 }
 
-.dark.palette-classic {
+:root.dark.palette-classic {
   --colors-colorText: 242 242 242;
   --colors-colorTextSoft: 210 210 210;
   --colors-colorTextSofter: 194 194 194;
@@ -682,11 +685,11 @@ div[aria-dropeffect] {
   --accent-alpha: 0.45;
 }
 
-.dark.palette-classic :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
+:root.dark.palette-classic :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
   filter: none;
 }
 
-.dark.palette-slate {
+:root.dark.palette-slate {
   --colors-colorText: 221 228 236;
   --colors-colorTextSoft: 174 185 198;
   --colors-colorTextSofter: 143 156 171;
@@ -708,7 +711,7 @@ div[aria-dropeffect] {
   --accent-alpha: 0.42;
 }
 
-.dark.palette-slate-plus {
+:root.dark.palette-slate-plus {
   --colors-colorText: 232 238 244;
   --colors-colorTextSoft: 186 198 211;
   --colors-colorTextSofter: 152 166 182;
@@ -730,8 +733,145 @@ div[aria-dropeffect] {
   --accent-alpha: 0.45;
 }
 
+:root.dark.palette-graphite {
+  --colors-colorText: 236 236 236;
+  --colors-colorTextSoft: 192 192 192;
+  --colors-colorTextSofter: 162 162 162;
+  --colors-colorTextSoftest: hsl(0 0% 92% / 42%);
+  --colors-colorBorder: 140 140 140;
+  --colors-colorBackground: 30 30 30;
+  --colors-colorPage: 20 20 20;
+  --colors-colorLink: 140 190 255;
+  --colors-colorLinkHover: 180 212 255;
+  --colors-colorLinkActive: 140 190 255;
+  --colors-colorNeutral: 115 115 115;
+  --colors-colorNeutralSoft: 62 62 62;
+  --colors-colorNeutralSofter: 47 47 47;
+  --colors-colorCardA: 46 46 46;
+  --colors-colorCardB: 34 34 34;
+  --colors-colorCardC: 25 25 25;
+  --colors-colorError: 245 160 160;
+  --accent-sat: .55;
+  --accent-alpha: .42;
+}
+
+:root.dark.palette-dimmed {
+  --colors-colorText: 208 219 230;
+  --colors-colorTextSoft: 182 194 207;
+  --colors-colorTextSofter: 162 173 186;
+  --colors-colorTextSoftest: hsl(210 20% 85% / 45%);
+  --colors-colorBorder: 118 131 144;
+  --colors-colorBackground: 34 39 46;
+  --colors-colorPage: 27 32 38;
+  --colors-colorLink: 120 186 255;
+  --colors-colorLinkHover: 160 208 255;
+  --colors-colorLinkActive: 120 186 255;
+  --colors-colorNeutral: 99 110 123;
+  --colors-colorNeutralSoft: 70 78 88;
+  --colors-colorNeutralSofter: 56 63 72;
+  --colors-colorCardA: 55 62 71;
+  --colors-colorCardB: 45 51 59;
+  --colors-colorCardC: 38 44 51;
+  --colors-colorError: 255 160 160;
+  --accent-sat: .6;
+  --accent-alpha: .4;
+}
+
+:root.dark.palette-espresso {
+  --colors-colorText: 240 233 225;
+  --colors-colorTextSoft: 206 196 185;
+  --colors-colorTextSofter: 174 163 152;
+  --colors-colorTextSoftest: hsl(30 20% 90% / 42%);
+  --colors-colorBorder: 150 138 126;
+  --colors-colorBackground: 34 30 27;
+  --colors-colorPage: 24 21 19;
+  --colors-colorLink: 150 196 240;
+  --colors-colorLinkHover: 190 218 245;
+  --colors-colorLinkActive: 150 196 240;
+  --colors-colorNeutral: 120 110 100;
+  --colors-colorNeutralSoft: 68 61 55;
+  --colors-colorNeutralSofter: 53 47 42;
+  --colors-colorCardA: 50 44 39;
+  --colors-colorCardB: 38 33 30;
+  --colors-colorCardC: 28 25 22;
+  --colors-colorError: 245 165 160;
+  --accent-sat: .6;
+  --accent-alpha: .42;
+}
+
+/* The dark palette before OLED became the default */
+:root.dark.palette-midnight {
+  --colors-colorText: 232 238 246;
+  --colors-colorTextSoft: 182 196 216;
+  --colors-colorTextSofter: 148 164 188;
+  --colors-colorTextSoftest: hsl(218 35% 90% / 45%);
+  --colors-colorBorder: 128 146 172;
+  --colors-colorBackground: 14 20 33;
+  --colors-colorPage: 8 12 21;
+  --colors-colorLink: 140 190 255;
+  --colors-colorLinkHover: 182 214 255;
+  --colors-colorLinkActive: 140 190 255;
+  --colors-colorNeutral: 106 120 144;
+  --colors-colorNeutralSoft: 48 60 82;
+  --colors-colorNeutralSofter: 36 46 64;
+  --colors-colorCardA: 31 42 63;
+  --colors-colorCardB: 19 27 42;
+  --colors-colorCardC: 10 15 26;
+  --colors-colorError: 245 165 165;
+  --accent-sat: 0.65;
+  --accent-alpha: 0.45;
+}
+
+:root.dark.palette-forest {
+  --colors-colorText: 226 236 228;
+  --colors-colorTextSoft: 184 200 188;
+  --colors-colorTextSofter: 152 170 157;
+  --colors-colorTextSoftest: hsl(140 15% 88% / 42%);
+  --colors-colorBorder: 120 140 126;
+  --colors-colorBackground: 22 30 26;
+  --colors-colorPage: 15 21 18;
+  --colors-colorLink: 140 200 235;
+  --colors-colorLinkHover: 180 222 245;
+  --colors-colorLinkActive: 140 200 235;
+  --colors-colorNeutral: 100 118 106;
+  --colors-colorNeutralSoft: 52 66 58;
+  --colors-colorNeutralSofter: 39 51 44;
+  --colors-colorCardA: 36 48 41;
+  --colors-colorCardB: 27 37 31;
+  --colors-colorCardC: 19 26 22;
+  --colors-colorError: 245 165 160;
+  --accent-sat: .6;
+  --accent-alpha: .42;
+}
+
+:root.dark.palette-plum {
+  --colors-colorText: 236 230 242;
+  --colors-colorTextSoft: 198 188 212;
+  --colors-colorTextSofter: 168 156 184;
+  --colors-colorTextSoftest: hsl(275 20% 90% / 42%);
+  --colors-colorBorder: 140 126 158;
+  --colors-colorBackground: 30 24 38;
+  --colors-colorPage: 21 16 27;
+  --colors-colorLink: 170 182 255;
+  --colors-colorLinkHover: 200 208 255;
+  --colors-colorLinkActive: 170 182 255;
+  --colors-colorNeutral: 116 104 132;
+  --colors-colorNeutralSoft: 64 54 78;
+  --colors-colorNeutralSofter: 49 41 61;
+  --colors-colorCardA: 46 38 58;
+  --colors-colorCardB: 35 28 45;
+  --colors-colorCardC: 25 20 33;
+  --colors-colorError: 245 165 175;
+  --accent-sat: .6;
+  --accent-alpha: .42;
+}
+
 :root.vivid {
   --pastel: 1;
+}
+
+:root.dark.pastel-dark {
+  --pastel: 0.8;
 }
 
 /* The ⠿ grip on reorderable rows, also shown inline in "Drag ⠿ to reorder".

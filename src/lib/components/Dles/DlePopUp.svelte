@@ -14,6 +14,7 @@
   import IconFeedback from "../Icons/IconFeedback.svelte"
   import IconEye from "../Icons/IconEye.svelte"
   import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
+  import IconImage from "../Icons/IconImage.svelte"
   import DleFavorite from "../Buttons/FavoriteButton.svelte"
   import PlayedButton from "../Buttons/PlayedButton.svelte"
   import PlayButton from "../Buttons/PlayButton.svelte"
@@ -21,7 +22,8 @@
   import ResetClock from "./ResetClock.svelte"
   import GameIcon from "./GameIcon.svelte"
   import { clickOutside } from "$lib/js/clickOutside"
-  import { onMount, onDestroy } from "svelte"
+  import { onMount, onDestroy, tick } from "svelte"
+  import { scale } from "svelte/transition"
   import {
     computePosition,
     offset,
@@ -39,6 +41,43 @@
   const playedDles = usePlayedDles()
   const hiddenDles = useHiddenDles()
   let popupEl
+  let shotEl
+  let showShot = false
+  let shotCleanup
+  let shotOrigin = "left top"
+
+  const ORIGINS = {
+    right: "left top",
+    left: "right top",
+    bottom: "center top",
+    top: "center bottom",
+  }
+
+  async function toggleShot() {
+    showShot = !showShot
+    shotCleanup?.()
+    shotCleanup = null
+    if (!showShot) return
+    await tick()
+    if (!shotEl || !popupEl) return
+    shotCleanup = autoUpdate(popupEl, shotEl, () => {
+      computePosition(popupEl, shotEl, {
+        placement: "right-start",
+        middleware: [
+          offset(6),
+          flip({ fallbackPlacements: ["left-start", "bottom", "top"] }),
+          shift({ padding: 10, crossAxis: true }),
+        ],
+      }).then(({ x, y, placement }) => {
+        shotOrigin = ORIGINS[placement.split("-")[0]]
+        Object.assign(shotEl.style, {
+          left: `${x}px`,
+          top: `${y}px`,
+          visibility: "visible",
+        })
+      })
+    })
+  }
 
   $: isFavorited = $favoriteIds.includes(dle.id)
   $: isPlayed = $playedDleIdsSet.has(dle.id)
@@ -102,6 +141,7 @@
 
     return () => {
       if (cleanup) cleanup()
+      shotCleanup?.()
     }
   })
 
@@ -111,17 +151,35 @@
 </script>
 
 <div
+  class="contents"
+  use:clickOutside
+  on:click_outside={handleClickOutside}
+>
+<div
   class="dlePopUp"
   role="dialog"
   aria-label={dle.name}
   bind:this={popupEl}
-  use:clickOutside
-  on:click_outside={handleClickOutside}
 >
   <div class="strip">
     <GameIcon {dle} size={24} />
     <div class="heading">
-      <h2 class="popup-title">{dle.name}</h2>
+      <div class="title-row">
+        <h2 class="popup-title">{dle.name}</h2>
+        {#if dle.screenshot}
+          <button
+            type="button"
+            class="shot-btn"
+            class:on={showShot}
+            aria-expanded={showShot}
+            title={showShot ? "Hide screenshot" : "Show screenshot"}
+            aria-label={showShot ? "Hide screenshot" : "Show screenshot"}
+            on:click={toggleShot}
+          >
+            <IconImage />
+          </button>
+        {/if}
+      </div>
       {#if dle.reset}
         <ResetClock reset={dle.reset} layout="text" />
       {/if}
@@ -151,15 +209,6 @@
 
   <div class="action-row">
     <button
-      type="button"
-      aria-haspopup="dialog"
-      title="Send feedback about {dle.name}"
-      on:click={openFeedback}
-    >
-      <IconFeedback />
-      <span>Feedback</span>
-    </button>
-    <button
       class="hide-btn"
       class:on={showsHidden}
       aria-pressed={showsHidden}
@@ -169,6 +218,15 @@
       <span>{showsHidden ? "Unhide" : "Hide"}</span>
     </button>
     <PlayedButton {dle} label={isPlayed ? "Played" : "Played?"} />
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      title="Send feedback about {dle.name}"
+      on:click={openFeedback}
+    >
+      <IconFeedback />
+      <span>Feedback</span>
+    </button>
     <DleFavorite
       {dle}
       {section}
@@ -194,6 +252,21 @@
   </div>
 </div>
 
+{#if showShot && dle.screenshot}
+  <button
+    type="button"
+    class="shot-panel"
+    bind:this={shotEl}
+    style:transform-origin={shotOrigin}
+    title="Hide screenshot"
+    on:click={toggleShot}
+    transition:scale={{ start: 0.85, duration: 140 }}
+  >
+    <img src={dle.screenshot} alt="Screenshot of {dle.name}" />
+  </button>
+{/if}
+</div>
+
 <style lang="postcss">
   .dlePopUp {
     @apply absolute z-[130] flex flex-col overflow-hidden rounded-lg border-2 border-colorBorder
@@ -210,6 +283,42 @@
 
   .heading {
     @apply flex min-w-0 flex-1 flex-col gap-px;
+  }
+
+  .contents {
+    display: contents;
+  }
+
+  .title-row {
+    @apply flex items-center gap-1.5;
+  }
+
+  .shot-btn {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-none bg-transparent p-0
+           text-zinc-700 hover:bg-hover active:bg-pressed hover:text-zinc-900
+           dark:text-zinc-300 dark:hover:text-white;
+  }
+
+  .shot-btn.on {
+    @apply bg-pressed text-zinc-900 dark:text-white;
+  }
+
+  .shot-btn :global(svg) {
+    @apply h-4 w-4;
+  }
+
+  .shot-panel {
+    @apply absolute z-[131] m-0 block overflow-hidden rounded-lg border-2 border-colorBorder
+           bg-colorBackground p-0 shadow-lg cursor-zoom-out;
+    width: min(20rem, calc(100vw - 20px));
+    aspect-ratio: 4 / 3;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+  }
+
+  .shot-panel img {
+    @apply block h-full w-full object-cover object-top;
   }
 
   .popup-title {
@@ -312,6 +421,7 @@
     @apply rounded-none border-0 border-l-2 border-colorBorder;
   }
 
+  .shot-panel:focus-visible,
   .dlePopUp :is(a, button):focus-visible {
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }

@@ -12,6 +12,7 @@
   import ToggleSwitch from "./Buttons/ToggleSwitch.svelte"
   import HeaderIcon from "./Header/HeaderIcon.svelte"
   import { onMount } from "svelte"
+  import { page } from "$app/stores"
   import { isLocalStorageAvailable } from "$lib/js/utilities"
   import { useTheme } from "$lib/composables/useTheme"
 
@@ -179,7 +180,9 @@
     </ul>
   </section>
 
-  <CategorySettings collapsible idPrefix="settings-categories" />
+  {#if $page.route.id === "/"}
+    <CategorySettings collapsible idPrefix="settings-categories" />
+  {/if}
 </div>
 
 <style lang="postcss">

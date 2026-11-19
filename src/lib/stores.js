@@ -99,7 +99,10 @@ import archivedDlesData from "$lib/data/archived_dles.json"
 export let archivedDles = readable(archivedDlesData)
 
 export { categoryRanks } from "$lib/js/categoryRanks"
-export { completelyHiddenSections } from "$lib/js/completelyHiddenSections"
+export {
+  completelyHiddenSections,
+  randomHiddenCategories,
+} from "$lib/js/completelyHiddenSections"
 export let hideDiscord = writable(false)
 export { pollResponses, getActivePolls, allPolls } from "$lib/js/polls"
 

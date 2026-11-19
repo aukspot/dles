@@ -4764,7 +4764,7 @@
   {
     "name": "Treasure Guessr",
     "url": "https://play.treasureguessr.com",
-    "description": "Narrow down a location on the world map.",
+    "description": "Narrowing Down a location on the world map.",
     "category": "Geography",
     "id": 508
   },

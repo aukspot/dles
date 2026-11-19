@@ -6,23 +6,32 @@
     categoryColors,
     newDles,
     playedDleIdsSet,
+    favoriteIds,
   } from "$lib/stores"
   import { onDestroy, tick } from "svelte"
   import { base } from "$app/paths"
   import { dleSlug } from "$lib/js/utilities.js"
-  import { slugifySection } from "$lib/js/counter.js"
   import PageIntro from "$lib/components/PageIntro.svelte"
-  import { groupByTheme, groupByTagged } from "$lib/js/themes"
+  import {
+    groupByTheme,
+    groupByTagged,
+    mechanicThemes,
+    themeLayouts,
+  } from "$lib/js/themes"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import DleGrid from "$lib/components/Dles/DleGrid.svelte"
   import ThemeCard from "$lib/components/Dles/ThemeCard.svelte"
   import DleGroup from "$lib/components/Dles/DleGroup.svelte"
+  import ThemeGameList from "$lib/components/Dles/ThemeGameList.svelte"
+  import ThemeLabel from "$lib/components/Dles/ThemeLabel.svelte"
+  import { themeIcons } from "$lib/js/themeIcons"
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
-  import DleNameLink from "$lib/components/Dles/DleNameLink.svelte"
   import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
   import IconNew from "$lib/components/Icons/IconNew.svelte"
   import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
+  import IconFavoriteFilled from "$lib/components/Icons/IconFavoriteFilled.svelte"
   import HeaderIcon from "$lib/components/Header/HeaderIcon.svelte"
+  import CategoryMenu from "$lib/components/CategoryMenu.svelte"
 
   export let data
 
@@ -35,28 +44,31 @@
   $: groups = data.themes ? groupByTheme(inCategory, data.themes) : []
   $: alphabetical = [...inCategory].sort((a, b) => a.name.localeCompare(b.name))
   $: newUrls = new Set($newDles.map((d) => d.url))
+  $: favorited = new Set($favoriteIds)
   const themeCardLayout = false
-  const COLLAPSED_COUNT = 6
+  const showByName = false
   const SHADES = ["100%", "72%", "50%"]
   const shade = (i) => `--shade: ${SHADES[i % SHADES.length]}`
-  let expandedThemes = new Set()
-  function toggleTheme(theme) {
-    expandedThemes.has(theme)
-      ? expandedThemes.delete(theme)
-      : expandedThemes.add(theme)
-    expandedThemes = expandedThemes
-  }
-  // SvelteKit restores snapshots after it restores scroll, when the groups
-  // were still collapsed, so the scroll position is reapplied here
+  let openTheme = null
+  $: section = `category-${data.slug}`
+
+  // Only categories with their own theme icons get them, not just "Other"
+  $: hasThemeIcons = themeGroups.some((g) => !g.other && themeIcons[g.theme])
+  $: iconFor = (theme) => (hasThemeIcons ? themeIcons[theme] : null)
+
+  const toggleTheme = (theme) =>
+    (openTheme = openTheme === theme ? null : theme)
+  // SvelteKit restores snapshots after it restores scroll, before the open
+  // theme card was back, so the scroll position is reapplied here
   export const snapshot = {
     capture: () => ({
-      expanded: [...expandedThemes],
+      openTheme,
       collapsed: [...collapsedSections],
       y: scrollY,
     }),
-    restore: async ({ expanded, collapsed = [], y }) => {
-      if (!expanded.length && !collapsed.length) return
-      expandedThemes = new Set(expanded)
+    restore: async ({ openTheme: theme = null, collapsed = [], y }) => {
+      if (!theme && !collapsed.length) return
+      openTheme = theme
       collapsedSections = new Set(collapsed)
       await tick()
       scrollTo(0, y)
@@ -74,14 +86,43 @@
   $: if (data.slug !== sectionsSlug) {
     sectionsSlug = data.slug
     collapsedSections = new Set()
+    openTheme = null
   }
 
-  // Collapsing to hide only one or two games saves too little to be worth a click
-  const collapsible = (group) => group.dles.length > COLLAPSED_COUNT + 2
   $: useThemeCards = themeCardLayout && data.themes
+  $: layout = themeLayouts[data.category] ?? { show: "split" }
   $: themeGroups = data.themes
     ? groups.map((group) => ({ ...group, other: Boolean(group.untyped) }))
-    : groupByTagged(alphabetical)
+    : groupByTagged(alphabetical, {
+        include:
+          layout.show === "topics"
+            ? (theme) => !mechanicThemes.has(theme)
+            : undefined,
+        first: layout.first,
+      })
+
+  // "Other" (games with no themes at all) goes at the end of the last row
+  $: themeRows = (() => {
+    if (layout.show !== "split") {
+      return [{ id: "themes", label: "Themes", groups: themeGroups }]
+    }
+    const tagged = themeGroups.filter((g) => !g.other)
+    const rows = [
+      {
+        id: "topics",
+        label: "Topics",
+        groups: tagged.filter((g) => !mechanicThemes.has(g.theme)),
+      },
+      {
+        id: "how-you-play",
+        label: "How you play",
+        groups: tagged.filter((g) => mechanicThemes.has(g.theme)),
+      },
+    ].filter((row) => row.groups.length)
+    const other = themeGroups.find((g) => g.other)
+    if (other && rows.length) rows.at(-1).groups.push(other)
+    return rows
+  })()
 
   const SCOPE_LABELS = {
     Words: "word games",
@@ -145,6 +186,9 @@
         >
       {/if}
     </svelte:fragment>
+    <svelte:fragment slot="title">
+      <CategoryMenu category={data.category} />
+    </svelte:fragment>
     {#if useThemeCards}
       <p class="intro-sub">
         {groups.length} subcategories, some games are in more than one
@@ -154,145 +198,91 @@
 
   {#if !useThemeCards}
     <div class="px-2">
-      <nav
-        class="toc"
-        aria-label="On this page"
-        style="--category-color: {$categoryColors[data.category]}"
-      >
-        <ul class="toc-sections">
-          {#if themeGroups.length}<li>
-              <a href="#by-theme" on:click={() => setSection("by-theme", false)}
-                >By theme</a
-              >
-            </li>{/if}
-          <li>
-            <a href="#by-name" on:click={() => setSection("by-name", false)}
-              >By name</a
-            >
-          </li>
-          <li>
-            <a
-              href="#about-games"
-              on:click={() => setSection("about-games", false)}
-              >About each game</a
-            >
-          </li>
-        </ul>
-        {#if themeGroups.length}
-          <ul class="toc-themes">
-            {#each themeGroups as group, i (group.theme)}
-              <li>
-                <a
-                  href="#theme-{slugifySection(group.theme)}"
-                  on:click={() => setSection("by-theme", false)}
-                  class:other={group.other}
-                  style={shade(i)}
-                  >{group.theme} <span class="toc-count">{group.dles.length}</span></a
-                >
-              </li>
-            {/each}
-          </ul>
-        {/if}
-      </nav>
-
       {#if themeGroups.length}
-        <section
-          class="by-theme"
-          aria-labelledby="by-theme"
+        <div
+          class="themes"
           style="--category-color: {$categoryColors[data.category]}"
         >
-          <h2 id="by-theme" class="about-title">
+          {#each themeRows as row (row.id)}
+            <h2 id={row.id} class="about-title">{row.label}</h2>
+            <ul class="theme-chips" aria-labelledby={row.id}>
+              {#each row.groups as group, i (group.theme)}
+                <li>
+                  <button
+                    type="button"
+                    class:other={group.other}
+                    style={shade(i)}
+                    aria-expanded={openTheme === group.theme}
+                    aria-controls="theme-card"
+                    on:click={() => toggleTheme(group.theme)}
+                    ><ThemeLabel
+                      theme={group.theme}
+                      icon={iconFor(group.theme)}
+                    />
+                    <span class="chip-count">{group.dles.length}</span></button
+                  >
+                </li>
+              {/each}
+            </ul>
+            {#each row.groups as group, i (group.theme)}
+              {#if openTheme === group.theme}
+                <section
+                  class="theme-group"
+                  class:other={group.other}
+                  id="theme-card"
+                  aria-label={group.theme}
+                  style={shade(i)}
+                >
+                  <h3 class="theme-head">
+                    <ThemeLabel
+                      theme={group.theme}
+                      icon={iconFor(group.theme)}
+                    />
+                    <span class="theme-count">{group.dles.length}</span>
+                    <button
+                      type="button"
+                      class="theme-close"
+                      title="Close"
+                      aria-label="Close {group.theme}"
+                      on:click={() => (openTheme = null)}
+                      ><HeaderIcon name="close" size={16} /></button
+                    >
+                  </h3>
+                  <ThemeGameList dles={group.dles} {section} {newUrls} />
+                </section>
+              {/if}
+            {/each}
+          {/each}
+        </div>
+      {/if}
+
+      {#if showByName}<section aria-labelledby="by-name">
+          <h2 id="by-name" class="about-title">
             <button
               type="button"
               class="section-toggle"
-              aria-expanded={!collapsedSections.has("by-theme")}
-              on:click={() => toggleSection("by-theme")}
+              aria-expanded={!collapsedSections.has("by-name")}
+              on:click={() => toggleSection("by-name")}
             >
-              {GamesLabel} by theme
+              {GamesLabel} by name
               <span
                 class="chevron"
-                class:collapsed={collapsedSections.has("by-theme")}
+                class:collapsed={collapsedSections.has("by-name")}
                 aria-hidden="true"
                 ><HeaderIcon name="chevronDown" size={16} /></span
               >
             </button>
           </h2>
-          {#if !collapsedSections.has("by-theme")}
-            <div class="theme-columns">
-              {#each themeGroups as group, i (group.theme)}
-                <section
-                  class="theme-group"
-                  class:other={group.other}
-                  id="theme-{slugifySection(group.theme)}"
-                  style={shade(i)}
-                >
-                  <h3 class="theme-head">
-                    <span>{group.theme}</span>
-                    <span class="theme-count">{group.dles.length}</span>
-                  </h3>
-                  <ul class="theme-games">
-                    {#each collapsible(group) && !expandedThemes.has(group.theme) ? group.dles.slice(0, COLLAPSED_COUNT) : group.dles as dle (dle.id)}
-                      <li>
-                        <GameIcon {dle} placeholder />
-                        <DleNameLink
-                          {dle}
-                          section="category-{data.slug}"
-                        />
-                        {#if $playedDleIdsSet.has(dle.id)}<span
-                            class="played-check"
-                            role="img"
-                            aria-label="Played"
-                            title="Played"><IconCheckBold /></span
-                          >{:else if newUrls.has(dle.url)}<IconNew />{/if}
-                      </li>
-                    {/each}
-                  </ul>
-                  {#if collapsible(group)}
-                    <button
-                      type="button"
-                      class="theme-toggle"
-                      aria-expanded={expandedThemes.has(group.theme)}
-                      on:click={() => toggleTheme(group.theme)}
-                    >
-                      {expandedThemes.has(group.theme)
-                        ? "Show fewer"
-                        : `Show all ${group.dles.length}`}
-                    </button>
-                  {/if}
-                </section>
-              {/each}
+          {#if !collapsedSections.has("by-name")}
+            <div class="column-list dle-card">
+              <DleGroup
+                dleGroup={alphabetical}
+                section="category-{data.slug}"
+                showGameIcons
+              />
             </div>
           {/if}
-        </section>
-      {/if}
-
-      <section aria-labelledby="by-name">
-        <h2 id="by-name" class="about-title">
-          <button
-            type="button"
-            class="section-toggle"
-            aria-expanded={!collapsedSections.has("by-name")}
-            on:click={() => toggleSection("by-name")}
-          >
-            {GamesLabel} by name
-            <span
-              class="chevron"
-              class:collapsed={collapsedSections.has("by-name")}
-              aria-hidden="true"
-              ><HeaderIcon name="chevronDown" size={16} /></span
-            >
-          </button>
-        </h2>
-        {#if !collapsedSections.has("by-name")}
-          <div class="column-list dle-card">
-            <DleGroup
-              dleGroup={alphabetical}
-              section="category-{data.slug}"
-              showGameIcons
-            />
-          </div>
-        {/if}
-      </section>
+        </section>{/if}
 
       <section class="about" aria-labelledby="about-games">
         <h2 id="about-games" class="about-title">
@@ -315,10 +305,26 @@
           <ul class="about-list">
             {#each alphabetical as dle (dle.id)}
               <li>
+                {#if dle.screenshot}
+                  <a
+                    class="about-shot"
+                    href="{base}/games/{dleSlug(dle.name)}/"
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <img src={dle.screenshot} alt="" loading="lazy" />
+                  </a>
+                {/if}
                 <GameIcon {dle} size={18} />
                 <a class="about-name" href="{base}/games/{dleSlug(dle.name)}/"
                   >{dle.name}</a
                 >
+                {#if favorited.has(dle.id)}<span
+                    class="favorite-mark"
+                    role="img"
+                    aria-label="Favorite"
+                    title="In your favorites"><IconFavoriteFilled /></span
+                  >{/if}
                 {#if $playedDleIdsSet.has(dle.id)}<span
                     class="played-check"
                     role="img"
@@ -434,6 +440,19 @@
     vertical-align: -0.15em;
   }
 
+  /* The heart path ends 3.5 units above the bottom of its 24-unit box, so
+     drop it by that much to sit the heart itself on the text baseline */
+  .favorite-mark {
+    @apply ml-1 inline-block text-colorTextSofter;
+    --size: 1.15rem;
+    vertical-align: calc(var(--size) * -3.5 / 24);
+  }
+
+  .favorite-mark :global(svg) {
+    width: var(--size);
+    height: var(--size);
+  }
+
   .played-check {
     @apply ml-1 inline-block text-green-700 dark:text-green-400;
   }
@@ -444,21 +463,44 @@
     vertical-align: baseline;
   }
 
+  .about-list > li {
+    display: flow-root;
+  }
+
+  .about-shot {
+    @apply float-right ml-3 mb-1 block w-24 overflow-hidden rounded border border-colorTextSoftest;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-shot img {
+    @apply block h-full w-full object-cover object-top;
+  }
+
   .about-desc {
     @apply m-0 mt-0.5 text-sm text-colorTextSoft;
   }
 
-  .toc,
-  .by-theme {
+  /* Game lists hold popups, so their containers can't clip; inner corners
+     are rounded to fit the 1.5px border instead */
+  .themes {
+    --inner-r: calc(0.375rem - 1.5px);
     --shade-toward: white;
+    @apply mb-5 flex flex-col gap-3;
   }
 
-  :global(.dark) .toc,
-  :global(.dark) .by-theme {
+  .themes .about-title {
+    @apply -mb-1;
+  }
+
+  .themes .about-title:not(:first-child) {
+    @apply mt-2;
+  }
+
+  :global(.dark) .themes {
     --shade-toward: black;
   }
 
-  .toc-themes a,
+  .theme-chips button,
   .theme-group {
     --shaded: color-mix(
       in srgb,
@@ -467,74 +509,52 @@
     );
   }
 
-  .toc {
-    @apply mb-5 flex flex-col gap-2.5;
-  }
-
-  .toc-sections {
-    @apply m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm font-semibold;
-  }
-
-  .toc-sections a {
-    @apply text-colorLink underline underline-offset-2;
-  }
-
-  .toc-themes {
+  .theme-chips {
     @apply m-0 flex list-none flex-wrap gap-1.5 p-0;
   }
 
-  .toc-themes a {
-    @apply flex items-baseline gap-1.5 rounded-full border-[1.5px] border-colorBorder px-2.5 py-1
-           text-sm font-semibold text-colorText no-underline;
+  .theme-chips button {
+    @apply flex cursor-pointer items-center gap-1.5 rounded-md border-[1.5px] border-colorBorder
+           px-2.5 py-1 text-sm font-semibold text-colorText;
     background-color: var(--shaded);
   }
 
-  .toc-themes a.other {
+  .theme-chips button.other {
     @apply bg-colorCardB;
   }
 
-  .toc-themes a:hover {
+  .theme-chips button:hover {
     box-shadow: inset 0 0 0 999px rgb(255 255 255 / 0.3);
   }
 
-  :global(.dark) .toc-themes a:hover {
+  :global(.dark) .theme-chips button:hover {
     box-shadow: inset 0 0 0 999px rgb(255 255 255 / 0.1);
   }
 
-  .toc a:focus-visible {
+  .theme-chips button[aria-expanded="true"] {
+    @apply outline outline-2 outline-offset-1 outline-colorText;
+  }
+
+  .theme-chips button:focus-visible {
     @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 
-  .toc-count {
+  .chip-count {
     @apply text-xs opacity-75;
   }
 
-  .theme-group,
   .about-title {
     scroll-margin-top: 0.75rem;
   }
 
-  .theme-group:target {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  .by-theme {
-    @apply mb-3;
-  }
-
-  .theme-columns {
-    columns: 14rem;
-    column-gap: 0.75rem;
-  }
-
   .theme-group {
-    @apply mb-3 overflow-hidden rounded-md border-[1.5px] border-colorBorder bg-colorCardC;
-    break-inside: avoid;
+    @apply rounded-md border-[1.5px] border-colorBorder bg-colorCardC;
   }
 
   .theme-head {
-    @apply m-0 flex items-baseline justify-between gap-2 border-b-[1.5px] border-colorBorder
-           px-3 py-2 text-lg font-bold leading-tight text-colorText;
+    border-radius: var(--inner-r) var(--inner-r) 0 0;
+    @apply m-0 flex items-center gap-2 border-b-[1.5px] border-colorBorder py-1 pl-3 pr-1
+           text-lg font-bold leading-tight text-colorText;
     background-color: var(--shaded);
   }
 
@@ -543,29 +563,16 @@
   }
 
   .theme-count {
-    @apply text-sm font-semibold opacity-75;
+    @apply flex-1 text-sm font-semibold opacity-75;
   }
 
-  .theme-games {
-    @apply m-0 list-none p-0 py-1.5;
+  .theme-close {
+    @apply flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0
+           bg-transparent p-0 text-colorText hover:bg-hover active:bg-pressed;
   }
 
-  .theme-games li {
-    @apply flex items-center gap-2 py-0.5 px-3;
-  }
-
-  .theme-toggle {
-    @apply w-full cursor-pointer border-0 border-t border-colorNeutralSofter bg-transparent
-           px-3 py-2 text-left text-sm font-semibold text-colorLink hover:bg-colorCardB;
-  }
-
-  .theme-toggle:focus-visible {
+  .theme-close:focus-visible {
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
-  }
-
-  .theme-games :global(.name-link) {
-    @apply text-base text-colorText underline decoration-colorTextSoftest underline-offset-2
-           hover:decoration-colorText;
   }
 
   .gridContainer {
