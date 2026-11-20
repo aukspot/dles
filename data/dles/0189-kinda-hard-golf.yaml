@@ -5,6 +5,7 @@ description: A challenging daily golf game.
 category: Arcade
 themes:
 - Golf
+- Physics
 status: active
 history:
 - date: '2025-05-08'

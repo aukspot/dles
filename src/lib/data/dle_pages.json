@@ -62,7 +62,7 @@
       "id": 530,
       "name": "7 Little Words",
       "url": "https://7littlewords.com/7lw",
-      "description": "Combine tiles to create words matching the clues, 5 rounds everyday",
+      "description": "Combine tiles to create words matching the clues, 5 rounds everyday.",
       "category": "Words",
       "themes": [
         "Clues"
@@ -766,7 +766,8 @@
       "description": "Guess the North American bird from cropped images and audio.",
       "category": "Science/Nature",
       "themes": [
-        "Birds"
+        "Birds",
+        "Animals"
       ],
       "history": [
         {
@@ -785,7 +786,8 @@
       "description": "Identify today's bird in 6 guesses or less.",
       "category": "Science/Nature",
       "themes": [
-        "Birds"
+        "Birds",
+        "Animals"
       ],
       "history": [
         {
@@ -4334,7 +4336,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0132-gamedle-artwork.webp"
     },
     {
       "slug": "gamedle-character",
@@ -4372,7 +4375,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0133-gamedle-classic.webp"
     },
     {
       "slug": "gamedle-guess",
@@ -4391,7 +4395,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0134-gamedle-guess.webp"
     },
     {
       "slug": "gamedle-keywords",
@@ -4409,7 +4414,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0135-gamedle-keywords.webp"
     },
     {
       "slug": "gaps",
@@ -4427,7 +4433,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0136-gaps.webp"
     },
     {
       "slug": "gauntle",
@@ -4481,7 +4488,8 @@
           "date": "2025-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0138-geoconnections.webp"
     },
     {
       "slug": "geodle",
@@ -4499,7 +4507,8 @@
           "date": "2025-01-31",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0139-geodle.webp"
     },
     {
       "slug": "geografind",
@@ -4536,7 +4545,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0140-geogrid.webp"
     },
     {
       "slug": "geonections",
@@ -4739,7 +4749,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0141-globle.webp"
     },
     {
       "slug": "globle-capitals",
@@ -4757,7 +4768,8 @@
           "date": "2024-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0142-globle-capitals.webp"
     },
     {
       "slug": "glyph",
@@ -4831,7 +4843,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0143-gram-jam.webp"
     },
     {
       "slug": "griddable",
@@ -4867,7 +4880,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0145-griddle.webp"
     },
     {
       "slug": "gridogram",
@@ -4904,7 +4918,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0146-guess-my-word.webp"
     },
     {
       "slug": "guess-the-angle",
@@ -4922,7 +4937,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0147-guess-the-angle.webp"
     },
     {
       "slug": "guess-the-audio",
@@ -4942,7 +4958,8 @@
           "date": "2024-03-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0148-guess-the-audio.webp"
     },
     {
       "slug": "guess-the-book",
@@ -4960,7 +4977,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0149-guess-the-book.webp"
     },
     {
       "slug": "guess-the-chain",
@@ -4997,7 +5015,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0150-guess-the-game.webp"
     },
     {
       "slug": "guess-the-house",
@@ -5015,7 +5034,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0151-guess-the-house.webp"
     },
     {
       "slug": "guess-the-logo",
@@ -5034,7 +5054,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0153-guess-the-logo.webp"
     },
     {
       "slug": "guess-the-movie",
@@ -5053,7 +5074,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0154-guess-the-movie.webp"
     },
     {
       "slug": "guess-the-phrase",
@@ -5126,7 +5148,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0156-harmonies-music-connections.webp"
     },
     {
       "slug": "harrypotterdle",
@@ -5183,7 +5206,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0157-heardle-1950-s.webp"
     },
     {
       "slug": "heardle-1960-s",
@@ -5203,7 +5227,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0158-heardle-1960-s.webp"
     },
     {
       "slug": "heardle-1970-s",
@@ -5223,7 +5248,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0159-heardle-1970-s.webp"
     },
     {
       "slug": "heardle-1980-s",
@@ -5243,7 +5269,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0160-heardle-1980-s.webp"
     },
     {
       "slug": "heardle-1990-s",
@@ -5263,7 +5290,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0161-heardle-1990-s.webp"
     },
     {
       "slug": "heardle-2000-s",
@@ -5283,7 +5311,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0162-heardle-2000-s.webp"
     },
     {
       "slug": "heardle-2010-s",
@@ -5309,7 +5338,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0163-heardle-2010-s.webp"
     },
     {
       "slug": "heardle-2020-s",
@@ -5349,7 +5379,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0164-heardle-daily.webp"
     },
     {
       "slug": "heardle-k-pop",
@@ -5389,7 +5420,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0165-heardle-tv-themes.webp"
     },
     {
       "slug": "hello-wordl",
@@ -5407,7 +5439,8 @@
           "date": "2024-02-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0166-hello-wordl.webp"
     },
     {
       "slug": "hexcodle",
@@ -5425,7 +5458,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0167-hexcodle.webp"
     },
     {
       "slug": "hexcodle-mini",
@@ -5443,7 +5477,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0168-hexcodle-mini.webp"
     },
     {
       "slug": "hexhunt",
@@ -5476,7 +5511,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0169-hidden-mirrors.webp"
     },
     {
       "slug": "hoopgrids",
@@ -5546,7 +5582,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0171-housle.webp"
     },
     {
       "slug": "howlongtobeat-daily-challenge",
@@ -5564,7 +5601,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0172-howlongtobeat-daily-challenge.webp"
     },
     {
       "slug": "huewords",
@@ -5582,7 +5620,8 @@
           "date": "2024-06-06",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0173-huewords.webp"
     },
     {
       "slug": "humppadle",
@@ -5619,7 +5658,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0174-i-called-game.webp"
     },
     {
       "slug": "immaculate-footy",
@@ -5638,7 +5678,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0175-immaculate-footy.webp"
     },
     {
       "slug": "immaculate-grid-baseball",
@@ -5657,7 +5698,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0176-immaculate-grid-baseball.webp"
     },
     {
       "slug": "immaculate-grid-hockey",
@@ -5676,7 +5718,8 @@
           "date": "2024-02-14",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0177-immaculate-grid-hockey.webp"
     },
     {
       "slug": "immaculate-grid-men-s-basketball",
@@ -5695,7 +5738,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0178-immaculate-grid-men-s-basketball.webp"
     },
     {
       "slug": "immaculate-grid-pro-football",
@@ -5714,7 +5758,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0179-immaculate-grid-pro-football.webp"
     },
     {
       "slug": "immaculate-grid-women-s-basketball",
@@ -5733,7 +5778,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0180-immaculate-grid-women-s-basketball.webp"
     },
     {
       "slug": "isaacle",
@@ -5751,7 +5797,8 @@
           "date": "2025-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0181-isaacle.webp"
     },
     {
       "slug": "isaaconnect",
@@ -5769,7 +5816,8 @@
           "date": "2025-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0182-isaaconnect.webp"
     },
     {
       "slug": "jeopardiem",
@@ -5825,7 +5873,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0184-jigsaw-explorer.webp"
     },
     {
       "slug": "jigsy",
@@ -5934,7 +5983,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0185-jumblie.webp"
     },
     {
       "slug": "juxtastat",
@@ -5952,7 +6002,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0186-juxtastat.webp"
     },
     {
       "slug": "karat",
@@ -5971,7 +6022,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0187-karat.webp"
     },
     {
       "slug": "keyboard-lines",
@@ -6007,7 +6059,8 @@
           "date": "2024-02-27",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0188-keyword.webp"
     },
     {
       "slug": "kickoff-league",
@@ -6037,14 +6090,16 @@
       "description": "A challenging daily golf game.",
       "category": "Arcade",
       "themes": [
-        "Golf"
+        "Golf",
+        "Physics"
       ],
       "history": [
         {
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0189-kinda-hard-golf.webp"
     },
     {
       "slug": "knotilus",
@@ -6116,7 +6171,8 @@
           "date": "2025-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0190-la-times-crossword.webp"
     },
     {
       "slug": "la-times-jigsaw",
@@ -6261,7 +6317,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0191-langle.webp"
     },
     {
       "slug": "language-tree",
@@ -6315,7 +6372,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0192-letroso.webp"
     },
     {
       "slug": "letterboxdle",
@@ -6405,7 +6463,8 @@
           "date": "2025-07-06",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0193-letteripher.webp"
     },
     {
       "slug": "letterloop",
@@ -6423,7 +6482,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0194-letterloop.webp"
     },
     {
       "slug": "lex-games-by-a-vowel",
@@ -6441,7 +6501,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0196-lex-games-by-a-vowel.webp"
     },
     {
       "slug": "lex-games-conlextions",
@@ -6459,7 +6520,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0197-lex-games-conlextions.webp"
     },
     {
       "slug": "lex-games-lexicogs",
@@ -6478,7 +6540,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0198-lex-games-lexicogs.webp"
     },
     {
       "slug": "lex-games-mini-crossword",
@@ -6496,7 +6559,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0199-lex-games-mini-crossword.webp"
     },
     {
       "slug": "lex-games-six-appeal",
@@ -6514,7 +6578,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0200-lex-games-six-appeal.webp"
     },
     {
       "slug": "lex-games-square-dance",
@@ -6532,7 +6597,8 @@
           "date": "2025-02-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0201-lex-games-square-dance.webp"
     },
     {
       "slug": "lexagon",
@@ -6568,7 +6634,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0202-lexicle.webp"
     },
     {
       "slug": "lichess-org-daily-puzzle",
@@ -6587,7 +6654,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0203-lichess-org-daily-puzzle.webp"
     },
     {
       "slug": "lingule",
@@ -6605,7 +6673,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0204-lingule.webp"
     },
     {
       "slug": "linkedin-crossclimb",
@@ -6624,7 +6693,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0205-linkedin-crossclimb.webp"
     },
     {
       "slug": "linkedin-mini-sudoku",
@@ -6678,7 +6748,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0206-linkedin-pinpoint.webp"
     },
     {
       "slug": "linkedin-queens",
@@ -6696,7 +6767,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0207-linkedin-queens.webp"
     },
     {
       "slug": "linkedin-tango",
@@ -6714,7 +6786,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0208-linkedin-tango.webp"
     },
     {
       "slug": "linkedin-wend",
@@ -6750,7 +6823,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0209-linkedin-zip.webp"
     },
     {
       "slug": "linkr",
@@ -6768,7 +6842,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0210-linkr.webp"
     },
     {
       "slug": "linxicon",
@@ -6786,7 +6861,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0211-linxicon.webp"
     },
     {
       "slug": "lirdle",
@@ -6804,7 +6880,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0212-lirdle.webp"
     },
     {
       "slug": "list-animals-until-failure",
@@ -6841,7 +6918,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0214-locatle.webp"
     },
     {
       "slug": "lockle",
@@ -6877,7 +6955,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0215-logiquiz.webp"
     },
     {
       "slug": "loldle",
@@ -6895,7 +6974,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0216-loldle.webp"
     },
     {
       "slug": "loopy",
@@ -6971,7 +7051,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0217-lyricle.webp"
     },
     {
       "slug": "magnitudle",
@@ -7007,7 +7088,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0218-mahjong-handle.webp"
     },
     {
       "slug": "mapgame",
@@ -7025,7 +7107,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0219-mapgame.webp"
     },
     {
       "slug": "maplewordle",
@@ -7081,7 +7164,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0220-maptap.webp"
     },
     {
       "slug": "marathondle",
@@ -7136,7 +7220,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0221-mathdle.webp"
     },
     {
       "slug": "mathler",
@@ -7155,7 +7240,8 @@
           "date": "2024-02-27",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0222-mathler.webp"
     },
     {
       "slug": "matle",
@@ -7174,7 +7260,8 @@
           "date": "2025-07-06",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0223-matle.webp"
     },
     {
       "slug": "mazele",
@@ -7192,7 +7279,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0224-mazele.webp"
     },
     {
       "slug": "mazetangle",
@@ -7303,7 +7391,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0225-metaflora.webp"
     },
     {
       "slug": "metazooa",
@@ -7321,7 +7410,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0226-metazooa.webp"
     },
     {
       "slug": "minecraftle",
@@ -7339,7 +7429,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0228-minecraftle.webp"
     },
     {
       "slug": "mineswifter",
@@ -7393,7 +7484,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0230-minute-cryptic.webp"
     },
     {
       "slug": "mirror-mirror",
@@ -7430,7 +7522,8 @@
           "date": "2024-02-27",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0231-mislettered.webp"
     },
     {
       "slug": "mlb-pickle",
@@ -7449,7 +7542,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0232-mlb-pickle.webp"
     },
     {
       "slug": "moneyline",
@@ -7485,7 +7579,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0233-monster-hunter-dle.webp"
     },
     {
       "slug": "more-less",
@@ -7503,7 +7598,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0234-more-less.webp"
     },
     {
       "slug": "morsle",
@@ -7521,7 +7617,8 @@
           "date": "2024-09-18",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0235-morsle.webp"
     },
     {
       "slug": "morsle-decipher-wiki",
@@ -7539,7 +7636,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0236-morsle-decipher-wiki.webp"
     },
     {
       "slug": "motion-path",
@@ -7577,7 +7675,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0237-movie-grid.webp"
     },
     {
       "slug": "movie-pyramid",
@@ -7595,7 +7694,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0238-movie-pyramid.webp"
     },
     {
       "slug": "movie-reveal",
@@ -7613,7 +7713,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0239-movie-reveal.webp"
     },
     {
       "slug": "movie-snake",
@@ -7631,7 +7732,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0240-movie-snake.webp"
     },
     {
       "slug": "movie-to-movie",
@@ -7650,7 +7752,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0241-movie-to-movie.webp"
     },
     {
       "slug": "moviedle",
@@ -7669,7 +7772,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0242-moviedle.webp"
     },
     {
       "slug": "moviedle-from-histordle",
@@ -7697,7 +7801,8 @@
           "date": "2026-02-07",
           "event": "readded"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0243-moviedle-from-histordle.webp"
     },
     {
       "slug": "moviedle-fill-the-grid",
@@ -7716,7 +7821,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0244-moviedle-fill-the-grid.webp"
     },
     {
       "slug": "moviedle-moviemoji",
@@ -7734,7 +7840,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0245-moviedle-moviemoji.webp"
     },
     {
       "slug": "mowkoban",
@@ -7770,7 +7877,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0246-murdle.webp"
     },
     {
       "slug": "musicle",
@@ -7798,7 +7906,8 @@
           "date": "2026-10-11",
           "event": "readded"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0248-musicle.webp"
     },
     {
       "slug": "musicvidle",
@@ -7817,7 +7926,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0249-musicvidle.webp"
     },
     {
       "slug": "narutodle",
@@ -7855,7 +7965,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0250-neighborle.webp"
     },
     {
       "slug": "neograms",
@@ -7929,7 +8040,8 @@
           "date": "2024-02-14",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0251-nerdle.webp"
     },
     {
       "slug": "netflix-bonza",
@@ -8109,7 +8221,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0253-nodes.webp"
     },
     {
       "slug": "noggle",
@@ -8181,7 +8294,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0254-nookle.webp"
     },
     {
       "slug": "nounsense",
@@ -8235,7 +8349,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0255-number-island.webp"
     },
     {
       "slug": "numble",
@@ -8253,7 +8368,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0256-numble.webp"
     },
     {
       "slug": "numbobulate",
@@ -8271,7 +8387,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0257-numbobulate.webp"
     },
     {
       "slug": "nyt-connections",
@@ -8292,7 +8409,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0258-nyt-connections.webp"
     },
     {
       "slug": "nyt-connections-sports-edition",
@@ -8311,7 +8429,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0259-nyt-connections-sports-edition.webp"
     },
     {
       "slug": "nyt-pips",
@@ -8353,7 +8472,8 @@
           "date": "2024-03-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0261-nyt-strands.webp"
     },
     {
       "slug": "nyt-sudoku",
@@ -8371,7 +8491,8 @@
           "date": "2024-02-16",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0262-nyt-sudoku.webp"
     },
     {
       "slug": "nyt-wordle",
@@ -8392,7 +8513,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0263-nyt-wordle.webp"
     },
     {
       "slug": "octordle",
@@ -8411,7 +8533,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0264-octordle.webp"
     },
     {
       "slug": "odle",
@@ -8451,7 +8574,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0265-oec-connectrade.webp"
     },
     {
       "slug": "oec-pick-5",
@@ -8472,7 +8596,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0266-oec-pick-5.webp"
     },
     {
       "slug": "oec-tradle",
@@ -8494,7 +8619,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0267-oec-tradle.webp"
     },
     {
       "slug": "omiword",
@@ -8530,7 +8656,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0268-on-the-record.webp"
     },
     {
       "slug": "one-up-puzzle",
@@ -8548,7 +8675,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0269-one-up-puzzle.webp"
     },
     {
       "slug": "one-word-search",
@@ -8566,7 +8694,8 @@
           "date": "2024-02-27",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0270-one-word-search.webp"
     },
     {
       "slug": "onepiecedle",
@@ -8621,7 +8750,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0271-orbits.webp"
     },
     {
       "slug": "originle",
@@ -8657,7 +8787,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0272-owdle.webp"
     },
     {
       "slug": "packle",
@@ -8693,7 +8824,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0273-padlock.webp"
     },
     {
       "slug": "pair-down",
@@ -8729,7 +8861,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0274-palwordle.webp"
     },
     {
       "slug": "parlorbox",
@@ -8847,7 +8980,8 @@
           "date": "2024-02-27",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0276-pedantle.webp"
     },
     {
       "slug": "pell-puzzles",
@@ -8922,7 +9056,8 @@
           "date": "2024-09-18",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0277-perfect-pitch-puzzle.webp"
     },
     {
       "slug": "petalgrams",
@@ -8991,7 +9126,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0279-phrasle.webp"
     },
     {
       "slug": "picklechess",
@@ -9028,7 +9164,8 @@
           "date": "2024-09-18",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0280-picsey.webp"
     },
     {
       "slug": "pikadoku",
@@ -9115,7 +9252,8 @@
           "date": "2024-09-18",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0281-pivots.webp"
     },
     {
       "slug": "pixletters",
@@ -9133,7 +9271,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0282-pixletters.webp"
     },
     {
       "slug": "planespottle",
@@ -9151,7 +9290,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0283-planespottle.webp"
     },
     {
       "slug": "plausible",
@@ -9187,7 +9327,8 @@
           "date": "2024-03-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0284-plotwords.webp"
     },
     {
       "slug": "pocket-puzzles",
@@ -9202,7 +9343,8 @@
           "date": "2024-07-20",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0286-pocket-puzzles.webp"
     },
     {
       "slug": "poeltl",
@@ -9221,7 +9363,8 @@
           "date": "2024-11-24",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0287-poeltl.webp"
     },
     {
       "slug": "poemdle",
@@ -9275,7 +9418,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0288-pokedle-com.webp"
     },
     {
       "slug": "pokedle-net",
@@ -9293,7 +9437,8 @@
           "date": "2024-06-22",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0289-pokedle-net.webp"
     },
     {
       "slug": "pokedoku",
@@ -9311,7 +9456,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0290-pokedoku.webp"
     },
     {
       "slug": "pokegrid",
@@ -9365,7 +9511,8 @@
           "date": "2025-01-31",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0291-pokle.webp"
     },
     {
       "slug": "polygonle",
@@ -9383,7 +9530,8 @@
           "date": "2024-04-10",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0292-polygonle.webp"
     },
     {
       "slug": "ponder-club",
@@ -9461,7 +9609,8 @@
           "date": "2026-02-07",
           "event": "readded"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0293-popcultured.webp"
     },
     {
       "slug": "power-scadle",
@@ -9494,7 +9643,8 @@
           "date": "2024-03-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0294-primel.webp"
     },
     {
       "slug": "prince-chazz",
@@ -9532,7 +9682,8 @@
           "date": "2024-02-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0295-puckdoku.webp"
     },
     {
       "slug": "pufferdle",
@@ -9550,7 +9701,8 @@
           "date": "2024-09-18",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0296-pufferdle.webp"
     },
     {
       "slug": "putt-day",
@@ -9561,7 +9713,8 @@
       "description": "A daily hole of 3D mini golf.",
       "category": "Arcade",
       "themes": [
-        "Golf"
+        "Golf",
+        "Physics"
       ],
       "history": [
         {
@@ -9579,7 +9732,8 @@
       "description": "Nine daily holes of mini golf.",
       "category": "Arcade",
       "themes": [
-        "Golf"
+        "Golf",
+        "Physics"
       ],
       "history": [
         {
@@ -9604,7 +9758,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0297-puzzmo-bongo.webp"
     },
     {
       "slug": "puzzmo-circuits",
@@ -9641,7 +9796,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0298-puzzmo-crossword.webp"
     },
     {
       "slug": "puzzmo-flipart",
@@ -9659,7 +9815,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0299-puzzmo-flipart.webp"
     },
     {
       "slug": "puzzmo-memoku",
@@ -9677,7 +9834,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0300-puzzmo-memoku.webp"
     },
     {
       "slug": "puzzmo-pile-up-poker",
@@ -9695,7 +9853,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0301-puzzmo-pile-up-poker.webp"
     },
     {
       "slug": "puzzmo-really-bad-chess",
@@ -9714,7 +9873,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0302-puzzmo-really-bad-chess.webp"
     },
     {
       "slug": "puzzmo-spelltower",
@@ -9732,7 +9892,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0303-puzzmo-spelltower.webp"
     },
     {
       "slug": "puzzmo-typeshift",
@@ -9750,7 +9911,8 @@
           "date": "2024-02-13",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0304-puzzmo-typeshift.webp"
     },
     {
       "slug": "puzzmo-weather-memoku",
@@ -9768,7 +9930,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0305-puzzmo-weather-memoku.webp"
     },
     {
       "slug": "queensweep",
@@ -9805,7 +9968,8 @@
           "date": "2025-07-06",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0306-quickflip.webp"
     },
     {
       "slug": "quintalist",
@@ -9823,7 +9987,8 @@
           "date": "2025-06-29",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0308-quintalist.webp"
     },
     {
       "slug": "quintessential",
@@ -9842,7 +10007,8 @@
           "date": "2024-05-28",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0309-quintessential.webp"
     },
     {
       "slug": "quiple",
@@ -9878,7 +10044,8 @@
           "date": "2024-02-14",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0310-quizl.webp"
     },
     {
       "slug": "quizmoji",
@@ -9896,7 +10063,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0311-quizmoji.webp"
     },
     {
       "slug": "quolture",
@@ -9935,7 +10103,8 @@
           "date": "2024-02-17",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0312-quordle.webp"
     },
     {
       "slug": "quotadle",
@@ -9972,7 +10141,8 @@
           "date": "2025-06-11",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0313-quotesed.webp"
     },
     {
       "slug": "r6dle",
@@ -10044,7 +10214,8 @@
           "date": "2025-05-08",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0314-raddle.webp"
     },
     {
       "slug": "radiordle",
@@ -10098,7 +10269,8 @@
           "date": "2025-04-02",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0315-real-bird-fake-bird.webp"
     },
     {
       "slug": "real-flag-fake-flag",
@@ -10135,7 +10307,8 @@
           "date": "2024-02-14",
           "event": "added"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0316-redactle.webp"
     },
     {
       "slug": "redividers-storylines",
@@ -13958,7 +14131,7 @@
       "id": 428,
       "name": "Word Grid",
       "url": "https://wordgrid.clevergoat.com",
-      "description": "Fill the cells in the grid with words matching the criteria of both their row and column",
+      "description": "Fill the cells in the grid with words matching the criteria of both their row and column.",
       "category": "Words",
       "themes": [
         "Grids"
@@ -14920,7 +15093,8 @@
           "date": "2026-09-03",
           "event": "archived"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0155-guessten.webp"
     },
     {
       "slug": "guessthemovie-me",
@@ -14995,7 +15169,8 @@
           "date": "2026-09-03",
           "event": "archived"
         }
-      ]
+      ],
+      "screenshot": "/screenshots/0229-mini-crossword-the-observer.webp"
     },
     {
       "slug": "numblino",

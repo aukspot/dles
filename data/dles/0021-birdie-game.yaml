@@ -5,6 +5,7 @@ description: Guess the North American bird from cropped images and audio.
 category: Science/Nature
 themes:
 - Birds
+- Animals
 status: active
 history:
 - date: '2025-06-29'

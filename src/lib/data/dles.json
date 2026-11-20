@@ -8,7 +8,8 @@
       "Anagrams"
     ],
     "id": 1,
-    "screenshot": "/screenshots/0001-23-words.webp"
+    "screenshot": "/screenshots/0001-23-words.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "3Doku",
@@ -18,7 +19,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 604
+    "id": 604,
+    "added": "2026-01-02"
   },
   {
     "name": "4 x 3",
@@ -29,18 +31,20 @@
       "Grouping"
     ],
     "id": 779,
-    "screenshot": "/screenshots/0779-4-x-3.webp"
+    "screenshot": "/screenshots/0779-4-x-3.webp",
+    "added": "2026-07-09"
   },
   {
     "name": "7 Little Words",
     "url": "https://7littlewords.com/7lw",
-    "description": "Combine tiles to create words matching the clues, 5 rounds everyday",
+    "description": "Combine tiles to create words matching the clues, 5 rounds everyday.",
     "category": "Words",
     "themes": [
       "Clues"
     ],
     "id": 530,
-    "screenshot": "/screenshots/0530-7-little-words.webp"
+    "screenshot": "/screenshots/0530-7-little-words.webp",
+    "added": "2025-10-19"
   },
   {
     "name": "Absurdle",
@@ -51,7 +55,8 @@
       "Wordle-likes"
     ],
     "id": 2,
-    "screenshot": "/screenshots/0002-absurdle.webp"
+    "screenshot": "/screenshots/0002-absurdle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Ace Attorneydle",
@@ -61,7 +66,8 @@
     "themes": [
       "Ace Attorney"
     ],
-    "id": 457
+    "id": 457,
+    "added": "2025-08-30"
   },
   {
     "name": "Actorle",
@@ -73,7 +79,8 @@
       "Narrowing Down"
     ],
     "id": 3,
-    "screenshot": "/screenshots/0003-actorle.webp"
+    "screenshot": "/screenshots/0003-actorle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Actorle - Fill The Grid",
@@ -85,7 +92,8 @@
       "Grids"
     ],
     "id": 4,
-    "screenshot": "/screenshots/0004-actorle-fill-the-grid.webp"
+    "screenshot": "/screenshots/0004-actorle-fill-the-grid.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Actorle - Storyboard",
@@ -97,7 +105,8 @@
       "Timelines"
     ],
     "id": 5,
-    "screenshot": "/screenshots/0005-actorle-storyboard.webp"
+    "screenshot": "/screenshots/0005-actorle-storyboard.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Actorle TV",
@@ -109,7 +118,8 @@
       "Narrowing Down"
     ],
     "id": 6,
-    "screenshot": "/screenshots/0006-actorle-tv.webp"
+    "screenshot": "/screenshots/0006-actorle-tv.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Adoptle",
@@ -120,7 +130,8 @@
       "Wordle-likes"
     ],
     "id": 7,
-    "screenshot": "/screenshots/0007-adoptle.webp"
+    "screenshot": "/screenshots/0007-adoptle.webp",
+    "added": "2024-02-16"
   },
   {
     "name": "Airport Guessr",
@@ -131,7 +142,8 @@
       "Aviation"
     ],
     "id": 8,
-    "screenshot": "/screenshots/0008-airport-guessr.webp"
+    "screenshot": "/screenshots/0008-airport-guessr.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "AITA Guesser",
@@ -141,7 +153,8 @@
     "themes": [
       "Internet"
     ],
-    "id": 567
+    "id": 567,
+    "added": "2025-12-11"
   },
   {
     "name": "Alphalock",
@@ -152,7 +165,8 @@
       "Wordle-likes"
     ],
     "id": 9,
-    "screenshot": "/screenshots/0009-alphalock.webp"
+    "screenshot": "/screenshots/0009-alphalock.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Amountle",
@@ -162,7 +176,8 @@
     "themes": [
       "Counting"
     ],
-    "id": 708
+    "id": 708,
+    "added": "2026-03-06"
   },
   {
     "name": "Angle",
@@ -173,7 +188,8 @@
       "Perception"
     ],
     "id": 10,
-    "screenshot": "/screenshots/0010-angle.webp"
+    "screenshot": "/screenshots/0010-angle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Anidle",
@@ -184,7 +200,8 @@
       "Anime",
       "Narrowing Down"
     ],
-    "id": 458
+    "id": 458,
+    "added": "2025-08-30"
   },
   {
     "name": "AniGuessr",
@@ -195,7 +212,8 @@
       "Anime"
     ],
     "id": 11,
-    "screenshot": "/screenshots/0011-aniguessr.webp"
+    "screenshot": "/screenshots/0011-aniguessr.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Animdle",
@@ -206,7 +224,8 @@
       "Anime",
       "Frames/Clips"
     ],
-    "id": 638
+    "id": 638,
+    "added": "2026-01-12"
   },
   {
     "name": "Anthropeum",
@@ -218,7 +237,8 @@
       "Guess the year",
       "Photos"
     ],
-    "id": 780
+    "id": 780,
+    "added": "2026-07-09"
   },
   {
     "name": "Antiwordle",
@@ -228,7 +248,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 615
+    "id": 615,
+    "added": "2026-01-11"
   },
   {
     "name": "Archiguessr",
@@ -239,7 +260,8 @@
       "Art"
     ],
     "id": 12,
-    "screenshot": "/screenshots/0012-archiguessr.webp"
+    "screenshot": "/screenshots/0012-archiguessr.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Artle",
@@ -250,7 +272,8 @@
       "Art"
     ],
     "id": 13,
-    "screenshot": "/screenshots/0013-artle.webp"
+    "screenshot": "/screenshots/0013-artle.webp",
+    "added": "2025-01-31"
   },
   {
     "name": "Auctimate",
@@ -260,7 +283,8 @@
     "themes": [
       "Prices"
     ],
-    "id": 836
+    "id": 836,
+    "added": "2026-09-27"
   },
   {
     "name": "Avatardle",
@@ -270,7 +294,8 @@
     "themes": [
       "Avatar: The Last Airbender"
     ],
-    "id": 459
+    "id": 459,
+    "added": "2025-08-30"
   },
   {
     "name": "Babelle",
@@ -281,7 +306,8 @@
       "Cities",
       "Countries"
     ],
-    "id": 742
+    "id": 742,
+    "added": "2026-05-03"
   },
   {
     "name": "Baddle",
@@ -291,7 +317,8 @@
     "themes": [
       "Roguelikes"
     ],
-    "id": 658
+    "id": 658,
+    "added": "2026-02-07"
   },
   {
     "name": "Balatrodle",
@@ -302,7 +329,8 @@
       "Balatro"
     ],
     "id": 14,
-    "screenshot": "/screenshots/0014-balatrodle.webp"
+    "screenshot": "/screenshots/0014-balatrodle.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Ballot Blocks",
@@ -314,7 +342,8 @@
       "Elections",
       "Photos/Streetview"
     ],
-    "id": 723
+    "id": 723,
+    "added": "2026-03-21"
   },
   {
     "name": "BallotGuessr",
@@ -326,7 +355,8 @@
       "Elections",
       "Photos/Streetview"
     ],
-    "id": 721
+    "id": 721,
+    "added": "2026-03-14"
   },
   {
     "name": "Bandle",
@@ -339,7 +369,8 @@
       "Heardle-likes"
     ],
     "id": 15,
-    "screenshot": "/screenshots/0015-bandle.webp"
+    "screenshot": "/screenshots/0015-bandle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Basketball 5",
@@ -350,7 +381,8 @@
       "Basketball"
     ],
     "id": 16,
-    "screenshot": "/screenshots/0016-basketball-5.webp"
+    "screenshot": "/screenshots/0016-basketball-5.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Batter Up",
@@ -360,7 +392,8 @@
     "themes": [
       "Baseball"
     ],
-    "id": 539
+    "id": 539,
+    "added": "2025-11-23"
   },
   {
     "name": "Bazaar Doku",
@@ -371,7 +404,8 @@
       "The Bazaar"
     ],
     "id": 17,
-    "screenshot": "/screenshots/0017-bazaar-doku.webp"
+    "screenshot": "/screenshots/0017-bazaar-doku.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Bean Sort",
@@ -381,7 +415,8 @@
     "themes": [
       "Arranging"
     ],
-    "id": 795
+    "id": 795,
+    "added": "2026-07-19"
   },
   {
     "name": "Beat Me At Boggle",
@@ -391,7 +426,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 802
+    "id": 802,
+    "added": "2026-08-02"
   },
   {
     "name": "Beatdle",
@@ -402,7 +438,8 @@
       "Listening",
       "Ear Training"
     ],
-    "id": 695
+    "id": 695,
+    "added": "2026-02-24"
   },
   {
     "name": "Bells & Whistles",
@@ -413,7 +450,8 @@
       "Grid Logic"
     ],
     "id": 18,
-    "screenshot": "/screenshots/0018-bells-whistles.webp"
+    "screenshot": "/screenshots/0018-bells-whistles.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Betweenle",
@@ -424,7 +462,8 @@
       "Wordle-likes"
     ],
     "id": 19,
-    "screenshot": "/screenshots/0019-betweenle.webp"
+    "screenshot": "/screenshots/0019-betweenle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Bibdle",
@@ -434,7 +473,8 @@
     "themes": [
       "Books/Literature"
     ],
-    "id": 616
+    "id": 616,
+    "added": "2026-01-11"
   },
   {
     "name": "Birdie Game",
@@ -442,10 +482,12 @@
     "description": "Guess the North American bird from cropped images and audio.",
     "category": "Science/Nature",
     "themes": [
-      "Birds"
+      "Birds",
+      "Animals"
     ],
     "id": 21,
-    "screenshot": "/screenshots/0021-birdie-game.webp"
+    "screenshot": "/screenshots/0021-birdie-game.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Birdle",
@@ -453,10 +495,12 @@
     "description": "Identify today's bird in 6 guesses or less.",
     "category": "Science/Nature",
     "themes": [
-      "Birds"
+      "Birds",
+      "Animals"
     ],
     "id": 22,
-    "screenshot": "/screenshots/0022-birdle.webp"
+    "screenshot": "/screenshots/0022-birdle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Blockle",
@@ -466,7 +510,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 460
+    "id": 460,
+    "added": "2025-08-30"
   },
   {
     "name": "Blossom",
@@ -476,7 +521,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 600
+    "id": 600,
+    "added": "2026-01-01"
   },
   {
     "name": "Blunderwall",
@@ -487,7 +533,8 @@
       "Decoding"
     ],
     "id": 24,
-    "screenshot": "/screenshots/0024-blunderwall.webp"
+    "screenshot": "/screenshots/0024-blunderwall.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Boggdle",
@@ -498,7 +545,8 @@
       "Boggle-likes"
     ],
     "id": 25,
-    "screenshot": "/screenshots/0025-boggdle.webp"
+    "screenshot": "/screenshots/0025-boggdle.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "BopMatch",
@@ -508,7 +556,8 @@
     "themes": [
       "Artists"
     ],
-    "id": 516
+    "id": 516,
+    "added": "2025-10-06"
   },
   {
     "name": "Border guesser",
@@ -519,7 +568,8 @@
       "Countries",
       "Borders/Shapes"
     ],
-    "id": 759
+    "id": 759,
+    "added": "2026-05-18"
   },
   {
     "name": "Boston Globe - Align",
@@ -529,7 +579,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 687
+    "id": 687,
+    "added": "2026-02-22"
   },
   {
     "name": "Box Office Game",
@@ -540,7 +591,8 @@
       "Movies"
     ],
     "id": 26,
-    "screenshot": "/screenshots/0026-box-office-game.webp"
+    "screenshot": "/screenshots/0026-box-office-game.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Bracket City",
@@ -551,7 +603,8 @@
       "Clues"
     ],
     "id": 27,
-    "screenshot": "/screenshots/0027-bracket-city.webp"
+    "screenshot": "/screenshots/0027-bracket-city.webp",
+    "added": "2025-03-08"
   },
   {
     "name": "BrainBashers Daily 30 Seconds",
@@ -563,7 +616,8 @@
       "Arithmetic"
     ],
     "id": 28,
-    "screenshot": "/screenshots/0028-brainbashers-daily-30-seconds.webp"
+    "screenshot": "/screenshots/0028-brainbashers-daily-30-seconds.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "BrainBashers Daily Puzzle",
@@ -571,7 +625,8 @@
     "description": "A daily brainteaser from BrainBashers.",
     "category": "Math/Logic",
     "id": 29,
-    "screenshot": "/screenshots/0029-brainbashers-daily-puzzle.webp"
+    "screenshot": "/screenshots/0029-brainbashers-daily-puzzle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Brainer",
@@ -581,7 +636,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 601
+    "id": 601,
+    "added": "2026-01-01"
   },
   {
     "name": "Breadle",
@@ -589,7 +645,8 @@
     "description": "Solve the daily 5-letter word that is related to food.",
     "category": "Food",
     "id": 30,
-    "screenshot": "/screenshots/0030-breadle.webp"
+    "screenshot": "/screenshots/0030-breadle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Brickdle",
@@ -600,7 +657,8 @@
       "Counting"
     ],
     "id": 31,
-    "screenshot": "/screenshots/0031-brickdle.webp"
+    "screenshot": "/screenshots/0031-brickdle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Buzzled",
@@ -611,7 +669,8 @@
       "Sum Puzzles"
     ],
     "id": 32,
-    "screenshot": "/screenshots/0032-buzzled.webp"
+    "screenshot": "/screenshots/0032-buzzled.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Cadgy",
@@ -621,7 +680,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 680
+    "id": 680,
+    "added": "2026-02-18"
   },
   {
     "name": "Calcle",
@@ -633,7 +693,8 @@
       "Number Guessing"
     ],
     "id": 33,
-    "screenshot": "/screenshots/0033-calcle.webp"
+    "screenshot": "/screenshots/0033-calcle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Cancelwise",
@@ -644,7 +705,8 @@
       "Sum Puzzles"
     ],
     "id": 34,
-    "screenshot": "/screenshots/0034-cancelwise.webp"
+    "screenshot": "/screenshots/0034-cancelwise.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Capitalibrate",
@@ -654,7 +716,8 @@
     "themes": [
       "Cities"
     ],
-    "id": 760
+    "id": 760,
+    "added": "2026-05-18"
   },
   {
     "name": "Cardle",
@@ -665,7 +728,8 @@
       "Cars"
     ],
     "id": 36,
-    "screenshot": "/screenshots/0036-cardle.webp"
+    "screenshot": "/screenshots/0036-cardle.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "CarGuesser",
@@ -676,7 +740,8 @@
       "Cars"
     ],
     "id": 37,
-    "screenshot": "/screenshots/0037-carguesser.webp"
+    "screenshot": "/screenshots/0037-carguesser.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Cartoonguessr",
@@ -687,7 +752,8 @@
       "TV Shows"
     ],
     "id": 38,
-    "screenshot": "/screenshots/0038-cartoonguessr.webp"
+    "screenshot": "/screenshots/0038-cartoonguessr.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Cascadle",
@@ -697,7 +763,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 803
+    "id": 803,
+    "added": "2026-08-02"
   },
   {
     "name": "Categories",
@@ -708,7 +775,8 @@
       "Grouping"
     ],
     "id": 39,
-    "screenshot": "/screenshots/0039-categories.webp"
+    "screenshot": "/screenshots/0039-categories.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Catfishing",
@@ -719,7 +787,8 @@
       "Wikipedia"
     ],
     "id": 40,
-    "screenshot": "/screenshots/0040-catfishing.webp"
+    "screenshot": "/screenshots/0040-catfishing.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Cell Tower",
@@ -730,7 +799,8 @@
       "Word Searches"
     ],
     "id": 41,
-    "screenshot": "/screenshots/0041-cell-tower.webp"
+    "screenshot": "/screenshots/0041-cell-tower.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Celtix",
@@ -740,7 +810,8 @@
     "themes": [
       "Partitioning"
     ],
-    "id": 617
+    "id": 617,
+    "added": "2026-01-11"
   },
   {
     "name": "cemantle",
@@ -750,7 +821,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 568
+    "id": 568,
+    "added": "2025-12-11"
   },
   {
     "name": "Centroid",
@@ -760,7 +832,8 @@
     "themes": [
       "Perception"
     ],
-    "id": 605
+    "id": 605,
+    "added": "2026-01-02"
   },
   {
     "name": "Centumth",
@@ -771,7 +844,8 @@
       "Unpopular Answers",
       "Ranking"
     ],
-    "id": 764
+    "id": 764,
+    "added": "2026-05-22"
   },
   {
     "name": "Chainagram",
@@ -783,7 +857,8 @@
       "Anagrams"
     ],
     "id": 42,
-    "screenshot": "/screenshots/0042-chainagram.webp"
+    "screenshot": "/screenshots/0042-chainagram.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Chainle",
@@ -793,7 +868,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 843
+    "id": 843,
+    "added": "2026-09-28"
   },
   {
     "name": "Chartle",
@@ -805,7 +881,8 @@
       "Statistics"
     ],
     "id": 541,
-    "screenshot": "/screenshots/0541-chartle.webp"
+    "screenshot": "/screenshots/0541-chartle.webp",
+    "added": "2025-11-23"
   },
   {
     "name": "Chemdle",
@@ -816,7 +893,8 @@
       "Chemistry"
     ],
     "id": 43,
-    "screenshot": "/screenshots/0043-chemdle.webp"
+    "screenshot": "/screenshots/0043-chemdle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Chess.com Daily Puzzle",
@@ -828,7 +906,8 @@
       "Chess Puzzles"
     ],
     "id": 44,
-    "screenshot": "/screenshots/0044-chess-com-daily-puzzle.webp"
+    "screenshot": "/screenshots/0044-chess-com-daily-puzzle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Chessguessr",
@@ -840,7 +919,8 @@
       "Chess Puzzles"
     ],
     "id": 45,
-    "screenshot": "/screenshots/0045-chessguessr.webp"
+    "screenshot": "/screenshots/0045-chessguessr.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Chessle",
@@ -852,7 +932,8 @@
       "Chess Puzzles"
     ],
     "id": 46,
-    "screenshot": "/screenshots/0046-chessle.webp"
+    "screenshot": "/screenshots/0046-chessle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Chiddle",
@@ -863,7 +944,8 @@
       "Boggle-likes"
     ],
     "id": 47,
-    "screenshot": "/screenshots/0047-chiddle.webp"
+    "screenshot": "/screenshots/0047-chiddle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "CHN LNK",
@@ -873,7 +955,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 699
+    "id": 699,
+    "added": "2026-03-01"
   },
   {
     "name": "Chroma",
@@ -883,7 +966,8 @@
     "themes": [
       "Color Names"
     ],
-    "id": 700
+    "id": 700,
+    "added": "2026-03-01"
   },
   {
     "name": "Chronle",
@@ -894,7 +978,8 @@
       "Timelines"
     ],
     "id": 48,
-    "screenshot": "/screenshots/0048-chronle.webp"
+    "screenshot": "/screenshots/0048-chronle.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Chrono",
@@ -905,7 +990,8 @@
       "Timelines"
     ],
     "id": 49,
-    "screenshot": "/screenshots/0049-chrono.webp"
+    "screenshot": "/screenshots/0049-chrono.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Chrono NBA",
@@ -916,7 +1002,8 @@
       "Basketball",
       "Timelines"
     ],
-    "id": 709
+    "id": 709,
+    "added": "2026-03-06"
   },
   {
     "name": "Chrono NFL",
@@ -927,7 +1014,8 @@
       "American Football",
       "Timelines"
     ],
-    "id": 710
+    "id": 710,
+    "added": "2026-03-06"
   },
   {
     "name": "Chrono USA",
@@ -938,7 +1026,8 @@
       "Timelines",
       "US History"
     ],
-    "id": 711
+    "id": 711,
+    "added": "2026-03-06"
   },
   {
     "name": "Chronophoto",
@@ -950,7 +1039,8 @@
       "Guess the year"
     ],
     "id": 50,
-    "screenshot": "/screenshots/0050-chronophoto.webp"
+    "screenshot": "/screenshots/0050-chronophoto.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "CineLine",
@@ -961,7 +1051,8 @@
       "Movies",
       "Timelines"
     ],
-    "id": 517
+    "id": 517,
+    "added": "2025-10-06"
   },
   {
     "name": "Cinema Circuit",
@@ -973,7 +1064,8 @@
       "Actors",
       "Connecting"
     ],
-    "id": 542
+    "id": 542,
+    "added": "2025-11-23"
   },
   {
     "name": "Cinematrix",
@@ -985,7 +1077,8 @@
       "Grids"
     ],
     "id": 52,
-    "screenshot": "/screenshots/0052-cinematrix.webp"
+    "screenshot": "/screenshots/0052-cinematrix.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "CineNerdle",
@@ -997,14 +1090,16 @@
       "Grouping"
     ],
     "id": 51,
-    "screenshot": "/screenshots/0051-cinenerdle.webp"
+    "screenshot": "/screenshots/0051-cinenerdle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Circle Moon Puzzles",
     "url": "https://circle9puzzle.com",
     "description": "A collection of fun daily logic games.",
     "category": "Math/Logic",
-    "id": 585
+    "id": 585,
+    "added": "2025-12-20"
   },
   {
     "name": "Clasherdle",
@@ -1014,7 +1109,8 @@
     "themes": [
       "Clash Royale"
     ],
-    "id": 461
+    "id": 461,
+    "added": "2025-08-30"
   },
   {
     "name": "ClickWord",
@@ -1025,7 +1121,8 @@
       "Scrabble-likes"
     ],
     "id": 54,
-    "screenshot": "/screenshots/0054-clickword.webp"
+    "screenshot": "/screenshots/0054-clickword.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Cliffhanger",
@@ -1035,7 +1132,8 @@
     "themes": [
       "Movies"
     ],
-    "id": 618
+    "id": 618,
+    "added": "2026-01-11"
   },
   {
     "name": "Clue Raider",
@@ -1045,7 +1143,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 659
+    "id": 659,
+    "added": "2026-02-07"
   },
   {
     "name": "Clue Tube",
@@ -1055,7 +1154,8 @@
     "themes": [
       "Internet"
     ],
-    "id": 688
+    "id": 688,
+    "added": "2026-02-22"
   },
   {
     "name": "Clues By Sam",
@@ -1066,7 +1166,8 @@
       "Deduction"
     ],
     "id": 55,
-    "screenshot": "/screenshots/0055-clues-by-sam.webp"
+    "screenshot": "/screenshots/0055-clues-by-sam.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Cluewords",
@@ -1077,14 +1178,16 @@
       "Clues"
     ],
     "id": 56,
-    "screenshot": "/screenshots/0056-cluewords.webp"
+    "screenshot": "/screenshots/0056-cluewords.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Coastle",
     "url": "https://pkyu.github.io/coastle/",
     "description": "Guess the daily rollercoaster.",
     "category": "Miscellaneous",
-    "id": 743
+    "id": 743,
+    "added": "2026-05-03"
   },
   {
     "name": "Cobble",
@@ -1094,7 +1197,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 543
+    "id": 543,
+    "added": "2025-11-23"
   },
   {
     "name": "Codenames Daily",
@@ -1105,7 +1209,8 @@
       "Grouping"
     ],
     "id": 57,
-    "screenshot": "/screenshots/0057-codenames-daily.webp"
+    "screenshot": "/screenshots/0057-codenames-daily.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Coindle",
@@ -1115,7 +1220,8 @@
     "themes": [
       "Luck"
     ],
-    "id": 524
+    "id": 524,
+    "added": "2025-10-17"
   },
   {
     "name": "Collagedle",
@@ -1125,7 +1231,8 @@
     "themes": [
       "Creative"
     ],
-    "id": 870
+    "id": 870,
+    "added": "2026-10-27"
   },
   {
     "name": "Colordle",
@@ -1135,7 +1242,8 @@
     "themes": [
       "Color Names"
     ],
-    "id": 619
+    "id": 619,
+    "added": "2025-04-02"
   },
   {
     "name": "Colorfle",
@@ -1146,7 +1254,8 @@
       "Color Mixing"
     ],
     "id": 59,
-    "screenshot": "/screenshots/0059-colorfle.webp"
+    "screenshot": "/screenshots/0059-colorfle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "ColorGuesser",
@@ -1157,7 +1266,8 @@
       "Color Names"
     ],
     "id": 60,
-    "screenshot": "/screenshots/0060-colorguesser.webp"
+    "screenshot": "/screenshots/0060-colorguesser.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Combinations",
@@ -1168,7 +1278,8 @@
       "Anagrams"
     ],
     "id": 61,
-    "screenshot": "/screenshots/0061-combinations.webp"
+    "screenshot": "/screenshots/0061-combinations.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Compound Your Joy",
@@ -1179,7 +1290,8 @@
       "Word Chains"
     ],
     "id": 62,
-    "screenshot": "/screenshots/0062-compound-your-joy.webp"
+    "screenshot": "/screenshots/0062-compound-your-joy.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Concludle",
@@ -1190,7 +1302,8 @@
       "Riddles/Clues"
     ],
     "id": 63,
-    "screenshot": "/screenshots/0063-concludle.webp"
+    "screenshot": "/screenshots/0063-concludle.webp",
+    "added": "2024-02-16"
   },
   {
     "name": "Conexo",
@@ -1201,7 +1314,8 @@
       "Grouping"
     ],
     "id": 64,
-    "screenshot": "/screenshots/0064-conexo.webp"
+    "screenshot": "/screenshots/0064-conexo.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Connections Game",
@@ -1212,7 +1326,8 @@
       "Grouping"
     ],
     "id": 65,
-    "screenshot": "/screenshots/0065-connections-game.webp"
+    "screenshot": "/screenshots/0065-connections-game.webp",
+    "added": "2024-02-17"
   },
   {
     "name": "Contexto",
@@ -1223,7 +1338,8 @@
       "Semantics"
     ],
     "id": 66,
-    "screenshot": "/screenshots/0066-contexto.webp"
+    "screenshot": "/screenshots/0066-contexto.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Cosmeredle",
@@ -1233,7 +1349,8 @@
     "themes": [
       "Books/Literature"
     ],
-    "id": 620
+    "id": 620,
+    "added": "2026-01-11"
   },
   {
     "name": "Costcodle",
@@ -1244,7 +1361,8 @@
       "Prices"
     ],
     "id": 67,
-    "screenshot": "/screenshots/0067-costcodle.webp"
+    "screenshot": "/screenshots/0067-costcodle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Countryle",
@@ -1255,7 +1373,8 @@
       "Countries"
     ],
     "id": 68,
-    "screenshot": "/screenshots/0068-countryle.webp"
+    "screenshot": "/screenshots/0068-countryle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Couples",
@@ -1266,7 +1385,8 @@
       "Word Chains"
     ],
     "id": 69,
-    "screenshot": "/screenshots/0069-couples.webp"
+    "screenshot": "/screenshots/0069-couples.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Cracked Sudoku",
@@ -1277,7 +1397,8 @@
       "Sudoku"
     ],
     "id": 71,
-    "screenshot": "/screenshots/0071-cracked-sudoku.webp"
+    "screenshot": "/screenshots/0071-cracked-sudoku.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Craft Connections",
@@ -1287,7 +1408,8 @@
     "themes": [
       "Minecraft"
     ],
-    "id": 569
+    "id": 569,
+    "added": "2025-12-11"
   },
   {
     "name": "CraftWord",
@@ -1298,7 +1420,8 @@
       "Word Ladders"
     ],
     "id": 72,
-    "screenshot": "/screenshots/0072-craftword.webp"
+    "screenshot": "/screenshots/0072-craftword.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Cramdle",
@@ -1308,7 +1431,8 @@
     "themes": [
       "Packing/Tiling"
     ],
-    "id": 865
+    "id": 865,
+    "added": "2026-10-18"
   },
   {
     "name": "Crayondle",
@@ -1318,7 +1442,8 @@
     "themes": [
       "Color Names"
     ],
-    "id": 730
+    "id": 730,
+    "added": "2026-03-28"
   },
   {
     "name": "Cropple",
@@ -1328,7 +1453,8 @@
     "themes": [
       "Images"
     ],
-    "id": 525
+    "id": 525,
+    "added": "2025-10-17"
   },
   {
     "name": "Crossflip",
@@ -1338,7 +1464,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 648
+    "id": 648,
+    "added": "2026-01-28"
   },
   {
     "name": "Crosshare",
@@ -1348,7 +1475,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 606
+    "id": 606,
+    "added": "2026-01-03"
   },
   {
     "name": "Crossherd",
@@ -1359,7 +1487,8 @@
       "Crosswords"
     ],
     "id": 73,
-    "screenshot": "/screenshots/0073-crossherd.webp"
+    "screenshot": "/screenshots/0073-crossherd.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Crosstune",
@@ -1371,7 +1500,8 @@
       "Songs"
     ],
     "id": 74,
-    "screenshot": "/screenshots/0074-crosstune.webp"
+    "screenshot": "/screenshots/0074-crosstune.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Crossword Club Daily",
@@ -1381,7 +1511,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 610
+    "id": 610,
+    "added": "2026-01-06"
   },
   {
     "name": "Crosswordle",
@@ -1392,7 +1523,8 @@
       "Wordle-likes"
     ],
     "id": 75,
-    "screenshot": "/screenshots/0075-crosswordle.webp"
+    "screenshot": "/screenshots/0075-crosswordle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "crosswordle.com",
@@ -1404,7 +1536,8 @@
       "Wordle-likes"
     ],
     "id": 76,
-    "screenshot": "/screenshots/0076-crosswordle-com.webp"
+    "screenshot": "/screenshots/0076-crosswordle-com.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "crosswordle.org",
@@ -1415,7 +1548,8 @@
       "Wordle-likes"
     ],
     "id": 77,
-    "screenshot": "/screenshots/0077-crosswordle-org.webp"
+    "screenshot": "/screenshots/0077-crosswordle-org.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Crowdle.gg",
@@ -1425,7 +1559,8 @@
     "themes": [
       "Popular Answers"
     ],
-    "id": 849
+    "id": 849,
+    "added": "2026-10-06"
   },
   {
     "name": "cryptle",
@@ -1436,7 +1571,8 @@
       "Rearranging"
     ],
     "id": 78,
-    "screenshot": "/screenshots/0078-cryptle.webp"
+    "screenshot": "/screenshots/0078-cryptle.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Curdle",
@@ -1446,7 +1582,8 @@
     "themes": [
       "Cheese"
     ],
-    "id": 586
+    "id": 586,
+    "added": "2025-12-20"
   },
   {
     "name": "Cutle",
@@ -1456,7 +1593,8 @@
     "themes": [
       "Perception"
     ],
-    "id": 602
+    "id": 602,
+    "added": "2026-01-01"
   },
   {
     "name": "Cyphr",
@@ -1467,7 +1605,8 @@
       "Decoding"
     ],
     "id": 79,
-    "screenshot": "/screenshots/0079-cyphr.webp"
+    "screenshot": "/screenshots/0079-cyphr.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Daily Akari",
@@ -1478,7 +1617,8 @@
       "Grid Logic"
     ],
     "id": 80,
-    "screenshot": "/screenshots/0080-daily-akari.webp"
+    "screenshot": "/screenshots/0080-daily-akari.webp",
+    "added": "2025-04-10"
   },
   {
     "name": "Daily Analogy",
@@ -1488,7 +1628,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 462
+    "id": 462,
+    "added": "2025-08-30"
   },
   {
     "name": "Daily Crypticle",
@@ -1499,7 +1640,8 @@
       "Cryptics",
       "Wordle-likes"
     ],
-    "id": 463
+    "id": 463,
+    "added": "2025-08-30"
   },
   {
     "name": "Daily Dozen Trivia",
@@ -1510,7 +1652,8 @@
       "Quizzes"
     ],
     "id": 81,
-    "screenshot": "/screenshots/0081-daily-dozen-trivia.webp"
+    "screenshot": "/screenshots/0081-daily-dozen-trivia.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Daily Fact or Fiction",
@@ -1521,7 +1664,8 @@
       "Real or Fake"
     ],
     "id": 82,
-    "screenshot": "/screenshots/0082-daily-fact-or-fiction.webp"
+    "screenshot": "/screenshots/0082-daily-fact-or-fiction.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Daily Fill-Ins",
@@ -1532,7 +1676,8 @@
       "Crosswords"
     ],
     "id": 83,
-    "screenshot": "/screenshots/0083-daily-fill-ins.webp"
+    "screenshot": "/screenshots/0083-daily-fill-ins.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Daily Gogen",
@@ -1542,7 +1687,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 587
+    "id": 587,
+    "added": "2025-12-20"
   },
   {
     "name": "Daily Jingle",
@@ -1554,7 +1700,8 @@
       "Ear Training"
     ],
     "id": 84,
-    "screenshot": "/screenshots/0084-daily-jingle.webp"
+    "screenshot": "/screenshots/0084-daily-jingle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Daily Orbs",
@@ -1564,7 +1711,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 837
+    "id": 837,
+    "added": "2026-09-27"
   },
   {
     "name": "Daily Rinds",
@@ -1574,7 +1722,8 @@
     "themes": [
       "Cheese"
     ],
-    "id": 588
+    "id": 588,
+    "added": "2025-12-20"
   },
   {
     "name": "Daily Tens",
@@ -1585,7 +1734,8 @@
       "Guess the List"
     ],
     "id": 85,
-    "screenshot": "/screenshots/0085-daily-tens.webp"
+    "screenshot": "/screenshots/0085-daily-tens.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Daily Walkoff",
@@ -1595,7 +1745,8 @@
     "themes": [
       "Baseball"
     ],
-    "id": 544
+    "id": 544,
+    "added": "2025-11-23"
   },
   {
     "name": "DayBrix",
@@ -1603,7 +1754,8 @@
     "description": "Daily tetris-style falling blocks game.",
     "category": "Arcade",
     "id": 86,
-    "screenshot": "/screenshots/0086-daybrix.webp"
+    "screenshot": "/screenshots/0086-daybrix.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Daydle",
@@ -1615,7 +1767,8 @@
       "On this day"
     ],
     "id": 87,
-    "screenshot": "/screenshots/0087-daydle.webp"
+    "screenshot": "/screenshots/0087-daydle.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Daydoku",
@@ -1626,7 +1779,8 @@
       "Packing/Tiling"
     ],
     "id": 88,
-    "screenshot": "/screenshots/0088-daydoku.webp"
+    "screenshot": "/screenshots/0088-daydoku.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Decipher",
@@ -1637,7 +1791,8 @@
       "Decoding"
     ],
     "id": 90,
-    "screenshot": "/screenshots/0090-decipher.webp"
+    "screenshot": "/screenshots/0090-decipher.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Decodex",
@@ -1648,7 +1803,8 @@
       "Decoding"
     ],
     "id": 91,
-    "screenshot": "/screenshots/0091-decodex.webp"
+    "screenshot": "/screenshots/0091-decodex.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Definitions",
@@ -1659,7 +1815,8 @@
       "Semantics",
       "Rearranging"
     ],
-    "id": 850
+    "id": 850,
+    "added": "2026-10-06"
   },
   {
     "name": "Dialed - Color Game",
@@ -1669,7 +1826,8 @@
     "themes": [
       "Memory"
     ],
-    "id": 684
+    "id": 684,
+    "added": "2026-02-19"
   },
   {
     "name": "Dialed - Color Toon",
@@ -1679,14 +1837,16 @@
     "themes": [
       "Trivia"
     ],
-    "id": 781
+    "id": 781,
+    "added": "2026-07-09"
   },
   {
     "name": "Dialed - Shape Game",
     "url": "https://dialed.gg/shape",
     "description": "Recreate the shape from memory after watching how it was moved, rotated, and scaled. Click the calendar for the daily mode.",
     "category": "Shapes/Patterns",
-    "id": 769
+    "id": 769,
+    "added": "2026-06-06"
   },
   {
     "name": "Dialed - Sound Game",
@@ -1696,7 +1856,8 @@
     "themes": [
       "Memory"
     ],
-    "id": 770
+    "id": 770,
+    "added": "2026-06-06"
   },
   {
     "name": "Dialed - Time Game",
@@ -1707,7 +1868,8 @@
       "Timing",
       "Memory"
     ],
-    "id": 771
+    "id": 771,
+    "added": "2026-06-06"
   },
   {
     "name": "Dimension Flux",
@@ -1717,7 +1879,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 570
+    "id": 570,
+    "added": "2025-12-11"
   },
   {
     "name": "Disney Heardle",
@@ -1730,7 +1893,8 @@
       "Heardle-likes"
     ],
     "id": 92,
-    "screenshot": "/screenshots/0092-disney-heardle.webp"
+    "screenshot": "/screenshots/0092-disney-heardle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Disorderly",
@@ -1741,7 +1905,8 @@
       "Ranking"
     ],
     "id": 93,
-    "screenshot": "/screenshots/0093-disorderly.webp"
+    "screenshot": "/screenshots/0093-disorderly.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Disordle",
@@ -1752,7 +1917,8 @@
       "Medicine"
     ],
     "id": 94,
-    "screenshot": "/screenshots/0094-disordle.webp"
+    "screenshot": "/screenshots/0094-disordle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Doctordle",
@@ -1762,7 +1928,8 @@
     "themes": [
       "Medicine"
     ],
-    "id": 731
+    "id": 731,
+    "added": "2026-03-28"
   },
   {
     "name": "Dodeku",
@@ -1773,7 +1940,8 @@
       "Sum Puzzles"
     ],
     "id": 95,
-    "screenshot": "/screenshots/0095-dodeku.webp"
+    "screenshot": "/screenshots/0095-dodeku.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "DOGDLE",
@@ -1784,7 +1952,8 @@
       "Dogs",
       "Animals"
     ],
-    "id": 744
+    "id": 744,
+    "added": "2026-05-03"
   },
   {
     "name": "Doggle",
@@ -1795,7 +1964,8 @@
       "Dogs",
       "Animals"
     ],
-    "id": 545
+    "id": 545,
+    "added": "2025-11-23"
   },
   {
     "name": "Domino Fit",
@@ -1807,7 +1977,8 @@
       "Sum Puzzles"
     ],
     "id": 96,
-    "screenshot": "/screenshots/0096-domino-fit.webp"
+    "screenshot": "/screenshots/0096-domino-fit.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Doople",
@@ -1819,7 +1990,8 @@
       "Clues"
     ],
     "id": 97,
-    "screenshot": "/screenshots/0097-doople.webp"
+    "screenshot": "/screenshots/0097-doople.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Dordle",
@@ -1831,7 +2003,8 @@
       "Multi-Board"
     ],
     "id": 98,
-    "screenshot": "/screenshots/0098-dordle.webp"
+    "screenshot": "/screenshots/0098-dordle.webp",
+    "added": "2024-02-17"
   },
   {
     "name": "Dotadle",
@@ -1842,7 +2015,8 @@
       "Dota"
     ],
     "id": 99,
-    "screenshot": "/screenshots/0099-dotadle.webp"
+    "screenshot": "/screenshots/0099-dotadle.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Dowsle",
@@ -1853,7 +2027,8 @@
       "Semantics",
       "Linguistics"
     ],
-    "id": 808
+    "id": 808,
+    "added": "2026-08-26"
   },
   {
     "name": "Dungleon",
@@ -1861,7 +2036,8 @@
     "description": "Guess the dungeon's composition in 6 guesses.",
     "category": "Miscellaneous",
     "id": 100,
-    "screenshot": "/screenshots/0100-dungleon.webp"
+    "screenshot": "/screenshots/0100-dungleon.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Duolock Game",
@@ -1873,7 +2049,8 @@
       "Multi-Board"
     ],
     "id": 101,
-    "screenshot": "/screenshots/0101-duolock-game.webp"
+    "screenshot": "/screenshots/0101-duolock-game.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Duotrigordle",
@@ -1885,7 +2062,8 @@
       "Multi-Board"
     ],
     "id": 102,
-    "screenshot": "/screenshots/0102-duotrigordle.webp"
+    "screenshot": "/screenshots/0102-duotrigordle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Echo Chess",
@@ -1897,7 +2075,8 @@
       "Capturing"
     ],
     "id": 103,
-    "screenshot": "/screenshots/0103-echo-chess.webp"
+    "screenshot": "/screenshots/0103-echo-chess.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Eightile",
@@ -1908,7 +2087,8 @@
       "Anagrams"
     ],
     "id": 104,
-    "screenshot": "/screenshots/0104-eightile.webp"
+    "screenshot": "/screenshots/0104-eightile.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Electle",
@@ -1919,7 +2099,8 @@
       "Statistics",
       "Elections"
     ],
-    "id": 696
+    "id": 696,
+    "added": "2026-02-24"
   },
   {
     "name": "Elemingle",
@@ -1929,7 +2110,8 @@
     "themes": [
       "Chemistry"
     ],
-    "id": 465
+    "id": 465,
+    "added": "2025-08-30"
   },
   {
     "name": "Emoji Test",
@@ -1941,7 +2123,8 @@
       "Clues"
     ],
     "id": 108,
-    "screenshot": "/screenshots/0108-emoji-test.webp"
+    "screenshot": "/screenshots/0108-emoji-test.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Enchant Worldle",
@@ -1952,7 +2135,8 @@
       "Magic the Gathering"
     ],
     "id": 109,
-    "screenshot": "/screenshots/0109-enchant-worldle.webp"
+    "screenshot": "/screenshots/0109-enchant-worldle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "enclose.horse",
@@ -1962,7 +2146,8 @@
     "themes": [
       "Optimization"
     ],
-    "id": 603
+    "id": 603,
+    "added": "2026-01-01"
   },
   {
     "name": "Energle",
@@ -1973,7 +2158,8 @@
       "Countries",
       "Statistics"
     ],
-    "id": 871
+    "id": 871,
+    "added": "2026-10-27"
   },
   {
     "name": "Equations",
@@ -1983,7 +2169,8 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 546
+    "id": 546,
+    "added": "2025-11-23"
   },
   {
     "name": "Eruptle",
@@ -1994,7 +2181,8 @@
       "Guess the List"
     ],
     "id": 110,
-    "screenshot": "/screenshots/0110-eruptle.webp"
+    "screenshot": "/screenshots/0110-eruptle.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Estimania",
@@ -2004,7 +2192,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 809
+    "id": 809,
+    "added": "2026-08-26"
   },
   {
     "name": "Estimate Me",
@@ -2019,7 +2208,8 @@
       "timezone": "America/New_York"
     },
     "id": 112,
-    "screenshot": "/screenshots/0112-estimate-me.webp"
+    "screenshot": "/screenshots/0112-estimate-me.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Estimatle",
@@ -2030,7 +2220,8 @@
       "Trivia"
     ],
     "id": 804,
-    "screenshot": "/screenshots/0804-estimatle.webp"
+    "screenshot": "/screenshots/0804-estimatle.webp",
+    "added": "2026-08-02"
   },
   {
     "name": "Exodle",
@@ -2040,7 +2231,8 @@
     "themes": [
       "Destiny"
     ],
-    "id": 621
+    "id": 621,
+    "added": "2026-01-11"
   },
   {
     "name": "Face Guessr",
@@ -2051,7 +2243,8 @@
       "Famous People"
     ],
     "id": 113,
-    "screenshot": "/screenshots/0113-face-guessr.webp"
+    "screenshot": "/screenshots/0113-face-guessr.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Facedle",
@@ -2062,7 +2255,8 @@
       "Famous People"
     ],
     "id": 114,
-    "screenshot": "/screenshots/0114-facedle.webp"
+    "screenshot": "/screenshots/0114-facedle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "faces",
@@ -2073,7 +2267,8 @@
       "Actors"
     ],
     "id": 115,
-    "screenshot": "/screenshots/0115-faces.webp"
+    "screenshot": "/screenshots/0115-faces.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Factle",
@@ -2084,7 +2279,8 @@
       "Guess the List"
     ],
     "id": 116,
-    "screenshot": "/screenshots/0116-factle.webp"
+    "screenshot": "/screenshots/0116-factle.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Factle Sports",
@@ -2095,7 +2291,8 @@
       "All Sports"
     ],
     "id": 117,
-    "screenshot": "/screenshots/0117-factle-sports.webp"
+    "screenshot": "/screenshots/0117-factle-sports.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Far Out",
@@ -2105,7 +2302,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 739
+    "id": 739,
+    "added": "2026-04-07"
   },
   {
     "name": "Faustdle",
@@ -2116,7 +2314,8 @@
       "Anime",
       "One Piece"
     ],
-    "id": 745
+    "id": 745,
+    "added": "2026-05-03"
   },
   {
     "name": "Fermi",
@@ -2127,7 +2326,8 @@
       "Trivia"
     ],
     "id": 810,
-    "screenshot": "/screenshots/0810-fermi.webp"
+    "screenshot": "/screenshots/0810-fermi.webp",
+    "added": "2026-08-26"
   },
   {
     "name": "Fibble",
@@ -2138,7 +2338,8 @@
       "Wordle-likes"
     ],
     "id": 118,
-    "screenshot": "/screenshots/0118-fibble.webp"
+    "screenshot": "/screenshots/0118-fibble.webp",
+    "added": "2024-06-06"
   },
   {
     "name": "Fields",
@@ -2148,7 +2349,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 467
+    "id": 467,
+    "added": "2025-08-30"
   },
   {
     "name": "Figure",
@@ -2156,7 +2358,8 @@
     "description": "Clear all of the tiles before running out of moves.",
     "category": "Math/Logic",
     "id": 119,
-    "screenshot": "/screenshots/0119-figure.webp"
+    "screenshot": "/screenshots/0119-figure.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "FilmLink",
@@ -2167,7 +2370,8 @@
       "Movies",
       "Connecting"
     ],
-    "id": 805
+    "id": 805,
+    "added": "2026-08-02"
   },
   {
     "name": "Five Fold",
@@ -2177,7 +2381,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 571
+    "id": 571,
+    "added": "2025-12-11"
   },
   {
     "name": "Flag Connections",
@@ -2188,7 +2393,8 @@
       "Flags",
       "Grouping"
     ],
-    "id": 797
+    "id": 797,
+    "added": "2026-07-19"
   },
   {
     "name": "Flagdle",
@@ -2199,7 +2405,8 @@
       "Flags"
     ],
     "id": 121,
-    "screenshot": "/screenshots/0121-flagdle.webp"
+    "screenshot": "/screenshots/0121-flagdle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Flagdoku",
@@ -2211,7 +2418,8 @@
       "Grids"
     ],
     "id": 122,
-    "screenshot": "/screenshots/0122-flagdoku.webp"
+    "screenshot": "/screenshots/0122-flagdoku.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Flagged",
@@ -2221,7 +2429,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 518
+    "id": 518,
+    "added": "2025-10-06"
   },
   {
     "name": "Flagle",
@@ -2232,7 +2441,8 @@
       "Flags"
     ],
     "id": 123,
-    "screenshot": "/screenshots/0123-flagle.webp"
+    "screenshot": "/screenshots/0123-flagle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Flagle Game",
@@ -2243,7 +2453,8 @@
       "Flags"
     ],
     "id": 124,
-    "screenshot": "/screenshots/0124-flagle-game.webp"
+    "screenshot": "/screenshots/0124-flagle-game.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Flags Game",
@@ -2253,7 +2464,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 678
+    "id": 678,
+    "added": "2026-02-15"
   },
   {
     "name": "FlashPopTiles",
@@ -2263,7 +2475,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 468
+    "id": 468,
+    "added": "2025-08-30"
   },
   {
     "name": "Flickle",
@@ -2275,7 +2488,8 @@
       "Frames/Clips"
     ],
     "id": 125,
-    "screenshot": "/screenshots/0125-flickle.webp"
+    "screenshot": "/screenshots/0125-flickle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "FlipList Daily",
@@ -2286,7 +2500,8 @@
       "Listening",
       "Songs"
     ],
-    "id": 831
+    "id": 831,
+    "added": "2026-09-21"
   },
   {
     "name": "Flipple",
@@ -2297,7 +2512,8 @@
       "Word Chains"
     ],
     "id": 126,
-    "screenshot": "/screenshots/0126-flipple.webp"
+    "screenshot": "/screenshots/0126-flipple.webp",
+    "added": "2024-06-06"
   },
   {
     "name": "Flipsies",
@@ -2307,7 +2523,8 @@
     "themes": [
       "Physics"
     ],
-    "id": 845
+    "id": 845,
+    "added": "2026-10-04"
   },
   {
     "name": "FoodGuessr",
@@ -2319,7 +2536,8 @@
       "Countries"
     ],
     "id": 128,
-    "screenshot": "/screenshots/0128-foodguessr.webp"
+    "screenshot": "/screenshots/0128-foodguessr.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "Forgeous",
@@ -2330,7 +2548,8 @@
       "Art",
       "Drawing"
     ],
-    "id": 469
+    "id": 469,
+    "added": "2025-08-30"
   },
   {
     "name": "Fortnitedle",
@@ -2340,7 +2559,8 @@
     "themes": [
       "Fortnite"
     ],
-    "id": 547
+    "id": 547,
+    "added": "2025-11-23"
   },
   {
     "name": "FoxiMax",
@@ -2350,7 +2570,8 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 782
+    "id": 782,
+    "added": "2026-07-09"
   },
   {
     "name": "Framed",
@@ -2362,7 +2583,8 @@
       "Frames/Clips"
     ],
     "id": 129,
-    "screenshot": "/screenshots/0129-framed.webp"
+    "screenshot": "/screenshots/0129-framed.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Framedle",
@@ -2372,7 +2594,8 @@
     "themes": [
       "Warframe"
     ],
-    "id": 470
+    "id": 470,
+    "added": "2025-08-30"
   },
   {
     "name": "Framedle.com",
@@ -2382,7 +2605,8 @@
     "themes": [
       "Warframe"
     ],
-    "id": 523
+    "id": 523,
+    "added": "2025-10-17"
   },
   {
     "name": "Freehand",
@@ -2394,7 +2618,8 @@
       "Timing",
       "Counting"
     ],
-    "id": 857
+    "id": 857,
+    "added": "2026-10-11"
   },
   {
     "name": "Freestyle",
@@ -2404,7 +2629,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 589
+    "id": 589,
+    "added": "2025-12-20"
   },
   {
     "name": "fridgle",
@@ -2414,7 +2640,8 @@
     "themes": [
       "Creative"
     ],
-    "id": 811
+    "id": 811,
+    "added": "2026-08-26"
   },
   {
     "name": "Fusele",
@@ -2425,7 +2652,8 @@
       "Wordle-likes"
     ],
     "id": 130,
-    "screenshot": "/screenshots/0130-fusele.webp"
+    "screenshot": "/screenshots/0130-fusele.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Futbol 11",
@@ -2435,7 +2663,8 @@
     "themes": [
       "Soccer"
     ],
-    "id": 471
+    "id": 471,
+    "added": "2025-08-30"
   },
   {
     "name": "Futdoku",
@@ -2447,7 +2676,8 @@
       "Grids"
     ],
     "id": 131,
-    "screenshot": "/screenshots/0131-futdoku.webp"
+    "screenshot": "/screenshots/0131-futdoku.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Gamedle Artwork",
@@ -2458,7 +2688,9 @@
       "Any games",
       "Screenshots/Art"
     ],
-    "id": 132
+    "id": 132,
+    "screenshot": "/screenshots/0132-gamedle-artwork.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Gamedle Character",
@@ -2469,7 +2701,8 @@
       "Any games",
       "Screenshots/Art"
     ],
-    "id": 456
+    "id": 456,
+    "added": "2025-07-24"
   },
   {
     "name": "Gamedle Classic",
@@ -2480,7 +2713,9 @@
       "Any games",
       "Screenshots/Art"
     ],
-    "id": 133
+    "id": 133,
+    "screenshot": "/screenshots/0133-gamedle-classic.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Gamedle Guess",
@@ -2491,7 +2726,9 @@
       "Any games",
       "Narrowing Down"
     ],
-    "id": 134
+    "id": 134,
+    "screenshot": "/screenshots/0134-gamedle-guess.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Gamedle Keywords",
@@ -2501,7 +2738,9 @@
     "themes": [
       "Any games"
     ],
-    "id": 135
+    "id": 135,
+    "screenshot": "/screenshots/0135-gamedle-keywords.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Gaps",
@@ -2511,7 +2750,9 @@
     "themes": [
       "Movies"
     ],
-    "id": 136
+    "id": 136,
+    "screenshot": "/screenshots/0136-gaps.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Gauntle",
@@ -2521,7 +2762,8 @@
     "themes": [
       "Collections"
     ],
-    "id": 772
+    "id": 772,
+    "added": "2026-06-06"
   },
   {
     "name": "Genshindle",
@@ -2531,7 +2773,8 @@
     "themes": [
       "Genshin Impact"
     ],
-    "id": 622
+    "id": 622,
+    "added": "2026-01-11"
   },
   {
     "name": "GeoConnections",
@@ -2541,7 +2784,9 @@
     "themes": [
       "Grouping"
     ],
-    "id": 138
+    "id": 138,
+    "screenshot": "/screenshots/0138-geoconnections.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Geodle",
@@ -2551,7 +2796,9 @@
     "themes": [
       "Countries"
     ],
-    "id": 139
+    "id": 139,
+    "screenshot": "/screenshots/0139-geodle.webp",
+    "added": "2025-01-31"
   },
   {
     "name": "Geografind",
@@ -2561,7 +2808,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 590
+    "id": 590,
+    "added": "2025-12-20"
   },
   {
     "name": "GeoGrid",
@@ -2572,7 +2820,9 @@
       "Countries",
       "Grids"
     ],
-    "id": 140
+    "id": 140,
+    "screenshot": "/screenshots/0140-geogrid.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Geonections",
@@ -2583,7 +2833,8 @@
       "Grouping",
       "Photos/Streetview"
     ],
-    "id": 531
+    "id": 531,
+    "added": "2025-10-19"
   },
   {
     "name": "GeoPaint",
@@ -2593,7 +2844,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 832
+    "id": 832,
+    "added": "2026-09-21"
   },
   {
     "name": "GeoQuest",
@@ -2603,7 +2855,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 649
+    "id": 649,
+    "added": "2026-01-28"
   },
   {
     "name": "Geozee",
@@ -2613,7 +2866,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 799
+    "id": 799,
+    "added": "2026-07-21"
   },
   {
     "name": "Gerrymandle",
@@ -2623,7 +2877,8 @@
     "themes": [
       "Partitioning"
     ],
-    "id": 765
+    "id": 765,
+    "added": "2026-05-22"
   },
   {
     "name": "Giffle - Friends",
@@ -2635,7 +2890,8 @@
       "Frames/Clips",
       "Friends"
     ],
-    "id": 701
+    "id": 701,
+    "added": "2026-03-01"
   },
   {
     "name": "Giffle - Simpsons",
@@ -2647,7 +2903,8 @@
       "Frames/Clips",
       "The Simpsons"
     ],
-    "id": 702
+    "id": 702,
+    "added": "2026-03-01"
   },
   {
     "name": "Gisnep",
@@ -2657,7 +2914,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 527
+    "id": 527,
+    "added": "2025-10-17"
   },
   {
     "name": "GlobeHoppr",
@@ -2667,7 +2925,8 @@
     "themes": [
       "Cities"
     ],
-    "id": 746
+    "id": 746,
+    "added": "2026-05-03"
   },
   {
     "name": "Globeiku",
@@ -2677,7 +2936,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 650
+    "id": 650,
+    "added": "2026-01-28"
   },
   {
     "name": "Globle",
@@ -2687,7 +2947,9 @@
     "themes": [
       "Countries"
     ],
-    "id": 141
+    "id": 141,
+    "screenshot": "/screenshots/0141-globle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Globle Capitals",
@@ -2697,7 +2959,9 @@
     "themes": [
       "Cities"
     ],
-    "id": 142
+    "id": 142,
+    "screenshot": "/screenshots/0142-globle-capitals.webp",
+    "added": "2024-02-16"
   },
   {
     "name": "Glyph",
@@ -2708,7 +2972,8 @@
       "Decoding",
       "Wordle-likes"
     ],
-    "id": 660
+    "id": 660,
+    "added": "2026-02-07"
   },
   {
     "name": "GnarlyQ",
@@ -2719,7 +2984,8 @@
       "Real or Fake",
       "Guess the List"
     ],
-    "id": 812
+    "id": 812,
+    "added": "2026-08-26"
   },
   {
     "name": "Google Feud",
@@ -2729,7 +2995,8 @@
     "themes": [
       "Popular Answers"
     ],
-    "id": 747
+    "id": 747,
+    "added": "2026-05-03"
   },
   {
     "name": "Gram Jam",
@@ -2739,7 +3006,9 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 143
+    "id": 143,
+    "screenshot": "/screenshots/0143-gram-jam.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Griddable",
@@ -2749,7 +3018,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 703
+    "id": 703,
+    "added": "2026-03-01"
   },
   {
     "name": "Griddle",
@@ -2759,7 +3029,9 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 145
+    "id": 145,
+    "screenshot": "/screenshots/0145-griddle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Gridogram",
@@ -2770,7 +3042,8 @@
       "Boggle-likes",
       "Word Searches"
     ],
-    "id": 681
+    "id": 681,
+    "added": "2026-02-18"
   },
   {
     "name": "Guess My Word",
@@ -2780,7 +3053,9 @@
     "themes": [
       "Hot/Cold"
     ],
-    "id": 146
+    "id": 146,
+    "screenshot": "/screenshots/0146-guess-my-word.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Guess The Angle",
@@ -2790,7 +3065,9 @@
     "themes": [
       "Perception"
     ],
-    "id": 147
+    "id": 147,
+    "screenshot": "/screenshots/0147-guess-the-angle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Guess The Audio",
@@ -2802,7 +3079,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 148
+    "id": 148,
+    "screenshot": "/screenshots/0148-guess-the-audio.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "Guess The Book",
@@ -2812,7 +3091,9 @@
     "themes": [
       "Books/Literature"
     ],
-    "id": 149
+    "id": 149,
+    "screenshot": "/screenshots/0149-guess-the-book.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Guess the Chain",
@@ -2822,7 +3103,8 @@
     "themes": [
       "USA"
     ],
-    "id": 851
+    "id": 851,
+    "added": "2026-10-06"
   },
   {
     "name": "Guess The Game",
@@ -2833,7 +3115,9 @@
       "Any games",
       "Screenshots/Art"
     ],
-    "id": 150
+    "id": 150,
+    "screenshot": "/screenshots/0150-guess-the-game.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Guess The House",
@@ -2843,7 +3127,9 @@
     "themes": [
       "Prices"
     ],
-    "id": 151
+    "id": 151,
+    "screenshot": "/screenshots/0151-guess-the-house.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Guess The Logo",
@@ -2854,7 +3140,9 @@
       "Images",
       "Brands/Business"
     ],
-    "id": 153
+    "id": 153,
+    "screenshot": "/screenshots/0153-guess-the-logo.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Guess The Movie",
@@ -2865,7 +3153,9 @@
       "Movies",
       "Frames/Clips"
     ],
-    "id": 154
+    "id": 154,
+    "screenshot": "/screenshots/0154-guess-the-movie.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Guess The Phrase",
@@ -2875,7 +3165,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 549
+    "id": 549,
+    "added": "2025-11-23"
   },
   {
     "name": "haggle",
@@ -2885,7 +3176,8 @@
     "themes": [
       "Prices"
     ],
-    "id": 813
+    "id": 813,
+    "added": "2026-08-26"
   },
   {
     "name": "Halfsies",
@@ -2896,7 +3188,8 @@
       "Weight",
       "Perception"
     ],
-    "id": 838
+    "id": 838,
+    "added": "2026-09-27"
   },
   {
     "name": "Harmonies: Music Connections",
@@ -2906,7 +3199,9 @@
     "themes": [
       "Grouping"
     ],
-    "id": 156
+    "id": 156,
+    "screenshot": "/screenshots/0156-harmonies-music-connections.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Harrypotterdle",
@@ -2917,7 +3212,8 @@
       "Movies",
       "Harry Potter"
     ],
-    "id": 689
+    "id": 689,
+    "added": "2026-02-22"
   },
   {
     "name": "Headline",
@@ -2927,7 +3223,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 761
+    "id": 761,
+    "added": "2026-05-18"
   },
   {
     "name": "Heardle 1950's",
@@ -2939,7 +3236,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 157
+    "id": 157,
+    "screenshot": "/screenshots/0157-heardle-1950-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 1960's",
@@ -2951,7 +3250,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 158
+    "id": 158,
+    "screenshot": "/screenshots/0158-heardle-1960-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 1970's",
@@ -2963,7 +3264,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 159
+    "id": 159,
+    "screenshot": "/screenshots/0159-heardle-1970-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 1980's",
@@ -2975,7 +3278,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 160
+    "id": 160,
+    "screenshot": "/screenshots/0160-heardle-1980-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 1990's",
@@ -2987,7 +3292,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 161
+    "id": 161,
+    "screenshot": "/screenshots/0161-heardle-1990-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 2000's",
@@ -2999,7 +3306,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 162
+    "id": 162,
+    "screenshot": "/screenshots/0162-heardle-2000-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 2010's",
@@ -3011,7 +3320,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 163
+    "id": 163,
+    "screenshot": "/screenshots/0163-heardle-2010-s.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Heardle 2020's",
@@ -3023,7 +3334,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 651
+    "id": 651,
+    "added": "2026-01-28"
   },
   {
     "name": "Heardle Daily",
@@ -3035,7 +3347,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 164
+    "id": 164,
+    "screenshot": "/screenshots/0164-heardle-daily.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Heardle K-pop",
@@ -3047,7 +3361,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 652
+    "id": 652,
+    "added": "2026-01-28"
   },
   {
     "name": "Heardle TV Themes",
@@ -3059,7 +3374,9 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 165
+    "id": 165,
+    "screenshot": "/screenshots/0165-heardle-tv-themes.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "hello wordl",
@@ -3069,7 +3386,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 166
+    "id": 166,
+    "screenshot": "/screenshots/0166-hello-wordl.webp",
+    "added": "2024-02-17"
   },
   {
     "name": "Hexcodle",
@@ -3079,7 +3398,9 @@
     "themes": [
       "Hex Codes"
     ],
-    "id": 167
+    "id": 167,
+    "screenshot": "/screenshots/0167-hexcodle.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Hexcodle Mini",
@@ -3089,7 +3410,9 @@
     "themes": [
       "Hex Codes"
     ],
-    "id": 168
+    "id": 168,
+    "screenshot": "/screenshots/0168-hexcodle-mini.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "HexHunt",
@@ -3099,14 +3422,17 @@
     "themes": [
       "Pinpointing"
     ],
-    "id": 830
+    "id": 830,
+    "added": "2026-09-03"
   },
   {
     "name": "Hidden Mirrors",
     "url": "https://www.hidden-mirrors.com",
     "description": "A unique daily symmetry game where you try to match the given pattern.",
     "category": "Shapes/Patterns",
-    "id": 169
+    "id": 169,
+    "screenshot": "/screenshots/0169-hidden-mirrors.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Hoopgrids",
@@ -3117,14 +3443,16 @@
       "Basketball",
       "Grids"
     ],
-    "id": 473
+    "id": 473,
+    "added": "2025-08-30"
   },
   {
     "name": "Horsle",
     "url": "https://cabletwo.net/horsle/",
     "description": "Wordle except the answer is always Horse.",
     "category": "Novelty",
-    "id": 732
+    "id": 732,
+    "added": "2026-03-28"
   },
   {
     "name": "HOTSdle",
@@ -3134,7 +3462,8 @@
     "themes": [
       "Heroes of the Storm"
     ],
-    "id": 474
+    "id": 474,
+    "added": "2025-08-30"
   },
   {
     "name": "Housle",
@@ -3144,7 +3473,9 @@
     "themes": [
       "Prices"
     ],
-    "id": 171
+    "id": 171,
+    "screenshot": "/screenshots/0171-housle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "HowLongToBeat Daily Challenge",
@@ -3154,7 +3485,9 @@
     "themes": [
       "Any games"
     ],
-    "id": 172
+    "id": 172,
+    "screenshot": "/screenshots/0172-howlongtobeat-daily-challenge.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Huewords",
@@ -3164,7 +3497,9 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 173
+    "id": 173,
+    "screenshot": "/screenshots/0173-huewords.webp",
+    "added": "2024-06-06"
   },
   {
     "name": "Humppadle",
@@ -3175,7 +3510,8 @@
       "Listening",
       "Songs"
     ],
-    "id": 641
+    "id": 641,
+    "added": "2026-01-23"
   },
   {
     "name": "I Called Game",
@@ -3185,7 +3521,9 @@
     "themes": [
       "Basketball"
     ],
-    "id": 174
+    "id": 174,
+    "screenshot": "/screenshots/0174-i-called-game.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Immaculate Footy",
@@ -3196,7 +3534,9 @@
       "Soccer",
       "Grids"
     ],
-    "id": 175
+    "id": 175,
+    "screenshot": "/screenshots/0175-immaculate-footy.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Immaculate Grid: Baseball",
@@ -3207,7 +3547,9 @@
       "Baseball",
       "Grids"
     ],
-    "id": 176
+    "id": 176,
+    "screenshot": "/screenshots/0176-immaculate-grid-baseball.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Immaculate Grid: Hockey",
@@ -3218,7 +3560,9 @@
       "Hockey",
       "Grids"
     ],
-    "id": 177
+    "id": 177,
+    "screenshot": "/screenshots/0177-immaculate-grid-hockey.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Immaculate Grid: Men's Basketball",
@@ -3229,7 +3573,9 @@
       "Basketball",
       "Grids"
     ],
-    "id": 178
+    "id": 178,
+    "screenshot": "/screenshots/0178-immaculate-grid-men-s-basketball.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Immaculate Grid: Pro Football",
@@ -3240,7 +3586,9 @@
       "American Football",
       "Grids"
     ],
-    "id": 179
+    "id": 179,
+    "screenshot": "/screenshots/0179-immaculate-grid-pro-football.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Immaculate Grid: Women's Basketball",
@@ -3251,7 +3599,9 @@
       "Basketball",
       "Grids"
     ],
-    "id": 180
+    "id": 180,
+    "screenshot": "/screenshots/0180-immaculate-grid-women-s-basketball.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Isaacle",
@@ -3261,7 +3611,9 @@
     "themes": [
       "The Binding of Isaac"
     ],
-    "id": 181
+    "id": 181,
+    "screenshot": "/screenshots/0181-isaacle.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Isaaconnect",
@@ -3271,7 +3623,9 @@
     "themes": [
       "The Binding of Isaac"
     ],
-    "id": 182
+    "id": 182,
+    "screenshot": "/screenshots/0182-isaaconnect.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "Jeopardiem",
@@ -3282,7 +3636,8 @@
       "Jeopardy",
       "Quizzes"
     ],
-    "id": 858
+    "id": 858,
+    "added": "2026-10-11"
   },
   {
     "name": "Jeopardy 6",
@@ -3293,7 +3648,8 @@
       "Jeopardy",
       "Quizzes"
     ],
-    "id": 475
+    "id": 475,
+    "added": "2025-08-30"
   },
   {
     "name": "Jigsaw Explorer",
@@ -3303,7 +3659,9 @@
     "themes": [
       "Jigsaws"
     ],
-    "id": 184
+    "id": 184,
+    "screenshot": "/screenshots/0184-jigsaw-explorer.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Jigsy",
@@ -3313,7 +3671,8 @@
     "themes": [
       "Packing/Tiling"
     ],
-    "id": 611
+    "id": 611,
+    "added": "2026-01-06"
   },
   {
     "name": "Jihanki",
@@ -3323,7 +3682,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 846
+    "id": 846,
+    "added": "2026-10-04"
   },
   {
     "name": "Jingle.rs",
@@ -3333,7 +3693,8 @@
     "themes": [
       "RuneScape"
     ],
-    "id": 532
+    "id": 532,
+    "added": "2025-10-19"
   },
   {
     "name": "Jojodle",
@@ -3344,7 +3705,8 @@
       "Anime",
       "JoJo's Bizarre Adventure"
     ],
-    "id": 661
+    "id": 661,
+    "added": "2026-02-07"
   },
   {
     "name": "Jumble Daily",
@@ -3354,7 +3716,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 533
+    "id": 533,
+    "added": "2025-10-19"
   },
   {
     "name": "Jumblie",
@@ -3364,7 +3727,9 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 185
+    "id": 185,
+    "screenshot": "/screenshots/0185-jumblie.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Juxtastat",
@@ -3374,7 +3739,9 @@
     "themes": [
       "Statistics"
     ],
-    "id": 186
+    "id": 186,
+    "screenshot": "/screenshots/0186-juxtastat.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Karat",
@@ -3385,7 +3752,9 @@
       "Rearranging",
       "Anagrams"
     ],
-    "id": 187
+    "id": 187,
+    "screenshot": "/screenshots/0187-karat.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Keyboard Lines",
@@ -3395,7 +3764,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 476
+    "id": 476,
+    "added": "2025-08-30"
   },
   {
     "name": "Keyword",
@@ -3405,7 +3775,9 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 188
+    "id": 188,
+    "screenshot": "/screenshots/0188-keyword.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "Kickoff League",
@@ -3416,7 +3788,8 @@
       "Chess",
       "Chess Variants"
     ],
-    "id": 572
+    "id": 572,
+    "added": "2025-12-11"
   },
   {
     "name": "Kinda Hard Golf",
@@ -3424,9 +3797,12 @@
     "description": "A challenging daily golf game.",
     "category": "Arcade",
     "themes": [
-      "Golf"
+      "Golf",
+      "Physics"
     ],
-    "id": 189
+    "id": 189,
+    "screenshot": "/screenshots/0189-kinda-hard-golf.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Knotilus",
@@ -3436,7 +3812,8 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 477
+    "id": 477,
+    "added": "2025-08-30"
   },
   {
     "name": "Krillion",
@@ -3446,7 +3823,8 @@
     "themes": [
       "Unpopular Answers"
     ],
-    "id": 814
+    "id": 814,
+    "added": "2026-08-26"
   },
   {
     "name": "Kuromasu",
@@ -3456,7 +3834,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 724
+    "id": 724,
+    "added": "2026-03-21"
   },
   {
     "name": "LA Times Crossword",
@@ -3466,7 +3845,9 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 190
+    "id": 190,
+    "screenshot": "/screenshots/0190-la-times-crossword.webp",
+    "added": "2025-02-16"
   },
   {
     "name": "LA Times Jigsaw",
@@ -3476,7 +3857,8 @@
     "themes": [
       "Jigsaws"
     ],
-    "id": 478
+    "id": 478,
+    "added": "2025-08-30"
   },
   {
     "name": "LA Times Mini",
@@ -3486,7 +3868,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 479
+    "id": 479,
+    "added": "2025-08-30"
   },
   {
     "name": "LA Times Sudoku",
@@ -3496,7 +3879,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 481
+    "id": 481,
+    "added": "2025-08-30"
   },
   {
     "name": "LA Times Word Search",
@@ -3506,7 +3890,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 480
+    "id": 480,
+    "added": "2025-08-30"
   },
   {
     "name": "LA Times Wordflower",
@@ -3516,7 +3901,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 482
+    "id": 482,
+    "added": "2025-08-30"
   },
   {
     "name": "Landmarkd",
@@ -3527,7 +3913,8 @@
       "Landmarks",
       "Photos/Streetview"
     ],
-    "id": 662
+    "id": 662,
+    "added": "2026-02-07"
   },
   {
     "name": "Landmarkr",
@@ -3537,7 +3924,8 @@
     "themes": [
       "Landmarks"
     ],
-    "id": 790
+    "id": 790,
+    "added": "2026-07-10"
   },
   {
     "name": "Langle",
@@ -3547,7 +3935,9 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 191
+    "id": 191,
+    "screenshot": "/screenshots/0191-langle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Language Tree",
@@ -3557,7 +3947,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 872
+    "id": 872,
+    "added": "2026-10-27"
   },
   {
     "name": "Lawndle",
@@ -3567,7 +3958,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 815
+    "id": 815,
+    "added": "2026-08-26"
   },
   {
     "name": "Letroso",
@@ -3577,7 +3969,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 192
+    "id": 192,
+    "screenshot": "/screenshots/0192-letroso.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Letterboxdle",
@@ -3587,7 +3981,8 @@
     "themes": [
       "Movies"
     ],
-    "id": 766
+    "id": 766,
+    "added": "2026-05-22"
   },
   {
     "name": "Lettered",
@@ -3597,7 +3992,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 642
+    "id": 642,
+    "added": "2026-01-23"
   },
   {
     "name": "Lettergrams",
@@ -3607,7 +4003,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 829
+    "id": 829,
+    "added": "2026-09-03"
   },
   {
     "name": "Letterinth",
@@ -3617,7 +4014,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 776
+    "id": 776,
+    "added": "2026-06-12"
   },
   {
     "name": "Letteripher",
@@ -3627,7 +4025,9 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 193
+    "id": 193,
+    "screenshot": "/screenshots/0193-letteripher.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "LetterLoop",
@@ -3637,7 +4037,9 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 194
+    "id": 194,
+    "screenshot": "/screenshots/0194-letterloop.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Lex.Games - By A Vowel",
@@ -3647,7 +4049,9 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 196
+    "id": 196,
+    "screenshot": "/screenshots/0196-lex-games-by-a-vowel.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lex.Games - Conlextions",
@@ -3657,7 +4061,9 @@
     "themes": [
       "Grouping"
     ],
-    "id": 197
+    "id": 197,
+    "screenshot": "/screenshots/0197-lex-games-conlextions.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lex.Games - Lexicogs",
@@ -3668,7 +4074,9 @@
       "Clues",
       "Anagrams"
     ],
-    "id": 198
+    "id": 198,
+    "screenshot": "/screenshots/0198-lex-games-lexicogs.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lex.Games - Mini Crossword",
@@ -3678,7 +4086,9 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 199
+    "id": 199,
+    "screenshot": "/screenshots/0199-lex-games-mini-crossword.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lex.Games - Six Appeal",
@@ -3688,7 +4098,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 200
+    "id": 200,
+    "screenshot": "/screenshots/0200-lex-games-six-appeal.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lex.Games - Square Dance",
@@ -3698,7 +4110,9 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 201
+    "id": 201,
+    "screenshot": "/screenshots/0201-lex-games-square-dance.webp",
+    "added": "2025-02-10"
   },
   {
     "name": "Lexagon",
@@ -3708,7 +4122,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 798
+    "id": 798,
+    "added": "2026-07-19"
   },
   {
     "name": "Lexicle",
@@ -3718,7 +4133,9 @@
     "themes": [
       "Semantics"
     ],
-    "id": 202
+    "id": 202,
+    "screenshot": "/screenshots/0202-lexicle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "lichess.org Daily Puzzle",
@@ -3729,7 +4146,9 @@
       "Chess",
       "Chess Puzzles"
     ],
-    "id": 203
+    "id": 203,
+    "screenshot": "/screenshots/0203-lichess-org-daily-puzzle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Lingule",
@@ -3739,7 +4158,9 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 204
+    "id": 204,
+    "screenshot": "/screenshots/0204-lingule.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "LinkedIn - Crossclimb",
@@ -3750,7 +4171,9 @@
       "Word Ladders",
       "Clues"
     ],
-    "id": 205
+    "id": 205,
+    "screenshot": "/screenshots/0205-linkedin-crossclimb.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "LinkedIn - Mini Sudoku",
@@ -3760,7 +4183,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 565
+    "id": 565,
+    "added": "2025-12-02"
   },
   {
     "name": "LinkedIn - Patches",
@@ -3770,7 +4194,8 @@
     "themes": [
       "Partitioning"
     ],
-    "id": 783
+    "id": 783,
+    "added": "2026-07-09"
   },
   {
     "name": "LinkedIn - Pinpoint",
@@ -3780,7 +4205,9 @@
     "themes": [
       "Grouping"
     ],
-    "id": 206
+    "id": 206,
+    "screenshot": "/screenshots/0206-linkedin-pinpoint.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "LinkedIn - Queens",
@@ -3790,7 +4217,9 @@
     "themes": [
       "Queens/Stars"
     ],
-    "id": 207
+    "id": 207,
+    "screenshot": "/screenshots/0207-linkedin-queens.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "LinkedIn - Tango",
@@ -3800,7 +4229,9 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 208
+    "id": 208,
+    "screenshot": "/screenshots/0208-linkedin-tango.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "LinkedIn - Wend",
@@ -3810,7 +4241,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 784
+    "id": 784,
+    "added": "2026-07-09"
   },
   {
     "name": "LinkedIn - Zip",
@@ -3820,7 +4252,9 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 209
+    "id": 209,
+    "screenshot": "/screenshots/0209-linkedin-zip.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "LINKR",
@@ -3830,7 +4264,9 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 210
+    "id": 210,
+    "screenshot": "/screenshots/0210-linkr.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Linxicon",
@@ -3840,7 +4276,9 @@
     "themes": [
       "Semantics"
     ],
-    "id": 211
+    "id": 211,
+    "screenshot": "/screenshots/0211-linxicon.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Lirdle",
@@ -3850,7 +4288,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 212
+    "id": 212,
+    "screenshot": "/screenshots/0212-lirdle.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "list animals until failure",
@@ -3860,7 +4300,8 @@
     "themes": [
       "Animals"
     ],
-    "id": 712
+    "id": 712,
+    "added": "2026-03-06"
   },
   {
     "name": "Locatle",
@@ -3871,7 +4312,9 @@
       "Countries",
       "Photos/Streetview"
     ],
-    "id": 214
+    "id": 214,
+    "screenshot": "/screenshots/0214-locatle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Lockle",
@@ -3881,7 +4324,8 @@
     "themes": [
       "Deadlock"
     ],
-    "id": 654
+    "id": 654,
+    "added": "2026-01-28"
   },
   {
     "name": "Logiquiz",
@@ -3891,7 +4335,9 @@
     "themes": [
       "Deduction"
     ],
-    "id": 215
+    "id": 215,
+    "screenshot": "/screenshots/0215-logiquiz.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "LoLdle",
@@ -3901,7 +4347,9 @@
     "themes": [
       "League of Legends"
     ],
-    "id": 216
+    "id": 216,
+    "screenshot": "/screenshots/0216-loldle.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Loopy",
@@ -3911,7 +4359,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 623
+    "id": 623,
+    "added": "2026-01-11"
   },
   {
     "name": "Loopy River",
@@ -3921,7 +4370,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 773
+    "id": 773,
+    "added": "2026-06-06"
   },
   {
     "name": "Luckle",
@@ -3931,7 +4381,8 @@
     "themes": [
       "Luck"
     ],
-    "id": 643
+    "id": 643,
+    "added": "2026-01-23"
   },
   {
     "name": "Lyricle",
@@ -3942,7 +4393,9 @@
       "Songs",
       "Lyrics"
     ],
-    "id": 217
+    "id": 217,
+    "screenshot": "/screenshots/0217-lyricle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Magnitudle",
@@ -3952,7 +4405,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 748
+    "id": 748,
+    "added": "2026-05-03"
   },
   {
     "name": "Mahjong Handle",
@@ -3962,7 +4416,9 @@
     "themes": [
       "Mahjong"
     ],
-    "id": 218
+    "id": 218,
+    "screenshot": "/screenshots/0218-mahjong-handle.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "MapGame",
@@ -3972,7 +4428,9 @@
     "themes": [
       "Countries"
     ],
-    "id": 219
+    "id": 219,
+    "screenshot": "/screenshots/0219-mapgame.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "MapleWordle",
@@ -3982,7 +4440,8 @@
     "themes": [
       "MapleStory"
     ],
-    "id": 663
+    "id": 663,
+    "added": "2026-02-07"
   },
   {
     "name": "Mapster",
@@ -3993,7 +4452,8 @@
       "Countries",
       "Borders/Shapes"
     ],
-    "id": 550
+    "id": 550,
+    "added": "2025-11-23"
   },
   {
     "name": "MapTap",
@@ -4004,7 +4464,9 @@
       "Cities",
       "Pinpointing"
     ],
-    "id": 220
+    "id": 220,
+    "screenshot": "/screenshots/0220-maptap.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Marathondle",
@@ -4014,7 +4476,8 @@
     "themes": [
       "Marathon"
     ],
-    "id": 725
+    "id": 725,
+    "added": "2026-03-21"
   },
   {
     "name": "Marveldle",
@@ -4025,7 +4488,8 @@
       "Movies",
       "Marvel"
     ],
-    "id": 624
+    "id": 624,
+    "added": "2026-01-11"
   },
   {
     "name": "Mathdle",
@@ -4035,7 +4499,9 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 221
+    "id": 221,
+    "screenshot": "/screenshots/0221-mathdle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Mathler",
@@ -4046,7 +4512,9 @@
       "Arithmetic",
       "Number Guessing"
     ],
-    "id": 222
+    "id": 222,
+    "screenshot": "/screenshots/0222-mathler.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "Matle",
@@ -4057,7 +4525,9 @@
       "Chess",
       "Chess Puzzles"
     ],
-    "id": 223
+    "id": 223,
+    "screenshot": "/screenshots/0223-matle.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Mazele",
@@ -4067,7 +4537,9 @@
     "themes": [
       "Paths"
     ],
-    "id": 224
+    "id": 224,
+    "screenshot": "/screenshots/0224-mazele.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Mazetangle",
@@ -4077,7 +4549,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 607
+    "id": 607,
+    "added": "2026-01-03"
   },
   {
     "name": "Mcbirdle",
@@ -4088,7 +4561,8 @@
       "Disc Golf",
       "Narrowing Down"
     ],
-    "id": 484
+    "id": 484,
+    "added": "2025-08-30"
   },
   {
     "name": "Mcdle",
@@ -4098,7 +4572,8 @@
     "themes": [
       "Minecraft"
     ],
-    "id": 485
+    "id": 485,
+    "added": "2025-08-30"
   },
   {
     "name": "MeloGuessr",
@@ -4109,7 +4584,8 @@
       "Listening",
       "Geography"
     ],
-    "id": 718
+    "id": 718,
+    "added": "2026-03-10"
   },
   {
     "name": "Mentle",
@@ -4120,7 +4596,8 @@
       "Mental Math",
       "Arithmetic"
     ],
-    "id": 847
+    "id": 847,
+    "added": "2026-10-04"
   },
   {
     "name": "Metaflora",
@@ -4130,7 +4607,9 @@
     "themes": [
       "Plants"
     ],
-    "id": 225
+    "id": 225,
+    "screenshot": "/screenshots/0225-metaflora.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Metazooa",
@@ -4140,7 +4619,9 @@
     "themes": [
       "Animals"
     ],
-    "id": 226
+    "id": 226,
+    "screenshot": "/screenshots/0226-metazooa.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Minecraftle",
@@ -4150,7 +4631,9 @@
     "themes": [
       "Minecraft"
     ],
-    "id": 228
+    "id": 228,
+    "screenshot": "/screenshots/0228-minecraftle.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Mineswifter",
@@ -4160,7 +4643,8 @@
     "themes": [
       "Minesweeper"
     ],
-    "id": 534
+    "id": 534,
+    "added": "2025-10-19"
   },
   {
     "name": "Minigolfle",
@@ -4170,7 +4654,8 @@
     "themes": [
       "Golf"
     ],
-    "id": 535
+    "id": 535,
+    "added": "2025-10-19"
   },
   {
     "name": "Minute Cryptic",
@@ -4180,7 +4665,9 @@
     "themes": [
       "Cryptics"
     ],
-    "id": 230
+    "id": 230,
+    "screenshot": "/screenshots/0230-minute-cryptic.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Mirror Mirror",
@@ -4191,7 +4678,8 @@
       "Art",
       "Drawing"
     ],
-    "id": 876
+    "id": 876,
+    "added": "2026-11-06"
   },
   {
     "name": "Mislettered",
@@ -4201,7 +4689,9 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 231
+    "id": 231,
+    "screenshot": "/screenshots/0231-mislettered.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "MLB Pickle",
@@ -4212,7 +4702,9 @@
       "Baseball",
       "Narrowing Down"
     ],
-    "id": 232
+    "id": 232,
+    "screenshot": "/screenshots/0232-mlb-pickle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Moneyline",
@@ -4222,7 +4714,8 @@
     "themes": [
       "Trivia"
     ],
-    "id": 767
+    "id": 767,
+    "added": "2026-05-22"
   },
   {
     "name": "Monster Hunter-dle",
@@ -4232,7 +4725,9 @@
     "themes": [
       "Monster Hunter"
     ],
-    "id": 233
+    "id": 233,
+    "screenshot": "/screenshots/0233-monster-hunter-dle.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "More/Less",
@@ -4242,7 +4737,9 @@
     "themes": [
       "Trivia"
     ],
-    "id": 234
+    "id": 234,
+    "screenshot": "/screenshots/0234-more-less.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "morsle",
@@ -4252,7 +4749,9 @@
     "themes": [
       "Morse Code"
     ],
-    "id": 235
+    "id": 235,
+    "screenshot": "/screenshots/0235-morsle.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Morsle (decipher.wiki)",
@@ -4262,7 +4761,9 @@
     "themes": [
       "Morse Code"
     ],
-    "id": 236
+    "id": 236,
+    "screenshot": "/screenshots/0236-morsle-decipher-wiki.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Motion Path",
@@ -4273,7 +4774,8 @@
       "Perception",
       "Memory"
     ],
-    "id": 785
+    "id": 785,
+    "added": "2026-07-09"
   },
   {
     "name": "Movie Grid",
@@ -4284,7 +4786,9 @@
       "Movies",
       "Grids"
     ],
-    "id": 237
+    "id": 237,
+    "screenshot": "/screenshots/0237-movie-grid.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Movie Pyramid",
@@ -4294,7 +4798,9 @@
     "themes": [
       "Movies"
     ],
-    "id": 238
+    "id": 238,
+    "screenshot": "/screenshots/0238-movie-pyramid.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Movie Reveal",
@@ -4304,7 +4810,9 @@
     "themes": [
       "Movies"
     ],
-    "id": 239
+    "id": 239,
+    "screenshot": "/screenshots/0239-movie-reveal.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Movie Snake",
@@ -4314,7 +4822,9 @@
     "themes": [
       "Movies"
     ],
-    "id": 240
+    "id": 240,
+    "screenshot": "/screenshots/0240-movie-snake.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Movie to Movie",
@@ -4325,7 +4835,9 @@
       "Movies",
       "Connecting"
     ],
-    "id": 241
+    "id": 241,
+    "screenshot": "/screenshots/0241-movie-to-movie.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Moviedle",
@@ -4336,7 +4848,9 @@
       "Movies",
       "Narrowing Down"
     ],
-    "id": 242
+    "id": 242,
+    "screenshot": "/screenshots/0242-moviedle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Moviedle (from Histordle)",
@@ -4347,7 +4861,9 @@
       "Movies",
       "Guess the year"
     ],
-    "id": 243
+    "id": 243,
+    "screenshot": "/screenshots/0243-moviedle-from-histordle.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Moviedle - Fill The Grid",
@@ -4358,7 +4874,9 @@
       "Movies",
       "Grids"
     ],
-    "id": 244
+    "id": 244,
+    "screenshot": "/screenshots/0244-moviedle-fill-the-grid.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Moviedle - Moviemoji",
@@ -4368,7 +4886,9 @@
     "themes": [
       "Movies"
     ],
-    "id": 245
+    "id": 245,
+    "screenshot": "/screenshots/0245-moviedle-moviemoji.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Mowkoban",
@@ -4378,7 +4898,8 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 816
+    "id": 816,
+    "added": "2026-08-26"
   },
   {
     "name": "Murdle",
@@ -4388,7 +4909,9 @@
     "themes": [
       "Deduction"
     ],
-    "id": 246
+    "id": 246,
+    "screenshot": "/screenshots/0246-murdle.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Musicle",
@@ -4399,7 +4922,9 @@
       "Listening",
       "Songs"
     ],
-    "id": 248
+    "id": 248,
+    "screenshot": "/screenshots/0248-musicle.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "MusicVidle",
@@ -4410,7 +4935,9 @@
       "Songs",
       "Music Videos"
     ],
-    "id": 249
+    "id": 249,
+    "screenshot": "/screenshots/0249-musicvidle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Narutodle",
@@ -4421,7 +4948,8 @@
       "Anime",
       "Naruto"
     ],
-    "id": 551
+    "id": 551,
+    "added": "2025-11-23"
   },
   {
     "name": "Neighborle",
@@ -4432,7 +4960,9 @@
       "Countries",
       "Borders/Shapes"
     ],
-    "id": 250
+    "id": 250,
+    "screenshot": "/screenshots/0250-neighborle.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Neograms",
@@ -4443,7 +4973,8 @@
       "Decoding",
       "Linguistics"
     ],
-    "id": 877
+    "id": 877,
+    "added": "2026-11-06"
   },
   {
     "name": "Nerdcube - Carom",
@@ -4453,7 +4984,8 @@
     "themes": [
       "Arranging"
     ],
-    "id": 734
+    "id": 734,
+    "added": "2026-03-28"
   },
   {
     "name": "Nerdcube - Dabble",
@@ -4463,7 +4995,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 713
+    "id": 713,
+    "added": "2026-03-06"
   },
   {
     "name": "Nerdle",
@@ -4474,7 +5007,9 @@
       "Arithmetic",
       "Number Guessing"
     ],
-    "id": 251
+    "id": 251,
+    "screenshot": "/screenshots/0251-nerdle.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Netflix - Bonza",
@@ -4484,7 +5019,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 625
+    "id": 625,
+    "added": "2026-01-11"
   },
   {
     "name": "Netflix - Crossover",
@@ -4494,7 +5030,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 626
+    "id": 626,
+    "added": "2026-01-11"
   },
   {
     "name": "Netflix - Jigsaw",
@@ -4504,7 +5041,8 @@
     "themes": [
       "Jigsaws"
     ],
-    "id": 627
+    "id": 627,
+    "added": "2026-01-11"
   },
   {
     "name": "Netflix - Starstruck",
@@ -4514,7 +5052,8 @@
     "themes": [
       "Queens/Stars"
     ],
-    "id": 665
+    "id": 665,
+    "added": "2026-02-07"
   },
   {
     "name": "Netflix - Sudoku",
@@ -4524,7 +5063,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 666
+    "id": 666,
+    "added": "2026-02-07"
   },
   {
     "name": "Netflix - Waywords",
@@ -4534,7 +5074,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 629
+    "id": 629,
+    "added": "2026-01-11"
   },
   {
     "name": "New Yorker - Catalogues",
@@ -4544,7 +5085,8 @@
     "themes": [
       "Ranking"
     ],
-    "id": 796
+    "id": 796,
+    "added": "2026-07-19"
   },
   {
     "name": "New Yorker - Laugh Lines",
@@ -4554,7 +5096,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 852
+    "id": 852,
+    "added": "2026-10-06"
   },
   {
     "name": "New Yorker - Shuffalo",
@@ -4564,7 +5107,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 577
+    "id": 577,
+    "added": "2025-12-11"
   },
   {
     "name": "Nodes",
@@ -4574,7 +5118,9 @@
     "themes": [
       "Paths/Loops"
     ],
-    "id": 253
+    "id": 253,
+    "screenshot": "/screenshots/0253-nodes.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Noggle",
@@ -4584,7 +5130,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 487
+    "id": 487,
+    "added": "2025-08-30"
   },
   {
     "name": "NonoDaily",
@@ -4594,7 +5141,8 @@
     "themes": [
       "Nonograms"
     ],
-    "id": 726
+    "id": 726,
+    "added": "2026-03-21"
   },
   {
     "name": "Nonodle",
@@ -4604,7 +5152,8 @@
     "themes": [
       "Nonograms"
     ],
-    "id": 690
+    "id": 690,
+    "added": "2026-02-22"
   },
   {
     "name": "Nookle",
@@ -4614,7 +5163,9 @@
     "themes": [
       "Animal Crossing"
     ],
-    "id": 254
+    "id": 254,
+    "screenshot": "/screenshots/0254-nookle.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "NounSense",
@@ -4624,7 +5175,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 749
+    "id": 749,
+    "added": "2026-05-03"
   },
   {
     "name": "Number Crunch",
@@ -4634,7 +5186,8 @@
     "themes": [
       "Sets/Matching"
     ],
-    "id": 714
+    "id": 714,
+    "added": "2026-03-06"
   },
   {
     "name": "Number Island",
@@ -4644,7 +5197,9 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 255
+    "id": 255,
+    "screenshot": "/screenshots/0255-number-island.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Numble",
@@ -4654,7 +5209,9 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 256
+    "id": 256,
+    "screenshot": "/screenshots/0256-numble.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Numbobulate",
@@ -4664,7 +5221,9 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 257
+    "id": 257,
+    "screenshot": "/screenshots/0257-numbobulate.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "NYT Connections",
@@ -4677,7 +5236,9 @@
     "themes": [
       "Grouping"
     ],
-    "id": 258
+    "id": 258,
+    "screenshot": "/screenshots/0258-nyt-connections.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "NYT Connections: Sports Edition",
@@ -4688,7 +5249,9 @@
       "All Sports",
       "Grouping"
     ],
-    "id": 259
+    "id": 259,
+    "screenshot": "/screenshots/0259-nyt-connections-sports-edition.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "NYT Pips",
@@ -4701,7 +5264,8 @@
     "themes": [
       "Dominoes/Dice"
     ],
-    "id": 488
+    "id": 488,
+    "added": "2025-08-30"
   },
   {
     "name": "NYT Strands",
@@ -4714,7 +5278,9 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 261
+    "id": 261,
+    "screenshot": "/screenshots/0261-nyt-strands.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "NYT Sudoku",
@@ -4724,7 +5290,9 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 262
+    "id": 262,
+    "screenshot": "/screenshots/0262-nyt-sudoku.webp",
+    "added": "2024-02-16"
   },
   {
     "name": "NYT Wordle",
@@ -4737,7 +5305,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 263
+    "id": 263,
+    "screenshot": "/screenshots/0263-nyt-wordle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Octordle",
@@ -4748,7 +5318,9 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 264
+    "id": 264,
+    "screenshot": "/screenshots/0264-octordle.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Odle",
@@ -4758,7 +5330,8 @@
     "themes": [
       "Creative"
     ],
-    "id": 791
+    "id": 791,
+    "added": "2026-07-10"
   },
   {
     "name": "OEC Connectrade",
@@ -4772,7 +5345,9 @@
       "Statistics",
       "Grouping"
     ],
-    "id": 265
+    "id": 265,
+    "screenshot": "/screenshots/0265-oec-connectrade.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "OEC Pick 5",
@@ -4785,7 +5360,9 @@
     "themes": [
       "Statistics"
     ],
-    "id": 266
+    "id": 266,
+    "screenshot": "/screenshots/0266-oec-pick-5.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "OEC Tradle",
@@ -4799,7 +5376,9 @@
       "Countries",
       "Statistics"
     ],
-    "id": 267
+    "id": 267,
+    "screenshot": "/screenshots/0267-oec-tradle.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Omiword",
@@ -4809,7 +5388,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 489
+    "id": 489,
+    "added": "2025-08-30"
   },
   {
     "name": "On the Record",
@@ -4819,7 +5399,9 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 268
+    "id": 268,
+    "screenshot": "/screenshots/0268-on-the-record.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "One Up Puzzle",
@@ -4829,7 +5411,9 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 269
+    "id": 269,
+    "screenshot": "/screenshots/0269-one-up-puzzle.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "One Word Search",
@@ -4839,7 +5423,9 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 270
+    "id": 270,
+    "screenshot": "/screenshots/0270-one-word-search.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "Onepiecedle",
@@ -4850,7 +5436,8 @@
       "Anime",
       "One Piece"
     ],
-    "id": 553
+    "id": 553,
+    "added": "2025-11-23"
   },
   {
     "name": "Ophex",
@@ -4860,7 +5447,8 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 630
+    "id": 630,
+    "added": "2026-01-11"
   },
   {
     "name": "Orbits",
@@ -4870,7 +5458,9 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 271
+    "id": 271,
+    "screenshot": "/screenshots/0271-orbits.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Originle",
@@ -4880,7 +5470,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 853
+    "id": 853,
+    "added": "2026-10-06"
   },
   {
     "name": "OWdle",
@@ -4890,7 +5481,9 @@
     "themes": [
       "Overwatch"
     ],
-    "id": 272
+    "id": 272,
+    "screenshot": "/screenshots/0272-owdle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Packle",
@@ -4900,7 +5493,8 @@
     "themes": [
       "Counting"
     ],
-    "id": 697
+    "id": 697,
+    "added": "2026-02-24"
   },
   {
     "name": "Padlock",
@@ -4910,7 +5504,9 @@
     "themes": [
       "Number Guessing"
     ],
-    "id": 273
+    "id": 273,
+    "screenshot": "/screenshots/0273-padlock.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Pair Down",
@@ -4920,7 +5516,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 591
+    "id": 591,
+    "added": "2025-12-20"
   },
   {
     "name": "Palwordle",
@@ -4930,7 +5527,9 @@
     "themes": [
       "Palworld"
     ],
-    "id": 274
+    "id": 274,
+    "screenshot": "/screenshots/0274-palwordle.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Parlorbox",
@@ -4940,7 +5539,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 490
+    "id": 490,
+    "added": "2025-08-30"
   },
   {
     "name": "Parseword",
@@ -4950,7 +5550,8 @@
     "themes": [
       "Cryptics"
     ],
-    "id": 719
+    "id": 719,
+    "added": "2026-03-10"
   },
   {
     "name": "Passportle",
@@ -4960,7 +5561,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 750
+    "id": 750,
+    "added": "2026-05-03"
   },
   {
     "name": "Past Puzzle",
@@ -4970,7 +5572,8 @@
     "themes": [
       "Guess the year"
     ],
-    "id": 691
+    "id": 691,
+    "added": "2026-02-22"
   },
   {
     "name": "Patchdle",
@@ -4980,7 +5583,8 @@
     "themes": [
       "Any games"
     ],
-    "id": 817
+    "id": 817,
+    "added": "2026-08-26"
   },
   {
     "name": "pedantle",
@@ -4991,7 +5595,9 @@
       "Wikipedia",
       "Redacted Text"
     ],
-    "id": 276
+    "id": 276,
+    "screenshot": "/screenshots/0276-pedantle.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "Pell Puzzles",
@@ -5001,7 +5607,8 @@
     "themes": [
       "Paths"
     ],
-    "id": 574
+    "id": 574,
+    "added": "2025-12-11"
   },
   {
     "name": "Per Night",
@@ -5011,7 +5618,8 @@
     "themes": [
       "Prices"
     ],
-    "id": 818
+    "id": 818,
+    "added": "2026-08-26"
   },
   {
     "name": "Perceptle",
@@ -5023,7 +5631,8 @@
       "Timing",
       "Counting"
     ],
-    "id": 828
+    "id": 828,
+    "added": "2026-08-26"
   },
   {
     "name": "Perfect Pitch Puzzle",
@@ -5034,7 +5643,9 @@
       "Listening",
       "Ear Training"
     ],
-    "id": 277
+    "id": 277,
+    "screenshot": "/screenshots/0277-perfect-pitch-puzzle.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Petalgrams",
@@ -5044,14 +5655,16 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 819
+    "id": 819,
+    "added": "2026-08-26"
   },
   {
     "name": "PetGuessr",
     "url": "https://petguessr.com",
     "description": "Pick the adoptable pet that has the name provided, 10 rounds daily.",
     "category": "Novelty",
-    "id": 873
+    "id": 873,
+    "added": "2026-10-27"
   },
   {
     "name": "Phrasicle",
@@ -5061,7 +5674,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 554
+    "id": 554,
+    "added": "2025-11-23"
   },
   {
     "name": "Phrasle",
@@ -5071,7 +5685,9 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 279
+    "id": 279,
+    "screenshot": "/screenshots/0279-phrasle.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "picklechess",
@@ -5082,7 +5698,8 @@
       "Chess",
       "Chess Variants"
     ],
-    "id": 878
+    "id": 878,
+    "added": "2026-11-06"
   },
   {
     "name": "Picsey",
@@ -5092,7 +5709,9 @@
     "themes": [
       "Images"
     ],
-    "id": 280
+    "id": 280,
+    "screenshot": "/screenshots/0280-picsey.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Pikadoku",
@@ -5102,7 +5721,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 491
+    "id": 491,
+    "added": "2025-08-30"
   },
   {
     "name": "Pimantle",
@@ -5112,7 +5732,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 492
+    "id": 492,
+    "added": "2025-08-30"
   },
   {
     "name": "Pipcross",
@@ -5122,7 +5743,8 @@
     "themes": [
       "Dominoes/Dice"
     ],
-    "id": 786
+    "id": 786,
+    "added": "2026-07-09"
   },
   {
     "name": "PIVOT",
@@ -5132,14 +5754,17 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 692
+    "id": 692,
+    "added": "2026-02-22"
   },
   {
     "name": "Pivots",
     "url": "https://playpivots.com",
     "description": "Sort the board by pivoting parts of it at a time.",
     "category": "Math/Logic",
-    "id": 281
+    "id": 281,
+    "screenshot": "/screenshots/0281-pivots.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "Pixletters",
@@ -5149,7 +5774,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 282
+    "id": 282,
+    "screenshot": "/screenshots/0282-pixletters.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Planespottle",
@@ -5159,7 +5786,9 @@
     "themes": [
       "Aviation"
     ],
-    "id": 283
+    "id": 283,
+    "screenshot": "/screenshots/0283-planespottle.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Plausible",
@@ -5169,7 +5798,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 612
+    "id": 612,
+    "added": "2026-01-06"
   },
   {
     "name": "Plotwords",
@@ -5179,14 +5809,18 @@
     "themes": [
       "Movies"
     ],
-    "id": 284
+    "id": 284,
+    "screenshot": "/screenshots/0284-plotwords.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "Pocket Puzzles",
     "url": "https://playpocketpuzzles.com",
     "description": "A collection of daily word games.",
     "category": "Words",
-    "id": 286
+    "id": 286,
+    "screenshot": "/screenshots/0286-pocket-puzzles.webp",
+    "added": "2024-07-20"
   },
   {
     "name": "Poeltl",
@@ -5197,7 +5831,9 @@
       "Basketball",
       "Narrowing Down"
     ],
-    "id": 287
+    "id": 287,
+    "screenshot": "/screenshots/0287-poeltl.webp",
+    "added": "2024-11-24"
   },
   {
     "name": "Poemdle",
@@ -5207,7 +5843,8 @@
     "themes": [
       "Books/Literature"
     ],
-    "id": 859
+    "id": 859,
+    "added": "2026-10-11"
   },
   {
     "name": "PokeCryptic",
@@ -5217,7 +5854,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 727
+    "id": 727,
+    "added": "2026-03-21"
   },
   {
     "name": "Pokedle.com",
@@ -5227,7 +5865,9 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 288
+    "id": 288,
+    "screenshot": "/screenshots/0288-pokedle-com.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Pokedle.net",
@@ -5237,7 +5877,9 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 289
+    "id": 289,
+    "screenshot": "/screenshots/0289-pokedle-net.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Pokedoku",
@@ -5247,7 +5889,9 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 290
+    "id": 290,
+    "screenshot": "/screenshots/0290-pokedoku.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Pokegrid",
@@ -5257,7 +5901,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 493
+    "id": 493,
+    "added": "2025-08-30"
   },
   {
     "name": "Pokerating",
@@ -5267,7 +5912,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 494
+    "id": 494,
+    "added": "2025-08-30"
   },
   {
     "name": "Pokle",
@@ -5277,7 +5923,9 @@
     "themes": [
       "Poker"
     ],
-    "id": 291
+    "id": 291,
+    "screenshot": "/screenshots/0291-pokle.webp",
+    "added": "2025-01-31"
   },
   {
     "name": "Polygonle",
@@ -5287,7 +5935,9 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 292
+    "id": 292,
+    "screenshot": "/screenshots/0292-polygonle.webp",
+    "added": "2024-04-10"
   },
   {
     "name": "Ponder Club",
@@ -5297,7 +5947,8 @@
     "themes": [
       "Collections"
     ],
-    "id": 704
+    "id": 704,
+    "added": "2026-03-01"
   },
   {
     "name": "Poopguessr",
@@ -5307,7 +5958,8 @@
     "themes": [
       "Animals"
     ],
-    "id": 777
+    "id": 777,
+    "added": "2026-06-12"
   },
   {
     "name": "Poople",
@@ -5317,21 +5969,25 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 520
+    "id": 520,
+    "added": "2025-10-06"
   },
   {
     "name": "PopCultured",
     "url": "https://histordle.com/popcultured",
     "description": "Guess the year given three pop culture items released that year.",
     "category": "Trivia",
-    "id": 293
+    "id": 293,
+    "screenshot": "/screenshots/0293-popcultured.webp",
+    "added": "2024-02-27"
   },
   {
     "name": "Power Scadle",
     "url": "https://powerscadle.com",
     "description": "Compare two fictional characters and guess which one is stronger.",
     "category": "Miscellaneous",
-    "id": 608
+    "id": 608,
+    "added": "2026-01-03"
   },
   {
     "name": "Primel",
@@ -5341,7 +5997,9 @@
     "themes": [
       "Number Guessing"
     ],
-    "id": 294
+    "id": 294,
+    "screenshot": "/screenshots/0294-primel.webp",
+    "added": "2024-03-17"
   },
   {
     "name": "Prince Chazz",
@@ -5352,7 +6010,8 @@
       "Chess",
       "Capturing"
     ],
-    "id": 792
+    "id": 792,
+    "added": "2026-07-10"
   },
   {
     "name": "Puckdoku",
@@ -5363,7 +6022,9 @@
       "Hockey",
       "Grids"
     ],
-    "id": 295
+    "id": 295,
+    "screenshot": "/screenshots/0295-puckdoku.webp",
+    "added": "2024-02-17"
   },
   {
     "name": "Pufferdle",
@@ -5373,7 +6034,9 @@
     "themes": [
       "Stardew Valley"
     ],
-    "id": 296
+    "id": 296,
+    "screenshot": "/screenshots/0296-pufferdle.webp",
+    "added": "2024-09-18"
   },
   {
     "name": "putt.day",
@@ -5381,9 +6044,11 @@
     "description": "A daily hole of 3D mini golf.",
     "category": "Arcade",
     "themes": [
-      "Golf"
+      "Golf",
+      "Physics"
     ],
-    "id": 800
+    "id": 800,
+    "added": "2026-07-21"
   },
   {
     "name": "Puttsies",
@@ -5391,9 +6056,11 @@
     "description": "Nine daily holes of mini golf.",
     "category": "Arcade",
     "themes": [
-      "Golf"
+      "Golf",
+      "Physics"
     ],
-    "id": 854
+    "id": 854,
+    "added": "2026-10-06"
   },
   {
     "name": "Puzzmo - Bongo",
@@ -5403,7 +6070,9 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 297
+    "id": 297,
+    "screenshot": "/screenshots/0297-puzzmo-bongo.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Puzzmo - Circuits",
@@ -5414,7 +6083,8 @@
       "Word Chains"
     ],
     "id": 53,
-    "screenshot": "/screenshots/0053-puzzmo-circuits.webp"
+    "screenshot": "/screenshots/0053-puzzmo-circuits.webp",
+    "added": "2024-06-22"
   },
   {
     "name": "Puzzmo - Crossword",
@@ -5424,7 +6094,9 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 298
+    "id": 298,
+    "screenshot": "/screenshots/0298-puzzmo-crossword.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Puzzmo - Flipart",
@@ -5434,7 +6106,9 @@
     "themes": [
       "Tile Swapping/Rotating"
     ],
-    "id": 299
+    "id": 299,
+    "screenshot": "/screenshots/0299-puzzmo-flipart.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Puzzmo - Memoku",
@@ -5444,7 +6118,9 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 300
+    "id": 300,
+    "screenshot": "/screenshots/0300-puzzmo-memoku.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Puzzmo - Pile-Up Poker",
@@ -5454,7 +6130,9 @@
     "themes": [
       "Poker"
     ],
-    "id": 301
+    "id": 301,
+    "screenshot": "/screenshots/0301-puzzmo-pile-up-poker.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Puzzmo - Really Bad Chess",
@@ -5465,7 +6143,9 @@
       "Chess",
       "Chess Variants"
     ],
-    "id": 302
+    "id": 302,
+    "screenshot": "/screenshots/0302-puzzmo-really-bad-chess.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Puzzmo - Spelltower",
@@ -5475,7 +6155,9 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 303
+    "id": 303,
+    "screenshot": "/screenshots/0303-puzzmo-spelltower.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Puzzmo - Typeshift",
@@ -5485,7 +6167,9 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 304
+    "id": 304,
+    "screenshot": "/screenshots/0304-puzzmo-typeshift.webp",
+    "added": "2024-02-13"
   },
   {
     "name": "Puzzmo - Weather Memoku",
@@ -5495,7 +6179,9 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 305
+    "id": 305,
+    "screenshot": "/screenshots/0305-puzzmo-weather-memoku.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "QueenSweep",
@@ -5506,7 +6192,8 @@
       "Queens/Stars",
       "Minesweeper"
     ],
-    "id": 667
+    "id": 667,
+    "added": "2026-02-07"
   },
   {
     "name": "Quickflip",
@@ -5516,7 +6203,9 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 306
+    "id": 306,
+    "screenshot": "/screenshots/0306-quickflip.webp",
+    "added": "2025-07-06"
   },
   {
     "name": "Quintalist",
@@ -5526,7 +6215,9 @@
     "themes": [
       "Guess the List"
     ],
-    "id": 308
+    "id": 308,
+    "screenshot": "/screenshots/0308-quintalist.webp",
+    "added": "2025-06-29"
   },
   {
     "name": "Quintessential",
@@ -5537,7 +6228,9 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 309
+    "id": 309,
+    "screenshot": "/screenshots/0309-quintessential.webp",
+    "added": "2024-05-28"
   },
   {
     "name": "Quiple",
@@ -5547,7 +6240,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 752
+    "id": 752,
+    "added": "2026-05-03"
   },
   {
     "name": "Quizl",
@@ -5557,7 +6251,9 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 310
+    "id": 310,
+    "screenshot": "/screenshots/0310-quizl.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Quizmoji",
@@ -5567,7 +6263,9 @@
     "themes": [
       "Clues"
     ],
-    "id": 311
+    "id": 311,
+    "screenshot": "/screenshots/0311-quizmoji.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "Quolture",
@@ -5579,7 +6277,8 @@
       "Movies",
       "TV Shows"
     ],
-    "id": 555
+    "id": 555,
+    "added": "2025-11-23"
   },
   {
     "name": "Quordle",
@@ -5590,7 +6289,9 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 312
+    "id": 312,
+    "screenshot": "/screenshots/0312-quordle.webp",
+    "added": "2024-02-17"
   },
   {
     "name": "Quotadle",
@@ -5600,7 +6301,8 @@
     "themes": [
       "Typing"
     ],
-    "id": 820
+    "id": 820,
+    "added": "2026-08-26"
   },
   {
     "name": "Quotesed",
@@ -5611,7 +6313,9 @@
       "Movies",
       "Quotes"
     ],
-    "id": 313
+    "id": 313,
+    "screenshot": "/screenshots/0313-quotesed.webp",
+    "added": "2025-06-11"
   },
   {
     "name": "R6dle",
@@ -5621,7 +6325,8 @@
     "themes": [
       "Rainbow Six"
     ],
-    "id": 496
+    "id": 496,
+    "added": "2025-08-30"
   },
   {
     "name": "Rabbithole",
@@ -5631,7 +6336,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 821
+    "id": 821,
+    "added": "2026-08-26"
   },
   {
     "name": "Rackdle",
@@ -5641,7 +6347,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 822
+    "id": 822,
+    "added": "2026-08-26"
   },
   {
     "name": "RADDLE",
@@ -5651,7 +6358,9 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 314
+    "id": 314,
+    "screenshot": "/screenshots/0314-raddle.webp",
+    "added": "2025-05-08"
   },
   {
     "name": "Radiordle",
@@ -5661,7 +6370,8 @@
     "themes": [
       "Medicine"
     ],
-    "id": 705
+    "id": 705,
+    "added": "2026-03-01"
   },
   {
     "name": "Rankle",
@@ -5671,7 +6381,8 @@
     "themes": [
       "Ranking"
     ],
-    "id": 521
+    "id": 521,
+    "added": "2025-10-06"
   },
   {
     "name": "Real Bird Fake Bird",
@@ -5681,7 +6392,9 @@
     "themes": [
       "Real or Fake"
     ],
-    "id": 315
+    "id": 315,
+    "screenshot": "/screenshots/0315-real-bird-fake-bird.webp",
+    "added": "2025-04-02"
   },
   {
     "name": "Real Flag / Fake Flag",
@@ -5691,7 +6404,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 844
+    "id": 844,
+    "added": "2026-09-28"
   },
   {
     "name": "Redactle",
@@ -5702,7 +6416,9 @@
       "Wikipedia",
       "Redacted Text"
     ],
-    "id": 316
+    "id": 316,
+    "screenshot": "/screenshots/0316-redactle.webp",
+    "added": "2024-02-14"
   },
   {
     "name": "Redividers - Storylines",
@@ -5712,7 +6428,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 317
+    "id": 317,
+    "added": "2025-06-29"
   },
   {
     "name": "Refiner",
@@ -5722,7 +6439,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 668
+    "id": 668,
+    "added": "2026-02-07"
   },
   {
     "name": "regexle.com",
@@ -5732,7 +6450,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 318
+    "id": 318,
+    "added": "2024-05-28"
   },
   {
     "name": "regexle.ithea.de",
@@ -5742,7 +6461,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 319
+    "id": 319,
+    "added": "2024-05-28"
   },
   {
     "name": "ReHeardle",
@@ -5754,7 +6474,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 320
+    "id": 320,
+    "added": "2024-05-28"
   },
   {
     "name": "ReHeardle Video Games",
@@ -5767,7 +6488,8 @@
       "Heardle-likes",
       "Video Game Music"
     ],
-    "id": 321
+    "id": 321,
+    "added": "2024-05-28"
   },
   {
     "name": "relatle.io",
@@ -5777,7 +6499,8 @@
     "themes": [
       "Artists"
     ],
-    "id": 323
+    "id": 323,
+    "added": "2024-06-22"
   },
   {
     "name": "Retro Game Trivia",
@@ -5787,7 +6510,8 @@
     "themes": [
       "Any games"
     ],
-    "id": 324
+    "id": 324,
+    "added": "2025-06-11"
   },
   {
     "name": "Revealed",
@@ -5797,7 +6521,8 @@
     "themes": [
       "Redacted Text"
     ],
-    "id": 575
+    "id": 575,
+    "added": "2025-12-11"
   },
   {
     "name": "Reversle",
@@ -5807,7 +6532,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 498
+    "id": 498,
+    "added": "2025-08-30"
   },
   {
     "name": "Rewordio",
@@ -5817,7 +6543,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 644
+    "id": 644,
+    "added": "2026-01-23"
   },
   {
     "name": "Rhyme Time",
@@ -5827,7 +6554,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 325
+    "id": 325,
+    "added": "2024-05-28"
   },
   {
     "name": "riddl.ing",
@@ -5837,7 +6565,8 @@
     "themes": [
       "Riddles/Clues"
     ],
-    "id": 536
+    "id": 536,
+    "added": "2025-10-19"
   },
   {
     "name": "Riffdle",
@@ -5848,7 +6577,8 @@
       "Listening",
       "Ear Training"
     ],
-    "id": 778
+    "id": 778,
+    "added": "2026-06-12"
   },
   {
     "name": "Ripple",
@@ -5858,7 +6588,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 613
+    "id": 613,
+    "added": "2026-01-06"
   },
   {
     "name": "RNGdle",
@@ -5868,7 +6599,8 @@
     "themes": [
       "Luck"
     ],
-    "id": 736
+    "id": 736,
+    "added": "2026-03-28"
   },
   {
     "name": "Rogule",
@@ -5878,7 +6610,8 @@
     "themes": [
       "Roguelikes"
     ],
-    "id": 327
+    "id": 327,
+    "added": "2024-02-27"
   },
   {
     "name": "Ronin",
@@ -5889,7 +6622,8 @@
       "Chess",
       "Piece Placement"
     ],
-    "id": 631
+    "id": 631,
+    "added": "2026-01-11"
   },
   {
     "name": "Rotaboxes",
@@ -5899,7 +6633,8 @@
     "themes": [
       "Tile Swapping/Rotating"
     ],
-    "id": 329
+    "id": 329,
+    "added": "2024-07-20"
   },
   {
     "name": "Royal Family",
@@ -5910,7 +6645,8 @@
       "Chess",
       "Piece Placement"
     ],
-    "id": 592
+    "id": 592,
+    "added": "2025-12-20"
   },
   {
     "name": "Royaledle",
@@ -5920,7 +6656,8 @@
     "themes": [
       "Clash Royale"
     ],
-    "id": 576
+    "id": 576,
+    "added": "2025-12-11"
   },
   {
     "name": "Runedle",
@@ -5930,7 +6667,8 @@
     "themes": [
       "RuneScape"
     ],
-    "id": 330
+    "id": 330,
+    "added": "2024-11-24"
   },
   {
     "name": "Satle",
@@ -5941,7 +6679,8 @@
       "Cities",
       "Satellite"
     ],
-    "id": 331
+    "id": 331,
+    "added": "2024-04-10"
   },
   {
     "name": "SatPin",
@@ -5952,7 +6691,8 @@
       "Satellite",
       "Pinpointing"
     ],
-    "id": 655
+    "id": 655,
+    "added": "2026-01-28"
   },
   {
     "name": "SatZoom",
@@ -5963,7 +6703,8 @@
       "Cities",
       "Satellite"
     ],
-    "id": 656
+    "id": 656,
+    "added": "2026-01-28"
   },
   {
     "name": "Scramble",
@@ -5973,7 +6714,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 332
+    "id": 332,
+    "added": "2024-06-22"
   },
   {
     "name": "Scrandle",
@@ -5983,7 +6725,8 @@
     "themes": [
       "Dishes"
     ],
-    "id": 333
+    "id": 333,
+    "added": "2025-05-08"
   },
   {
     "name": "Scrokkdle",
@@ -5993,7 +6736,8 @@
     "themes": [
       "Poker"
     ],
-    "id": 715
+    "id": 715,
+    "added": "2026-03-06"
   },
   {
     "name": "Seadle",
@@ -6003,7 +6747,8 @@
     "themes": [
       "Bodies of Water"
     ],
-    "id": 614
+    "id": 614,
+    "added": "2026-01-06"
   },
   {
     "name": "Searchle",
@@ -6013,7 +6758,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 334
+    "id": 334,
+    "added": "2024-05-28"
   },
   {
     "name": "sedecordle",
@@ -6024,7 +6770,8 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 335
+    "id": 335,
+    "added": "2024-07-20"
   },
   {
     "name": "Seedle",
@@ -6034,7 +6781,8 @@
     "themes": [
       "Optimization"
     ],
-    "id": 762
+    "id": 762,
+    "added": "2026-05-18"
   },
   {
     "name": "Semantle",
@@ -6044,7 +6792,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 336
+    "id": 336,
+    "added": "2024-02-13"
   },
   {
     "name": "Sequences",
@@ -6054,7 +6803,8 @@
     "themes": [
       "Number Guessing"
     ],
-    "id": 337
+    "id": 337,
+    "added": "2025-02-10"
   },
   {
     "name": "SetFury",
@@ -6064,7 +6814,8 @@
     "themes": [
       "Sets/Matching"
     ],
-    "id": 640
+    "id": 640,
+    "added": "2026-01-12"
   },
   {
     "name": "Sexaginta-quattuordle",
@@ -6075,14 +6826,16 @@
       "Wordle-likes",
       "Multi-Board"
     ],
-    "id": 338
+    "id": 338,
+    "added": "2025-02-10"
   },
   {
     "name": "Shaple",
     "url": "https://swag.github.io/shaple",
     "description": "Choose the shape that matches the top shape.",
     "category": "Shapes/Patterns",
-    "id": 339
+    "id": 339,
+    "added": "2024-09-18"
   },
   {
     "name": "Shikaku of the day",
@@ -6092,7 +6845,8 @@
     "themes": [
       "Partitioning"
     ],
-    "id": 340
+    "id": 340,
+    "added": "2024-06-22"
   },
   {
     "name": "Showdle",
@@ -6103,14 +6857,16 @@
       "TV Shows",
       "Narrowing Down"
     ],
-    "id": 669
+    "id": 669,
+    "added": "2026-02-07"
   },
   {
     "name": "Shrinkle",
     "url": "https://shrinkle.org",
     "description": "Remove letters and make new words until you find the hidden phrase.",
     "category": "Words",
-    "id": 740
+    "id": 740,
+    "added": "2026-04-07"
   },
   {
     "name": "Silksongdle",
@@ -6120,7 +6876,8 @@
     "themes": [
       "Hollow Knight"
     ],
-    "id": 566
+    "id": 566,
+    "added": "2025-12-02"
   },
   {
     "name": "Silly Little Codes",
@@ -6130,7 +6887,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 341
+    "id": 341,
+    "added": "2025-06-29"
   },
   {
     "name": "Size It Up",
@@ -6140,7 +6898,8 @@
     "themes": [
       "Perception"
     ],
-    "id": 834
+    "id": 834,
+    "added": "2026-09-21"
   },
   {
     "name": "Size It Up - Geography",
@@ -6150,7 +6909,8 @@
     "themes": [
       "Estimation"
     ],
-    "id": 833
+    "id": 833,
+    "added": "2026-09-21"
   },
   {
     "name": "Slate - Pears",
@@ -6160,7 +6920,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 679
+    "id": 679,
+    "added": "2026-02-15"
   },
   {
     "name": "Smashdle",
@@ -6170,7 +6931,8 @@
     "themes": [
       "Super Smash Bros"
     ],
-    "id": 342
+    "id": 342,
+    "added": "2024-05-28"
   },
   {
     "name": "Smixed",
@@ -6180,7 +6942,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 343
+    "id": 343,
+    "added": "2025-05-08"
   },
   {
     "name": "Smush",
@@ -6190,7 +6953,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 801
+    "id": 801,
+    "added": "2026-07-21"
   },
   {
     "name": "Snapdle",
@@ -6200,7 +6964,8 @@
     "themes": [
       "Marvel Snap"
     ],
-    "id": 344
+    "id": 344,
+    "added": "2025-05-08"
   },
   {
     "name": "Songdle",
@@ -6212,7 +6977,8 @@
       "Songs",
       "Guess the year"
     ],
-    "id": 729
+    "id": 729,
+    "added": "2026-03-22"
   },
   {
     "name": "Songle",
@@ -6223,7 +6989,8 @@
       "Songs",
       "Guess the year"
     ],
-    "id": 345
+    "id": 345,
+    "added": "2024-02-27"
   },
   {
     "name": "Songless",
@@ -6235,7 +7002,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 346
+    "id": 346,
+    "added": "2024-02-13"
   },
   {
     "name": "SongSwipe",
@@ -6246,7 +7014,8 @@
       "Songs",
       "Guess the year"
     ],
-    "id": 578
+    "id": 578,
+    "added": "2025-12-11"
   },
   {
     "name": "Sortdle",
@@ -6256,7 +7025,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 499
+    "id": 499,
+    "added": "2025-08-30"
   },
   {
     "name": "Soulsborndle",
@@ -6266,7 +7036,8 @@
     "themes": [
       "Souls"
     ],
-    "id": 348
+    "id": 348,
+    "added": "2024-07-20"
   },
   {
     "name": "Sound of Sliver",
@@ -6277,7 +7048,8 @@
       "Listening",
       "Songs"
     ],
-    "id": 848
+    "id": 848,
+    "added": "2026-10-04"
   },
   {
     "name": "SpaceWord",
@@ -6287,7 +7059,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 349
+    "id": 349,
+    "added": "2025-04-02"
   },
   {
     "name": "Spectrle",
@@ -6298,7 +7071,8 @@
       "Movies",
       "Frames/Clips"
     ],
-    "id": 866
+    "id": 866,
+    "added": "2026-10-18"
   },
   {
     "name": "Spell Bee",
@@ -6308,7 +7082,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 350
+    "id": 350,
+    "added": "2024-09-18"
   },
   {
     "name": "Spellcheck",
@@ -6318,7 +7093,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 351
+    "id": 351,
+    "added": "2024-02-13"
   },
   {
     "name": "Spellie",
@@ -6328,7 +7104,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 352
+    "id": 352,
+    "added": "2024-04-10"
   },
   {
     "name": "Spellify",
@@ -6338,7 +7115,8 @@
     "themes": [
       "Magic the Gathering"
     ],
-    "id": 632
+    "id": 632,
+    "added": "2026-01-11"
   },
   {
     "name": "Spelling Bee",
@@ -6348,7 +7126,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 353
+    "id": 353,
+    "added": "2024-02-17"
   },
   {
     "name": "Spelling Bee (Lessgames)",
@@ -6358,7 +7137,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 670
+    "id": 670,
+    "added": "2026-02-07"
   },
   {
     "name": "Spindle",
@@ -6368,7 +7148,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 354
+    "id": 354,
+    "added": "2024-09-18"
   },
   {
     "name": "Spiredle",
@@ -6378,7 +7159,8 @@
     "themes": [
       "Slay the Spire"
     ],
-    "id": 556
+    "id": 556,
+    "added": "2025-11-23"
   },
   {
     "name": "spiredle.net",
@@ -6388,7 +7170,8 @@
     "themes": [
       "Slay the Spire"
     ],
-    "id": 753
+    "id": 753,
+    "added": "2026-05-03"
   },
   {
     "name": "Spongedle",
@@ -6400,7 +7183,8 @@
       "Frames/Clips",
       "SpongeBob"
     ],
-    "id": 633
+    "id": 633,
+    "added": "2026-01-11"
   },
   {
     "name": "Sporcle - Chess Attack",
@@ -6411,7 +7195,8 @@
       "Chess",
       "Chess Variants"
     ],
-    "id": 839
+    "id": 839,
+    "added": "2026-09-27"
   },
   {
     "name": "Sporcle - Daily Acrostic",
@@ -6421,7 +7206,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 557
+    "id": 557,
+    "added": "2025-11-23"
   },
   {
     "name": "Sporcle - Steps",
@@ -6431,7 +7217,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 860
+    "id": 860,
+    "added": "2026-10-11"
   },
   {
     "name": "Sporcle - WorldPlay",
@@ -6441,7 +7228,8 @@
     "themes": [
       "Cities"
     ],
-    "id": 840
+    "id": 840,
+    "added": "2026-09-27"
   },
   {
     "name": "Spot the differences",
@@ -6451,7 +7239,8 @@
     "themes": [
       "Images"
     ],
-    "id": 355
+    "id": 355,
+    "added": "2025-05-08"
   },
   {
     "name": "Spotle",
@@ -6461,7 +7250,8 @@
     "themes": [
       "Artists"
     ],
-    "id": 356
+    "id": 356,
+    "added": "2024-05-28"
   },
   {
     "name": "Squardle",
@@ -6471,7 +7261,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 357
+    "id": 357,
+    "added": "2024-05-28"
   },
   {
     "name": "Squaredle",
@@ -6481,7 +7272,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 358
+    "id": 358,
+    "added": "2024-06-22"
   },
   {
     "name": "Squares",
@@ -6491,7 +7283,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 359
+    "id": 359,
+    "added": "2024-05-28"
   },
   {
     "name": "Squareword",
@@ -6501,7 +7294,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 360
+    "id": 360,
+    "added": "2024-07-20"
   },
   {
     "name": "Squeezy",
@@ -6511,7 +7305,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 361
+    "id": 361,
+    "added": "2024-06-22"
   },
   {
     "name": "Squirdle Daily",
@@ -6521,7 +7316,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 362
+    "id": 362,
+    "added": "2024-05-28"
   },
   {
     "name": "Squishy Billiards",
@@ -6531,7 +7327,8 @@
     "themes": [
       "Physics"
     ],
-    "id": 793
+    "id": 793,
+    "added": "2026-07-10"
   },
   {
     "name": "Stackdle",
@@ -6541,7 +7338,8 @@
     "themes": [
       "Physics"
     ],
-    "id": 841
+    "id": 841,
+    "added": "2026-09-27"
   },
   {
     "name": "Stackdown",
@@ -6551,7 +7349,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 558
+    "id": 558,
+    "added": "2025-11-23"
   },
   {
     "name": "Stacked",
@@ -6561,7 +7360,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 363
+    "id": 363,
+    "added": "2025-04-02"
   },
   {
     "name": "Stackle",
@@ -6572,7 +7372,8 @@
       "Word Ladders",
       "Anagrams"
     ],
-    "id": 364
+    "id": 364,
+    "added": "2024-04-10"
   },
   {
     "name": "Stardewdle",
@@ -6582,7 +7383,8 @@
     "themes": [
       "Stardew Valley"
     ],
-    "id": 366
+    "id": 366,
+    "added": "2025-06-11"
   },
   {
     "name": "Stardle",
@@ -6592,7 +7394,8 @@
     "themes": [
       "Space"
     ],
-    "id": 593
+    "id": 593,
+    "added": "2025-12-20"
   },
   {
     "name": "Stars",
@@ -6602,7 +7405,8 @@
     "themes": [
       "Queens/Stars"
     ],
-    "id": 501
+    "id": 501,
+    "added": "2025-08-30"
   },
   {
     "name": "Stat Mini Crossword",
@@ -6612,7 +7416,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 671
+    "id": 671,
+    "added": "2026-02-07"
   },
   {
     "name": "Statele",
@@ -6623,7 +7428,8 @@
       "USA",
       "Borders/Shapes"
     ],
-    "id": 367
+    "id": 367,
+    "added": "2024-02-13"
   },
   {
     "name": "StatPad Game",
@@ -6633,7 +7439,8 @@
     "themes": [
       "Baseball"
     ],
-    "id": 720
+    "id": 720,
+    "added": "2026-03-10"
   },
   {
     "name": "steamdle.com",
@@ -6643,7 +7450,8 @@
     "themes": [
       "Any games"
     ],
-    "id": 368
+    "id": 368,
+    "added": "2025-06-11"
   },
   {
     "name": "SteppedUpdle",
@@ -6653,7 +7461,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 763
+    "id": 763,
+    "added": "2026-05-18"
   },
   {
     "name": "Stepwords",
@@ -6664,7 +7473,8 @@
       "Word Ladders",
       "Anagrams"
     ],
-    "id": 716
+    "id": 716,
+    "added": "2026-03-06"
   },
   {
     "name": "Story Sleuth",
@@ -6674,7 +7484,8 @@
     "themes": [
       "Books/Literature"
     ],
-    "id": 768
+    "id": 768,
+    "added": "2026-05-22"
   },
   {
     "name": "Streetfighterdle",
@@ -6684,7 +7495,8 @@
     "themes": [
       "Street Fighter"
     ],
-    "id": 370
+    "id": 370,
+    "added": "2025-06-11"
   },
   {
     "name": "Sudoker",
@@ -6694,7 +7506,8 @@
     "themes": [
       "Poker"
     ],
-    "id": 595
+    "id": 595,
+    "added": "2025-12-20"
   },
   {
     "name": "Sudoku Shift",
@@ -6704,7 +7517,8 @@
     "themes": [
       "Sudoku"
     ],
-    "id": 657
+    "id": 657,
+    "added": "2026-01-28"
   },
   {
     "name": "Summit",
@@ -6714,14 +7528,16 @@
     "themes": [
       "Semantics"
     ],
-    "id": 874
+    "id": 874,
+    "added": "2026-10-27"
   },
   {
     "name": "Summit Game",
     "url": "https://summit-puzzle.me",
     "description": "Find the 5 interlocking words to complete the summit in the shortest time.",
     "category": "Words",
-    "id": 371
+    "id": 371,
+    "added": "2024-06-22"
   },
   {
     "name": "Summle",
@@ -6731,7 +7547,8 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 372
+    "id": 372,
+    "added": "2024-05-28"
   },
   {
     "name": "Sumplete",
@@ -6741,7 +7558,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 373
+    "id": 373,
+    "added": "2024-02-27"
   },
   {
     "name": "Survivle",
@@ -6751,7 +7569,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 374
+    "id": 374,
+    "added": "2024-05-28"
   },
   {
     "name": "Swapple",
@@ -6762,7 +7581,8 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 375
+    "id": 375,
+    "added": "2025-06-29"
   },
   {
     "name": "Swiftle",
@@ -6774,7 +7594,8 @@
       "Songs",
       "Heardle-likes"
     ],
-    "id": 579
+    "id": 579,
+    "added": "2025-12-11"
   },
   {
     "name": "Symble",
@@ -6784,7 +7605,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 377
+    "id": 377,
+    "added": "2024-06-22"
   },
   {
     "name": "Synthmaze",
@@ -6794,7 +7616,8 @@
     "themes": [
       "Tile Swapping/Rotating"
     ],
-    "id": 378
+    "id": 378,
+    "added": "2024-06-22"
   },
   {
     "name": "Tagline",
@@ -6804,7 +7627,8 @@
     "themes": [
       "Clues"
     ],
-    "id": 875
+    "id": 875,
+    "added": "2026-10-27"
   },
   {
     "name": "Takes",
@@ -6815,7 +7639,8 @@
       "Chess",
       "Capturing"
     ],
-    "id": 694
+    "id": 694,
+    "added": "2026-02-24"
   },
   {
     "name": "Talldle",
@@ -6825,7 +7650,8 @@
     "themes": [
       "Famous People"
     ],
-    "id": 379
+    "id": 379,
+    "added": "2025-05-08"
   },
   {
     "name": "Tally Game",
@@ -6835,7 +7661,8 @@
     "themes": [
       "Sum Puzzles"
     ],
-    "id": 504
+    "id": 504,
+    "added": "2025-08-30"
   },
   {
     "name": "TED - Cheat Sheet",
@@ -6846,7 +7673,8 @@
       "Redacted Text",
       "Riddles/Clues"
     ],
-    "id": 737
+    "id": 737,
+    "added": "2026-03-28"
   },
   {
     "name": "TED - Letterbrew",
@@ -6856,7 +7684,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 573
+    "id": 573,
+    "added": "2025-12-11"
   },
   {
     "name": "TED - Spellcheck",
@@ -6866,7 +7695,8 @@
     "themes": [
       "Linguistics"
     ],
-    "id": 741
+    "id": 741,
+    "added": "2026-04-07"
   },
   {
     "name": "Temple",
@@ -6876,7 +7706,8 @@
     "themes": [
       "Timing"
     ],
-    "id": 381
+    "id": 381,
+    "added": "2025-06-11"
   },
   {
     "name": "Terradle",
@@ -6886,7 +7717,8 @@
     "themes": [
       "Terraria"
     ],
-    "id": 382
+    "id": 382,
+    "added": "2024-11-24"
   },
   {
     "name": "Terraformation",
@@ -6896,7 +7728,8 @@
     "themes": [
       "Grid Logic"
     ],
-    "id": 559
+    "id": 559,
+    "added": "2025-11-23"
   },
   {
     "name": "Terrariadle",
@@ -6906,7 +7739,8 @@
     "themes": [
       "Terraria"
     ],
-    "id": 867
+    "id": 867,
+    "added": "2026-10-18"
   },
   {
     "name": "TF2dle",
@@ -6916,7 +7750,8 @@
     "themes": [
       "Team Fortress 2"
     ],
-    "id": 383
+    "id": 383,
+    "added": "2025-06-29"
   },
   {
     "name": "TFTdle",
@@ -6926,7 +7761,8 @@
     "themes": [
       "Teamfight Tactics"
     ],
-    "id": 384
+    "id": 384,
+    "added": "2025-06-11"
   },
   {
     "name": "The Atlantic Crossword",
@@ -6936,7 +7772,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 385
+    "id": 385,
+    "added": "2025-06-29"
   },
   {
     "name": "The Daily Baffle",
@@ -6946,7 +7783,8 @@
     "themes": [
       "Collections"
     ],
-    "id": 728
+    "id": 728,
+    "added": "2026-03-21"
   },
   {
     "name": "The Daily Burgle",
@@ -6956,7 +7794,8 @@
     "themes": [
       "Movies"
     ],
-    "id": 386
+    "id": 386,
+    "added": "2025-04-02"
   },
   {
     "name": "The Daily Headlines",
@@ -6967,7 +7806,8 @@
       "Guess the year",
       "News"
     ],
-    "id": 868
+    "id": 868,
+    "added": "2026-10-18"
   },
   {
     "name": "The Daily Spell",
@@ -6977,7 +7817,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 634
+    "id": 634,
+    "added": "2026-01-11"
   },
   {
     "name": "The Guardian - Cryptic Crossword",
@@ -6987,7 +7828,8 @@
     "themes": [
       "Cryptics"
     ],
-    "id": 698
+    "id": 698,
+    "added": "2026-02-24"
   },
   {
     "name": "The Guardian - Quick Crossword",
@@ -6997,7 +7839,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 645
+    "id": 645,
+    "added": "2026-01-23"
   },
   {
     "name": "The Magical Ferry",
@@ -7007,7 +7850,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 774
+    "id": 774,
+    "added": "2026-06-06"
   },
   {
     "name": "The New Daily - Trivia",
@@ -7017,14 +7861,16 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 560
+    "id": 560,
+    "added": "2025-11-23"
   },
   {
     "name": "The Split",
     "url": "https://www.timecube.in",
     "description": "Answer today's question, then predict how everyone else answered. See how you did after the day ends.",
     "category": "Miscellaneous",
-    "id": 794
+    "id": 794,
+    "added": "2026-07-10"
   },
   {
     "name": "The Wiki Game Daily",
@@ -7034,7 +7880,8 @@
     "themes": [
       "Wikipedia"
     ],
-    "id": 387
+    "id": 387,
+    "added": "2024-05-28"
   },
   {
     "name": "Thingdle",
@@ -7044,7 +7891,8 @@
     "themes": [
       "Riddles/Clues"
     ],
-    "id": 754
+    "id": 754,
+    "added": "2026-05-03"
   },
   {
     "name": "Thinky Dailies",
@@ -7054,7 +7902,8 @@
     "themes": [
       "Collections"
     ],
-    "id": 717
+    "id": 717,
+    "added": "2026-03-06"
   },
   {
     "name": "Thirdle",
@@ -7065,7 +7914,8 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 388
+    "id": 388,
+    "added": "2024-04-10"
   },
   {
     "name": "Three Magic Words",
@@ -7075,7 +7925,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 389
+    "id": 389,
+    "added": "2025-06-11"
   },
   {
     "name": "Threepeat",
@@ -7085,7 +7936,8 @@
     "themes": [
       "Word Building"
     ],
-    "id": 390
+    "id": 390,
+    "added": "2025-04-02"
   },
   {
     "name": "Thrice",
@@ -7095,7 +7947,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 391
+    "id": 391,
+    "added": "2024-05-28"
   },
   {
     "name": "ThroughWord",
@@ -7105,7 +7958,8 @@
     "themes": [
       "Grouping"
     ],
-    "id": 855
+    "id": 855,
+    "added": "2026-10-06"
   },
   {
     "name": "Thruline",
@@ -7115,7 +7969,8 @@
     "themes": [
       "Riddles/Clues"
     ],
-    "id": 755
+    "id": 755,
+    "added": "2026-05-03"
   },
   {
     "name": "Tic-Tac-Word",
@@ -7125,7 +7980,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 787
+    "id": 787,
+    "added": "2026-07-09"
   },
   {
     "name": "Tightrope",
@@ -7135,7 +7991,8 @@
     "themes": [
       "Quizzes"
     ],
-    "id": 392
+    "id": 392,
+    "added": "2024-09-18"
   },
   {
     "name": "Tile Knight",
@@ -7145,7 +8002,8 @@
     "themes": [
       "Paths"
     ],
-    "id": 683
+    "id": 683,
+    "added": "2026-02-18"
   },
   {
     "name": "Tiled Words",
@@ -7155,7 +8013,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 580
+    "id": 580,
+    "added": "2025-12-11"
   },
   {
     "name": "Tiler",
@@ -7165,7 +8024,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 522
+    "id": 522,
+    "added": "2025-10-06"
   },
   {
     "name": "Tilt",
@@ -7175,7 +8035,8 @@
     "themes": [
       "Weight"
     ],
-    "id": 842
+    "id": 842,
+    "added": "2026-09-27"
   },
   {
     "name": "Tiltanic",
@@ -7185,7 +8046,8 @@
     "themes": [
       "Physics"
     ],
-    "id": 862
+    "id": 862,
+    "added": "2026-10-11"
   },
   {
     "name": "Timdle",
@@ -7195,7 +8057,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 393
+    "id": 393,
+    "added": "2025-06-29"
   },
   {
     "name": "Timdle Math",
@@ -7205,7 +8068,8 @@
     "themes": [
       "Arithmetic"
     ],
-    "id": 756
+    "id": 756,
+    "added": "2026-05-03"
   },
   {
     "name": "Timdle Music",
@@ -7216,7 +8080,8 @@
       "Listening",
       "Timelines"
     ],
-    "id": 757
+    "id": 757,
+    "added": "2026-05-03"
   },
   {
     "name": "Time Machine (MLB)",
@@ -7227,7 +8092,8 @@
       "Baseball",
       "Guess the year"
     ],
-    "id": 824
+    "id": 824,
+    "added": "2026-08-26"
   },
   {
     "name": "TimeGuessr",
@@ -7238,7 +8104,8 @@
       "Time/Place",
       "Photos/Streetview"
     ],
-    "id": 394
+    "id": 394,
+    "added": "2024-02-13"
   },
   {
     "name": "Timeline",
@@ -7248,7 +8115,8 @@
     "themes": [
       "Guess the year"
     ],
-    "id": 672
+    "id": 672,
+    "added": "2026-02-07"
   },
   {
     "name": "TimeLine Game",
@@ -7258,7 +8126,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 395
+    "id": 395,
+    "added": "2025-06-29"
   },
   {
     "name": "TimeSwipe",
@@ -7268,7 +8137,8 @@
     "themes": [
       "Guess the year"
     ],
-    "id": 581
+    "id": 581,
+    "added": "2025-12-11"
   },
   {
     "name": "Timingle",
@@ -7278,7 +8148,8 @@
     "themes": [
       "Timing"
     ],
-    "id": 538
+    "id": 538,
+    "added": "2025-10-19"
   },
   {
     "name": "Toddle",
@@ -7289,7 +8160,8 @@
       "Letter Reveal",
       "Clues"
     ],
-    "id": 396
+    "id": 396,
+    "added": "2024-05-28"
   },
   {
     "name": "Top 5",
@@ -7299,7 +8171,8 @@
     "themes": [
       "Guess the List"
     ],
-    "id": 397
+    "id": 397,
+    "added": "2025-02-16"
   },
   {
     "name": "Tracell",
@@ -7309,7 +8182,8 @@
     "themes": [
       "Decoding"
     ],
-    "id": 399
+    "id": 399,
+    "added": "2025-06-11"
   },
   {
     "name": "Traindle",
@@ -7319,7 +8193,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 507
+    "id": 507,
+    "added": "2025-08-30"
   },
   {
     "name": "TravelGuessr",
@@ -7330,7 +8205,8 @@
       "Photos/Streetview",
       "Pinpointing"
     ],
-    "id": 758
+    "id": 758,
+    "added": "2026-05-03"
   },
   {
     "name": "travle",
@@ -7340,7 +8216,8 @@
     "themes": [
       "Countries"
     ],
-    "id": 400
+    "id": 400,
+    "added": "2024-02-13"
   },
   {
     "name": "Treasure Guessr",
@@ -7350,7 +8227,8 @@
     "themes": [
       "Pinpointing"
     ],
-    "id": 508
+    "id": 508,
+    "added": "2025-08-30"
   },
   {
     "name": "Triplets",
@@ -7360,7 +8238,8 @@
     "themes": [
       "Sets/Matching"
     ],
-    "id": 401
+    "id": 401,
+    "added": "2024-05-28"
   },
   {
     "name": "trms",
@@ -7370,7 +8249,8 @@
     "themes": [
       "Vowels"
     ],
-    "id": 596
+    "id": 596,
+    "added": "2025-12-20"
   },
   {
     "name": "Truncate",
@@ -7380,7 +8260,8 @@
     "themes": [
       "Scrabble-likes"
     ],
-    "id": 402
+    "id": 402,
+    "added": "2025-06-11"
   },
   {
     "name": "TuneGuessr",
@@ -7391,7 +8272,8 @@
       "Listening",
       "Geography"
     ],
-    "id": 685
+    "id": 685,
+    "added": "2026-02-19"
   },
   {
     "name": "TV Circuit",
@@ -7402,7 +8284,8 @@
       "Actors",
       "Connecting"
     ],
-    "id": 562
+    "id": 562,
+    "added": "2025-11-23"
   },
   {
     "name": "TypeCircuit",
@@ -7412,7 +8295,8 @@
     "themes": [
       "Typing"
     ],
-    "id": 788
+    "id": 788,
+    "added": "2026-07-09"
   },
   {
     "name": "Umadle",
@@ -7422,7 +8306,8 @@
     "themes": [
       "Umamusume"
     ],
-    "id": 635
+    "id": 635,
+    "added": "2026-01-11"
   },
   {
     "name": "Underline",
@@ -7432,14 +8317,16 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 806
+    "id": 806,
+    "added": "2026-08-02"
   },
   {
     "name": "Unlabeled",
     "url": "https://unlabeled.dev",
     "description": "Properly label the axes of each chart based on its data.",
     "category": "Miscellaneous",
-    "id": 879
+    "id": 879,
+    "added": "2026-11-06"
   },
   {
     "name": "Unolingo",
@@ -7449,7 +8336,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 404
+    "id": 404,
+    "added": "2024-04-10"
   },
   {
     "name": "Valodle",
@@ -7459,7 +8347,8 @@
     "themes": [
       "Valorant"
     ],
-    "id": 407
+    "id": 407,
+    "added": "2024-11-24"
   },
   {
     "name": "Verticle",
@@ -7469,7 +8358,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 408
+    "id": 408,
+    "added": "2024-07-20"
   },
   {
     "name": "Vexle",
@@ -7479,7 +8369,8 @@
     "themes": [
       "Flags"
     ],
-    "id": 825
+    "id": 825,
+    "added": "2026-08-26"
   },
   {
     "name": "Video Game Bandle",
@@ -7490,7 +8381,8 @@
       "Listening",
       "Video Game Music"
     ],
-    "id": 409
+    "id": 409,
+    "added": "2024-09-18"
   },
   {
     "name": "VideoPuzzle",
@@ -7500,7 +8392,8 @@
     "themes": [
       "Tile Swapping/Rotating"
     ],
-    "id": 410
+    "id": 410,
+    "added": "2024-11-24"
   },
   {
     "name": "Viewdle",
@@ -7511,7 +8404,8 @@
       "Countries",
       "Photos/Streetview"
     ],
-    "id": 673
+    "id": 673,
+    "added": "2026-02-07"
   },
   {
     "name": "vocalstim",
@@ -7522,7 +8416,8 @@
       "Listening",
       "Songs"
     ],
-    "id": 869
+    "id": 869,
+    "added": "2026-10-18"
   },
   {
     "name": "Vowel Play",
@@ -7532,7 +8427,8 @@
     "themes": [
       "Vowels"
     ],
-    "id": 411
+    "id": 411,
+    "added": "2024-11-24"
   },
   {
     "name": "Vox Daily Crossword",
@@ -7542,7 +8438,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 412
+    "id": 412,
+    "added": "2024-11-24"
   },
   {
     "name": "VTuble",
@@ -7552,7 +8449,8 @@
     "themes": [
       "Internet"
     ],
-    "id": 826
+    "id": 826,
+    "added": "2026-08-26"
   },
   {
     "name": "Waffle",
@@ -7563,7 +8461,8 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 413
+    "id": 413,
+    "added": "2024-07-20"
   },
   {
     "name": "Wallstreetle",
@@ -7573,14 +8472,16 @@
     "themes": [
       "Brands/Business"
     ],
-    "id": 646
+    "id": 646,
+    "added": "2026-01-23"
   },
   {
     "name": "Wantedle",
     "url": "https://wantedle.com",
     "description": "Find the 'WANTED' character among all of the moving characters on the screen.",
     "category": "Arcade",
-    "id": 528
+    "id": 528,
+    "added": "2025-10-17"
   },
   {
     "name": "Wardle",
@@ -7590,7 +8491,8 @@
     "themes": [
       "War Thunder"
     ],
-    "id": 509
+    "id": 509,
+    "added": "2025-08-30"
   },
   {
     "name": "Washington Post Crossword",
@@ -7600,7 +8502,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 609
+    "id": 609,
+    "added": "2026-01-03"
   },
   {
     "name": "Weakdle",
@@ -7610,7 +8513,8 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 510
+    "id": 510,
+    "added": "2025-08-30"
   },
   {
     "name": "Weakdoku",
@@ -7620,14 +8524,16 @@
     "themes": [
       "Pokemon"
     ],
-    "id": 511
+    "id": 511,
+    "added": "2025-08-30"
   },
   {
     "name": "Weather Darts",
     "url": "http://www.weatherdarts.com",
     "description": "Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!",
     "category": "Miscellaneous",
-    "id": 583
+    "id": 583,
+    "added": "2025-12-11"
   },
   {
     "name": "Weaver",
@@ -7637,7 +8543,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 414
+    "id": 414,
+    "added": "2024-02-13"
   },
   {
     "name": "Weddle",
@@ -7648,7 +8555,8 @@
       "American Football",
       "Narrowing Down"
     ],
-    "id": 415
+    "id": 415,
+    "added": "2025-04-02"
   },
   {
     "name": "Weighsies",
@@ -7658,7 +8566,8 @@
     "themes": [
       "Weight"
     ],
-    "id": 856
+    "id": 856,
+    "added": "2026-10-06"
   },
   {
     "name": "werdel",
@@ -7669,7 +8578,8 @@
       "Linguistics",
       "Wordle-likes"
     ],
-    "id": 686
+    "id": 686,
+    "added": "2026-02-19"
   },
   {
     "name": "WhenTaken",
@@ -7680,7 +8590,8 @@
       "Time/Place",
       "Photos/Streetview"
     ],
-    "id": 416
+    "id": 416,
+    "added": "2024-05-28"
   },
   {
     "name": "WhenTaken Movies",
@@ -7691,7 +8602,8 @@
       "Time/Place",
       "Photos/Streetview"
     ],
-    "id": 417
+    "id": 417,
+    "added": "2025-02-16"
   },
   {
     "name": "Whereabouts?",
@@ -7702,7 +8614,8 @@
       "Countries",
       "Pinpointing"
     ],
-    "id": 789
+    "id": 789,
+    "added": "2026-07-09"
   },
   {
     "name": "WhereTaken",
@@ -7713,7 +8626,8 @@
       "Countries",
       "Photos/Streetview"
     ],
-    "id": 419
+    "id": 419,
+    "added": "2024-02-13"
   },
   {
     "name": "WhereTaken USA",
@@ -7724,7 +8638,8 @@
       "USA",
       "Photos/Streetview"
     ],
-    "id": 420
+    "id": 420,
+    "added": "2024-02-13"
   },
   {
     "name": "Which year",
@@ -7735,7 +8650,8 @@
       "Photos",
       "Guess the year"
     ],
-    "id": 421
+    "id": 421,
+    "added": "2025-05-08"
   },
   {
     "name": "Whodle",
@@ -7747,7 +8663,8 @@
       "Frames/Clips",
       "Doctor Who"
     ],
-    "id": 706
+    "id": 706,
+    "added": "2026-03-01"
   },
   {
     "name": "WikiRNG",
@@ -7757,7 +8674,8 @@
     "themes": [
       "Luck"
     ],
-    "id": 863
+    "id": 863,
+    "added": "2026-10-11"
   },
   {
     "name": "Wikitrivia",
@@ -7767,7 +8685,8 @@
     "themes": [
       "Timelines"
     ],
-    "id": 775
+    "id": 775,
+    "added": "2026-06-06"
   },
   {
     "name": "Wildlife Sudoku",
@@ -7777,7 +8696,8 @@
     "themes": [
       "Animals"
     ],
-    "id": 422
+    "id": 422,
+    "added": "2025-06-11"
   },
   {
     "name": "Worchle",
@@ -7787,7 +8707,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 423
+    "id": 423,
+    "added": "2024-06-22"
   },
   {
     "name": "Word Box",
@@ -7797,7 +8718,8 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 424
+    "id": 424,
+    "added": "2024-11-24"
   },
   {
     "name": "Word Chain",
@@ -7807,7 +8729,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 425
+    "id": 425,
+    "added": "2024-06-22"
   },
   {
     "name": "Word Chase",
@@ -7817,7 +8740,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 426
+    "id": 426,
+    "added": "2024-04-10"
   },
   {
     "name": "Word Connection",
@@ -7827,17 +8751,19 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 427
+    "id": 427,
+    "added": "2024-05-28"
   },
   {
     "name": "Word Grid",
     "url": "https://wordgrid.clevergoat.com",
-    "description": "Fill the cells in the grid with words matching the criteria of both their row and column",
+    "description": "Fill the cells in the grid with words matching the criteria of both their row and column.",
     "category": "Words",
     "themes": [
       "Grids"
     ],
-    "id": 428
+    "id": 428,
+    "added": "2024-06-06"
   },
   {
     "name": "Word Ladder",
@@ -7847,7 +8773,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 429
+    "id": 429,
+    "added": "2025-06-29"
   },
   {
     "name": "Word Peaks",
@@ -7857,7 +8784,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 430
+    "id": 430,
+    "added": "2024-05-28"
   },
   {
     "name": "Word Salad",
@@ -7868,7 +8796,8 @@
       "Boggle-likes",
       "Word Searches"
     ],
-    "id": 636
+    "id": 636,
+    "added": "2026-01-11"
   },
   {
     "name": "Word to your Mother",
@@ -7878,7 +8807,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 431
+    "id": 431,
+    "added": "2025-07-06"
   },
   {
     "name": "Word Waffle",
@@ -7889,7 +8819,8 @@
       "Rearranging",
       "Wordle-likes"
     ],
-    "id": 432
+    "id": 432,
+    "added": "2024-02-13"
   },
   {
     "name": "Word Zip",
@@ -7899,7 +8830,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 563
+    "id": 563,
+    "added": "2025-11-23"
   },
   {
     "name": "word.golf",
@@ -7909,7 +8841,8 @@
     "themes": [
       "Semantics"
     ],
-    "id": 674
+    "id": 674,
+    "added": "2026-02-07"
   },
   {
     "name": "Word500",
@@ -7919,7 +8852,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 433
+    "id": 433,
+    "added": "2024-05-28"
   },
   {
     "name": "WordAll",
@@ -7929,7 +8863,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 434
+    "id": 434,
+    "added": "2024-02-14"
   },
   {
     "name": "Wordamid",
@@ -7939,7 +8874,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 564
+    "id": 564,
+    "added": "2025-11-23"
   },
   {
     "name": "Wordcell",
@@ -7949,7 +8885,8 @@
     "themes": [
       "Letter Reveal"
     ],
-    "id": 435
+    "id": 435,
+    "added": "2025-05-08"
   },
   {
     "name": "Wordcrux",
@@ -7959,7 +8896,8 @@
     "themes": [
       "Crosswords"
     ],
-    "id": 436
+    "id": 436,
+    "added": "2025-06-11"
   },
   {
     "name": "Wordfall",
@@ -7969,7 +8907,8 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 675
+    "id": 675,
+    "added": "2026-02-07"
   },
   {
     "name": "Wordga",
@@ -7979,7 +8918,8 @@
     "themes": [
       "Anagrams"
     ],
-    "id": 437
+    "id": 437,
+    "added": "2024-05-28"
   },
   {
     "name": "Wordgy",
@@ -7989,7 +8929,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 529
+    "id": 529,
+    "added": "2025-10-17"
   },
   {
     "name": "Wordiply",
@@ -7999,7 +8940,8 @@
     "themes": [
       "Word Building"
     ],
-    "id": 438
+    "id": 438,
+    "added": "2024-09-18"
   },
   {
     "name": "Wordistance",
@@ -8010,7 +8952,8 @@
       "Hot/Cold",
       "Semantics"
     ],
-    "id": 439
+    "id": 439,
+    "added": "2024-06-22"
   },
   {
     "name": "Wordless",
@@ -8020,7 +8963,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 440
+    "id": 440,
+    "added": "2024-02-13"
   },
   {
     "name": "WordLink",
@@ -8030,7 +8974,8 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 441
+    "id": 441,
+    "added": "2025-06-29"
   },
   {
     "name": "Wordloop",
@@ -8040,14 +8985,16 @@
     "themes": [
       "Word Building"
     ],
-    "id": 443
+    "id": 443,
+    "added": "2025-06-29"
   },
   {
     "name": "words for days",
     "url": "https://wordsfordays.com",
     "description": "A word alchemy game with a daily objective, like infinite craft.",
     "category": "Words",
-    "id": 444
+    "id": 444,
+    "added": "2025-05-08"
   },
   {
     "name": "WordSmyth",
@@ -8057,7 +9004,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 598
+    "id": 598,
+    "added": "2025-12-20"
   },
   {
     "name": "Wordspan",
@@ -8067,7 +9015,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 512
+    "id": 512,
+    "added": "2025-08-30"
   },
   {
     "name": "WordWavr",
@@ -8077,7 +9026,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 707
+    "id": 707,
+    "added": "2026-03-01"
   },
   {
     "name": "Worldle",
@@ -8088,7 +9038,8 @@
       "Countries",
       "Borders/Shapes"
     ],
-    "id": 445
+    "id": 445,
+    "added": "2024-02-13"
   },
   {
     "name": "Wormle",
@@ -8098,7 +9049,8 @@
     "themes": [
       "Word Searches"
     ],
-    "id": 599
+    "id": 599,
+    "added": "2025-12-20"
   },
   {
     "name": "Worpel",
@@ -8109,7 +9061,8 @@
       "Australian Football",
       "Narrowing Down"
     ],
-    "id": 446
+    "id": 446,
+    "added": "2025-06-29"
   },
   {
     "name": "Wowdle",
@@ -8119,7 +9072,8 @@
     "themes": [
       "World of Warcraft"
     ],
-    "id": 513
+    "id": 513,
+    "added": "2025-08-30"
   },
   {
     "name": "WRDLINK",
@@ -8129,7 +9083,8 @@
     "themes": [
       "Word Ladders"
     ],
-    "id": 637
+    "id": 637,
+    "added": "2026-01-11"
   },
   {
     "name": "WrestlePlay",
@@ -8139,7 +9094,8 @@
     "themes": [
       "Wrestling"
     ],
-    "id": 447
+    "id": 447,
+    "added": "2025-07-06"
   },
   {
     "name": "Wridges",
@@ -8149,14 +9105,16 @@
     "themes": [
       "Boggle-likes"
     ],
-    "id": 514
+    "id": 514,
+    "added": "2025-08-30"
   },
   {
     "name": "Wrodeo",
     "url": "https://wrodeo.com",
     "description": "Reveal the quote or book passage by guessing one word at a time, starting with some letters already shown.",
     "category": "Words",
-    "id": 448
+    "id": 448,
+    "added": "2025-06-29"
   },
   {
     "name": "xdle",
@@ -8166,7 +9124,8 @@
     "themes": [
       "Number Guessing"
     ],
-    "id": 449
+    "id": 449,
+    "added": "2024-07-20"
   },
   {
     "name": "Year To Beat",
@@ -8177,7 +9136,8 @@
       "Music Videos",
       "Guess the year"
     ],
-    "id": 827
+    "id": 827,
+    "added": "2026-08-26"
   },
   {
     "name": "Yeardle",
@@ -8187,7 +9147,8 @@
     "themes": [
       "Guess the year"
     ],
-    "id": 450
+    "id": 450,
+    "added": "2024-02-27"
   },
   {
     "name": "Yearly Daily",
@@ -8198,7 +9159,8 @@
       "Guess the year",
       "On this day"
     ],
-    "id": 584
+    "id": 584,
+    "added": "2025-12-11"
   },
   {
     "name": "Yellow Yellow",
@@ -8208,7 +9170,8 @@
     "themes": [
       "Wordle-likes"
     ],
-    "id": 835
+    "id": 835,
+    "added": "2026-09-21"
   },
   {
     "name": "YGOdle",
@@ -8218,7 +9181,8 @@
     "themes": [
       "Yu-Gi-Oh!"
     ],
-    "id": 738
+    "id": 738,
+    "added": "2026-03-28"
   },
   {
     "name": "Zaggle",
@@ -8229,7 +9193,8 @@
       "Boggle-likes",
       "Word Searches"
     ],
-    "id": 807
+    "id": 807,
+    "added": "2026-08-02"
   },
   {
     "name": "Zaku Chess",
@@ -8240,7 +9205,8 @@
       "Chess",
       "Chess Variants"
     ],
-    "id": 451
+    "id": 451,
+    "added": "2024-09-18"
   },
   {
     "name": "Zanagrams",
@@ -8251,7 +9217,8 @@
       "Word Searches",
       "Boggle-likes"
     ],
-    "id": 864
+    "id": 864,
+    "added": "2026-10-11"
   },
   {
     "name": "Zebra Puzzles",
@@ -8261,7 +9228,8 @@
     "themes": [
       "Deduction"
     ],
-    "id": 452
+    "id": 452,
+    "added": "2024-06-22"
   },
   {
     "name": "Zeldadle",
@@ -8271,7 +9239,8 @@
     "themes": [
       "Zelda"
     ],
-    "id": 453
+    "id": 453,
+    "added": "2024-11-24"
   },
   {
     "name": "Zeldle",
@@ -8281,7 +9250,8 @@
     "themes": [
       "Zelda"
     ],
-    "id": 515
+    "id": 515,
+    "added": "2025-08-30"
   },
   {
     "name": "Zonday",
@@ -8291,7 +9261,8 @@
     "themes": [
       "Prices"
     ],
-    "id": 693
+    "id": 693,
+    "added": "2026-02-22"
   },
   {
     "name": "ZoomOut",
@@ -8302,6 +9273,7 @@
       "Any games",
       "Screenshots/Art"
     ],
-    "id": 454
+    "id": 454,
+    "added": "2025-04-02"
   }
 ]
