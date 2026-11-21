@@ -91,10 +91,10 @@
     <div class="results-count" aria-live="polite">
       {#if query.trim()}
         Found <strong>{filteredDles.length}</strong>
-        {filteredDles.length === 1 ? "game" : "games"}
+        {filteredDles.length === 1 ? "dle" : "dles"}
       {:else}
         Showing all <strong>{filteredDles.length}</strong>
-        {scoped ? $pageScope.label.replace(/^your /, "") : "games"}
+        {scoped ? $pageScope.label.replace(/^your /, "") : "dles"}
       {/if}
     </div>
   {/if}
@@ -102,13 +102,13 @@
   <div class="results-container" bind:this={resultsContainer}>
     {#if query.trim() && filteredDles.length === 0}
       <div class="no-results">
-        No games found.
+        No dles found.
         {#if scoped}
           <button
             class="search-all-link"
             on:click={() => ($searchAllGames = true)}
           >
-            Search all games
+            Search all dles
           </button>
         {/if}
       </div>
@@ -148,7 +148,7 @@
     {/if}
     {#if hiddenMatchCount > 0}
       <p class="hidden-note">
-        {hiddenMatchCount} hidden {hiddenMatchCount === 1 ? "game" : "games"}
+        {hiddenMatchCount} hidden {hiddenMatchCount === 1 ? "dle" : "dles"}
         {query.trim()
           ? hiddenMatchCount === 1
             ? "matches"

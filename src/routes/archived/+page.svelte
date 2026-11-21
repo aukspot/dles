@@ -1,45 +1,53 @@
 <script>
-  import { archivedDles, categories, pageScope } from "$lib/stores"
+  import { archivedDles, pageScope } from "$lib/stores"
   import { onDestroy } from "svelte"
   import PageIntro from "$lib/components/PageIntro.svelte"
-  import BackToTopButton from "$lib/components/Buttons/BackToTopButton.svelte"
-  import DleGrid from "$lib/components/Dles/DleGrid.svelte"
-  import ArchivedCategoryCard from "$lib/components/Dles/ArchivedCategoryCard.svelte"
+  import SortableDleList from "$lib/components/Dles/SortableDleList.svelte"
+  import ListFilter from "$lib/components/Dles/ListFilter.svelte"
   import PuzzlePickerModal from "$lib/components/Dles/PuzzlePickerModal.svelte"
   import { ARCHIVE_PUZZLES } from "$lib/js/archivePuzzles"
 
   const FALLBACK_CATEGORY = "Miscellaneous"
 
   let pickerDle = null
+  let sort = "name"
+  let forward = true
+  let category = ""
+
+  export const snapshot = {
+    capture: () => ({ sort, forward, category }),
+    restore: (value) => ({ sort, forward, category } = value),
+  }
+
+  $: archived = $archivedDles.map((dle) => ({
+    ...dle,
+    category: dle.category ?? FALLBACK_CATEGORY,
+    added:
+      dle.added ?? dle.history?.find((e) => e.event === "added")?.date ?? null,
+  }))
+
+  $: categoryOptions = [...new Set(archived.map((dle) => dle.category))]
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({
+      value: name,
+      label: `${name} (${archived.filter((dle) => dle.category === name).length})`,
+    }))
+  $: shown = category
+    ? archived.filter((dle) => dle.category === category)
+    : archived
+
+  const puzzleCount = (picker) =>
+    picker.sets
+      ? picker.sets.reduce((n, set) => n + set.puzzles.length, 0)
+      : picker.puzzles.length
 
   $: $pageScope = {
     label: "archived games",
+    dlesLabel: "archived dles",
     dles: $archivedDles,
     random: false,
   }
   onDestroy(() => ($pageScope = null))
-
-  $: groups = $categories
-    .map((category) => ({
-      category,
-      dles: $archivedDles
-        .filter((dle) => (dle.category ?? FALLBACK_CATEGORY) === category)
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    }))
-    .filter((group) => group.dles.length > 0)
-
-  $: cards = groups.map((group, i) => ({
-    id: group.category,
-    type: "category",
-    rank: i,
-    data: group.dles,
-    category: group.category,
-    estimatedHeight:
-      group.dles.reduce(
-        (h, dle) => h + 74 + (dle.description ? 34 : 0) + (dle.notes ? 30 : 0),
-        0,
-      ) + 44,
-  }))
 </script>
 
 <svelte:head>
@@ -50,34 +58,47 @@
   />
 </svelte:head>
 
-<div class="w-full mx-auto">
-  <PageIntro
-    title="Archived"
-    count="{$archivedDles.length} games"
-    hideToolbarOnMobile
-  >
+<div class="archived-page w-full mx-auto">
+  <PageIntro title="Archived" hideToolbarOnMobile>
+    <span class="count" slot="actions">{archived.length} total</span>
     <p class="intro-sub">
-      These games no longer update daily, but can still be played
+      These dles no longer update daily, but can still be played
     </p>
   </PageIntro>
 
-  <div class="px-1">
-    <DleGrid {cards} cardsVersion={cards.length} maxColumns={4} let:card>
-      <ArchivedCategoryCard
-        category={card.id}
-        dles={card.data}
-        onPick={(dle) => (pickerDle = dle)}
-      />
-    </DleGrid>
-  </div>
-
-  <noscript>
-    <div class="dle-columns noscript-grid px-1">
-      {#each groups as group (group.category)}
-        <ArchivedCategoryCard category={group.category} dles={group.dles} />
-      {/each}
-    </div>
-  </noscript>
+  <SortableDleList dles={shown} bind:sort bind:forward>
+    <ListFilter
+      slot="controls"
+      id="category-select"
+      label="Category"
+      bind:value={category}
+      allLabel="All categories ({archived.length})"
+      resetLabel="Show all categories"
+      groups={[{ label: "Categories", options: categoryOptions }]}
+    />
+    <svelte:fragment slot="row-actions" let:dle>
+      {@const picker = ARCHIVE_PUZZLES[dle.id]}
+      {#if picker}
+        <button class="action" on:click={() => (pickerDle = dle)}>
+          Browse {puzzleCount(picker)} puzzles
+        </button>
+      {:else}
+        <a
+          class="action"
+          href={dle.archive_url ?? dle.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Play the archive
+        </a>
+      {/if}
+    </svelte:fragment>
+    <svelte:fragment slot="row-extra" let:dle>
+      {#if dle.notes && !ARCHIVE_PUZZLES[dle.id]}
+        <p class="notes">{dle.notes}</p>
+      {/if}
+    </svelte:fragment>
+  </SortableDleList>
 </div>
 
 {#if pickerDle}
@@ -92,10 +113,27 @@
   />
 {/if}
 
-<BackToTopButton />
-
 <style lang="postcss">
-  .noscript-grid {
-    columns: 4;
+  .archived-page :global(.title-line) {
+    align-items: baseline;
+  }
+
+  .count {
+    @apply text-sm text-colorTextSoft;
+  }
+
+  .action {
+    @apply inline-block cursor-pointer rounded-md border-[1.5px] border-colorTextSofter
+           bg-colorCardC px-2.5 py-1 text-sm font-semibold text-colorText no-underline
+           transition-colors hover:border-colorText hover:bg-hover hover:text-colorText
+           active:bg-pressed;
+  }
+
+  .action:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
+  .notes {
+    @apply m-0 mt-1.5 text-xs leading-snug text-colorTextSofter;
   }
 </style>

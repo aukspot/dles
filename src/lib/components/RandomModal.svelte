@@ -52,10 +52,13 @@
   let opened = false
 
   $: poolSize = $randomPool.length
+  $: scopeLabel = $randomScope
+    ? ($randomScope.dlesLabel ?? $randomScope.label)
+    : null
+  $: poolNounPlural =
+    $randomScope && !$randomAllGames ? scopeLabel.replace(/^your /, "") : "dles"
   $: poolNoun =
-    $randomScope && !$randomAllGames
-      ? $randomScope.label.replace(/^your /, "")
-      : "games"
+    poolSize === 1 ? poolNounPlural.replace(/s$/, "") : poolNounPlural
   $: hiddenCategoryCount = Object.values($randomHiddenCategories).filter(
     Boolean,
   ).length
@@ -265,7 +268,7 @@
     class="random-modal modal-frame"
     role="dialog"
     aria-modal="true"
-    aria-label="Random game"
+    aria-label="Random dle"
   >
     <ModalHeader
       title="Play random"
@@ -284,8 +287,7 @@
               disabled={rolling}
               on:click={() => ($randomAllGames = false)}
             >
-              {$randomScope.label[0].toUpperCase() +
-                $randomScope.label.slice(1)}
+              {scopeLabel[0].toUpperCase() + scopeLabel.slice(1)}
             </button>
             <button
               class="scope-btn"
@@ -293,13 +295,13 @@
               disabled={rolling}
               on:click={() => ($randomAllGames = true)}
             >
-              All games
+              All dles
             </button>
           </div>
         {/if}
         <p class="status">
           {#if poolSize === 0}
-            No games match your settings
+            No dles match your settings
           {:else if rolling}
             Rolling {poolSize} {poolNoun}...
           {:else if opened}
@@ -397,7 +399,7 @@
             class="about-btn"
             href={result ? `${base}/games/${dleSlug(result.name)}/` : undefined}
           >
-            About this game
+            About this dle
           </a>
           <button class="roll-btn" on:click={rollAgain}>
             Roll again <kbd class="desktop-only">R</kbd>
@@ -449,7 +451,7 @@
                 Log cleared.
                 <button class="meta-link" on:click={undoClearLog}>Undo</button>
               {:else}
-                Games you roll will show up here.
+                Dles you roll will show up here.
               {/if}
             </p>
           {:else}
@@ -510,27 +512,25 @@
             />
           </li>
           <li class="option-row">
-            <label for="random-open">
-              Open the game instantly when you roll
-            </label>
+            <label for="random-open"> Open dles instantly when you roll </label>
             <ToggleSwitch
               id="random-open"
               checked={$randomSettings.openRightAway}
-              label="Open the game right when you roll"
+              label="Open dles right when you roll"
               on:click={() => randomSettings.toggle("openRightAway")}
             />
           </li>
           <li class="option-row">
-            <label for="random-description">Show game description</label>
+            <label for="random-description">Show dle description</label>
             <ToggleSwitch
               id="random-description"
               checked={$randomSettings.showDescription}
-              label="Show game description"
+              label="Show dle description"
               on:click={() => randomSettings.toggle("showDescription")}
             />
           </li>
           <li class="option-row">
-            <label for="random-skip-hidden">Skip my hidden games</label>
+            <label for="random-skip-hidden">Skip my hidden dles</label>
             <button
               class="meta-link"
               on:click={() => ($showHiddenDlesModal = true)}
@@ -540,12 +540,12 @@
             <ToggleSwitch
               id="random-skip-hidden"
               checked={$randomSettings.skipHidden}
-              label="Skip my hidden games"
+              label="Skip my hidden dles"
               on:click={() => randomSettings.toggle("skipHidden")}
             />
           </li>
           <li class="option-row">
-            <label for="random-skip-played">Skip games I played today</label>
+            <label for="random-skip-played">Skip dles I played today</label>
             <button
               class="meta-link"
               on:click={() => ($showMarkedDlesModal = true)}
@@ -555,7 +555,7 @@
             <ToggleSwitch
               id="random-skip-played"
               checked={$randomSettings.skipPlayed}
-              label="Skip games I played today"
+              label="Skip dles I played today"
               on:click={() => randomSettings.toggle("skipPlayed")}
             />
           </li>

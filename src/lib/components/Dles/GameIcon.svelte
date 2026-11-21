@@ -51,7 +51,7 @@
   }
 
   .letter {
-    @apply flex items-center justify-center font-bold leading-none text-colorText;
+    @apply inline-flex items-center justify-center font-bold leading-none text-colorText;
   }
 
   img.game-icon.dark-tile {

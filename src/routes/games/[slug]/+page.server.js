@@ -53,7 +53,16 @@ for (const dle of dlePages.dles) {
   activeBySite.get(site).push(dle)
 }
 
-const summary = ({ id, slug, name, description, url, category, reset }) => ({
+const summary = ({
+  id,
+  slug,
+  name,
+  description,
+  url,
+  category,
+  reset,
+  screenshot,
+}) => ({
   id,
   slug,
   name,
@@ -61,6 +70,7 @@ const summary = ({ id, slug, name, description, url, category, reset }) => ({
   url,
   category,
   ...(reset && { reset }),
+  ...(screenshot && { screenshot }),
 })
 
 export function entries() {

@@ -281,8 +281,14 @@ def build_outputs(games, redirects):
         shot = screenshots[slugify(d["name"])]
         return {**project(d, fields), **({"screenshot": shot} if shot else {})}
 
+    def with_added(d):
+        added = next(
+            (e["date"] for e in d.get("history", []) if e["event"] == "added"), None
+        )
+        return {**with_shot(d, ACTIVE_FIELDS), **({"added": added} if added else {})}
+
     return {
-        DLES_FILE: [with_shot(d, ACTIVE_FIELDS) for d in active],
+        DLES_FILE: [with_added(d) for d in active],
         ARCHIVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in archived],
         REMOVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in removed],
         DLE_PAGES_FILE: {

@@ -17,6 +17,10 @@ the same order) and saves that list in the folder. Take the screenshots in that
 order, then run the same command again: it pairs them with the saved list,
 asks before saving, moves the used images into done/ and lists the next games.
 
+To leave games out of --next and --range (say their site is down), add them
+to the skip list, screenshot-skip.txt. Delete a line there to bring one back:
+    python3 screenshot.py --skip <name, slug or id> [...]
+
 Removed games are skipped in a batch, since their sites are gone. The batch
 lists every pairing and asks before writing anything (--yes to skip that).
 
@@ -38,6 +42,36 @@ WIDTH, HEIGHT = 960, 720
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".heic")
 QUEUE_FILE = ".screenshot-queue.json"
 DEFAULT_FOLDER = "~/Pictures/tmp"
+SKIP_FILE = "screenshot-skip.txt"
+
+
+def read_skipped():
+    """Ids in the skip list. Each line is an id, then the name for readability."""
+    if not os.path.exists(SKIP_FILE):
+        return set()
+    with open(SKIP_FILE) as f:
+        return {int(line.split()[0]) for line in f if line.strip() and not line.startswith("#")}
+
+
+def wanted(dle, skipped):
+    return dle.get("status", "active") != "removed" and dle.get("id") not in skipped
+
+
+def run_skip(games, queries):
+    skipped = read_skipped()
+    for query in queries:
+        _, dle = find_game(games, query)
+        if not dle:
+            print(f"No game matches '{query}'")
+            return 1
+        if dle["id"] in skipped:
+            print(f"Already skipping {dle['id']} {dle['name']}")
+            continue
+        with open(SKIP_FILE, "a") as f:
+            f.write(f"{dle['id']} {dle['name']}\n")
+        skipped.add(dle["id"])
+        print(f"Skipping {dle['id']} {dle['name']}")
+    return 0
 
 
 def find_game(games, query):
@@ -48,13 +82,14 @@ def find_game(games, query):
 
 
 def games_in_range(games, first, last):
-    """Games with ids first..last, in id order, leaving out removed ones."""
+    """Games with ids first..last, in id order, leaving out removed and skipped ones."""
+    skipped = read_skipped()
     in_range = [
         (filename, dle)
         for filename, dle in games
         if isinstance(dle.get("id"), int)
         and first <= dle["id"] <= last
-        and dle.get("status", "active") != "removed"
+        and wanted(dle, skipped)
     ]
     return sorted(in_range, key=lambda game: game[1]["id"])
 
@@ -143,7 +178,7 @@ def run_batch(games, first, last, folder, yes):
     if len(images) != len(targets):
         print(
             f"ERROR: {len(images)} images but {len(targets)} games in "
-            f"{first}-{last} (removed games are skipped). Nothing was saved."
+            f"{first}-{last} (removed and skipped games are left out). Nothing was saved."
         )
         for _, dle in targets[len(images):]:
             print(f"  no image for {dle['id']} {dle['name']}")
@@ -189,10 +224,15 @@ def run_next(games, count, folder, yes, open_urls):
     queue_path = os.path.join(folder, QUEUE_FILE)
     by_filename = dict(games)
     images = images_in(folder)
+    skipped = read_skipped()
 
     if os.path.exists(queue_path):
         with open(queue_path) as f:
-            queue = [(name, by_filename[name]) for name in json.load(f) if name in by_filename]
+            queue = [
+                (name, by_filename[name])
+                for name in json.load(f)
+                if name in by_filename and by_filename[name].get("id") not in skipped
+            ]
 
         if len(images) < len(queue):
             print(f"{len(images)} of {len(queue)} screenshots taken so far:")
@@ -224,7 +264,7 @@ def run_next(games, count, folder, yes, open_urls):
     queue = [
         (filename, dle)
         for filename, dle in games
-        if dle.get("status", "active") != "removed" and not os.path.exists(output_path(filename))
+        if wanted(dle, skipped) and not os.path.exists(output_path(filename))
     ][:count]
     if not queue:
         print("Every game has a screenshot.")
@@ -251,6 +291,7 @@ def main():
     parser.add_argument("--next", type=int, metavar="N", help="queue the next N games missing a screenshot")
     parser.add_argument("--folder", default=DEFAULT_FOLDER, help=f"folder of screenshots (default: {DEFAULT_FOLDER})")
     parser.add_argument("--open", action="store_true", help="with --next, open the queued games in the browser")
+    parser.add_argument("--skip", nargs="+", metavar="GAME", help="add games to the skip list")
     parser.add_argument("--yes", action="store_true", help="save without asking")
     args = parser.parse_args()
 
@@ -259,6 +300,8 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     games = read_yaml_files()
 
+    if args.skip:
+        return run_skip(games, args.skip)
     if args.next:
         os.makedirs(folder, exist_ok=True)
         return run_next(games, args.next, folder, args.yes, args.open)

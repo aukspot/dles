@@ -1,5 +1,15 @@
 <script>
-  import { dles, pageScope, searchAllGames } from "$lib/stores"
+  import {
+    dles,
+    pageScope,
+    searchAllGames,
+    searchShowHidden,
+    hiddenDleIdsSet,
+  } from "$lib/stores"
+
+  $: allCount = $searchShowHidden
+    ? $dles.length
+    : $dles.filter((dle) => !$hiddenDleIdsSet.has(dle.id)).length
 </script>
 
 {#if $pageScope}
@@ -19,7 +29,7 @@
       aria-pressed={$searchAllGames}
       on:click={() => ($searchAllGames = true)}
     >
-      All games <span class="scope-count">{$dles.length}</span>
+      All dles <span class="scope-count">{allCount}</span>
     </button>
   </div>
 {/if}

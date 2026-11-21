@@ -23,7 +23,7 @@
   const homeSections = [
     { id: "dlesOfTheWeek", label: "Dles of the week" },
     { id: "favorites", label: "Favorites" },
-    { id: "new", label: "New games" },
+    { id: "new", label: "New dles" },
   ]
 
   function toggleSection(id) {
@@ -118,7 +118,7 @@
 
   <section class="group-card" aria-labelledby="settings-games">
     <div class="group-card-head">
-      <h3 id="settings-games" class="group-card-title">Your games</h3>
+      <h3 id="settings-games" class="group-card-title">Your dles</h3>
     </div>
     <ul class="group-card-rows group-card-cells">
       <li>
@@ -127,7 +127,7 @@
           class="row row-button"
           on:click={() => ($showHiddenDlesModal = true)}
         >
-          <span class="row-label">Hidden games</span>
+          <span class="row-label">Hidden dles</span>
           <span class="row-meta">
             {$hiddenDleIds.length || "None"}
             <HeaderIcon name="chevronRight" size={16} />
@@ -154,7 +154,7 @@
             checked={!$searchShowHidden}
             on:change={(e) => ($searchShowHidden = !e.currentTarget.checked)}
           />
-          <span class="row-label">Hide hidden games in search</span>
+          <span class="row-label">Hide hidden dles in search</span>
         </label>
       </li>
     </ul>

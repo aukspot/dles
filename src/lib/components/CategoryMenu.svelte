@@ -93,9 +93,6 @@
         </li>
       {/each}
     </ul>
-    <a class="all-link" href="{base}/categories/" on:click={() => close()}
-      >All categories</a
-    >
   </nav>
 </div>
 
@@ -139,13 +136,21 @@
   }
 
   ul {
-    @apply m-0 list-none overflow-y-auto p-1;
+    @apply m-0 list-none overflow-y-auto p-0;
+  }
+
+  li {
+    @apply bg-colorCardC;
+  }
+
+  li:nth-child(even) {
+    @apply bg-colorCardB;
   }
 
   li a {
-    @apply flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-colorText no-underline
+    @apply flex items-center gap-2.5 px-2.5 py-1 text-sm text-colorText no-underline
            hover:bg-hover active:bg-pressed;
-    min-height: 2.5rem;
+    min-height: 2rem;
   }
 
   li a[aria-current="page"] {
@@ -154,7 +159,7 @@
   }
 
   .icon {
-    @apply flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md p-1;
+    @apply flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md p-1;
     background-color: var(--category-color);
   }
 
@@ -168,10 +173,6 @@
 
   .count {
     @apply font-mono text-xs text-colorTextSoft;
-  }
-
-  .all-link {
-    @apply border-t border-colorNeutralSoft px-3 py-2 text-center text-sm font-medium text-colorLink underline;
   }
 
   .panel a:focus-visible {
@@ -190,12 +191,12 @@
     }
 
     li a {
-      @apply gap-2 py-1;
-      min-height: 2.25rem;
+      @apply gap-2 py-0.5;
+      min-height: 1.875rem;
     }
 
     .icon {
-      @apply h-6 w-6;
+      @apply h-5 w-5 p-0.5;
     }
   }
 </style>

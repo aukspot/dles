@@ -132,7 +132,7 @@
                 <IconFeedback /><span>Feedback</span>
               </button>
               {#if isActive}
-                <div class="pill-btn fav-pill">
+                <div class="pill-btn fav-pill" class:favorited={isFavorited}>
                   <DleFavorite
                     {dle}
                     size="small"
@@ -423,7 +423,28 @@
   }
 
   .fav-pill {
-    @apply p-0;
+    @apply border-colorBorder bg-fuchsia-200 p-0 text-zinc-900 dark:bg-fuchsia-900 dark:text-white;
+  }
+
+  .fav-pill.favorited {
+    @apply bg-fuchsia-300 dark:bg-fuchsia-800;
+  }
+
+  .fav-pill:hover {
+    @apply border-colorBorder text-zinc-900 brightness-95 dark:text-white dark:brightness-110;
+  }
+
+  .fav-pill :global(.favorite-button) {
+    color: inherit;
+  }
+
+  /* FavoriteButton sets its gray fill inline, so this needs !important */
+  .fav-pill :global(.favorite-button.is-favorited) {
+    fill: theme("colors.fuchsia.600") !important;
+  }
+
+  :global(.dark) .fav-pill :global(.favorite-button.is-favorited) {
+    fill: theme("colors.fuchsia.300") !important;
   }
 
   .fav-pill :global(.favorite-button) {

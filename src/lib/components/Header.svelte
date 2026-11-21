@@ -34,6 +34,12 @@
       routes: ["/favorites"],
     },
     {
+      label: "All dles",
+      href: "/all-dles/",
+      icon: "list",
+      routes: ["/all-dles"],
+    },
+    {
       label: "Categories",
       href: "/categories/",
       icon: "grid",
@@ -364,7 +370,7 @@
 
   /* Mobile tabs */
   .mobile-tabs {
-    @apply grid grid-cols-4 border-t-[1.5px] border-colorNeutral;
+    @apply grid grid-cols-5 border-t-[1.5px] border-colorNeutral;
   }
 
   .tab {
