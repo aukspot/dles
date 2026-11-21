@@ -143,11 +143,15 @@
       {#each sorted as dle (dle.id)}
         <li>
           <a class="grid-shot" href="{base}/games/{dleSlug(dle.name)}/">
-            {#if dle.screenshot}
-              <img src={dle.screenshot} alt="" loading="lazy" />
-            {:else}
-              <span class="grid-placeholder"><GameIcon {dle} size={40} /></span>
-            {/if}
+            <span class="grid-frame">
+              {#if dle.screenshot}
+                <img src={dle.screenshot} alt="" loading="lazy" />
+              {:else}
+                <span class="grid-placeholder"
+                  ><GameIcon {dle} size={40} /></span
+                >
+              {/if}
+            </span>
             <span class="grid-caption" style="--len: {dle.name.length}">
               <GameIcon {dle} size={16} />
               <span class="grid-name">{dle.name}</span>
@@ -294,7 +298,7 @@
   }
 
   .dle-grid {
-    @apply m-0 mb-5 grid list-none gap-3 p-0;
+    @apply m-0 mb-5 grid list-none gap-x-2 gap-y-3 p-0;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   }
 
@@ -306,7 +310,7 @@
 
   @media (max-width: 47.99em) {
     .dle-grid {
-      @apply gap-1.5;
+      @apply gap-x-2 gap-y-3;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
@@ -316,9 +320,7 @@
   }
 
   .grid-shot {
-    @apply relative block overflow-hidden rounded-md border-[1.5px] border-colorTextSoftest
-           bg-colorCardB text-colorText no-underline hover:border-colorBorder;
-    aspect-ratio: 4 / 3;
+    @apply flex flex-1 flex-col text-colorText no-underline;
     container-type: inline-size;
   }
 
@@ -326,7 +328,24 @@
     @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 
-  .grid-shot img,
+  .grid-frame {
+    @apply block overflow-hidden bg-colorCardB;
+    aspect-ratio: 4 / 3;
+  }
+
+  .grid-shot:hover .grid-frame {
+    @apply brightness-110;
+  }
+
+  .grid-shot:hover .grid-caption {
+    @apply bg-hover;
+  }
+
+  .grid-shot:hover .grid-name {
+    @apply underline;
+  }
+
+  .grid-frame img,
   .row-shot img {
     @apply block h-full w-full object-cover object-top;
     transform: scale(1.1);
@@ -335,7 +354,6 @@
 
   .grid-placeholder {
     @apply flex h-full w-full items-center justify-center;
-    padding-bottom: 20%;
   }
 
   .grid-placeholder :global(.game-icon) {
@@ -343,15 +361,12 @@
   }
 
   .grid-caption {
-    @apply absolute inset-x-0 bottom-0 flex items-center gap-1 px-1.5 py-1 font-semibold leading-tight;
-    min-height: 20%;
+    @apply flex flex-1 items-center gap-1 bg-colorNeutralSofter px-1.5 py-1 font-semibold leading-tight;
     font-size: clamp(
-      0.65rem,
+      0.7rem,
       calc((100cqi - 2.25rem) / (var(--len) * 0.55)),
-      0.875rem
+      0.9rem
     );
-    background-color: rgb(var(--colors-colorCardC) / 0.9);
-    backdrop-filter: blur(2px);
   }
 
   .grid-caption :global(.game-icon) {

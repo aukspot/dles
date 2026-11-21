@@ -28,15 +28,12 @@
         {/if}
 
         {#if picker}
-          {@const puzzleCount = picker.sets
-            ? picker.sets.reduce((n, set) => n + set.puzzles.length, 0)
-            : picker.puzzles.length}
           <button class="action" on:click={() => onPick(dle)}>
-            Browse {puzzleCount} puzzles
+            Browse puzzles
           </button>
         {:else}
           <a class="action" href={linkUrl} target="_blank" rel="noopener noreferrer">
-            Play the archive
+            Go to archive
           </a>
         {/if}
 

@@ -92,8 +92,11 @@ export let categoryColors = readable({
   Miscellaneous: accent(0, 0, 49),
 })
 
-import sponsorsData from "$lib/data/sponsors.json"
-export let sponsors = readable(sponsorsData)
+import sponsorIds from "$lib/data/sponsors.json"
+export let sponsors = derived(dles, ($dles) => {
+  const byId = new Map($dles.map((dle) => [dle.id, dle]))
+  return sponsorIds.map((id) => byId.get(id)).filter(Boolean)
+})
 
 import archivedDlesData from "$lib/data/archived_dles.json"
 export let archivedDles = readable(archivedDlesData)

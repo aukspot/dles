@@ -443,7 +443,7 @@ def create_changelog_md():
 
 
 def read_sponsors():
-    """Read and return the sponsors list from sponsors.json."""
+    """Read and return the sponsor dle ids from sponsors.json."""
     with open(SPONSORS_FILE, "r") as f:
         return json.loads(f.read())
 
@@ -473,7 +473,7 @@ CATEGORY_ORDER = [
 def dles_to_categorized_markdown():
     """Convert the current dles list to a categorized bullet-point markdown string."""
     dles = read_dles()
-    sponsor_ids = {s["id"] for s in read_sponsors()}
+    sponsor_ids = set(read_sponsors())
 
     # Group dles by category
     categories = {}

@@ -36,11 +36,6 @@
     ? archived.filter((dle) => dle.category === category)
     : archived
 
-  const puzzleCount = (picker) =>
-    picker.sets
-      ? picker.sets.reduce((n, set) => n + set.puzzles.length, 0)
-      : picker.puzzles.length
-
   $: $pageScope = {
     label: "archived games",
     dlesLabel: "archived dles",
@@ -80,7 +75,7 @@
       {@const picker = ARCHIVE_PUZZLES[dle.id]}
       {#if picker}
         <button class="action" on:click={() => (pickerDle = dle)}>
-          Browse {puzzleCount(picker)} puzzles
+          Browse puzzles
         </button>
       {:else}
         <a
@@ -89,7 +84,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Play the archive
+          Go to archive
         </a>
       {/if}
     </svelte:fragment>
