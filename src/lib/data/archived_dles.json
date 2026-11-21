@@ -19,7 +19,8 @@
         "date": "2026-09-03",
         "event": "archived"
       }
-    ]
+    ],
+    "screenshot": "/screenshots/0677-chronoodle.webp"
   },
   {
     "id": 58,
@@ -122,7 +123,8 @@
         "date": "2026-09-03",
         "event": "archived"
       }
-    ]
+    ],
+    "screenshot": "/screenshots/0519-guessthemovie-me.webp"
   },
   {
     "id": "M15",
@@ -192,7 +194,8 @@
         "date": "2026-09-03",
         "event": "archived"
       }
-    ]
+    ],
+    "screenshot": "/screenshots/0552-numblino.webp"
   },
   {
     "id": 639,
@@ -214,7 +217,8 @@
         "date": "2026-09-03",
         "event": "archived"
       }
-    ]
+    ],
+    "screenshot": "/screenshots/0639-outlier.webp"
   },
   {
     "id": 676,
@@ -237,6 +241,7 @@
         "date": "2026-09-03",
         "event": "archived"
       }
-    ]
+    ],
+    "screenshot": "/screenshots/0676-spectra.webp"
   }
 ]
