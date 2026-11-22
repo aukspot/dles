@@ -38,6 +38,7 @@
   let favoriteCardIndex = -1
   let showSearchModal = false
   let addAnchor = null
+  let addCard = null
   let showTransferModal = false
   let editMode = false
   let lastWindowWidth = 0
@@ -72,6 +73,7 @@
 
   function openSearchModal(event) {
     addAnchor = event.currentTarget
+    addCard = addAnchor.closest(".dle-card")
     showSearchModal = true
   }
 
@@ -313,7 +315,11 @@
 </div>
 
 {#if showSearchModal}
-  <SearchModal onClose={closeSearchModal} anchorEl={addAnchor} />
+  <SearchModal
+    onClose={closeSearchModal}
+    anchorEl={addAnchor}
+    centerOn={addCard}
+  />
 {/if}
 
 {#if showTransferModal}

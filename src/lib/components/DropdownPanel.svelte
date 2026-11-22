@@ -11,6 +11,7 @@
   import { clickOutside } from "$lib/js/clickOutside"
 
   export let anchorEl
+  export let centerOn = null
   export let title
   export let onClose
   export let zIndex = 100
@@ -25,14 +26,24 @@
     html.style.overflow = "hidden"
     html.style.scrollbarGutter = "stable"
 
-    const stop = autoUpdate(anchorEl, el, () => {
-      computePosition(anchorEl, el, {
-        strategy: "fixed",
-        placement: "bottom-end",
-        middleware: [
+    const reference = centerOn ?? anchorEl
+    const middleware = centerOn
+      ? [
+          offset(({ rects }) => -rects.reference.height),
+          shift({ padding: 8, crossAxis: true }),
+        ]
+      : [
           offset(6),
           flip({ fallbackPlacements: ["bottom-start", "top-end"] }),
           shift({ padding: 8 }),
+        ]
+
+    const stop = autoUpdate(reference, el, () => {
+      computePosition(reference, el, {
+        strategy: "fixed",
+        placement: centerOn ? "bottom" : "bottom-end",
+        middleware: [
+          ...middleware,
           size({
             padding: 8,
             apply({ availableHeight }) {

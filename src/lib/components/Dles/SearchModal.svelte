@@ -13,6 +13,7 @@
   export let onClose
   export let zIndex = 100
   export let anchorEl = null
+  export let centerOn = null
 
   const dropdown =
     Boolean(anchorEl) &&
@@ -20,7 +21,7 @@
     window.matchMedia("(min-width: 48em)").matches
 
   $: panelProps = dropdown
-    ? { title: "Add favorites", onClose, zIndex, anchorEl }
+    ? { title: "Add favorites", onClose, zIndex, anchorEl, centerOn }
     : {
         title: "Add favorites",
         onClose,
@@ -223,7 +224,7 @@
   }
 
   .dropdown .search-header {
-    @apply order-first mb-2;
+    @apply mb-2;
   }
 
   .dropdown .hint {
