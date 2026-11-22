@@ -1,16 +1,33 @@
 <script>
   import { toasts } from "$lib/stores/toastStore.js"
-  import ModalPanel from "../ModalPanel.svelte"
+  import Popover from "../Popover.svelte"
+  import GameIcon from "./GameIcon.svelte"
   import Button from "../Button.svelte"
   import Input from "../Input.svelte"
   import { countryOptions, guessCountryCode } from "$lib/js/countries.js"
 
   export let dle
+  export let anchor = null
+  export let point = null
   export let onClose
 
+  function handleClickOutside(event) {
+    const target = event.detail?.originalEvent?.target
+    if (anchor?.contains(target)) return
+    onClose()
+  }
+
   const LINK_PROBLEMS = [
-    { id: "broken", label: "Broken", hint: "Doesn't load or shows an error" },
-    { id: "wrong", label: "Wrong", hint: "Goes to a different game or page" },
+    {
+      id: "broken",
+      label: "It's broken",
+      hint: "Doesn't load or shows an error",
+    },
+    {
+      id: "wrong",
+      label: "It's wrong",
+      hint: "Goes to a different game or page",
+    },
   ]
   const MAX_LENGTH = 1000
 
@@ -18,12 +35,10 @@
     {
       id: "link",
       label: "Report the link",
-      hint: "It's broken or goes to the wrong place",
     },
     {
       id: "general",
       label: "General feedback",
-      hint: "About the description, category, or game itself",
     },
   ]
 
@@ -61,7 +76,27 @@
   }
 </script>
 
-<ModalPanel title="Feedback for {dle.name}?" {onClose} maxWidth="28rem">
+<Popover
+  label="Feedback for {dle.name}"
+  referenceEl={anchor}
+  {point}
+  pointTarget=".steps"
+  class="feedback-popup"
+  placement="bottom"
+  gap={6}
+  width="24rem"
+  closeOnEscape
+  {onClose}
+  onClickOutside={handleClickOutside}
+>
+  <svelte:fragment slot="header">
+    <GameIcon {dle} size={24} />
+    <div class="popover-heading">
+      <h2 class="popover-title">Feedback</h2>
+      <span class="popover-subtitle">{dle.name}</span>
+    </div>
+  </svelte:fragment>
+
   <div class="feedback">
     {#if !step}
       <div class="steps">
@@ -72,15 +107,14 @@
             on:click={() => (step = option.id)}
           >
             <span class="choice-label">{option.label}</span>
-            <span class="choice-hint">{option.hint}</span>
           </button>
         {/each}
       </div>
     {:else if step === "link"}
-      <a class="url" href={dle.url} target="_blank" rel="noopener">{dle.url}</a>
       <p class="note" id="feedback-link-question">
         Is something wrong with this link?
       </p>
+      <a class="url" href={dle.url} target="_blank" rel="noopener">{dle.url}</a>
       <div
         class="choices"
         role="radiogroup"
@@ -161,39 +195,33 @@
 
     {#if step}
       <div class="footer">
-        <Button variant="secondary" size="sm" on:click={() => (step = null)}
-          >Back</Button
-        >
+        <Button variant="secondary" on:click={() => (step = null)}>Back</Button>
         <Button
           variant="primary"
-          size="sm"
+          class="send-btn"
           disabled={!canSend || sending}
           on:click={handleSend}>Send</Button
         >
       </div>
     {/if}
   </div>
-</ModalPanel>
+</Popover>
 
 <style lang="postcss">
   .feedback {
-    @apply flex flex-col gap-3 px-3 py-3;
+    @apply flex flex-col gap-3 bg-colorCardC px-3.5 py-3.5 dark:bg-colorCardA;
   }
 
   .steps {
-    @apply flex flex-col gap-2;
+    @apply grid grid-cols-2 gap-2;
   }
 
   .choice.big {
-    @apply px-3.5 py-3;
+    @apply items-center justify-center px-3 py-3 text-center;
   }
 
   .choice.big .choice-label {
     @apply text-base;
-  }
-
-  .choice.big .choice-hint {
-    @apply text-sm;
   }
 
   .feedback :global(.input) {
@@ -282,6 +310,18 @@
   }
 
   .footer {
-    @apply flex justify-between gap-2 pt-1;
+    @apply flex gap-2 pt-1;
+  }
+
+  .footer :global(.btn-secondary) {
+    @apply min-h-[2.75rem] px-5 text-base;
+  }
+
+  .footer :global(.send-btn) {
+    @apply min-h-[2.75rem] flex-1 text-base;
+  }
+
+  :global(.popover.feedback-popup) {
+    z-index: 140;
   }
 </style>

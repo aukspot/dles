@@ -135,3 +135,7 @@ export function dleSlug(name) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
 }
+
+export function clickPoint(event) {
+  return event?.detail ? { x: event.clientX, y: event.clientY } : null
+}

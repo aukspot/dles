@@ -41,6 +41,7 @@
   let referenceElements = {}
   let undoStack = []
   let showSearchModal = false
+  let addAnchor = null
   const MAX_UNDO_HISTORY = 10
   let touchOffHandle = false
 
@@ -221,7 +222,8 @@
     $poppedUpDle = ""
   }
 
-  function openSearchModal() {
+  function openSearchModal(event) {
+    addAnchor = event.currentTarget
     showSearchModal = true
   }
 
@@ -493,7 +495,11 @@
 {/if}
 
 {#if showSearchModal}
-  <SearchModal onClose={closeSearchModal} zIndex={searchModalZIndex} />
+  <SearchModal
+    onClose={closeSearchModal}
+    zIndex={searchModalZIndex}
+    anchorEl={addAnchor}
+  />
 {/if}
 
 <style lang="postcss">

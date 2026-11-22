@@ -871,8 +871,7 @@
     "description": "Guess the items ranked closest to #100 in today's category.",
     "category": "Trivia",
     "themes": [
-      "Unpopular Answers",
-      "Ranking"
+      "Unpopular Answers"
     ],
     "id": 764,
     "screenshot": "/screenshots/0764-centumth.webp",

@@ -1,11 +1,13 @@
 <script>
   import { autoFocus as autoFocusAction } from "$lib/js/autoFocus"
   import IconX from "./Icons/IconX.svelte"
+  import HeaderIcon from "./Header/HeaderIcon.svelte"
 
   export let value = ""
   export let placeholder = "Search dles..."
   export let autoFocus = false
   export let size = "md"
+  export let icon = false
 
   let input
 
@@ -20,6 +22,9 @@
 </script>
 
 <div class="search-input-wrapper">
+  {#if icon}
+    <span class="search-icon"><HeaderIcon name="search" size={20} /></span>
+  {/if}
   <input
     type="text"
     {placeholder}
@@ -27,6 +32,7 @@
     bind:this={input}
     class="search-input"
     class:sm={size === "sm"}
+    class:with-icon={icon}
     use:focusIfEnabled
   />
   {#if value}
@@ -49,6 +55,15 @@
 
   .search-input {
     @apply m-0 w-full p-3 pr-10 border-[1.5px] border-colorTextSofter rounded-md bg-colorCardC text-colorText placeholder-colorTextSofter focus:outline-none focus:border-colorText focus:ring-2 focus:ring-blue-500 text-sm;
+  }
+
+  .search-icon {
+    @apply pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-colorTextSoft;
+  }
+
+  .search-input.with-icon {
+    @apply py-0 pl-10 placeholder-colorTextSoft hover:border-colorText;
+    height: 2.75rem;
   }
 
   .search-input.sm {

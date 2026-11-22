@@ -15,7 +15,16 @@
   --text-tiny: 0.625rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
+  --favorite-tint: theme("colors.pink.100");
+  --favorite-ink: theme("colors.pink.900");
+  --favorite-heart: theme("colors.pink.600");
   font-size: calc(16px + var(--font-size-offset));
+}
+
+.dark {
+  --favorite-tint: theme("colors.pink.900 / 40%");
+  --favorite-ink: theme("colors.pink.200");
+  --favorite-heart: theme("colors.pink.300");
 }
 
 @media (min-width: 360px) {
@@ -452,6 +461,15 @@ a {
 
 .btn-poll-option:disabled {
   @apply opacity-50 cursor-not-allowed;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  @apply cursor-not-allowed opacity-40 hover:bg-colorText;
+}
+
+.btn-secondary:disabled {
+  @apply hover:border-colorTextSofter hover:bg-colorCardC;
 }
 
 /* Button sizes */

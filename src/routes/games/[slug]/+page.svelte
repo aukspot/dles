@@ -4,11 +4,11 @@
   import HideButton from "$lib/components/Buttons/HideButton.svelte"
   import PlayedButton from "$lib/components/Buttons/PlayedButton.svelte"
   import PlayButton from "$lib/components/Buttons/PlayButton.svelte"
-  import IconBug from "$lib/components/Icons/IconBug.svelte"
   import IconFeedback from "$lib/components/Icons/IconFeedback.svelte"
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
+  import { clickPoint } from "$lib/js/utilities.js"
   import {
     hiddenDleIds,
     hiddenDleIdsSet,
@@ -24,8 +24,6 @@
   export let data
 
   const playedDles = usePlayedDles()
-
-  const REPORT_URL = "https://tally.so/r/wQpPpY"
 
   const EVENT_LABELS = {
     added: "Added",
@@ -127,7 +125,12 @@
                 class="pill-btn"
                 aria-haspopup="dialog"
                 title="Send feedback about {dle.name}"
-                on:click={() => ($feedbackDle = dle)}
+                on:click={(e) =>
+                  ($feedbackDle = {
+                    dle,
+                    anchor: e.currentTarget,
+                    point: clickPoint(e),
+                  })}
               >
                 <IconFeedback /><span>Feedback</span>
               </button>
@@ -222,19 +225,6 @@
 
           {#if isActive}
             <div class="actions">
-              <div class="action">
-                <a
-                  class="report"
-                  href="{REPORT_URL}?dle={encodeURIComponent(
-                    dle.name,
-                  )}&id={dle.id}"
-                  target="_blank"
-                  title="Report a problem with {dle.name}"
-                >
-                  <IconBug />
-                  <span>Report</span>
-                </a>
-              </div>
               <div class="action" class:on={isHidden}>
                 <HideButton
                   {dle}
@@ -379,11 +369,11 @@
   }
 
   .mobile-shot {
-    @apply lg:hidden;
+    @apply md:hidden;
   }
 
   .desktop-shot {
-    @apply hidden lg:block;
+    @apply hidden md:block;
   }
 
   .page-wrap {
@@ -404,7 +394,7 @@
   }
 
   /* The single-column phone layout is long, so keep the message in view there */
-  @media (max-width: 63.99em) {
+  @media (max-width: 47.99em) {
     .hidden-box {
       @apply sticky;
       top: 30vh;
@@ -415,36 +405,35 @@
     @apply m-0 text-xl font-bold text-colorText;
   }
 
+  @media (min-width: 48em) {
+    .page {
+      @apply grid max-w-none items-start gap-x-4;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+    }
+  }
+
   @media (min-width: 64em) {
     .page {
-      @apply grid max-w-none items-start gap-x-6;
+      @apply gap-x-6;
       grid-template-columns: minmax(0, 1fr) 28rem;
     }
   }
 
   .fav-pill {
-    @apply border-colorBorder bg-fuchsia-200 p-0 text-zinc-900 dark:bg-fuchsia-900 dark:text-white;
+    @apply border-pink-300 bg-pink-100 p-0 text-pink-900 hover:border-pink-500 hover:text-pink-900
+           dark:border-pink-400 dark:bg-pink-200 dark:text-pink-900 dark:hover:border-pink-100
+           dark:hover:text-pink-900;
   }
 
   .fav-pill.favorited {
-    @apply bg-fuchsia-300 dark:bg-fuchsia-800;
-  }
-
-  .fav-pill:hover {
-    @apply border-colorBorder text-zinc-900 brightness-95 dark:text-white dark:brightness-110;
+    @apply border-pink-400 bg-pink-200 hover:border-pink-600
+           dark:border-pink-700 dark:bg-pink-900 dark:text-pink-200 dark:hover:border-pink-400
+           dark:hover:text-pink-200;
+    --favorite-fill: var(--favorite-heart);
   }
 
   .fav-pill :global(.favorite-button) {
     color: inherit;
-  }
-
-  /* FavoriteButton sets its gray fill inline, so this needs !important */
-  .fav-pill :global(.favorite-button.is-favorited) {
-    fill: theme("colors.fuchsia.600") !important;
-  }
-
-  :global(.dark) .fav-pill :global(.favorite-button.is-favorited) {
-    fill: theme("colors.fuchsia.300") !important;
   }
 
   .fav-pill :global(.favorite-button) {
@@ -618,8 +607,7 @@
     @apply flex;
   }
 
-  .action :global(button),
-  .report {
+  .action :global(button) {
     @apply flex items-center gap-1 px-1.5 py-1 rounded text-xs text-colorTextSofter no-underline
            border border-colorTextSoftest
            bg-colorCardC dark:bg-colorCardA
@@ -629,10 +617,6 @@
 
   .actions .action :global(svg) {
     @apply w-4 h-4;
-  }
-
-  .report :global(svg) {
-    fill: currentColor;
   }
 
   .action.on :global(button) {

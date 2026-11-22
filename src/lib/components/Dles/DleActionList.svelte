@@ -8,6 +8,7 @@
   export let section
   export let actionLabel = (dle) => dle.name
   export let rowClass = (dle) => ""
+  export let variant = "default"
 
   const dispatch = createEventDispatcher()
   let referenceElements = {}
@@ -43,7 +44,10 @@
   }
 </script>
 
-<div class="results-container" bind:this={container} on:scroll={handleScroll}>
+<div
+  class="results-container"
+  class:search={variant === "search"}
+  bind:this={container} on:scroll={handleScroll}>
   <slot name="empty" />
   <ul class="rows">
     {#each dles as dle (dle.id)}
@@ -165,6 +169,35 @@
 
   .dle-name:hover {
     @apply decoration-colorText;
+  }
+
+  .search .row:nth-child(odd) {
+    @apply bg-colorCardB;
+  }
+
+  .search .row:nth-child(even) {
+    @apply bg-colorCardA;
+  }
+
+  .search .row:hover {
+    @apply bg-hover;
+  }
+
+  .search .row {
+    @apply py-1;
+    min-height: 2.25rem;
+  }
+
+  .search .dle-info {
+    @apply -my-1;
+  }
+
+  .search .dle-details {
+    @apply flex-col justify-center;
+  }
+
+  .search .dle-name {
+    @apply self-start text-sm leading-tight;
   }
 
   .dle-name:focus-visible {

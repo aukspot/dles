@@ -1,10 +1,11 @@
 id: 436
 name: Wordcrux
 url: https://wordcrux.com
-description: A mini crossword puzzle, but don't make too many wrong guesses.
+description: A mini crossword puzzle mixed with Wordle. Three wrong guesses on a single cell ends the game.
 category: Words
 themes:
 - Crosswords
+- Wordle
 status: active
 history:
 - date: '2025-06-11'

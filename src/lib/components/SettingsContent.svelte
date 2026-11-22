@@ -160,27 +160,27 @@
     </ul>
   </section>
 
-  <section class="group-card" aria-labelledby="settings-home">
-    <div class="group-card-head">
-      <h3 id="settings-home" class="group-card-title">Homepage sections</h3>
-    </div>
-    <ul class="group-card-rows group-card-cells wide-3">
-      {#each homeSections as section (section.id)}
-        <li>
-          <label class="check-row">
-            <input
-              type="checkbox"
-              checked={!$completelyHiddenSections[section.id]}
-              on:change={() => toggleSection(section.id)}
-            />
-            <span class="row-label">{section.label}</span>
-          </label>
-        </li>
-      {/each}
-    </ul>
-  </section>
-
   {#if $page.route.id === "/"}
+    <section class="group-card" aria-labelledby="settings-home">
+      <div class="group-card-head">
+        <h3 id="settings-home" class="group-card-title">Homepage sections</h3>
+      </div>
+      <ul class="group-card-rows group-card-cells wide-3">
+        {#each homeSections as section (section.id)}
+          <li>
+            <label class="check-row">
+              <input
+                type="checkbox"
+                checked={!$completelyHiddenSections[section.id]}
+                on:change={() => toggleSection(section.id)}
+              />
+              <span class="row-label">{section.label}</span>
+            </label>
+          </li>
+        {/each}
+      </ul>
+    </section>
+
     <CategorySettings collapsible idPrefix="settings-categories" />
   {/if}
 </div>

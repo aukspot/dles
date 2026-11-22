@@ -20,23 +20,14 @@
 
   const favorites = useFavorites()
 
-  let favoriteFill
-  let favoriteColor = "rgb(var(--colors-colorTextSofter))"
-  let unFavoriteColor = "transparent"
   let isHovered = false
   let isTouchDevice = false
 
-  // Use reactive store subscription instead of composable getter
   $: isFavorited = $favoriteIds.includes(dle.id)
-  $: setFill(isFavorited)
 
   onMount(() => {
     isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0
   })
-
-  function setFill(isFavorited) {
-    favoriteFill = isFavorited ? favoriteColor : unFavoriteColor
-  }
 
   // No point linking to the page you're already on
   $: onFavoritesPage = $page.url.pathname.startsWith(`${base}/favorites`)
@@ -81,7 +72,6 @@
 
     const result = favorites.toggleFavorite(dle)
     if (!result.success) return
-    setFill(!result.wasInFavorites)
 
     if (result.action === "favorite") {
       showAddedToast()
@@ -100,7 +90,6 @@
 </script>
 
 <button
-  style="fill: {favoriteFill ?? 'transparent'};"
   on:click={toggleFavorite}
   on:mouseenter={() => !isTouchDevice && (isHovered = true)}
   on:mouseleave={() => (isHovered = false)}
@@ -121,6 +110,14 @@
 </button>
 
 <style lang="postcss">
+  .favorite-button {
+    fill: transparent;
+  }
+
+  .favorite-button.is-favorited {
+    fill: var(--favorite-fill, rgb(var(--colors-colorTextSofter)));
+  }
+
   .favorite-button :global(svg) {
     width: 1.75rem;
     height: 1.75rem;

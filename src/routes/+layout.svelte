@@ -22,6 +22,7 @@
     dlesOfTheWeek,
     showHiddenDlesModal,
     feedbackDle,
+    poppedUpDle,
     showMarkedDlesModal,
     showSearchModal,
     showSettingsModal,
@@ -53,7 +54,7 @@
   import PaletteSwitcher from "$lib/components/PaletteSwitcher.svelte"
   import { dev } from "$app/environment"
   import HiddenDlesModal from "$lib/components/Dles/HiddenDlesModal.svelte"
-  import GameFeedbackModal from "$lib/components/Dles/GameFeedbackModal.svelte"
+  import GameFeedbackPopup from "$lib/components/Dles/GameFeedbackPopup.svelte"
   import MarkedDlesModal from "$lib/components/Dles/MarkedDlesModal.svelte"
 
   function initializeDles() {
@@ -83,6 +84,10 @@
     $showRandomModal = false
     $showSettingsModal = false
     $showCategoriesModal = false
+    $showHiddenDlesModal = false
+    $showMarkedDlesModal = false
+    $feedbackDle = null
+    $poppedUpDle = ""
   })
 
   onMount(() => {
@@ -227,10 +232,14 @@
 {/if}
 
 {#if $feedbackDle}
-  <GameFeedbackModal
-    dle={$feedbackDle}
-    onClose={() => ($feedbackDle = null)}
-  />
+  {#key $feedbackDle.dle.id}
+    <GameFeedbackPopup
+      dle={$feedbackDle.dle}
+      anchor={$feedbackDle.anchor}
+      point={$feedbackDle.point}
+      onClose={() => ($feedbackDle = null)}
+    />
+  {/key}
 {/if}
 
 {#if $showHiddenDlesModal}

@@ -10,7 +10,11 @@
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { useHiddenDles } from "$lib/composables/useHiddenDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
-  import { dleSlug, isLocalStorageAvailable } from "$lib/js/utilities.js"
+  import {
+    clickPoint,
+    dleSlug,
+    isLocalStorageAvailable,
+  } from "$lib/js/utilities.js"
   import IconFeedback from "../Icons/IconFeedback.svelte"
   import IconEye from "../Icons/IconEye.svelte"
   import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
@@ -18,11 +22,10 @@
   import DleFavorite from "../Buttons/FavoriteButton.svelte"
   import PlayedButton from "../Buttons/PlayedButton.svelte"
   import PlayButton from "../Buttons/PlayButton.svelte"
-  import HeaderIcon from "../Header/HeaderIcon.svelte"
+  import Popover from "../Popover.svelte"
   import ResetClock from "./ResetClock.svelte"
   import GameIcon from "./GameIcon.svelte"
-  import { clickOutside } from "$lib/js/clickOutside"
-  import { onMount, onDestroy, tick } from "svelte"
+  import { onDestroy, tick } from "svelte"
   import { scale } from "svelte/transition"
   import {
     computePosition,
@@ -91,9 +94,20 @@
     else hidePending = !hidePending
   }
 
-  function openFeedback() {
-    closePopup()
-    $feedbackDle = dle
+  let feedbackBtn
+
+  function openFeedback(event) {
+    $feedbackDle = { dle, anchor: feedbackBtn, point: clickPoint(event) }
+  }
+
+  function closeOwnFeedback() {
+    if (feedbackBtn && $feedbackDle?.anchor === feedbackBtn) $feedbackDle = null
+  }
+
+  function handleOutside(event) {
+    const target = event.detail?.originalEvent?.target
+    if (target?.closest?.(".feedback-popup")) return
+    handleClickOutside(event)
   }
 
   function seeHiddenGames() {
@@ -102,11 +116,12 @@
   }
 
   onDestroy(() => {
+    shotCleanup?.()
+    closeOwnFeedback()
     if (!hidePending) return
     hiddenDles.hideDle(dle)
     if (isLocalStorageAvailable()) localStorage.setItem("hasHiddenDle", "true")
   })
-  let cleanup
 
   function handlePlay() {
     countClick(
@@ -117,55 +132,24 @@
     onPlay?.(dle)
   }
 
-  onMount(() => {
-    if (referenceEl && popupEl) {
-      let placement = null
-      cleanup = autoUpdate(referenceEl, popupEl, () => {
-        computePosition(referenceEl, popupEl, {
-          placement: placement ?? "top",
-          middleware: [
-            offset(-10),
-            ...(placement ? [] : [flip()]),
-            shift({ padding: 10, crossAxis: true }),
-          ],
-        }).then((result) => {
-          placement ??= result.placement
-          const { x, y } = result
-          Object.assign(popupEl.style, {
-            left: `${x}px`,
-            top: `${y}px`,
-          })
-        })
-      })
-    }
-
-    return () => {
-      if (cleanup) cleanup()
-      shotCleanup?.()
-    }
-  })
-
   function closePopup() {
     $poppedUpDle = ""
   }
 </script>
 
-<div
-  class="contents"
-  use:clickOutside
-  on:click_outside={handleClickOutside}
->
-<div
+<Popover
   class="dlePopUp"
-  role="dialog"
-  aria-label={dle.name}
-  bind:this={popupEl}
+  label={dle.name}
+  {referenceEl}
+  onClose={closePopup}
+  onClickOutside={handleOutside}
+  bind:el={popupEl}
 >
-  <div class="strip">
+  <svelte:fragment slot="header">
     <GameIcon {dle} size={24} />
-    <div class="heading">
+    <div class="popover-heading">
       <div class="title-row">
-        <h2 class="popup-title">{dle.name}</h2>
+        <h2 class="popover-title">{dle.name}</h2>
         {#if dle.screenshot}
           <button
             type="button"
@@ -184,15 +168,7 @@
         <ResetClock reset={dle.reset} layout="text" />
       {/if}
     </div>
-    <button
-      class="close-btn"
-      on:click={closePopup}
-      title="Close"
-      aria-label="Close"
-    >
-      <HeaderIcon name="close" size={18} />
-    </button>
-  </div>
+  </svelte:fragment>
 
   <p class="description">{dle.description}</p>
 
@@ -222,6 +198,7 @@
       type="button"
       aria-haspopup="dialog"
       title="Send feedback about {dle.name}"
+      bind:this={feedbackBtn}
       on:click={openFeedback}
     >
       <IconFeedback />
@@ -250,45 +227,25 @@
       on:contextmenu={() => playedDles.markAsPlayed(dle)}
     />
   </div>
-</div>
 
-{#if showShot && dle.screenshot}
-  <button
-    type="button"
-    class="shot-panel"
-    bind:this={shotEl}
-    style:transform-origin={shotOrigin}
-    title="Hide screenshot"
-    on:click={toggleShot}
-    transition:scale={{ start: 0.85, duration: 140 }}
-  >
-    <img src={dle.screenshot} alt="Screenshot of {dle.name}" />
-  </button>
-{/if}
-</div>
+  <svelte:fragment slot="outside">
+    {#if showShot && dle.screenshot}
+      <button
+        type="button"
+        class="shot-panel"
+        bind:this={shotEl}
+        style:transform-origin={shotOrigin}
+        title="Hide screenshot"
+        on:click={toggleShot}
+        transition:scale={{ start: 0.85, duration: 140 }}
+      >
+        <img src={dle.screenshot} alt="Screenshot of {dle.name}" />
+      </button>
+    {/if}
+  </svelte:fragment>
+</Popover>
 
 <style lang="postcss">
-  .dlePopUp {
-    @apply absolute z-[130] flex flex-col overflow-hidden rounded-lg border-2 border-colorBorder
-           bg-colorBackground text-left shadow-lg;
-    width: min(22rem, calc(100vw - 20px));
-    top: 0;
-    left: 0;
-  }
-
-  .strip {
-    @apply flex items-center gap-2 border-b-2 border-colorBorder bg-colorPopupHeader py-1.5 pl-3.5
-           pr-1.5;
-  }
-
-  .heading {
-    @apply flex min-w-0 flex-1 flex-col gap-px;
-  }
-
-  .contents {
-    display: contents;
-  }
-
   .title-row {
     @apply flex items-center gap-1.5;
   }
@@ -321,18 +278,12 @@
     @apply block h-full w-full object-cover object-top;
   }
 
-  .popup-title {
-    @apply m-0 text-lg font-extrabold leading-tight text-zinc-900 dark:text-white;
-    overflow-wrap: anywhere;
+  .popover-heading :global(.reset-clock) {
+    @apply font-mono text-[0.6875rem] text-zinc-700;
   }
 
-  .heading :global(.reset-clock) {
-    @apply font-mono text-[0.6875rem] text-zinc-700 dark:text-zinc-300;
-  }
-
-  .close-btn {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-none bg-transparent p-0
-           text-zinc-900 hover:bg-hover active:bg-pressed dark:text-white;
+  :global(.dark) .popover-heading :global(.reset-clock) {
+    @apply text-zinc-300;
   }
 
   .description {
@@ -369,9 +320,15 @@
   }
 
   .action-row > .hide-btn.on,
-  .action-row > :global(.played-button.checked),
-  .action-row :global(.favorite-button.is-favorited) {
+  .action-row > :global(.played-button.checked) {
     @apply font-bold;
+  }
+
+  .action-row > :global(.favorite-button.is-favorited) {
+    @apply font-bold;
+    background: var(--favorite-tint);
+    color: var(--favorite-ink);
+    --favorite-fill: var(--favorite-heart);
   }
 
   .action-row > :global(.played-button.checked) {
@@ -380,10 +337,6 @@
 
   .action-row > .hide-btn.on {
     @apply bg-orange-100 text-orange-900 hover:text-orange-900;
-  }
-
-  .action-row :global(.favorite-button.is-favorited) {
-    @apply bg-pink-100 text-pink-900 hover:text-pink-900;
   }
 
   .action-row :global(.played-button.checked svg) {
@@ -396,10 +349,6 @@
 
   :global(.dark) .action-row > .hide-btn.on {
     @apply bg-orange-900/40 text-orange-200;
-  }
-
-  :global(.dark) .action-row :global(.favorite-button.is-favorited) {
-    @apply bg-pink-900/40 text-pink-200;
   }
 
   :global(.dark) .action-row :global(.played-button.checked svg) {
@@ -422,7 +371,7 @@
   }
 
   .shot-panel:focus-visible,
-  .dlePopUp :is(a, button):focus-visible {
+  :global(.dlePopUp :is(a, button):focus-visible) {
     @apply outline outline-2 -outline-offset-2 outline-blue-500;
   }
 </style>

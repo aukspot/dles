@@ -9,6 +9,7 @@
 
   let mounted = false
   let showSearchModal = false
+  let addAnchor = null
   let highlightCategories = null
 
   onMount(() => {
@@ -25,7 +26,10 @@
       <button
         type="button"
         class="card-btn add-btn"
-        on:click={() => (showSearchModal = true)}
+        on:click={(e) => {
+          addAnchor = e.currentTarget
+          showSearchModal = true
+        }}
         title="Add a game to favorites"
       >
         <IconPlus /> Add
@@ -35,7 +39,11 @@
 </PageIntro>
 
 {#if showSearchModal}
-  <SearchModal onClose={() => (showSearchModal = false)} zIndex={1100} />
+  <SearchModal
+    onClose={() => (showSearchModal = false)}
+    zIndex={1100}
+    anchorEl={addAnchor}
+  />
 {/if}
 
 <div class="favorites-layout">

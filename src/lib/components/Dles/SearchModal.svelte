@@ -4,6 +4,7 @@
   import { useFavorites } from "$lib/composables/useFavorites.js"
   import { onMount } from "svelte"
   import ModalPanel from "../ModalPanel.svelte"
+  import DropdownPanel from "../DropdownPanel.svelte"
   import SearchInput from "../SearchInput.svelte"
   import { searchEntry, searchDles } from "$lib/js/utilities.js"
   import IconPlus from "../Icons/IconPlus.svelte"
@@ -11,6 +12,23 @@
 
   export let onClose
   export let zIndex = 100
+  export let anchorEl = null
+
+  const dropdown =
+    Boolean(anchorEl) &&
+    typeof window !== "undefined" &&
+    window.matchMedia("(min-width: 48em)").matches
+
+  $: panelProps = dropdown
+    ? { title: "Add favorites", onClose, zIndex, anchorEl }
+    : {
+        title: "Add favorites",
+        onClose,
+        zIndex,
+        maxWidth: "24rem",
+        align: "top",
+        fullscreenMobile: true,
+      }
 
   const favorites = useFavorites()
 
@@ -104,18 +122,11 @@
   })
 </script>
 
-<ModalPanel
-  title="Add favorites"
-  {onClose}
-  {zIndex}
-  maxWidth="24rem"
-  align="top"
-  fullscreenMobile
->
-  <div class="search-content">
+<svelte:component this={dropdown ? DropdownPanel : ModalPanel} {...panelProps}>
+  <div class="search-content" class:dropdown>
     <p class="hint">{$clickWord} on dles you want to add to your favorites.</p>
     <div class="search-header">
-      <SearchInput bind:value={searchQuery} autoFocus />
+      <SearchInput bind:value={searchQuery} icon autoFocus />
     </div>
 
     {#if filteredDles.length > 0}
@@ -133,6 +144,7 @@
       bind:this={resultsList}
       dles={filteredDles}
       section="add-favorites"
+      variant="search"
       actionLabel={(dle) =>
         favoriteIdsSet.has(dle.id)
           ? `Remove ${dle.name} from favorites`
@@ -160,7 +172,7 @@
       {/if}
     </DleActionList>
   </div>
-</ModalPanel>
+</svelte:component>
 
 <style lang="postcss">
   .search-content {
@@ -205,23 +217,43 @@
     }
   }
 
+  .search-content.dropdown {
+    @apply min-h-0 flex-1;
+    max-width: none;
+  }
+
+  .dropdown .search-header {
+    @apply order-first mb-2;
+  }
+
+  .dropdown .hint {
+    @apply text-xs;
+  }
+
+  .dropdown :global(.results-container) {
+    @apply min-h-0 flex-1;
+    max-height: none;
+  }
+
   .no-results {
     @apply py-4 text-center text-sm text-colorTextSoft;
   }
 
-  .search-content :global(.rows > .row.favorited) {
+  .search-content :global(.rows > .row.favorited:nth-child(n)) {
     @apply bg-green-200;
   }
 
-  .search-content :global(.rows > .row.favorited:hover) {
+  .search-content :global(.rows > .row.favorited:nth-child(n):hover) {
     @apply bg-green-300;
   }
 
-  :global(.dark) .search-content :global(.rows > .row.favorited) {
+  :global(.dark) .search-content :global(.rows > .row.favorited:nth-child(n)) {
     @apply bg-green-900/40;
   }
 
-  :global(.dark) .search-content :global(.rows > .row.favorited:hover) {
+  :global(.dark)
+    .search-content
+    :global(.rows > .row.favorited:nth-child(n):hover) {
     @apply bg-green-800/50;
   }
 

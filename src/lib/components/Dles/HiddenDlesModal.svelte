@@ -1,6 +1,6 @@
 <script>
   import { clickWord } from "$lib/js/clickWord"
-  import { dles, hiddenDleIds, hiddenDleIdsSet } from "$lib/stores"
+  import { dles, hiddenDleIds, hiddenDleIdsSet, categories } from "$lib/stores"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { categoryColors } from "$lib/stores"
   import { useHiddenDles } from "$lib/composables/useHiddenDles.js"
@@ -9,6 +9,7 @@
   import SearchInput from "../SearchInput.svelte"
   import Button from "../Button.svelte"
   import DleActionList from "./DleActionList.svelte"
+  import ListFilter from "./ListFilter.svelte"
 
   export let onClose
 
@@ -19,6 +20,18 @@
   let undoData = null
 
   let searchQuery = ""
+  let hiddenQuery = ""
+  const SEARCH_THRESHOLD = 10
+
+  function matches(dle, query) {
+    const q = query.trim().toLowerCase()
+    if (!q) return true
+    return (
+      dle.name.toLowerCase().includes(q) ||
+      dle.description?.toLowerCase().includes(q)
+    )
+  }
+  let category = ""
   let activeTab = "hidden" // "hidden" or "all"
 
   $: hiddenDlesList = $dles
@@ -30,20 +43,31 @@
   let justUnhidden = new Set()
   let justHidden = new Set()
 
-  $: hiddenRows = $dles
+  $: allHiddenRows = $dles
     .filter((dle) => $hiddenDleIdsSet.has(dle.id) || justUnhidden.has(dle.id))
     .sort((a, b) => a.name.localeCompare(b.name))
 
-  $: visibleDles = $dles
-    .filter((dle) => !$hiddenDleIdsSet.has(dle.id) || justHidden.has(dle.id))
-    .filter((dle) => {
-      if (!searchQuery.trim()) return true
-      const query = searchQuery.toLowerCase()
-      return (
-        dle.name.toLowerCase().includes(query) ||
-        dle.description?.toLowerCase().includes(query)
-      )
-    })
+  $: showHiddenSearch = allHiddenRows.length >= SEARCH_THRESHOLD
+  $: hiddenRows = showHiddenSearch
+    ? allHiddenRows.filter((dle) => matches(dle, hiddenQuery))
+    : allHiddenRows
+
+  $: shownDles = $dles.filter(
+    (dle) => !$hiddenDleIdsSet.has(dle.id) || justHidden.has(dle.id),
+  )
+
+  $: categoryOptions = [...$categories]
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({
+      name,
+      count: shownDles.filter((dle) => dle.category === name).length,
+    }))
+    .filter(({ count }) => count)
+    .map(({ name, count }) => ({ value: name, label: `${name} (${count})` }))
+
+  $: visibleDles = shownDles
+    .filter((dle) => !category || dle.category === category)
+    .filter((dle) => matches(dle, searchQuery))
     .sort((a, b) => a.name.localeCompare(b.name))
 
   $: visibleCount = visibleDles.filter(
@@ -102,11 +126,14 @@
       {#if activeTab === "hidden"}
         <!-- Hidden Dles List -->
         <div class="list-section">
-          {#if hiddenRows.length === 0 && !undoData}
+          {#if allHiddenRows.length === 0 && !undoData}
             <div class="empty-state">
               No dles hidden yet. Hide dles from the other tab or their popup.
             </div>
           {:else}
+            {#if showHiddenSearch}
+              <SearchInput bind:value={hiddenQuery} size="sm" />
+            {/if}
             <div class="list-header">
               {#if undoData}
                 <span class="undo-message"
@@ -135,6 +162,11 @@
               on:action={(e) => toggleHidden(e.detail, justUnhidden)}
               let:dle
             >
+              <svelte:fragment slot="empty">
+                {#if hiddenRows.length === 0}
+                  <div class="empty-state">No hidden dles match your search.</div>
+                {/if}
+              </svelte:fragment>
               {#if $hiddenDleIdsSet.has(dle.id)}
                 <span class="action-text show-text">Unhide</span>
               {:else}
@@ -150,9 +182,20 @@
         <!-- All Dles List -->
         <div class="list-section">
           <SearchInput bind:value={searchQuery} size="sm" />
-          <div class="list-count">
-            {visibleCount}
-            {visibleCount === 1 ? "dle" : "dles"}
+          <div class="list-header">
+            <span class="list-count">
+              {visibleCount}
+              {visibleCount === 1 ? "dle" : "dles"}
+            </span>
+            <ListFilter
+              id="hidden-modal-category"
+              label="Category"
+              hideLabel
+              bind:value={category}
+              allLabel="All categories ({shownDles.length})"
+              resetLabel="Show all categories"
+              groups={[{ label: "Categories", options: categoryOptions }]}
+            />
           </div>
           <DleActionList
             dles={visibleDles}

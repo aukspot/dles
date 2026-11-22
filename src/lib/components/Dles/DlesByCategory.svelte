@@ -12,6 +12,7 @@
     categoryRanks,
     completelyHiddenSections,
     hiddenDleIds,
+    feedbackDle,
   } from "$lib/stores"
 
   import SectionHeader from "../SectionHeader.svelte"
@@ -36,6 +37,7 @@
   let allCards = []
   let favoriteCardIndex = -1
   let showSearchModal = false
+  let addAnchor = null
   let showTransferModal = false
   let editMode = false
   let lastWindowWidth = 0
@@ -58,7 +60,7 @@
 
   function handleKeyUp(event) {
     if (event.key == "Escape") {
-      $poppedUpDle = ""
+      if (!$feedbackDle) $poppedUpDle = ""
       if (showSearchModal) {
         showSearchModal = false
       }
@@ -69,6 +71,7 @@
   }
 
   function openSearchModal(event) {
+    addAnchor = event.currentTarget
     showSearchModal = true
   }
 
@@ -310,7 +313,7 @@
 </div>
 
 {#if showSearchModal}
-  <SearchModal onClose={closeSearchModal} />
+  <SearchModal onClose={closeSearchModal} anchorEl={addAnchor} />
 {/if}
 
 {#if showTransferModal}

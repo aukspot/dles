@@ -9,10 +9,11 @@
   // as an optgroup when there's more than one group
   export let groups = []
   export let resetLabel = allLabel
+  export let hideLabel = false
 </script>
 
 <div class="list-filter">
-  <label for={id} class="bar-label">{label}</label>
+  <label for={id} class="bar-label" class:sr-only={hideLabel}>{label}</label>
   <select {id} bind:value>
     <option value="">{allLabel}</option>
     {#each groups as group (group.label)}

@@ -9,8 +9,7 @@
   export let idPrefix = "categories"
   export let hiddenStore = completelyHiddenSections
   export let reorderable = true
-  export let note =
-    "Uncheck the categories you want to hide from the homepage."
+  export let note = "Uncheck the categories you want to hide from the homepage."
 
   let expanded = false
   let reordering = false
@@ -82,7 +81,7 @@
             <span class="chevron" class:open={expanded}>
               <HeaderIcon name="chevronRight" size={16} />
             </span>
-            Categories
+            Homepage categories
             {#if hiddenCategoryCount}<span class="head-count"
                 >{hiddenCategoryCount} hidden</span
               >{/if}
@@ -133,10 +132,7 @@
             on:finalize={(e) => saveOrder(e.detail.items)}
           >
             {#each reorderItems as item, i (item.id)}
-              <li
-                class="reorder-row"
-                class:dimmed={$hiddenStore[item.id]}
-              >
+              <li class="reorder-row" class:dimmed={$hiddenStore[item.id]}>
                 <span
                   class="handle"
                   use:dragHandle
