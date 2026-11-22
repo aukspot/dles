@@ -11,3 +11,9 @@ status: active
 history:
 - date: '2024-02-13'
   event: added
+videos:
+- url: https://www.youtube.com/watch?v=lqKknJ0hFd8
+  creator: Northernlion, Library of Letourneau
+  title: Bandle Daily Listening Party (ep. 7)
+  date: 2024-05-21
+  disclaimers: ['strong language']

@@ -601,6 +601,17 @@
           "event": "added"
         }
       ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/watch?v=lqKknJ0hFd8",
+          "creator": "Northernlion, Library of Letourneau",
+          "title": "Bandle Daily Listening Party (ep. 7)",
+          "date": "2024-05-21",
+          "disclaimers": [
+            "strong language"
+          ]
+        }
+      ],
       "screenshot": "/screenshots/0015-bandle.webp"
     },
     {
@@ -5144,6 +5155,10 @@
           "url": "https://youtu.be/XptPlM3LGUA?t=1222",
           "creator": "Northernlion",
           "title": "First time playing Guess The Game",
+          "date": "2022-12-14",
+          "disclaimers": [
+            "strong language"
+          ],
           "puzzles": [
             {
               "name": "#214",

@@ -328,6 +328,13 @@
                           {#if video.creator}
                             <span class="video-creator">{video.creator}</span>
                           {/if}
+                          {#if video.disclaimers?.length}
+                            <span class="video-disclaimers">
+                              {#each video.disclaimers as disclaimer}
+                                <span class="disclaimer">{disclaimer}</span>
+                              {/each}
+                            </span>
+                          {/if}
                         </span>
                         <svg
                           class="video-chevron"
@@ -352,7 +359,8 @@
                           <div class="video-embed">
                             <iframe
                               src={yt.embed}
-                              title="{video.title} - {video.creator ?? 'YouTube'}"
+                              title="{video.title} - {video.creator ??
+                                'YouTube'}"
                               loading="lazy"
                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                               referrerpolicy="strict-origin-when-cross-origin"
@@ -362,7 +370,9 @@
                         {/if}
                         {#if video.puzzles?.length}
                           <div class="video-puzzles">
-                            <span class="puzzles-label">Play along, in order:</span>
+                            <span class="puzzles-label"
+                              >Play along, in order:</span
+                            >
                             <ol class="puzzle-list">
                               <!-- A shared target reuses one tab instead of opening one per puzzle -->
                               {#each video.puzzles as puzzle}
@@ -384,7 +394,6 @@
               </ul>
             </section>
           {/if}
-
         </section>
       </div>
     </div>
@@ -893,6 +902,15 @@
 
   .video-creator {
     @apply text-xs text-colorTextSoft;
+  }
+
+  .video-disclaimers {
+    @apply mt-1 flex flex-wrap gap-1;
+  }
+
+  .disclaimer {
+    @apply rounded-sm border border-amber-400/60 bg-amber-100 px-1 py-px text-tiny text-amber-900
+           first-letter:uppercase dark:border-amber-700/60 dark:bg-amber-950 dark:text-amber-200;
   }
 
   .video-embed {

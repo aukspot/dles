@@ -248,9 +248,15 @@ def entry_count(records):
     return len(records["dles"]) if isinstance(records, dict) else len(records)
 
 
+def json_default(value):
+    if isinstance(value, datetime.date):
+        return value.isoformat()
+    raise TypeError(f"Can't write {type(value).__name__} to JSON")
+
+
 def write_json(path, records):
     with open(path, "w") as f:
-        f.write(json.dumps(records, indent=2))
+        f.write(json.dumps(records, indent=2, default=json_default))
 
 
 def screenshot_for(filename):
@@ -341,7 +347,8 @@ def main(dry_run=False):
             if os.path.exists(path):
                 with open(path) as f:
                     existing = json.load(f)
-            state = "unchanged" if existing == records else "WOULD CHANGE"
+            fresh = json.loads(json.dumps(records, default=json_default))
+            state = "unchanged" if existing == fresh else "WOULD CHANGE"
             print(f"  {label}: {entry_count(records)} entries ({state})")
         else:
             write_json(path, records)

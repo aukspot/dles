@@ -14,6 +14,8 @@ videos:
 - url: https://youtu.be/XptPlM3LGUA?t=1222
   creator: Northernlion
   title: First time playing Guess The Game
+  date: 2022-12-14
+  disclaimers: ['strong language']
   puzzles:
   - name: '#214'
     url: https://guessthe.game/p/214
