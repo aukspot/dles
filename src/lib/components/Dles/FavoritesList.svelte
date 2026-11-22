@@ -50,14 +50,22 @@
   // Until someone picks a number, "auto" fits as many columns as there's room for
   const COLUMN_CHOICES = [1, 2, 3]
   let columnChoice = "auto"
+  let iconsHidden = false
   onMount(() => {
     const saved = Number(getLocalStorage("favoritesColumns"))
     if (COLUMN_CHOICES.includes(saved)) columnChoice = String(saved)
+    iconsHidden = getLocalStorage("favoritesHideIcons") === "true"
   })
   function chooseColumns(count) {
     columnChoice = String(count)
     setLocalStorage("favoritesColumns", columnChoice)
   }
+  function setIconsHidden(hidden) {
+    iconsHidden = hidden
+    setLocalStorage("favoritesHideIcons", String(hidden))
+  }
+  $: showIcons = showGameIcons && !iconsHidden
+  $: hasViewMenu = showGameIcons || viewMode === "grid"
 
   // Dragging across multiple columns is awkward, so reorder in one column
   $: columns = viewMode === "grid" && !dragEnabled && columnChoice !== "1"
@@ -93,11 +101,16 @@
   }
   onDestroy(() => resizeObserver?.disconnect())
 
-  let menuOpen = false
+  /** "view" | "options" | null */
+  let openMenu = null
   let showTransferModal = false
 
+  function toggleMenu(name) {
+    openMenu = openMenu === name ? null : name
+  }
+
   function openTransfer() {
-    menuOpen = false
+    openMenu = null
     showTransferModal = true
   }
 
@@ -114,7 +127,7 @@
   }
 
   function toggleDragMode() {
-    menuOpen = false
+    openMenu = null
     dragEnabled = !dragEnabled
   }
 
@@ -155,7 +168,7 @@
   }
 
   function sortByCategory() {
-    menuOpen = false
+    openMenu = null
     const previousIds = items.map((item) => item.id)
     const sortedItems = [...items].sort((a, b) => {
       return a.category.toLowerCase().localeCompare(b.category.toLowerCase())
@@ -169,7 +182,7 @@
   }
 
   function sortAlphabetically() {
-    menuOpen = false
+    openMenu = null
     const previousIds = items.map((item) => item.id)
     const sortedItems = [...items].sort((a, b) => {
       return a.name.toLowerCase().localeCompare(b.name.toLowerCase())
@@ -255,7 +268,7 @@
         class="slim-bar"
         class:edit-mode={dragEnabled}
         use:clickOutside
-        on:click_outside={() => (menuOpen = false)}
+        on:click_outside={() => (openMenu = null)}
       >
         <span class="slim-status">
           {#if dragEnabled}
@@ -283,20 +296,85 @@
               on:click={toggleDragMode}>Done</button
             >
           {:else}
+            {#if hasViewMenu}
+              <div class="menu-anchor">
+                <button
+                  type="button"
+                  class="ghost-btn"
+                  aria-expanded={openMenu === "view"}
+                  aria-haspopup="menu"
+                  on:click={() => toggleMenu("view")}
+                >
+                  View
+                  <span class="chevron"
+                    ><HeaderIcon name="chevronDown" size={14} /></span
+                  >
+                </button>
+                {#if openMenu === "view"}
+                  <div class="slim-menu">
+                    {#if showGameIcons}
+                      <div class="menu-row">
+                        <span class="menu-label">Icons</span>
+                        <div
+                          class="menu-columns"
+                          role="group"
+                          aria-label="Icons"
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={!iconsHidden}
+                            on:click={() => setIconsHidden(false)}>Show</button
+                          >
+                          <button
+                            type="button"
+                            aria-pressed={iconsHidden}
+                            on:click={() => setIconsHidden(true)}>Hide</button
+                          >
+                        </div>
+                      </div>
+                    {/if}
+                    {#if viewMode === "grid"}
+                      <div class="menu-row">
+                        <span class="menu-label">Columns</span>
+                        <div
+                          class="menu-columns"
+                          role="group"
+                          aria-label="Columns"
+                        >
+                          {#each COLUMN_CHOICES as count}
+                            <button
+                              type="button"
+                              aria-pressed={columnCount === count}
+                              aria-label="{count} column{count === 1 ? '' : 's'}"
+                              disabled={count > maxColumns}
+                              title={count > maxColumns
+                                ? "Not enough room"
+                                : undefined}
+                              on:click={() => chooseColumns(count)}
+                              >{count}</button
+                            >
+                          {/each}
+                        </div>
+                      </div>
+                    {/if}
+                  </div>
+                {/if}
+              </div>
+            {/if}
             <div class="menu-anchor">
               <button
                 type="button"
                 class="ghost-btn"
-                aria-expanded={menuOpen}
+                aria-expanded={openMenu === "options"}
                 aria-haspopup="menu"
-                on:click={() => (menuOpen = !menuOpen)}
+                on:click={() => toggleMenu("options")}
               >
                 Options
-                <span class="chevron" class:open={menuOpen}
+                <span class="chevron"
                   ><HeaderIcon name="chevronDown" size={14} /></span
                 >
               </button>
-              {#if menuOpen}
+              {#if openMenu === "options"}
                 <div class="slim-menu">
                   <button type="button" on:click={toggleDragMode}
                     >Reorder</button
@@ -310,30 +388,6 @@
                   <button type="button" on:click={openTransfer}
                     >Import/Export...</button
                   >
-                  {#if viewMode === "grid"}
-                    <div class="menu-row">
-                      <span class="menu-label">Columns</span>
-                      <div
-                        class="menu-columns"
-                        role="group"
-                        aria-label="Columns"
-                      >
-                        {#each COLUMN_CHOICES as count}
-                          <button
-                            type="button"
-                            aria-pressed={columnCount === count}
-                            aria-label="{count} column{count === 1 ? '' : 's'}"
-                            disabled={count > maxColumns}
-                            title={count > maxColumns
-                              ? "Not enough room"
-                              : undefined}
-                            on:click={() => chooseColumns(count)}
-                            >{count}</button
-                          >
-                        {/each}
-                      </div>
-                    </div>
-                  {/if}
                 </div>
               {/if}
             </div>
@@ -377,7 +431,7 @@
           >
             {#if dragEnabled}
               <span class="position">{index + 1}</span>
-              {#if showGameIcons}<GameIcon dle={favorite} placeholder />{/if}
+              {#if showIcons}<GameIcon dle={favorite} placeholder />{/if}
               <span class="name-line">
                 <span
                   class="name drag-mode"
@@ -430,7 +484,7 @@
                 on:auxclick={() => recordOpen(favorite)}
                 on:contextmenu={() => playedDles.markAsPlayed(favorite)}
               ></a>
-              {#if showGameIcons}<GameIcon
+              {#if showIcons}<GameIcon
                   size="22"
                   dle={favorite}
                   placeholder
@@ -580,7 +634,11 @@
   }
 
   .menu-row {
-    @apply flex items-center justify-between gap-3 border-t border-colorNeutralSofter px-3 pb-1 pt-2;
+    @apply flex items-center justify-between gap-3 px-3 py-1;
+  }
+
+  .menu-row + .menu-row {
+    @apply border-t border-colorNeutralSofter pt-2;
   }
 
   .menu-label {
@@ -592,7 +650,7 @@
   }
 
   .menu-columns button {
-    @apply flex h-8 min-w-[2.25rem] flex-1 cursor-pointer items-center justify-center border-0
+    @apply flex h-8 min-w-[2.25rem] flex-1 px-2 cursor-pointer items-center justify-center border-0
            bg-colorCardC text-sm tabular-nums text-colorTextSoft;
   }
 
