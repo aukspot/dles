@@ -2,9 +2,11 @@
   import PageIntro from "$lib/components/PageIntro.svelte"
   import DleFavorite from "$lib/components/Buttons/FavoriteButton.svelte"
   import HideButton from "$lib/components/Buttons/HideButton.svelte"
-  import PlayedButton from "$lib/components/Buttons/PlayedButton.svelte"
+  import GameOptionsMenu from "$lib/components/Dles/GameOptionsMenu.svelte"
   import PlayButton from "$lib/components/Buttons/PlayButton.svelte"
   import IconFeedback from "$lib/components/Icons/IconFeedback.svelte"
+  import IconReset from "$lib/components/Icons/IconReset.svelte"
+  import { toasts, toastName } from "$lib/stores/toastStore.js"
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
@@ -57,9 +59,57 @@
     .filter((group) => group.dles.length)
   $: sameCategory = related.length ? [] : notHidden(data.sameCategory)
 
+  function markUnplayed() {
+    playedDles.unmarkAsPlayed(dle)
+    toasts.show(`${toastName(dle.name)} marked as not played`, {
+      key: `played-${dle.id}`,
+      duration: 5000,
+      actions: [
+        { label: "Undo", onClick: () => playedDles.markAsPlayed(dle, true) },
+      ],
+    })
+  }
+
   function handlePlay() {
     countClick(dle.id, slugifySection(dle.category))
     playedDles.markAsPlayed(dle)
+  }
+
+  function seconds(t) {
+    if (!t) return 0
+    if (/^\d+$/.test(t)) return Number(t)
+    const [, h = 0, m = 0, s = 0] =
+      t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/) ?? []
+    return Number(h) * 3600 + Number(m) * 60 + Number(s)
+  }
+
+  function youtube(url) {
+    let parsed
+    try {
+      parsed = new URL(url)
+    } catch {
+      return null
+    }
+    const host = parsed.hostname.replace(/^(www|m)\./, "")
+    const id =
+      host === "youtu.be"
+        ? parsed.pathname.slice(1)
+        : host === "youtube.com"
+          ? parsed.searchParams.get("v")
+          : null
+    if (!id) return null
+    const start = seconds(parsed.searchParams.get("t"))
+    return {
+      embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ""}`,
+      thumbnail: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
+    }
+  }
+
+  let openVideos = {}
+  $: resetOpenVideos(data.dle.slug)
+
+  function resetOpenVideos(_slug) {
+    openVideos = {}
   }
 
   function formatDate(date) {
@@ -99,13 +149,25 @@
             <GameIcon {dle} size={40} />
             <!-- Before the title so it can float beside it on phones -->
             {#if !isRemoved}
-              <div class="title-play">
+              <div class="title-play" class:is-played={isPlayed}>
                 <PlayButton
                   {dle}
+                  played={isPlayed}
                   on:click={handlePlay}
                   on:auxclick={handlePlay}
                   on:contextmenu={() => playedDles.markAsPlayed(dle)}
                 />
+                {#if isPlayed}
+                  <button
+                    type="button"
+                    class="unplay-btn"
+                    title="Mark as not played"
+                    aria-label="Mark {dle.name} as not played"
+                    on:click={markUnplayed}
+                  >
+                    <IconReset />
+                  </button>
+                {/if}
               </div>
             {/if}
             <h1>{dle.name}</h1>
@@ -165,19 +227,26 @@
         <section class="details" aria-label="Details">
           <dl class="facts">
             <dt>Website</dt>
-            <dd class="break-words">
-              {#if isRemoved}
-                <span class="dead-url">{dle.url}</span>
-              {:else}
-                <a
-                  href={dle.url}
-                  target="_blank"
-                  on:click={handlePlay}
-                  on:auxclick={handlePlay}
-                  on:contextmenu={() => playedDles.markAsPlayed(dle)}
-                >
-                  {dle.url}
-                </a>
+            <dd class="website-row">
+              <span class="break-words min-w-0">
+                {#if isRemoved}
+                  <span class="dead-url">{dle.url}</span>
+                {:else}
+                  <a
+                    href={dle.url}
+                    target="_blank"
+                    on:click={handlePlay}
+                    on:auxclick={handlePlay}
+                    on:contextmenu={() => playedDles.markAsPlayed(dle)}
+                  >
+                    {dle.url}
+                  </a>
+                {/if}
+              </span>
+              {#if isActive}
+                <div class="options-mobile">
+                  <GameOptionsMenu {dle} align="right" />
+                </div>
               {/if}
             </dd>
 
@@ -224,22 +293,98 @@
           </dl>
 
           {#if isActive}
-            <div class="actions">
-              <div class="action" class:on={isHidden}>
-                <HideButton
-                  {dle}
-                  size="small"
-                  label={isHidden ? "Hidden" : "Hide"}
-                />
-              </div>
-              <div class="action played" class:on={isPlayed}>
-                <PlayedButton
-                  {dle}
-                  label={isPlayed ? "Played" : "Mark as played"}
-                />
-              </div>
+            <div class="options-desktop">
+              <GameOptionsMenu {dle} />
             </div>
           {/if}
+
+          {#if dle.videos?.length}
+            <section class="videos" aria-labelledby="videos-title">
+              <h2 id="videos-title" class="videos-title">Videos</h2>
+              <ul class="video-list">
+                {#each dle.videos as video, i}
+                  {@const yt = youtube(video.url)}
+                  <li>
+                    <details
+                      class="video"
+                      open={openVideos[i]}
+                      on:toggle={(e) =>
+                        (openVideos = {
+                          ...openVideos,
+                          [i]: e.currentTarget.open,
+                        })}
+                    >
+                      <summary class="video-summary">
+                        {#if yt && !openVideos[i]}
+                          <img
+                            class="video-thumb"
+                            src={yt.thumbnail}
+                            alt=""
+                            loading="lazy"
+                          />
+                        {/if}
+                        <span class="video-text">
+                          <span class="video-name">{video.title}</span>
+                          {#if video.creator}
+                            <span class="video-creator">{video.creator}</span>
+                          {/if}
+                        </span>
+                        <svg
+                          class="video-chevron"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg
+                        >
+                      </summary>
+                      <div class="video-body">
+                        {#if !yt}
+                          <a
+                            class="video-external"
+                            href={video.url}
+                            target="_blank"
+                            rel="noopener">Watch the video</a
+                          >
+                        {:else if openVideos[i]}
+                          <div class="video-embed">
+                            <iframe
+                              src={yt.embed}
+                              title="{video.title} - {video.creator ?? 'YouTube'}"
+                              loading="lazy"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              referrerpolicy="strict-origin-when-cross-origin"
+                              allowfullscreen
+                            ></iframe>
+                          </div>
+                        {/if}
+                        {#if video.puzzles?.length}
+                          <div class="video-puzzles">
+                            <span class="puzzles-label">Play along, in order:</span>
+                            <ol class="puzzle-list">
+                              <!-- A shared target reuses one tab instead of opening one per puzzle -->
+                              {#each video.puzzles as puzzle}
+                                <li>
+                                  <a
+                                    class="puzzle-link"
+                                    href={puzzle.url}
+                                    target="dles-puzzle">{puzzle.name}</a
+                                  >
+                                </li>
+                              {/each}
+                            </ol>
+                          </div>
+                        {/if}
+                      </div>
+                    </details>
+                  </li>
+                {/each}
+              </ul>
+            </section>
+          {/if}
+
         </section>
       </div>
     </div>
@@ -369,11 +514,11 @@
   }
 
   .mobile-shot {
-    @apply md:hidden;
+    @apply lg:hidden;
   }
 
   .desktop-shot {
-    @apply hidden md:block;
+    @apply hidden lg:block;
   }
 
   .page-wrap {
@@ -450,11 +595,33 @@
   }
 
   .title-play {
-    @apply order-last ml-auto shrink-0;
+    @apply order-last ml-auto flex shrink-0;
+  }
+
+  /* Played + reset read as one split button: the link's right border is the divider */
+  .is-played :global(.play-button) {
+    @apply rounded-r-none;
+  }
+
+  .unplay-btn {
+    @apply flex w-10 cursor-pointer items-center justify-center rounded-r-md border-[1.5px] border-l-0
+           border-colorTextSoftest bg-colorCardB text-colorTextSoft hover:bg-hover hover:text-colorText;
+  }
+
+  .unplay-btn :global(svg) {
+    @apply h-[18px] w-[18px];
+  }
+
+  .unplay-btn:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
 
   .title-play :global(.play-button) {
     @apply w-auto px-6;
+  }
+
+  .title-play.is-played :global(.play-button) {
+    @apply px-4;
   }
 
   .secondary-buttons {
@@ -526,6 +693,10 @@
       @apply px-4;
     }
 
+    .title-play.is-played :global(.play-button) {
+      @apply px-3;
+    }
+
     .title-line.short-title::before {
       height: 0.875rem;
     }
@@ -595,32 +766,17 @@
     @apply w-full h-full object-cover object-top;
   }
 
-  .actions {
-    @apply flex items-center gap-2 pt-3 border-t border-colorTextSoftest;
+  .website-row {
+    @apply flex items-start justify-between gap-3;
   }
 
-  .played {
-    @apply ml-auto;
+  .options-mobile {
+    @apply shrink-0 lg:hidden;
+    margin-top: -0.25rem;
   }
 
-  .action {
-    @apply flex;
-  }
-
-  .action :global(button) {
-    @apply flex items-center gap-1 px-1.5 py-1 rounded text-xs text-colorTextSofter no-underline
-           border border-colorTextSoftest
-           bg-colorCardC dark:bg-colorCardA
-           hover:text-colorText hover:border-colorTextSofter transition-colors;
-    transform: none;
-  }
-
-  .actions .action :global(svg) {
-    @apply w-4 h-4;
-  }
-
-  .action.on :global(button) {
-    @apply text-colorTextSoft;
+  .options-desktop {
+    @apply hidden lg:flex;
   }
 
   .facts {
@@ -680,6 +836,95 @@
 
   .history {
     @apply flex flex-col gap-2 text-sm;
+  }
+
+  .videos {
+    @apply flex flex-col gap-2 pt-3 border-t border-colorTextSoftest;
+  }
+
+  .videos-title {
+    @apply m-0 text-sm font-bold text-colorTextSoft;
+  }
+
+  .video-list {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  .video {
+    @apply rounded-md border border-colorTextSoftest;
+  }
+
+  .video-summary {
+    @apply flex cursor-pointer list-none items-center gap-3 rounded-md p-2 hover:bg-colorCardB;
+  }
+
+  .video-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .video-thumb {
+    @apply w-28 shrink-0 rounded-sm bg-black object-cover;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-chevron {
+    @apply ml-auto h-5 w-5 shrink-0 text-colorTextSoft transition-transform;
+  }
+
+  .video[open] .video-chevron {
+    @apply rotate-180;
+  }
+
+  .video-body {
+    @apply flex flex-col gap-3 px-2 pb-3;
+  }
+
+  .video-external {
+    @apply text-sm text-colorLink underline underline-offset-2;
+  }
+
+  .video-text {
+    @apply flex min-w-0 flex-col text-sm;
+  }
+
+  .video-name {
+    @apply font-semibold text-colorText;
+  }
+
+  .video-creator {
+    @apply text-xs text-colorTextSoft;
+  }
+
+  .video-embed {
+    @apply w-full overflow-hidden rounded-sm bg-black;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-embed iframe {
+    @apply block h-full w-full border-0;
+  }
+
+  .video-puzzles {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .puzzles-label {
+    @apply text-sm text-colorTextSoft;
+  }
+
+  .puzzle-list {
+    @apply m-0 flex list-none flex-wrap gap-1.5 p-0;
+  }
+
+  .puzzle-link {
+    @apply flex min-h-[2.25rem] min-w-[3.25rem] items-center justify-center rounded-md
+           border-[1.5px] border-colorTextSoftest bg-colorCardB px-2.5 text-sm font-semibold
+           tabular-nums text-colorLink no-underline transition-colors
+           hover:border-colorTextSofter hover:text-colorText;
+  }
+
+  .puzzle-link:visited {
+    @apply text-colorTextSofter;
   }
 
   .event {

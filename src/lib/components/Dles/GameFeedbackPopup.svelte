@@ -230,7 +230,7 @@
   }
 
   :global(.popover.feedback-popup) {
-    z-index: 140;
+    z-index: 1200;
   }
 
   :global(.popover.feedback-popup .strip) {

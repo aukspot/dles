@@ -1,22 +1,30 @@
 <script>
   import HeaderIcon from "../Header/HeaderIcon.svelte"
+  import IconCheck from "../Icons/IconCheck.svelte"
 
   export let dle
   export let label = "Play"
+  export let played = false
 </script>
 
 <a
   class="play-button"
+  class:played
   href={dle.url}
   target="_blank"
   rel="noopener"
-  aria-label="Play {dle.name} (opens in a new tab)"
+  aria-label="{played ? 'Played' : 'Play'} {dle.name} (opens in a new tab)"
   on:click
   on:auxclick
   on:contextmenu
 >
-  <HeaderIcon name="play" size={18} />
-  <span class="label">{label}</span>
+  {#if played}
+    <span class="check"><IconCheck /></span>
+    <span class="label">Played</span>
+  {:else}
+    <HeaderIcon name="play" size={18} />
+    <span class="label">{label}</span>
+  {/if}
 </a>
 
 <style lang="postcss">
@@ -36,6 +44,18 @@
 
   .play-button :global(.header-icon:first-child) {
     fill: currentColor;
+  }
+
+  .played {
+    @apply border-colorTextSoftest bg-colorCardB font-semibold text-colorText dark:text-colorText;
+  }
+
+  .played:hover {
+    @apply border-colorTextSofter text-colorText brightness-100 dark:text-colorText dark:brightness-100;
+  }
+
+  .check {
+    @apply flex h-[18px] w-[18px] shrink-0 text-colorSuccess;
   }
 
   .label {

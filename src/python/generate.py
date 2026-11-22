@@ -31,6 +31,7 @@ FULL_FIELDS = [
     "previous_urls",
     "previous_names",
     "history",
+    "videos",
 ]
 
 YAML_FIELD_ORDER = [
@@ -49,6 +50,7 @@ YAML_FIELD_ORDER = [
     "previous_urls",
     "previous_names",
     "history",
+    "videos",
 ]
 
 

@@ -91,6 +91,10 @@
   })
 
   onMount(() => {
+    if (dev && matchMedia("(pointer: coarse)").matches) {
+      import("eruda").then(({ default: eruda }) => eruda.init())
+    }
+
     if (isLocalStorageAvailable()) {
       const rawFavorites = JSON.parse(localStorage.favorites || "[]")
 

@@ -1,8 +1,14 @@
+function isInside(node, target) {
+  if (node.contains(target)) return true
+  const layer = target instanceof Element && target.closest("[data-floating-layer]")
+  return Boolean(layer && !layer.contains(node))
+}
+
 export function clickOutside(node) {
   let pressedInside = false
 
   const handlePointerDown = (event) => {
-    pressedInside = node.contains(event.target)
+    pressedInside = isInside(node, event.target)
   }
 
   const handleClick = (event) => {
@@ -10,7 +16,7 @@ export function clickOutside(node) {
       pressedInside = false
       return
     }
-    if (node && !node.contains(event.target) && !event.defaultPrevented) {
+    if (node && !isInside(node, event.target) && !event.defaultPrevented) {
       node.dispatchEvent(new CustomEvent("click_outside", { detail: { originalEvent: event } }))
     }
   }

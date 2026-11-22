@@ -267,8 +267,6 @@
       <div
         class="slim-bar"
         class:edit-mode={dragEnabled}
-        use:clickOutside
-        on:click_outside={() => (openMenu = null)}
       >
         <span class="slim-status">
           {#if dragEnabled}
@@ -297,7 +295,11 @@
             >
           {:else}
             {#if hasViewMenu}
-              <div class="menu-anchor">
+              <div
+                  class="menu-anchor"
+                  use:clickOutside
+                  on:click_outside={() => openMenu === "view" && (openMenu = null)}
+                >
                 <button
                   type="button"
                   class="ghost-btn"
@@ -361,7 +363,11 @@
                 {/if}
               </div>
             {/if}
-            <div class="menu-anchor">
+            <div
+                class="menu-anchor"
+                use:clickOutside
+                on:click_outside={() => openMenu === "options" && (openMenu = null)}
+              >
               <button
                 type="button"
                 class="ghost-btn"

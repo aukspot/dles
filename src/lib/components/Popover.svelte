@@ -88,6 +88,7 @@
 <svelte:window on:keyup={handleKeyup} />
 
 <div class="contents" use:clickOutside on:click_outside={onClickOutside}>
+  <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
   <div
     class="popover {className}"
     class:centered={!anchored && !atPoint}
@@ -96,6 +97,8 @@
     aria-label={label}
     style:--popover-width={width}
     bind:this={el}
+    data-floating-layer
+    on:keydown={(e) => e.key === "Escape" && e.stopPropagation()}
   >
     <div class="strip">
       <slot name="header" />
