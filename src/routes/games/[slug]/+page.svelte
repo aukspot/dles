@@ -315,10 +315,10 @@
                         })}
                     >
                       <summary class="video-summary">
-                        {#if yt && !openVideos[i]}
+                        {#if (video.thumbnail || yt) && !openVideos[i]}
                           <img
                             class="video-thumb"
-                            src={yt.thumbnail}
+                            src={video.thumbnail ?? yt.thumbnail}
                             alt=""
                             loading="lazy"
                           />

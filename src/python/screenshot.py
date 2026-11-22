@@ -17,6 +17,11 @@ the same order) and saves that list in the folder. Take the screenshots in that
 order, then run the same command again: it pairs them with the saved list,
 asks before saving, moves the used images into done/ and lists the next games.
 
+A thumbnail for one of a game's videos (1 is the first in its videos list),
+cropped to 16:9 and saved as static/thumbnails/<yaml filename>-<video>.webp,
+with its path written into that video's entry in the YAML file:
+    python3 screenshot.py <name, slug or id> --video 1 [<image>]
+
 To leave games out of --next and --range (say their site is down), add them
 to the skip list, screenshot-skip.txt. Delete a line there to bring one back:
     python3 screenshot.py --skip <name, slug or id> [...]
@@ -33,12 +38,15 @@ ImageMagick (brew install imagemagick). Re-run generate.py afterwards.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
-from generate import SCREENSHOTS_DIR, read_yaml_files, slugify
+from generate import SCREENSHOTS_DIR, YAML_DIR, read_yaml_files, slugify, write_yaml
 
 WIDTH, HEIGHT = 960, 720
+THUMB_WIDTH, THUMB_HEIGHT = 640, 360
+THUMBNAILS_DIR = "../../static/thumbnails"
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".heic")
 QUEUE_FILE = ".screenshot-queue.json"
 DEFAULT_FOLDER = "~/Pictures/tmp"
@@ -137,11 +145,49 @@ def save_screenshot(image, filename):
     return out
 
 
-def run_single(games, query, image, folder, yes):
+def video_key(video, number):
+    """YouTube id when there is one, so the file name survives reordering the list."""
+    match = re.search(r"(?:youtu\.be/|[?&]v=)([\w-]{11})", video.get("url", ""))
+    return match.group(1) if match else str(number)
+
+
+def save_thumbnail(image, filename, dle, number):
+    video = dle["videos"][number - 1]
+    name = f"{filename[: -len('.yaml')]}-{video_key(video, number)}.webp"
+    out = os.path.join(THUMBNAILS_DIR, name)
+    os.makedirs(THUMBNAILS_DIR, exist_ok=True)
+    subprocess.run(
+        [
+            "magick", image,
+            "-resize", f"{THUMB_WIDTH}x{THUMB_HEIGHT}^",
+            "-gravity", "center",
+            "-extent", f"{THUMB_WIDTH}x{THUMB_HEIGHT}",
+            "-quality", "80",
+            out,
+        ],
+        check=True,
+    )
+    video["thumbnail"] = f"/thumbnails/{name}"
+    write_yaml(os.path.join(YAML_DIR, filename), dle)
+    return out
+
+
+def run_single(games, query, image, folder, yes, video=None):
     filename, dle = find_game(games, query)
     if not filename:
         print(f"No game matches '{query}'")
         return 1
+
+    if video is not None:
+        videos = dle.get("videos") or []
+        if not 1 <= video <= len(videos):
+            print(f"{dle['name']} has {len(videos)} video(s), no video {video}")
+            return 1
+        target = f"{dle['name']} video {video} ({videos[video - 1].get('title', '')})"
+        replaces = bool(videos[video - 1].get("thumbnail"))
+    else:
+        target = f"{dle['id']} {dle['name']}"
+        replaces = os.path.exists(output_path(filename))
 
     from_folder = image is None
     if from_folder:
@@ -150,20 +196,24 @@ def run_single(games, query, image, folder, yes):
             print(f"No images in {folder}")
             return 1
         image = images[-1]
-        note = " (replaces existing)" if os.path.exists(output_path(filename)) else ""
-        print(f"  {os.path.basename(image)} -> {dle['id']} {dle['name']}{note}")
+        note = " (replaces existing)" if replaces else ""
+        print(f"  {os.path.basename(image)} -> {target}{note}")
         # With several images it's easy to grab the wrong one, so check first
         if len(images) > 1 and not yes:
             if input(f"{len(images)} images in the folder, use the newest? [y/N] ").lower() != "y":
                 print("Nothing was saved.")
                 return 1
 
-    out = save_screenshot(image, filename)
+    if video is not None:
+        out = save_thumbnail(image, filename, dle, video)
+    else:
+        out = save_screenshot(image, filename)
     if from_folder:
         done = os.path.join(folder, "done")
         os.makedirs(done, exist_ok=True)
         os.rename(image, os.path.join(done, os.path.basename(image)))
-    print(f"Saved {dle['name']} screenshot to {os.path.relpath(out, '../..')}")
+    kind = "video thumbnail" if video is not None else "screenshot"
+    print(f"Saved {dle['name']} {kind} to {os.path.relpath(out, '../..')}")
     return 0
 
 
@@ -292,6 +342,7 @@ def main():
     parser.add_argument("--folder", default=DEFAULT_FOLDER, help=f"folder of screenshots (default: {DEFAULT_FOLDER})")
     parser.add_argument("--open", action="store_true", help="with --next, open the queued games in the browser")
     parser.add_argument("--skip", nargs="+", metavar="GAME", help="add games to the skip list")
+    parser.add_argument("--video", type=int, metavar="N", help="save a thumbnail for the game's Nth video instead")
     parser.add_argument("--yes", action="store_true", help="save without asking")
     args = parser.parse_args()
 
@@ -308,7 +359,7 @@ def main():
     if args.range:
         return run_batch(games, *args.range, folder, args.yes)
     if args.game:
-        return run_single(games, args.game, image, folder, args.yes)
+        return run_single(games, args.game, image, folder, args.yes, args.video)
     parser.print_help()
     return 1
 

@@ -5139,6 +5139,76 @@
           "event": "added"
         }
       ],
+      "videos": [
+        {
+          "url": "https://youtu.be/XptPlM3LGUA?t=1222",
+          "creator": "Northernlion",
+          "title": "First time playing Guess The Game",
+          "puzzles": [
+            {
+              "name": "#214",
+              "url": "https://guessthe.game/p/214"
+            },
+            {
+              "name": "#001",
+              "url": "https://guessthe.game/p/1"
+            },
+            {
+              "name": "#002",
+              "url": "https://guessthe.game/p/2"
+            },
+            {
+              "name": "#003",
+              "url": "https://guessthe.game/p/3"
+            },
+            {
+              "name": "#212",
+              "url": "https://guessthe.game/p/212"
+            },
+            {
+              "name": "#211",
+              "url": "https://guessthe.game/p/211"
+            },
+            {
+              "name": "#210",
+              "url": "https://guessthe.game/p/210"
+            },
+            {
+              "name": "#209",
+              "url": "https://guessthe.game/p/209"
+            },
+            {
+              "name": "#206",
+              "url": "https://guessthe.game/p/206"
+            },
+            {
+              "name": "#204",
+              "url": "https://guessthe.game/p/204"
+            },
+            {
+              "name": "#194",
+              "url": "https://guessthe.game/p/194"
+            },
+            {
+              "name": "#176",
+              "url": "https://guessthe.game/p/176"
+            },
+            {
+              "name": "#160",
+              "url": "https://guessthe.game/p/160"
+            },
+            {
+              "name": "#157",
+              "url": "https://guessthe.game/p/157"
+            },
+            {
+              "name": "#142",
+              "url": "https://guessthe.game/p/142"
+            }
+          ],
+          "thumbnail": "/thumbnails/0150-guess-the-game-XptPlM3LGUA.webp"
+        }
+      ],
       "screenshot": "/screenshots/0150-guess-the-game.webp"
     },
     {
