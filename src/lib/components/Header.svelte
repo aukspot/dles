@@ -377,6 +377,7 @@
     @apply flex flex-col items-center justify-center gap-0.5 text-xs font-medium
            text-colorTextSoft no-underline;
     height: 3rem;
+    padding-top: 4px;
     border-bottom: 3px solid transparent;
   }
 
