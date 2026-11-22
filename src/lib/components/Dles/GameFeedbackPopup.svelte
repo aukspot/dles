@@ -1,10 +1,8 @@
 <script>
   import { toasts } from "$lib/stores/toastStore.js"
   import Popover from "../Popover.svelte"
-  import GameIcon from "./GameIcon.svelte"
   import Button from "../Button.svelte"
   import Input from "../Input.svelte"
-  import { countryOptions, guessCountryCode } from "$lib/js/countries.js"
 
   export let dle
   export let anchor = null
@@ -17,41 +15,19 @@
     onClose()
   }
 
-  const LINK_PROBLEMS = [
-    {
-      id: "broken",
-      label: "It's broken",
-      hint: "Doesn't load or shows an error",
-    },
-    {
-      id: "wrong",
-      label: "It's wrong",
-      hint: "Goes to a different game or page",
-    },
+  const KINDS = [
+    { id: "broken", label: "The link is broken" },
+    { id: "wrong", label: "The link goes to the wrong page" },
+    { id: "general", label: "Something else" },
   ]
   const MAX_LENGTH = 1000
 
-  const STEPS = [
-    {
-      id: "link",
-      label: "Report the link",
-    },
-    {
-      id: "general",
-      label: "General feedback",
-    },
-  ]
-
-  let step = null
-  let linkProblem = null
+  let kind = ""
   let correctUrl = ""
-  let country = ""
-  const countries = countryOptions()
-  const guessedCountry = countries.find((c) => c.code === guessCountryCode())
   let message = ""
   let sending = false
 
-  $: canSend = step === "link" ? Boolean(linkProblem) : Boolean(message.trim())
+  $: canSend = kind === "general" ? Boolean(message.trim()) : Boolean(kind)
 
   async function handleSend() {
     sending = true
@@ -59,20 +35,34 @@
       id: dle.id,
       name: dle.name,
       url: dle.url,
-      type: step,
-      ...(step === "link"
-        ? {
-            linkProblem,
-            correctUrl: linkProblem === "wrong" ? correctUrl.trim() : "",
-            country: linkProblem === "broken" ? country : "",
-          }
-        : { message: message.trim() }),
+      ...(kind === "general"
+        ? { type: "general", message: message.trim() }
+        : {
+            type: "link",
+            linkProblem: kind,
+            correctUrl: kind === "wrong" ? correctUrl.trim() : "",
+          }),
     }
-    // TODO: send to the feedback endpoint once it exists
-    console.info("Feedback (not sent yet):", payload)
-    sending = false
-    toasts.show(`Thanks for the feedback!`, { type: "success" })
-    onClose()
+    const apiUrl = import.meta.env.DEV
+      ? "http://localhost:8788/api/feedback"
+      : "/api/feedback"
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      if (!response.ok) throw new Error()
+      toasts.show("Thanks for the feedback!", { type: "success" })
+      onClose()
+    } catch {
+      toasts.show("Couldn't send feedback, please try again", {
+        type: "error",
+      })
+    } finally {
+      sending = false
+    }
   }
 </script>
 
@@ -80,7 +70,7 @@
   label="Feedback for {dle.name}"
   referenceEl={anchor}
   {point}
-  pointTarget=".steps"
+  pointTarget="#feedback-kind"
   class="feedback-popup"
   placement="bottom"
   gap={6}
@@ -90,99 +80,56 @@
   onClickOutside={handleClickOutside}
 >
   <svelte:fragment slot="header">
-    <GameIcon {dle} size={24} />
     <div class="popover-heading">
-      <h2 class="popover-title">Feedback</h2>
-      <span class="popover-subtitle">{dle.name}</span>
+      <h2 class="popover-title">Give feedback</h2>
+      <span class="popover-subtitle"
+        >for <span class="subtitle-name">{dle.name}</span></span
+      >
     </div>
   </svelte:fragment>
 
   <div class="feedback">
-    {#if !step}
-      <div class="steps">
-        {#each STEPS as option (option.id)}
-          <button
-            type="button"
-            class="choice big"
-            on:click={() => (step = option.id)}
-          >
-            <span class="choice-label">{option.label}</span>
-          </button>
+    <div class="field">
+      <label class="field-label" for="feedback-kind">What's wrong?</label>
+      <select id="feedback-kind" class="select" bind:value={kind}>
+        <option value="" disabled>Choose one</option>
+        {#each KINDS as option (option.id)}
+          <option value={option.id}>{option.label}</option>
         {/each}
-      </div>
-    {:else if step === "link"}
-      <p class="note" id="feedback-link-question">
-        Is something wrong with this link?
-      </p>
-      <a class="url" href={dle.url} target="_blank" rel="noopener">{dle.url}</a>
-      <div
-        class="choices"
-        role="radiogroup"
-        aria-labelledby="feedback-link-question"
-      >
-        {#each LINK_PROBLEMS as problem (problem.id)}
-          <button
-            type="button"
-            class="choice"
-            role="radio"
-            aria-checked={linkProblem === problem.id}
-            on:click={() => (linkProblem = problem.id)}
-          >
-            <span class="choice-label">{problem.label}</span>
-            <span class="choice-hint">{problem.hint}</span>
-          </button>
-        {/each}
-      </div>
-      {#if linkProblem === "broken"}
-        <div class="field">
-          <div class="field-row">
-            <label class="field-label" for="feedback-country"
-              >Where are you playing from? <span class="field-optional"
-                >(Optional)</span
-              ></label
-            >
-            {#if guessedCountry && country !== guessedCountry.code}
-              <button
-                type="button"
-                class="link-btn"
-                on:click={() => (country = guessedCountry.code)}
-                >Use {guessedCountry.name}</button
-              >
-            {/if}
-          </div>
-          <select id="feedback-country" class="select" bind:value={country}>
-            <option value="">Prefer not to say</option>
-            {#each countries as { code, name } (code)}
-              <option value={code}>{name}</option>
-            {/each}
-          </select>
-          <span class="field-hint"
-            >Unfortunately, some games are blocked in certain countries.</span
-          >
-        </div>
+      </select>
+      {#if kind === "broken" || kind === "wrong"}
+        <span class="current-link"
+          >Current link: <a
+            class="url"
+            href={dle.url}
+            target="_blank"
+            rel="noopener">{dle.url}</a
+          ></span
+        >
       {/if}
-      {#if linkProblem === "wrong"}
-        <div class="field">
-          <label class="field-label" for="feedback-url"
-            >Correct link, if you know it</label
-          >
-          <Input
-            id="feedback-url"
-            bind:value={correctUrl}
-            placeholder="https://"
-            size="sm"
-            fullWidth
-          />
-        </div>
-      {/if}
-    {:else}
+    </div>
+
+    {#if kind === "wrong"}
+      <div class="field">
+        <label class="field-label" for="feedback-url"
+          >Correct link, if you know it</label
+        >
+        <Input
+          id="feedback-url"
+          bind:value={correctUrl}
+          placeholder="https://"
+          size="sm"
+          fullWidth
+        />
+      </div>
+    {:else if kind === "general"}
       <div class="field">
         <label class="field-label" for="feedback-message">Your feedback</label>
         <Input
           id="feedback-message"
           type="textarea"
           bind:value={message}
-          placeholder="What's wrong?"
+          placeholder="What's up?"
           rows={5}
           maxlength={MAX_LENGTH}
           fullWidth
@@ -193,17 +140,16 @@
       </div>
     {/if}
 
-    {#if step}
-      <div class="footer">
-        <Button variant="secondary" on:click={() => (step = null)}>Back</Button>
-        <Button
-          variant="primary"
-          class="send-btn"
-          disabled={!canSend || sending}
-          on:click={handleSend}>Send</Button
-        >
-      </div>
-    {/if}
+    <div class="footer">
+      <Button
+        variant="primary"
+        class="send-btn"
+        disabled={!canSend || sending}
+        on:click={handleSend}
+        >{#if sending}<span class="send-spinner" aria-hidden="true"
+          ></span>Sending{:else}Send{/if}</Button
+      >
+    </div>
   </div>
 </Popover>
 
@@ -212,56 +158,18 @@
     @apply flex flex-col gap-3 bg-colorCardC px-3.5 py-3.5 dark:bg-colorCardA;
   }
 
-  .steps {
-    @apply grid grid-cols-2 gap-2;
-  }
-
-  .choice.big {
-    @apply items-center justify-center px-3 py-3 text-center;
-  }
-
-  .choice.big .choice-label {
-    @apply text-base;
-  }
-
   .feedback :global(.input) {
     @apply m-0 box-border rounded-md text-sm;
     font-family: inherit;
   }
 
-  .url {
-    @apply min-w-0 text-sm text-colorLink underline;
+  .current-link {
+    @apply min-w-0 text-xs text-colorTextSoft;
     overflow-wrap: anywhere;
   }
 
-  .note {
-    @apply m-0 text-sm text-colorTextSoft;
-  }
-
-  .choices {
-    @apply grid grid-cols-2 gap-2;
-  }
-
-  .choice {
-    @apply flex cursor-pointer flex-col items-start gap-0.5 rounded-md border-[1.5px]
-           border-colorNeutralSoft bg-colorCardC px-2.5 py-2 text-left text-colorText
-           hover:border-colorBorder;
-  }
-
-  .choice[aria-checked="true"] {
-    @apply border-colorBorder bg-orange-200 dark:bg-orange-900;
-  }
-
-  .choice:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  .choice-label {
-    @apply text-sm font-bold;
-  }
-
-  .choice-hint {
-    @apply text-xs leading-snug text-colorTextSoft;
+  .url {
+    @apply text-colorLink underline;
   }
 
   .field {
@@ -272,23 +180,6 @@
     @apply text-xs font-semibold text-colorTextSoft;
   }
 
-  .field-row {
-    @apply flex items-baseline justify-between gap-2;
-  }
-
-  .field-optional {
-    @apply font-normal;
-  }
-
-  .field-hint {
-    @apply text-xs text-colorTextSoft;
-  }
-
-  .link-btn {
-    @apply cursor-pointer border-0 bg-transparent p-0 text-xs font-semibold text-colorLink underline;
-  }
-
-  .link-btn:focus-visible,
   .select:focus-visible {
     @apply outline outline-2 outline-offset-2 outline-blue-500;
   }
@@ -310,18 +201,43 @@
   }
 
   .footer {
-    @apply flex gap-2 pt-1;
-  }
-
-  .footer :global(.btn-secondary) {
-    @apply min-h-[2.75rem] px-5 text-base;
+    @apply flex pt-1;
   }
 
   .footer :global(.send-btn) {
     @apply min-h-[2.75rem] flex-1 text-base;
   }
 
+  .subtitle-name {
+    @apply font-semibold text-zinc-900;
+  }
+
+  :global(.dark) .subtitle-name {
+    @apply text-white;
+  }
+
+  .send-spinner {
+    @apply mr-2 inline-block h-3.5 w-3.5 rounded-full border-2 border-current;
+    border-right-color: transparent;
+    vertical-align: -0.1em;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   :global(.popover.feedback-popup) {
     z-index: 140;
+  }
+
+  :global(.popover.feedback-popup .strip) {
+    @apply bg-zinc-200;
+  }
+
+  :global(.dark .popover.feedback-popup .strip) {
+    @apply bg-zinc-800;
   }
 </style>
