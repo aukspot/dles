@@ -657,7 +657,7 @@
 
   .menu-columns button {
     @apply flex h-8 min-w-[2.25rem] flex-1 px-2 cursor-pointer items-center justify-center border-0
-           bg-colorCardC text-sm tabular-nums text-colorTextSoft;
+           bg-colorCardC text-xs tabular-nums text-colorTextSoft;
   }
 
   .menu-columns button + button {
