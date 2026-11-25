@@ -7421,6 +7421,21 @@
           "event": "added"
         }
       ],
+      "news": [
+        {
+          "url": "https://techcrunch.com/2026/06/18/maptap-a-daily-geography-game-is-my-new-wordle/",
+          "source": "TechCrunch",
+          "headline": "MapTap, a daily geography game, is my new Wordle",
+          "date": "2026-06-18",
+          "snippet": "Amanda Silberling describes how MapTap became a new favorite for her and her friends."
+        }
+      ],
+      "links": [
+        {
+          "url": "https://www.amazon.com/Unexpected-Human-Kindness-MapTap-Book/dp/B0HNJYHXVM",
+          "title": "MapTap Book - \"Unexpected Human Kindess\""
+        }
+      ],
       "screenshot": "/screenshots/0220-maptap.webp"
     },
     {
@@ -8697,6 +8712,12 @@
           "event": "added"
         }
       ],
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/The_New_York_Times_Connections",
+          "title": "The New York Times Connections - Wikipedia"
+        }
+      ],
       "screenshot": "/screenshots/0258-nyt-connections.webp"
     },
     {
@@ -8800,6 +8821,28 @@
         {
           "date": "2024-02-13",
           "event": "added"
+        }
+      ],
+      "news": [
+        {
+          "url": "https://apnews.com/article/new-york-times-buys-wordle-c1e77bd65f21464f98f8cf4246457d6b",
+          "source": "AP News",
+          "headline": "New York Times buys viral word game Wordle",
+          "date": "2022-01-31",
+          "snippet": "The New York Times buys Wordle for a price in \"the low-seven figures.\""
+        },
+        {
+          "url": "https://www.bbc.com/news/business-60208463",
+          "source": "BBC News",
+          "headline": "Wordle inventor 'overwhelmed' as New York Times buys game",
+          "date": "2022-02-01",
+          "snippet": "Creator Josh Wardle says \"it is important to me that, as Wordle grows, it continues to provide a great experience to everyone.\""
+        }
+      ],
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Wordle",
+          "title": "Wordle - Wikipedia"
         }
       ],
       "screenshot": "/screenshots/0263-nyt-wordle.webp"
@@ -14719,6 +14762,12 @@
         {
           "date": "2024-05-28",
           "event": "added"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/vegeta897/word-peaks",
+          "title": "Word Peaks - GitHub repository"
         }
       ],
       "screenshot": "/screenshots/0430-word-peaks.webp"

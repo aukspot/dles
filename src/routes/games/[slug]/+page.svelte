@@ -120,6 +120,18 @@
     openVideos = {}
   }
 
+  $: news = [...(dle.news ?? [])].sort((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? ""),
+  )
+
+  function hostOf(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "")
+    } catch {
+      return url
+    }
+  }
+
   function formatDate(date) {
     return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
       year: "numeric",
@@ -326,6 +338,56 @@
               </div>
               <BadgeEmbed {dle} />
             </div>
+          {/if}
+
+          {#if dle.links?.length}
+            <section class="videos" aria-labelledby="links-title">
+              <h2 id="links-title" class="videos-title">Other links</h2>
+              <ul class="links-list">
+                {#each dle.links as link}
+                  <li>
+                    <a
+                      class="link-title"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer">{link.title}</a
+                    >
+                    <span class="link-host">{hostOf(link.url)}</span>
+                    {#if link.description}
+                      <div class="link-description">{link.description}</div>
+                    {/if}
+                  </li>
+                {/each}
+              </ul>
+            </section>
+          {/if}
+
+          {#if news.length}
+            <section class="videos" aria-labelledby="news-title">
+              <h2 id="news-title" class="videos-title">In the news</h2>
+              <ul class="news-list">
+                {#each news as article}
+                  <li>
+                    <a
+                      class="news-item"
+                      href={article.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="news-headline">{article.headline}</span>
+                      <span class="news-meta">
+                        {article.source ?? hostOf(article.url)}
+                        {#if article.date}
+                          - {formatDate(article.date)}{/if}
+                      </span>
+                      {#if article.snippet}
+                        <span class="news-snippet">{article.snippet}</span>
+                      {/if}
+                    </a>
+                  </li>
+                {/each}
+              </ul>
+            </section>
           {/if}
 
           {#if dle.videos?.length}
@@ -991,6 +1053,43 @@
 
   .puzzle-link:visited {
     @apply text-colorTextSofter;
+  }
+
+  .links-list {
+    @apply m-0 flex list-none flex-col gap-1.5 p-0 text-sm;
+  }
+
+  .link-title {
+    @apply font-semibold text-colorLink underline underline-offset-2;
+  }
+
+  .link-host {
+    @apply ml-1 text-xs text-colorTextSoft;
+  }
+
+  .link-description {
+    @apply text-colorTextSoft;
+  }
+
+  .news-list {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  .news-item {
+    @apply flex flex-col gap-0.5 rounded-md border border-colorTextSoftest p-2 text-sm
+           no-underline hover:bg-colorCardB;
+  }
+
+  .news-headline {
+    @apply font-semibold text-colorLink underline underline-offset-2;
+  }
+
+  .news-meta {
+    @apply text-xs text-colorTextSoft;
+  }
+
+  .news-snippet {
+    @apply mt-1 text-colorText;
   }
 
   .event {

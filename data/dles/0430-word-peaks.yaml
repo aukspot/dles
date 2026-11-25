@@ -9,3 +9,6 @@ status: active
 history:
 - date: '2024-05-28'
   event: added
+links:
+- url: https://github.com/vegeta897/word-peaks
+  title: Word Peaks - GitHub repository

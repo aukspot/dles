@@ -10,3 +10,12 @@ status: active
 history:
 - date: '2025-06-11'
   event: added
+news:
+- url: https://techcrunch.com/2026/06/18/maptap-a-daily-geography-game-is-my-new-wordle/
+  source: TechCrunch
+  headline: MapTap, a daily geography game, is my new Wordle
+  date: '2026-06-18'
+  snippet: Amanda Silberling describes how MapTap became a new favorite for her and her friends.
+links:
+- url: https://www.amazon.com/Unexpected-Human-Kindness-MapTap-Book/dp/B0HNJYHXVM
+  title: MapTap Book - "Unexpected Human Kindess"
