@@ -12,6 +12,8 @@
 
   export let anchorEl
   export let centerOn = null
+  // Drops below anchorEl but starts at this element's left edge
+  export let alignEl = null
   export let title
   export let onClose
   export let zIndex = 100
@@ -26,7 +28,8 @@
     html.style.overflow = "hidden"
     html.style.scrollbarGutter = "stable"
 
-    const reference = centerOn ?? anchorEl
+    const aligned = alignEl && !centerOn
+    const reference = centerOn ?? (aligned ? alignedReference() : anchorEl)
     const middleware = centerOn
       ? [
           offset(({ rects }) => -rects.reference.height),
@@ -41,7 +44,7 @@
     const stop = autoUpdate(reference, el, () => {
       computePosition(reference, el, {
         strategy: "fixed",
-        placement: centerOn ? "bottom" : "bottom-end",
+        placement: centerOn ? "bottom" : aligned ? "bottom-start" : "bottom-end",
         middleware: [
           ...middleware,
           size({
@@ -62,6 +65,27 @@
       html.style.scrollbarGutter = scrollbarGutter
     }
   })
+
+  function alignedReference() {
+    return {
+      contextElement: anchorEl,
+      getBoundingClientRect() {
+        const a = anchorEl.getBoundingClientRect()
+        const left = alignEl.getBoundingClientRect().left
+        const right = Math.max(a.right, left)
+        return {
+          x: left,
+          y: a.top,
+          left,
+          top: a.top,
+          right,
+          bottom: a.bottom,
+          width: right - left,
+          height: a.height,
+        }
+      },
+    }
+  }
 
   onDestroy(() => {
     if (anchorEl?.isConnected && el?.contains(document.activeElement)) {

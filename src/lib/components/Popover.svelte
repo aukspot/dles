@@ -155,7 +155,7 @@
   }
 
   .strip :global(.popover-subtitle) {
-    @apply font-mono text-[0.6875rem] text-zinc-700;
+    @apply font-mono text-xs text-zinc-700;
   }
 
   :global(.dark) .strip :global(.popover-title) {

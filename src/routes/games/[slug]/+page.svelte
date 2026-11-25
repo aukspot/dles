@@ -8,6 +8,10 @@
   import IconReset from "$lib/components/Icons/IconReset.svelte"
   import { toasts, toastName } from "$lib/stores/toastStore.js"
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
+  import BadgeEmbed from "$lib/components/Dles/BadgeEmbed.svelte"
+  import PuzzlePickerModal from "$lib/components/Dles/PuzzlePickerModal.svelte"
+  import IconArchive from "$lib/components/Icons/IconArchive.svelte"
+  import { ARCHIVE_PUZZLES } from "$lib/js/archivePuzzles"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
   import { clickPoint } from "$lib/js/utilities.js"
@@ -45,6 +49,10 @@
   ]
   $: isActive = dle.status === "active"
   $: isRemoved = dle.status === "removed"
+  $: isArchived = dle.status === "archived"
+  $: puzzlePicker = isArchived ? ARCHIVE_PUZZLES[dle.id] : null
+  let pickerOpen = false
+  $: dle, (pickerOpen = false)
   $: history = [...(dle.history ?? [])].sort((a, b) =>
     a.date.localeCompare(b.date),
   )
@@ -196,6 +204,25 @@
               >
                 <IconFeedback /><span>Feedback</span>
               </button>
+              {#if puzzlePicker}
+                <button
+                  type="button"
+                  class="pill-btn"
+                  aria-haspopup="dialog"
+                  on:click={() => (pickerOpen = true)}
+                >
+                  <IconArchive /><span>Browse puzzles</span>
+                </button>
+              {:else if isArchived && dle.archive_url}
+                <a
+                  class="pill-btn"
+                  href={dle.archive_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <IconArchive /><span>Go to archive</span>
+                </a>
+              {/if}
               {#if isActive}
                 <div class="pill-btn fav-pill" class:favorited={isFavorited}>
                   <DleFavorite
@@ -293,14 +320,19 @@
           </dl>
 
           {#if isActive}
-            <div class="options-desktop">
-              <GameOptionsMenu {dle} />
+            <div class="below-facts">
+              <div class="options-desktop">
+                <GameOptionsMenu {dle} />
+              </div>
+              <BadgeEmbed {dle} />
             </div>
           {/if}
 
           {#if dle.videos?.length}
             <section class="videos" aria-labelledby="videos-title">
-              <h2 id="videos-title" class="videos-title">Videos</h2>
+              <h2 id="videos-title" class="videos-title">
+                Videos of {dle.name} gameplay
+              </h2>
               <ul class="video-list">
                 {#each dle.videos as video, i}
                   {@const yt = youtube(video.url)}
@@ -496,6 +528,18 @@
     </div>
   {/if}
 </div>
+
+{#if pickerOpen && puzzlePicker}
+  <PuzzlePickerModal
+    dleId={dle.id}
+    title={dle.name}
+    description={dle.description}
+    puzzles={puzzlePicker.puzzles}
+    sets={puzzlePicker.sets}
+    calendar={puzzlePicker.calendar}
+    onClose={() => (pickerOpen = false)}
+  />
+{/if}
 
 <style lang="postcss">
   .pill-btn {
@@ -784,12 +828,16 @@
     margin-top: -0.25rem;
   }
 
+  .below-facts {
+    @apply -mt-2 flex items-end justify-between gap-2;
+  }
+
   .options-desktop {
     @apply hidden lg:flex;
   }
 
   .facts {
-    @apply grid gap-x-4 gap-y-2 text-sm;
+    @apply m-0 grid gap-x-4 gap-y-2 rounded-sm bg-colorCardB p-3 text-sm;
     grid-template-columns: max-content 1fr;
   }
 

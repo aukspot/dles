@@ -4,12 +4,9 @@
   import PageIntro from "$lib/components/PageIntro.svelte"
   import SortableDleList from "$lib/components/Dles/SortableDleList.svelte"
   import ListFilter from "$lib/components/Dles/ListFilter.svelte"
-  import PuzzlePickerModal from "$lib/components/Dles/PuzzlePickerModal.svelte"
-  import { ARCHIVE_PUZZLES } from "$lib/js/archivePuzzles"
 
   const FALLBACK_CATEGORY = "Miscellaneous"
 
-  let pickerDle = null
   let sort = "name"
   let forward = true
   let category = ""
@@ -71,42 +68,8 @@
       resetLabel="Show all categories"
       groups={[{ label: "Categories", options: categoryOptions }]}
     />
-    <svelte:fragment slot="row-actions" let:dle>
-      {@const picker = ARCHIVE_PUZZLES[dle.id]}
-      {#if picker}
-        <button class="action" on:click={() => (pickerDle = dle)}>
-          Browse puzzles
-        </button>
-      {:else}
-        <a
-          class="action"
-          href={dle.archive_url ?? dle.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Go to archive
-        </a>
-      {/if}
-    </svelte:fragment>
-    <svelte:fragment slot="row-extra" let:dle>
-      {#if dle.notes && !ARCHIVE_PUZZLES[dle.id]}
-        <p class="notes">{dle.notes}</p>
-      {/if}
-    </svelte:fragment>
   </SortableDleList>
 </div>
-
-{#if pickerDle}
-  <PuzzlePickerModal
-    dleId={pickerDle.id}
-    title={pickerDle.name}
-    description={pickerDle.description}
-    puzzles={ARCHIVE_PUZZLES[pickerDle.id].puzzles}
-    sets={ARCHIVE_PUZZLES[pickerDle.id].sets}
-    calendar={ARCHIVE_PUZZLES[pickerDle.id].calendar}
-    onClose={() => (pickerDle = null)}
-  />
-{/if}
 
 <style lang="postcss">
   .archived-page :global(.title-line) {
@@ -115,20 +78,5 @@
 
   .count {
     @apply text-sm text-colorTextSoft;
-  }
-
-  .action {
-    @apply inline-block cursor-pointer rounded-md border-[1.5px] border-colorTextSofter
-           bg-colorCardC px-2.5 py-1 text-sm font-semibold text-colorText no-underline
-           transition-colors hover:border-colorText hover:bg-hover hover:text-colorText
-           active:bg-pressed;
-  }
-
-  .action:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  .notes {
-    @apply m-0 mt-1.5 text-xs leading-snug text-colorTextSofter;
   }
 </style>

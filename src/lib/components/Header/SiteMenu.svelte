@@ -35,7 +35,7 @@
     <ul class="group-card-rows link-list">
       <li>
         <a href="{base}/archived/">
-          Archived games<HeaderIcon name="chevronRight" size={16} />
+          Archived dles<HeaderIcon name="chevronRight" size={16} />
         </a>
       </li>
       {#if BLOG_ENABLED}
@@ -49,7 +49,9 @@
         <a href="{base}/changelog/">
           Changelog
           <span class="meta">
-            {#if lastUpdated}updated {formatDate(lastUpdated, { year: false })}{/if}
+            {#if lastUpdated}updated {formatDate(lastUpdated, {
+                year: false,
+              })}{/if}
             <HeaderIcon name="chevronRight" size={16} />
           </span>
         </a>
@@ -107,7 +109,6 @@
     @apply m-0 text-xs font-bold text-colorTextSoft;
   }
 
-
   .blog-card {
     @apply flex flex-col gap-1 rounded-lg border-2 border-colorBorder bg-colorCardC
            px-3.5 py-3 text-colorText no-underline;
@@ -120,7 +121,6 @@
   .blog-meta {
     @apply text-xs text-colorTextSoft;
   }
-
 
   .link-list a {
     @apply flex items-center justify-between gap-2 px-3 text-sm text-colorText no-underline;

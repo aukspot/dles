@@ -10,6 +10,7 @@
   let mounted = false
   let showSearchModal = false
   let addAnchor = null
+  let listEl = null
   let highlightCategories = null
 
   onMount(() => {
@@ -43,11 +44,12 @@
     onClose={() => (showSearchModal = false)}
     zIndex={1100}
     anchorEl={addAnchor}
+    alignEl={listEl}
   />
 {/if}
 
 <div class="favorites-layout">
-  <div class="favorites-container">
+  <div class="favorites-container" bind:this={listEl}>
     {#if !mounted}
       <div class="loading-container js-only">
         <span class="loading-text">LOADING</span>
