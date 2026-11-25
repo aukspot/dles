@@ -7,7 +7,10 @@ themes:
 - USA
 - Elections
 - Photos/Streetview
-status: active
+status: removed
 history:
 - date: '2026-03-14'
   event: added
+- date: '2026-11-22'
+  event: removed
+  reason: "Site no longer loads."

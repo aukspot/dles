@@ -6,10 +6,28 @@
     "date_added": "2026-10-27"
   },
   {
+    "name": "Dot Hopper",
+    "url": "https://dothopper.com",
+    "id": 880,
+    "date_added": "2026-11-15"
+  },
+  {
     "name": "Energle",
     "url": "https://energle.org",
     "id": 871,
     "date_added": "2026-10-27"
+  },
+  {
+    "name": "Factual",
+    "url": "https://playfactual.com",
+    "id": 881,
+    "date_added": "2026-11-15"
+  },
+  {
+    "name": "Huedle",
+    "url": "https://www.huedle.uk",
+    "id": 888,
+    "date_added": "2026-11-22"
   },
   {
     "name": "Language Tree",
@@ -18,16 +36,52 @@
     "date_added": "2026-10-27"
   },
   {
+    "name": "Letterrankd",
+    "url": "https://www.letterrankd.com",
+    "id": 891,
+    "date_added": "2026-11-22"
+  },
+  {
+    "name": "lost in translation",
+    "url": "https://lostintranslationdaily.com",
+    "id": 886,
+    "date_added": "2026-11-22"
+  },
+  {
+    "name": "LRNGdle",
+    "url": "https://lrngdle.com",
+    "id": 882,
+    "date_added": "2026-11-15"
+  },
+  {
     "name": "Mirror Mirror",
     "url": "https://mirrormirrorgame.com",
     "id": 876,
     "date_added": "2026-11-06"
   },
   {
+    "name": "Movie Timeliner",
+    "url": "https://movietimeliner.com",
+    "id": 892,
+    "date_added": "2026-11-22"
+  },
+  {
+    "name": "Music Timeliner",
+    "url": "https://musictimeliner.com",
+    "id": 890,
+    "date_added": "2026-11-22"
+  },
+  {
     "name": "Neograms",
     "url": "https://neograms.app",
     "id": 877,
     "date_added": "2026-11-06"
+  },
+  {
+    "name": "Panigma",
+    "url": "https://panigma.fr",
+    "id": 887,
+    "date_added": "2026-11-22"
   },
   {
     "name": "PetGuessr",
@@ -42,6 +96,24 @@
     "date_added": "2026-11-06"
   },
   {
+    "name": "Platedle",
+    "url": "https://platedle.day",
+    "id": 889,
+    "date_added": "2026-11-22"
+  },
+  {
+    "name": "Sporcle - Boxed In",
+    "url": "https://www.sporcle.com/boxed-in/play",
+    "id": 883,
+    "date_added": "2026-11-15"
+  },
+  {
+    "name": "Squigdle",
+    "url": "https://squigdle.com",
+    "id": 884,
+    "date_added": "2026-11-15"
+  },
+  {
     "name": "Summit",
     "url": "https://summitgame.io",
     "id": 874,
@@ -52,6 +124,12 @@
     "url": "https://www.merriam-webster.com/games/tagline",
     "id": 875,
     "date_added": "2026-10-27"
+  },
+  {
+    "name": "Tower of Questions",
+    "url": "https://towerofquestions.com",
+    "id": 885,
+    "date_added": "2026-11-15"
   },
   {
     "name": "Unlabeled",

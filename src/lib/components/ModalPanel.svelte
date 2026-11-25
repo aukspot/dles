@@ -56,7 +56,7 @@
 <style lang="postcss">
   .modal-panel {
     width: min(var(--modal-panel-width), 92vw);
-    max-height: 85vh;
+    max-height: calc(85vh - var(--bottom-ad-offset, 0px));
   }
 
   .modal-panel-body {

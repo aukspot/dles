@@ -69,6 +69,29 @@
     ]
   },
   {
+    "id": 721,
+    "name": "BallotGuessr",
+    "url": "https://ballotguessr.com/daily",
+    "description": "Guess how the region voted given a Google Streetview location. 5 rounds every day.",
+    "category": "Geography",
+    "themes": [
+      "USA",
+      "Elections",
+      "Photos/Streetview"
+    ],
+    "history": [
+      {
+        "date": "2026-03-14",
+        "event": "added"
+      },
+      {
+        "date": "2026-11-22",
+        "event": "removed",
+        "reason": "Site no longer loads."
+      }
+    ]
+  },
+  {
     "id": 20,
     "name": "BingeWatcher",
     "url": "https://bingewatcher.org",
@@ -527,6 +550,29 @@
     ]
   },
   {
+    "id": 641,
+    "name": "Humppadle",
+    "url": "https://www.humppadle.de",
+    "description": "Guess the original song based on a cover by the Finnish Humppa band El\u00e4kel\u00e4iset.",
+    "category": "Music",
+    "themes": [
+      "Listening",
+      "Songs"
+    ],
+    "history": [
+      {
+        "date": "2026-01-23",
+        "event": "added"
+      },
+      {
+        "date": "2026-11-15",
+        "event": "removed",
+        "reason": "Songs no longer load."
+      }
+    ],
+    "screenshot": "/screenshots/0641-humppadle.webp"
+  },
+  {
     "id": 183,
     "name": "IYKYK",
     "url": "https://daily.iykyk.com",
@@ -575,6 +621,27 @@
       {
         "date": "2025-07-06",
         "event": "removed"
+      }
+    ]
+  },
+  {
+    "id": 476,
+    "name": "Keyboard Lines",
+    "url": "https://keyboardlines.com",
+    "description": "Determine the mystery word just by following the swipe line on the keyboard.",
+    "category": "Words",
+    "themes": [
+      "Decoding"
+    ],
+    "history": [
+      {
+        "date": "2025-08-30",
+        "event": "added"
+      },
+      {
+        "date": "2026-11-22",
+        "event": "removed",
+        "reason": "No longer a game, now a site about the history of keyboards."
       }
     ]
   },
@@ -946,6 +1013,27 @@
         "date": "2026-01-11",
         "event": "removed",
         "reason": "No longer available."
+      }
+    ]
+  },
+  {
+    "id": 554,
+    "name": "Phrasicle",
+    "url": "https://phrasicle.com",
+    "description": "Fill in the rows with chains of two-word phrases, then solve the mystery phrase using what you've learned.",
+    "category": "Words",
+    "themes": [
+      "Word Ladders"
+    ],
+    "history": [
+      {
+        "date": "2025-11-23",
+        "event": "added"
+      },
+      {
+        "date": "2026-11-22",
+        "event": "removed",
+        "reason": "No more daily puzzles."
       }
     ]
   },
@@ -1511,6 +1599,28 @@
         "reason": "Reports of malware after game completion."
       }
     ]
+  },
+  {
+    "id": 435,
+    "name": "Wordcell",
+    "url": "https://gamebunny.app/wordcell",
+    "description": "Launch the ball around the board to collect letters and compose the hidden words.",
+    "category": "Words",
+    "themes": [
+      "Letter Reveal"
+    ],
+    "history": [
+      {
+        "date": "2025-05-08",
+        "event": "added"
+      },
+      {
+        "date": "2026-11-15",
+        "event": "removed",
+        "reason": "Game has concluded. Paid archive available."
+      }
+    ],
+    "screenshot": "/screenshots/0435-wordcell.webp"
   },
   {
     "id": 442,

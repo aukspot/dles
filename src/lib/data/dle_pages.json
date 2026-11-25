@@ -563,26 +563,6 @@
       "screenshot": "/screenshots/0723-ballot-blocks.webp"
     },
     {
-      "slug": "ballotguessr",
-      "status": "active",
-      "id": 721,
-      "name": "BallotGuessr",
-      "url": "https://ballotguessr.com/daily",
-      "description": "Guess how the region voted given a Google Streetview location. 5 rounds every day.",
-      "category": "Geography",
-      "themes": [
-        "USA",
-        "Elections",
-        "Photos/Streetview"
-      ],
-      "history": [
-        {
-          "date": "2026-03-14",
-          "event": "added"
-        }
-      ]
-    },
-    {
       "slug": "bandle",
       "status": "active",
       "id": 15,
@@ -1113,7 +1093,7 @@
       "id": 680,
       "name": "Cadgy",
       "url": "https://cadgy.net",
-      "description": "Make valid 5-letter words by selecting one letter from each column.",
+      "description": "Make words by selecting letters from each of the 5 columns.",
       "category": "Words",
       "themes": [
         "Anagrams"
@@ -3319,6 +3299,21 @@
       "screenshot": "/screenshots/0098-dordle.webp"
     },
     {
+      "slug": "dot-hopper",
+      "status": "active",
+      "id": 880,
+      "name": "Dot Hopper",
+      "url": "https://dothopper.com",
+      "description": "Remove dots by making them hop over each other. Try to end with as few dots as you can.",
+      "category": "Math/Logic",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "dotadle",
       "status": "active",
       "id": 99,
@@ -3604,25 +3599,6 @@
       "screenshot": "/screenshots/0546-equations.webp"
     },
     {
-      "slug": "eruptle",
-      "status": "active",
-      "id": 110,
-      "name": "Eruptle",
-      "url": "https://eruptle.app",
-      "description": "Guess the 10 items that fit the prompt, kind of like Family Feud.",
-      "category": "Trivia",
-      "themes": [
-        "Guess the List"
-      ],
-      "history": [
-        {
-          "date": "2024-07-20",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0110-eruptle.webp"
-    },
-    {
       "slug": "estimania",
       "status": "active",
       "id": 809,
@@ -3796,6 +3772,21 @@
         }
       ],
       "screenshot": "/screenshots/0117-factle-sports.webp"
+    },
+    {
+      "slug": "factual",
+      "status": "active",
+      "id": 881,
+      "name": "Factual",
+      "url": "https://playfactual.com",
+      "description": "Guess where the last item goes on each of the 6 charts! Score points based on how close you were.",
+      "category": "Estimation",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "far-out",
@@ -4322,7 +4313,7 @@
       "id": 857,
       "name": "Freehand",
       "url": "https://freehand.fun",
-      "description": "Six perception-based estimation challenges, play them all to compete in the daily gauntlet.",
+      "description": "Five perception-based estimation challenges, play them all to compete in the daily gauntlet.",
       "category": "Estimation",
       "themes": [
         "Perception",
@@ -5824,6 +5815,21 @@
       "screenshot": "/screenshots/0172-howlongtobeat-daily-challenge.webp"
     },
     {
+      "slug": "huedle",
+      "status": "active",
+      "id": 888,
+      "name": "Huedle",
+      "url": "https://www.huedle.uk",
+      "description": "Swap color tiles to rebuild today's gradient.",
+      "category": "Colors",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "huewords",
       "status": "active",
       "id": 173,
@@ -5841,26 +5847,6 @@
         }
       ],
       "screenshot": "/screenshots/0173-huewords.webp"
-    },
-    {
-      "slug": "humppadle",
-      "status": "active",
-      "id": 641,
-      "name": "Humppadle",
-      "url": "https://www.humppadle.de",
-      "description": "Guess the original song based on a cover by the Finnish Humppa band El\u00e4kel\u00e4iset.",
-      "category": "Music",
-      "themes": [
-        "Listening",
-        "Songs"
-      ],
-      "history": [
-        {
-          "date": "2026-01-23",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0641-humppadle.webp"
     },
     {
       "slug": "i-called-game",
@@ -6103,7 +6089,7 @@
       "status": "active",
       "id": 611,
       "name": "Jigsy",
-      "url": "https://jigsy.app",
+      "url": "https://jigsy.app/daily/",
       "description": "Perfectly fill in the grid with shapes that you can scale and rotate. 3 difficult levels.",
       "category": "Shapes/Patterns",
       "themes": [
@@ -6251,24 +6237,6 @@
         }
       ],
       "screenshot": "/screenshots/0187-karat.webp"
-    },
-    {
-      "slug": "keyboard-lines",
-      "status": "active",
-      "id": 476,
-      "name": "Keyboard Lines",
-      "url": "https://keyboardlines.com",
-      "description": "Determine the mystery word just by following the swipe line on the keyboard.",
-      "category": "Words",
-      "themes": [
-        "Decoding"
-      ],
-      "history": [
-        {
-          "date": "2025-08-30",
-          "event": "added"
-        }
-      ]
     },
     {
       "slug": "keyword",
@@ -6728,6 +6696,21 @@
         }
       ],
       "screenshot": "/screenshots/0194-letterloop.webp"
+    },
+    {
+      "slug": "letterrankd",
+      "status": "active",
+      "id": 891,
+      "name": "Letterrankd",
+      "url": "https://www.letterrankd.com",
+      "description": "Guess which movie ranks higher on Letterboxd, 10 rounds daily.",
+      "category": "Movies/TV",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "lex-games-by-a-vowel",
@@ -7267,6 +7250,36 @@
         }
       ],
       "screenshot": "/screenshots/0773-lazy-river.webp"
+    },
+    {
+      "slug": "lost-in-translation",
+      "status": "active",
+      "id": 886,
+      "name": "lost in translation",
+      "url": "https://lostintranslationdaily.com",
+      "description": "Guess today's movie based on what it is called in other countries.",
+      "category": "Movies/TV",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
+    },
+    {
+      "slug": "lrngdle",
+      "status": "active",
+      "id": 882,
+      "name": "LRNGdle",
+      "url": "https://lrngdle.com",
+      "description": "Roll a string of 7 English letters and score points based on its properties.",
+      "category": "Novelty",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "luckle",
@@ -8019,6 +8032,21 @@
       "screenshot": "/screenshots/0240-movie-snake.webp"
     },
     {
+      "slug": "movie-timeliner",
+      "status": "active",
+      "id": 892,
+      "name": "Movie Timeliner",
+      "url": "https://movietimeliner.com",
+      "description": "Place the movies in chronological order, one by one.",
+      "category": "Movies/TV",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "movie-to-movie",
       "status": "active",
       "id": 241,
@@ -8163,6 +8191,21 @@
         }
       ],
       "screenshot": "/screenshots/0246-murdle.webp"
+    },
+    {
+      "slug": "music-timeliner",
+      "status": "active",
+      "id": 890,
+      "name": "Music Timeliner",
+      "url": "https://musictimeliner.com",
+      "description": "Place each song on the timeline based on its audio preview.",
+      "category": "Music",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "musicle",
@@ -9203,6 +9246,21 @@
       "screenshot": "/screenshots/0274-palwordle.webp"
     },
     {
+      "slug": "panigma",
+      "status": "active",
+      "id": 887,
+      "name": "Panigma",
+      "url": "https://panigma.fr",
+      "description": "Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.",
+      "category": "Trivia",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "parlorbox",
       "status": "active",
       "id": 490,
@@ -9441,24 +9499,6 @@
       "screenshot": "/screenshots/0873-petguessr.webp"
     },
     {
-      "slug": "phrasicle",
-      "status": "active",
-      "id": 554,
-      "name": "Phrasicle",
-      "url": "https://phrasicle.com",
-      "description": "Fill in the rows with chains of two-word phrases, then solve the mystery phrase using what you've learned.",
-      "category": "Words",
-      "themes": [
-        "Word Ladders"
-      ],
-      "history": [
-        {
-          "date": "2025-11-23",
-          "event": "added"
-        }
-      ]
-    },
-    {
       "slug": "phrasle",
       "status": "active",
       "id": 279,
@@ -9645,6 +9685,21 @@
         }
       ],
       "screenshot": "/screenshots/0283-planespottle.webp"
+    },
+    {
+      "slug": "platedle",
+      "status": "active",
+      "id": 889,
+      "name": "Platedle",
+      "url": "https://platedle.day",
+      "description": "Guess the US State based on the cropped license plate.",
+      "category": "Geography",
+      "history": [
+        {
+          "date": "2026-11-22",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "plausible",
@@ -12005,6 +12060,21 @@
       "screenshot": "/screenshots/0633-spongedle.webp"
     },
     {
+      "slug": "sporcle-boxed-in",
+      "status": "active",
+      "id": 883,
+      "name": "Sporcle - Boxed In",
+      "url": "https://www.sporcle.com/boxed-in/play",
+      "description": "Put today's word search back together.",
+      "category": "Words",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "sporcle-chess-attack",
       "status": "active",
       "id": 839,
@@ -12213,6 +12283,21 @@
         }
       ],
       "screenshot": "/screenshots/0361-squeezy.webp"
+    },
+    {
+      "slug": "squigdle",
+      "status": "active",
+      "id": 884,
+      "name": "Squigdle",
+      "url": "https://squigdle.com",
+      "description": "Arrange the squiggles, then doodle around them to make a piece of art. Then name it and see what others drew!",
+      "category": "Novelty",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
     },
     {
       "slug": "squirdle-daily",
@@ -13714,6 +13799,21 @@
       "screenshot": "/screenshots/0397-top-5.webp"
     },
     {
+      "slug": "tower-of-questions",
+      "status": "active",
+      "id": 885,
+      "name": "Tower of Questions",
+      "url": "https://towerofquestions.com",
+      "description": "Ascend the tower of questions without getting any answers wrong. Use your relics if you need them!",
+      "category": "Trivia",
+      "history": [
+        {
+          "date": "2026-11-15",
+          "event": "added"
+        }
+      ]
+    },
+    {
       "slug": "tracell",
       "status": "active",
       "id": 399,
@@ -14927,25 +15027,6 @@
       "screenshot": "/screenshots/0564-wordamid.webp"
     },
     {
-      "slug": "wordcell",
-      "status": "active",
-      "id": 435,
-      "name": "Wordcell",
-      "url": "https://gamebunny.app/wordcell",
-      "description": "Launch the ball around the board to collect letters and compose the hidden words.",
-      "category": "Words",
-      "themes": [
-        "Letter Reveal"
-      ],
-      "history": [
-        {
-          "date": "2025-05-08",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0435-wordcell.webp"
-    },
-    {
       "slug": "wordcrux",
       "status": "active",
       "id": 436,
@@ -15707,6 +15788,30 @@
       "screenshot": "/screenshots/0070-couplit.webp"
     },
     {
+      "slug": "eruptle",
+      "status": "archived",
+      "id": 110,
+      "name": "Eruptle",
+      "url": "https://eruptle.app",
+      "description": "Guess the 10 items that fit the prompt, kind of like Family Feud.",
+      "category": "Trivia",
+      "themes": [
+        "Guess the List"
+      ],
+      "archive_url": "https://eruptle.app/explore/archive",
+      "history": [
+        {
+          "date": "2024-07-20",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-22",
+          "event": "archived"
+        }
+      ],
+      "screenshot": "/screenshots/0110-eruptle.webp"
+    },
+    {
       "slug": "guessten",
       "status": "archived",
       "id": 155,
@@ -15963,6 +16068,31 @@
           "date": "2024-11-24",
           "event": "removed",
           "reason": "Game does not load most days."
+        }
+      ]
+    },
+    {
+      "slug": "ballotguessr",
+      "status": "removed",
+      "id": 721,
+      "name": "BallotGuessr",
+      "url": "https://ballotguessr.com/daily",
+      "description": "Guess how the region voted given a Google Streetview location. 5 rounds every day.",
+      "category": "Geography",
+      "themes": [
+        "USA",
+        "Elections",
+        "Photos/Streetview"
+      ],
+      "history": [
+        {
+          "date": "2026-03-14",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-22",
+          "event": "removed",
+          "reason": "Site no longer loads."
         }
       ]
     },
@@ -16475,6 +16605,31 @@
       ]
     },
     {
+      "slug": "humppadle",
+      "status": "removed",
+      "id": 641,
+      "name": "Humppadle",
+      "url": "https://www.humppadle.de",
+      "description": "Guess the original song based on a cover by the Finnish Humppa band El\u00e4kel\u00e4iset.",
+      "category": "Music",
+      "themes": [
+        "Listening",
+        "Songs"
+      ],
+      "history": [
+        {
+          "date": "2026-01-23",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-15",
+          "event": "removed",
+          "reason": "Songs no longer load."
+        }
+      ],
+      "screenshot": "/screenshots/0641-humppadle.webp"
+    },
+    {
       "slug": "iykyk",
       "status": "removed",
       "id": 183,
@@ -16529,6 +16684,29 @@
         {
           "date": "2025-07-06",
           "event": "removed"
+        }
+      ]
+    },
+    {
+      "slug": "keyboard-lines",
+      "status": "removed",
+      "id": 476,
+      "name": "Keyboard Lines",
+      "url": "https://keyboardlines.com",
+      "description": "Determine the mystery word just by following the swipe line on the keyboard.",
+      "category": "Words",
+      "themes": [
+        "Decoding"
+      ],
+      "history": [
+        {
+          "date": "2025-08-30",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-22",
+          "event": "removed",
+          "reason": "No longer a game, now a site about the history of keyboards."
         }
       ]
     },
@@ -16940,6 +17118,29 @@
           "date": "2026-01-11",
           "event": "removed",
           "reason": "No longer available."
+        }
+      ]
+    },
+    {
+      "slug": "phrasicle",
+      "status": "removed",
+      "id": 554,
+      "name": "Phrasicle",
+      "url": "https://phrasicle.com",
+      "description": "Fill in the rows with chains of two-word phrases, then solve the mystery phrase using what you've learned.",
+      "category": "Words",
+      "themes": [
+        "Word Ladders"
+      ],
+      "history": [
+        {
+          "date": "2025-11-23",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-22",
+          "event": "removed",
+          "reason": "No more daily puzzles."
         }
       ]
     },
@@ -17563,6 +17764,30 @@
           "reason": "Reports of malware after game completion."
         }
       ]
+    },
+    {
+      "slug": "wordcell",
+      "status": "removed",
+      "id": 435,
+      "name": "Wordcell",
+      "url": "https://gamebunny.app/wordcell",
+      "description": "Launch the ball around the board to collect letters and compose the hidden words.",
+      "category": "Words",
+      "themes": [
+        "Letter Reveal"
+      ],
+      "history": [
+        {
+          "date": "2025-05-08",
+          "event": "added"
+        },
+        {
+          "date": "2026-11-15",
+          "event": "removed",
+          "reason": "Game has concluded. Paid archive available."
+        }
+      ],
+      "screenshot": "/screenshots/0435-wordcell.webp"
     },
     {
       "slug": "wordlinx",
