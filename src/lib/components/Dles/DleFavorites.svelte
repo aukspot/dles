@@ -63,7 +63,7 @@
     {:else}
       <FavoritesList
         section="favorites-page"
-        showCategory={true}
+        showCategory={false}
         showGameIcons
         viewMode="grid"
         {highlightCategories}

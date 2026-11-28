@@ -58,6 +58,10 @@
   import HiddenDlesModal from "$lib/components/Dles/HiddenDlesModal.svelte"
   import GameFeedbackPopup from "$lib/components/Dles/GameFeedbackPopup.svelte"
   import MarkedDlesModal from "$lib/components/Dles/MarkedDlesModal.svelte"
+  import { initAuth, showSignInModal } from "$lib/stores/authStore.js"
+  import SignInModal from "$lib/components/SignInModal.svelte"
+  import AccountChoiceModal from "$lib/components/AccountChoiceModal.svelte"
+  import { accountChoice } from "$lib/js/sync.js"
 
   function initializeDles() {
     $dles = dles_json
@@ -88,6 +92,7 @@
     $showCategoriesModal = false
     $showHiddenDlesModal = false
     $showMarkedDlesModal = false
+    $showSignInModal = false
     $feedbackDle = null
     $poppedUpDle = ""
   })
@@ -175,7 +180,10 @@
     currentDlesOfTheWeek["dle_ids"].includes(dle.id),
   )
 
-  onMount(() => trackBottomAdOffset())
+  onMount(() => {
+    initAuth()
+    return trackBottomAdOffset()
+  })
 
   const AD_FREE_ROUTES = new Set(["/privacy"])
   let sidebarZonesRegistered = false
@@ -292,6 +300,14 @@
 
 {#if $showSettingsModal}
   <SettingsModal onClose={() => ($showSettingsModal = false)} />
+{/if}
+
+{#if $accountChoice}
+  <AccountChoiceModal />
+{/if}
+
+{#if $showSignInModal}
+  <SignInModal onClose={() => ($showSignInModal = false)} />
 {/if}
 
 {#if $showCategoriesModal}

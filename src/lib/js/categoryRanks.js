@@ -25,7 +25,7 @@ export const defaultRanks = {
   Words: 19,
 }
 
-function mergeWithDefaults(storedRanks) {
+export function mergeWithDefaults(storedRanks) {
   const defaultOrder = Object.keys(defaultRanks).sort(
     (a, b) => defaultRanks[a] - defaultRanks[b],
   )

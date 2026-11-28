@@ -6,13 +6,14 @@
 <div>
   <h1>Privacy Policy</h1>
   <p class="updated">
-    Last updated: <time datetime="2026-11-25">November 25, 2026</time>
+    Last updated: <time datetime="2026-11-28">November 28, 2026</time>
   </p>
 
   <section>
     <p>
-      This policy explains what data The Dles collects and how it is used. We do
-      not require accounts and do not ask for personal information.
+      This policy explains what data The Dles collects and how it is used.
+      Accounts are optional. If you don't sign in, we don't ask for any personal
+      information.
     </p>
   </section>
 
@@ -20,10 +21,47 @@
     <h2>Data Stored on Your Device</h2>
     <p>
       Your favorites and settings are saved in your browser's local storage.
-      This data never leaves your device and is deleted when you clear your
-      browser data. You can optionally export your favorites to transfer them
-      between devices, this is done via copy/paste or download/upload of a
-      simple text file.
+      Unless you sign in, this data never leaves your device and is deleted when
+      you clear your browser data. You can optionally export your favorites to
+      transfer them between devices, this is done via copy/paste or
+      download/upload of a simple text file.
+    </p>
+  </section>
+
+  <section id="accounts">
+    <h2>Accounts and Sync</h2>
+    <p>
+      You can sign in to keep your favorites and settings on all your devices.
+      When you do, we store:
+    </p>
+    <ul>
+      <li>
+        Your email address, and the name and profile picture from the account
+        you signed in with (such as Google, Discord, or GitHub).
+      </li>
+      <li>
+        The data you sync: favorites, hidden dles, dles played today, poll
+        votes, and your settings (except display settings like theme and text
+        size, which stay on each device).
+      </li>
+    </ul>
+    <p>
+      This data is stored with <a
+        href="https://supabase.com/privacy"
+        target="_blank"
+        rel="noopener noreferrer">Supabase</a
+      >, which hosts our accounts and database. Sign-in emails are sent through
+      a service called
+      <a
+        href="https://resend.com/legal/privacy-policy"
+        target="_blank"
+        rel="noopener noreferrer">Resend</a
+      >.
+    </p>
+    <p>
+      You can delete your account at any time from Settings &gt; Account &gt;
+      Delete account. This immediately removes your account and everything
+      synced to it, and by default also clears the copy saved on your device.
     </p>
   </section>
 
@@ -98,9 +136,11 @@
     <h2>Your Rights</h2>
     <p>
       Depending on where you live (e.g. under GDPR or CCPA), you may have the
-      right to access, delete, or object to the processing of your data. Since
-      we don't store personal data ourselves, most requests are best directed to
-      the third parties above. You can also contact us below.
+      right to access, delete, or object to the processing of your data. If you
+      have an account, you can delete it and its data yourself from Settings.
+      For anything else, including a copy of your account data, contact us
+      below. Requests about analytics or ads are best directed to the third
+      parties above.
     </p>
   </section>
 

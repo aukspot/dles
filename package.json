@@ -10,7 +10,6 @@
   },
   "devDependencies": {
     "@neoconfetti/svelte": "^1.0.0",
-    "@supabase/supabase-js": "^2.39.6",
     "@sveltejs/adapter-auto": "^3.0.0",
     "@sveltejs/adapter-static": "^3.0.1",
     "@sveltejs/kit": "^2.0.0",
@@ -33,6 +32,7 @@
   "type": "module",
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2",
     "svelte-dnd-action": "^0.9.68",
     "svelte-floating-ui": "^1.6.2"
   }

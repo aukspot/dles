@@ -228,6 +228,9 @@
         ) {
           document.documentElement.classList.add('dark');
         }
+        if (Object.keys(localStorage).some(function (k) { return /^sb-.+-auth-token$/.test(k); })) {
+          document.documentElement.classList.add('has-session');
+        }
       })();
     }
   </script>

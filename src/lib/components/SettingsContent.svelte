@@ -15,10 +15,20 @@
   import { page } from "$app/stores"
   import { isLocalStorageAvailable } from "$lib/js/utilities"
   import { useTheme } from "$lib/composables/useTheme"
+  import { authEnabled } from "$lib/js/supabase.js"
+  import { user, authReady, showSignInModal } from "$lib/stores/authStore.js"
+  import { syncStatus, lastSyncedAt, syncLabel } from "$lib/js/sync.js"
+
+  let now = Date.now()
+  onMount(() => {
+    const timer = setInterval(() => (now = Date.now()), 30000)
+    return () => clearInterval(timer)
+  })
 
   export let childModalOpen = false
 
-  $: childModalOpen = $showHiddenDlesModal || $showMarkedDlesModal
+  $: childModalOpen =
+    $showHiddenDlesModal || $showMarkedDlesModal || $showSignInModal
 
   const homeSections = [
     { id: "dlesOfTheWeek", label: "Dles of the week" },
@@ -82,6 +92,39 @@
 </script>
 
 <div class="settings card-container">
+  {#if authEnabled && $authReady}
+    {#if $user}
+      <section class="group-card" aria-labelledby="settings-account">
+        <div class="group-card-head">
+          <h3 id="settings-account" class="group-card-title">Account</h3>
+          <span
+            class="group-card-meta"
+            class:sync-error={$syncStatus === "error"}
+          >
+            {syncLabel($syncStatus, $lastSyncedAt, now)}
+          </span>
+        </div>
+        <ul class="group-card-rows">
+          <li>
+            <button
+              type="button"
+              class="row row-button"
+              on:click={() => ($showSignInModal = true)}
+            >
+              <span class="row-label truncate">
+                {$user.email ?? $user.name ?? "Signed in"}
+              </span>
+              <span class="row-meta">
+                Account
+                <HeaderIcon name="chevronRight" size={16} />
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    {/if}
+  {/if}
+
   <section class="group-card" aria-labelledby="settings-display">
     <div class="group-card-head">
       <h3 id="settings-display" class="group-card-title">Display</h3>
@@ -252,6 +295,23 @@
     .toggle-row {
       @apply justify-between;
     }
+  }
+
+  .sync-error {
+    @apply text-red-700 dark:text-red-400;
+  }
+
+  .signed-out {
+    @apply flex items-center gap-3 px-3 py-2.5;
+  }
+
+  .signed-out-text {
+    @apply m-0 flex-1 text-xs text-colorTextSoft;
+  }
+
+  .sign-in {
+    @apply flex-shrink-0;
+    min-height: 2.75rem;
   }
 
   .settings :is(button, input):focus-visible {

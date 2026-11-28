@@ -93,7 +93,7 @@
         Found <strong>{filteredDles.length}</strong>
         {filteredDles.length === 1 ? "dle" : "dles"}
       {:else}
-        Showing all <strong>{filteredDles.length}</strong>
+        Showing <strong>{filteredDles.length}</strong>
         {scoped ? $pageScope.label.replace(/^your /, "") : "dles"}
       {/if}
     </div>
@@ -131,7 +131,7 @@
               </div>
               <div class="dle-details">
                 <div class="dle-name">{dle.name}</div>
-                <div class="dle-category">{dle.category}</div>
+                <!-- <div class="dle-category">{dle.category}</div> -->
               </div>
             </div>
             {#if $hiddenDleIdsSet.has(dle.id)}
@@ -190,7 +190,7 @@
   }
 
   .result-item {
-    @apply flex w-full cursor-pointer items-center justify-between border-none p-2 pr-3 text-left
+    @apply flex w-full cursor-pointer items-center justify-between border-none p-1 pr-2 text-left
            text-colorText no-underline hover:text-colorText;
     transition: background-color 0.15s ease;
   }

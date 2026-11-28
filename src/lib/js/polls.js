@@ -39,6 +39,12 @@ function createPollResponsesStore() {
         return newResponses
       })
     },
+    replace: (responses) => {
+      set(responses)
+      if (browser) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(responses))
+      }
+    },
     getAnswer: (pollId, currentState) => {
       return currentState[pollId]
     },

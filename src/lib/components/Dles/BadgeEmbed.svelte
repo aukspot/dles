@@ -91,7 +91,7 @@
 
 <style lang="postcss">
   .trigger-btn {
-    @apply ml-auto cursor-pointer rounded-sm border-0 bg-transparent p-0 text-xs font-semibold
+    @apply ml-auto cursor-pointer rounded-sm border-0 bg-transparent p-0 text-xs
            text-colorTextSoft underline underline-offset-2 hover:text-colorText;
   }
 

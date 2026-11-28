@@ -46,6 +46,10 @@ function createHiddenStore(storageKey, initialValue) {
       set({})
       persist({})
     },
+    replace: (value) => {
+      set(value)
+      persist(value)
+    },
   }
 }
 

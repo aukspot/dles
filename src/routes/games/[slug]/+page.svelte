@@ -352,7 +352,7 @@
                       target="_blank"
                       rel="noopener noreferrer">{link.title}</a
                     >
-                    <span class="link-host">{hostOf(link.url)}</span>
+                    <!-- <span class="link-host">{hostOf(link.url)}</span> -->
                     {#if link.description}
                       <div class="link-description">{link.description}</div>
                     {/if}
@@ -1060,7 +1060,7 @@
   }
 
   .link-title {
-    @apply font-semibold text-colorLink underline underline-offset-2;
+    @apply text-colorLink underline underline-offset-2;
   }
 
   .link-host {
@@ -1081,7 +1081,7 @@
   }
 
   .news-headline {
-    @apply font-semibold text-colorLink underline underline-offset-2;
+    @apply text-colorLink underline underline-offset-2;
   }
 
   .news-meta {

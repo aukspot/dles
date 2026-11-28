@@ -29,6 +29,9 @@
 <style lang="postcss">
   .logo-link {
     @apply inline-flex text-colorText no-underline rounded-md;
+    --tile-width: 1.5rem;
+    --tile-border-width: 0.125rem;
+    --tile-border-color: rgb(var(--colors-colorTextSoft));
   }
 
   .logo-link:hover {
@@ -41,33 +44,46 @@
 
   .logo {
     @apply m-0 flex flex-col items-start font-mono font-bold;
-    gap: 0.1875rem;
+    gap: 0.15rem;
   }
 
   .tiles {
-    @apply flex;
-    gap: 0.125rem;
+    @apply flex overflow-hidden rounded-md;
+    border-width: var(--tile-border-width);
+    border-color: var(--tile-border-color);
   }
 
   .the {
-    @apply leading-none;
+    @apply leading-none text-colorTextSofter;
     font-size: 0.625rem;
     letter-spacing: 0.08em;
+    padding-left: 0.45rem;
   }
 
   .tile {
     @apply flex items-center justify-center border-colorBorder
-           text-zinc-900 dark:text-white leading-none;
-    width: 1.5rem;
-    height: 1.5rem;
+           text-colorText dark:text-white leading-none;
+    width: var(--tile-width);
+    height: calc(var(--tile-width) - var(--tile-border-width));
     font-size: 0.9375rem;
-    border-width: 1.5px;
-    border-radius: 0.25rem;
+    &:last-child {
+      width: calc(var(--tile-width) - var(--tile-border-width));
+    }
+    /* border-width: 1.5px; */
+    /* border-radius: 0.25rem; */
+  }
+
+  .tile:not(:last-child) {
+    border-right: var(--tile-border-width) solid var(--tile-border-color);
   }
 
   @media (min-width: 48em) {
+    .logo-link {
+      --tile-width: 1.65rem;
+    }
+
     .tiles {
-      gap: 0.1875rem;
+      gap: 0rem;
     }
 
     .the {
@@ -75,10 +91,7 @@
     }
 
     .tile {
-      width: 1.75rem;
-      height: 1.75rem;
-      font-size: 1.0625rem;
-      border-width: 2px;
+      font-size: 1.15rem;
     }
   }
 

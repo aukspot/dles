@@ -16,6 +16,15 @@
   import SiteMenu from "./Header/SiteMenu.svelte"
   import Modal from "./Modal.svelte"
   import SettingsContent from "./SettingsContent.svelte"
+  import { user, authReady, showSignInModal } from "$lib/stores/authStore.js"
+  import { authConfigured } from "$lib/js/supabase.js"
+
+  $: initial = ($user?.name || $user?.email || "?")
+    .trim()
+    .charAt(0)
+    .toUpperCase()
+  let avatarFailed = false
+  $: if ($user?.avatarUrl) avatarFailed = false
 
   $: routeId = $page.route.id
   $: isHome = routeId === "/"
@@ -217,6 +226,58 @@
             </div>
           {/if}
         </div>
+        {#if $authReady}
+          {#if $user}
+            <button
+              type="button"
+              class="action-btn account-btn"
+              aria-haspopup="dialog"
+              on:click={() => ($showSignInModal = true)}
+            >
+              {#if $user.avatarUrl && !avatarFailed}
+                <img
+                  class="avatar"
+                  src={$user.avatarUrl}
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  on:error={() => (avatarFailed = true)}
+                />
+              {:else}
+                <span class="initial" aria-hidden="true">{initial}</span>
+              {/if}
+              <span class="sr-only">Account</span>
+            </button>
+          {:else}
+            <button
+              type="button"
+              class="action-btn sign-in-btn"
+              aria-haspopup="dialog"
+              on:click={() => ($showSignInModal = true)}
+            >
+              <span class="mobile-only flex"
+                ><HeaderIcon name="person" size={20} /></span
+              >
+              <span class="action-label">Sign in</span>
+            </button>
+          {/if}
+        {:else if authConfigured}
+          <!-- Holds the button's space until auth loads; app.html sets has-session -->
+          <span
+            class="action-btn account-btn placeholder signed-in-placeholder"
+            aria-hidden="true"
+          >
+            <span class="initial"></span>
+          </span>
+          <span
+            class="action-btn sign-in-btn placeholder signed-out-placeholder"
+            aria-hidden="true"
+          >
+            <span class="mobile-only flex"
+              ><HeaderIcon name="person" size={20} /></span
+            >
+            <span class="action-label">Sign in</span>
+          </span>
+        {/if}
         <button
           type="button"
           class="action-btn mobile-only"
@@ -314,6 +375,11 @@
 
     .actions {
       margin-bottom: 0;
+    }
+
+    .account-btn,
+    .sign-in-btn {
+      order: -1;
     }
   }
 
@@ -439,6 +505,50 @@
     display: none;
   }
 
+  .account-btn {
+    @apply px-0;
+  }
+
+  .placeholder {
+    visibility: hidden;
+  }
+
+  .signed-in-placeholder,
+  :global(html.has-session) .signed-out-placeholder {
+    display: none;
+  }
+
+  :global(html.has-session) .signed-in-placeholder {
+    display: flex;
+  }
+
+  .account-btn:not(.placeholder),
+  .sign-in-btn:not(.placeholder) {
+    animation: fade-in 200ms ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .account-btn:not(.placeholder),
+    .sign-in-btn:not(.placeholder) {
+      animation: none;
+    }
+  }
+
+  .avatar,
+  .initial {
+    @apply h-8 w-8 rounded-full;
+  }
+
+  .initial {
+    @apply flex items-center justify-center bg-colorText text-sm font-bold text-colorBackground;
+  }
+
   .dot {
     @apply absolute right-1 top-1 h-2.5 w-2.5 rounded-full border border-colorBorder bg-red-500;
   }
@@ -464,6 +574,15 @@
 
     .action-label {
       @apply not-sr-only;
+    }
+
+    .sign-in-btn,
+    .sign-in-btn:hover {
+      @apply border-colorBorder bg-colorText font-bold text-colorBackground;
+    }
+
+    .sign-in-btn:hover {
+      @apply bg-colorTextSoft;
     }
 
     /* The tabs reach down to the divider, which doubles as the bottom edge of

@@ -254,9 +254,11 @@
     <div class="dle-card empty-state">
       <p class="empty-message">No favorites yet.</p>
       <div class="empty-actions">
-        <button class="card-btn" on:click={openSearchModal}>
-          <IconPlus /> Add a favorite
-        </button>
+        {#if section !== "favorites-page"}
+          <button class="card-btn" on:click={openSearchModal}>
+            <IconPlus /> Add a favorite
+          </button>
+        {/if}
         <button class="card-btn" on:click={openTransfer}>
           <IconUpload /> Import
         </button>
