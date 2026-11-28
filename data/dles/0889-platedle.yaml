@@ -3,6 +3,8 @@ name: Platedle
 url: https://platedle.day
 description: Guess the US State based on the cropped license plate.
 category: Geography
+themes:
+- USA
 status: active
 history:
 - date: '2026-11-22'

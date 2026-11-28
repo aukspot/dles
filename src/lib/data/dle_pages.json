@@ -2587,6 +2587,12 @@
           "event": "added"
         }
       ],
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_cheeses",
+          "title": "List of cheeses - Wikipedia"
+        }
+      ],
       "screenshot": "/screenshots/0586-curdle.webp"
     },
     {
@@ -2815,6 +2821,12 @@
         {
           "date": "2025-12-20",
           "event": "added"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_cheeses",
+          "title": "List of cheeses - Wikipedia"
         }
       ],
       "screenshot": "/screenshots/0588-daily-rinds.webp"
@@ -6838,6 +6850,7 @@
       "themes": [
         "Boggle-likes"
       ],
+      "archive_url": "https://lexagon.com/puzzle-archive/",
       "history": [
         {
           "date": "2026-07-19",

@@ -73,22 +73,16 @@
     {/each}
   </div>
 
-  <p class="site-line">
-    THE DLES - by <a href={SITE_LINKS.aukspot}>aukspot</a> - {$dles.length} free
-    daily games
-  </p>
+  <div class="bottom-row">
+    <p class="site-line">
+      THE DLES - by <a href={SITE_LINKS.aukspot}>aukspot</a> - {$dles.length} free
+      daily games
+    </p>
 
-  <div
-    class="flex flex-wrap justify-center gap-x-4 gap-y-1 m-4 mt-1 p-1"
-    data-sveltekit-reload
-  >
-    <a href="{base}/privacy" class="text-sm underline text-colorTextSoft"
-      >Privacy Policy</a
-    >
-    <a
-      href="{base}/privacy#privacy-choices"
-      class="text-sm underline text-colorTextSoft">Your Privacy Choices</a
-    >
+    <div class="privacy-links" data-sveltekit-reload>
+      <a href="{base}/privacy">Privacy Policy</a>
+      <a href="{base}/privacy#privacy-choices">Your Privacy Choices</a>
+    </div>
   </div>
 </footer>
 
@@ -145,11 +139,20 @@
     @apply outline outline-2 outline-offset-2 outline-blue-300;
   }
 
-  .site-line {
-    @apply m-0 border-t border-zinc-600 pt-3.5 font-mono text-xs text-zinc-300;
+  .bottom-row {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-zinc-600 pt-3.5;
   }
 
-  .site-line a {
+  .site-line {
+    @apply m-0 font-mono text-xs text-zinc-300;
+  }
+
+  .privacy-links {
+    @apply flex flex-wrap gap-x-4 gap-y-1;
+  }
+
+  .site-line a,
+  .privacy-links a {
     @apply py-0 text-xs;
   }
 </style>

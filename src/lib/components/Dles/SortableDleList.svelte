@@ -32,6 +32,7 @@
   const VIEWS = [
     { id: "list", label: "List view", icon: "list" },
     { id: "grid", label: "Screenshot grid", icon: "grid" },
+    { id: "apps", label: "App icons", icon: "apps" },
   ]
   const VIEW_KEY = "dleListView"
   let view = "list"
@@ -138,7 +139,36 @@
   </div>
   <slot name="above-list" />
 
-  {#if view === "grid"}
+  {#if view === "apps"}
+    <ul class="app-grid">
+      {#each sorted as dle (dle.id)}
+        <li>
+          <a class="app" href="{base}/games/{dleSlug(dle.name)}/">
+            <span class="app-tile">
+              <GameIcon {dle} size={64} placeholder />
+              {#if $playedDleIdsSet.has(dle.id)}<span
+                  class="app-badge played"
+                  role="img"
+                  aria-label="Played"
+                  title="Played"><IconCheckBold /></span
+                >{:else if favorited.has(dle.id)}<span
+                  class="app-badge favorite"
+                  role="img"
+                  aria-label="Favorite"
+                  title="In your favorites"><IconFavoriteFilled /></span
+                >{/if}
+            </span>
+            <span class="app-name">{dle.name}</span>
+          </a>
+          {#if $$slots["row-actions"]}
+            <div class="app-actions">
+              <slot name="row-actions" {dle} />
+            </div>
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  {:else if view === "grid"}
     <ul class="dle-grid">
       {#each sorted as dle (dle.id)}
         <li>
@@ -385,6 +415,92 @@
 
   .grid-actions {
     @apply flex flex-wrap gap-2;
+  }
+
+  .app-grid {
+    @apply m-0 mb-5 grid list-none gap-x-2 gap-y-5 p-0 pt-1;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  }
+
+  @media (min-width: 53em) {
+    .app-grid {
+      margin-right: calc(-28rem - 0.5rem);
+    }
+  }
+
+  @media (max-width: 29.99em) {
+    .app-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .app-grid > li {
+    @apply flex min-w-0 flex-col items-center gap-1;
+  }
+
+  .app {
+    @apply flex w-full flex-col items-center gap-1.5 text-colorText no-underline;
+  }
+
+  .app:focus-visible {
+    @apply rounded-lg outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
+  .app-tile {
+    @apply relative flex h-16 w-16 items-center justify-center rounded-[22%] bg-colorCardB shadow-md
+           ring-1 ring-black/5 transition-transform dark:ring-white/10;
+  }
+
+  .app:hover .app-tile {
+    @apply -translate-y-0.5 brightness-110;
+  }
+
+  .app:active .app-tile {
+    @apply scale-95;
+  }
+
+  .app-tile :global(.game-icon) {
+    @apply m-0;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border-radius: inherit;
+  }
+
+  .app-badge {
+    @apply absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full
+           border-2 border-colorBackground text-white;
+  }
+
+  .app-badge :global(svg) {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .app-badge.played {
+    @apply bg-green-600;
+  }
+
+  .app-badge.favorite {
+    @apply -right-2 -top-2 h-7 w-7 bg-rose-500;
+  }
+
+  .app-badge.favorite :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .app-name {
+    @apply line-clamp-3 w-full text-center text-xs font-medium leading-tight;
+    overflow-wrap: anywhere;
+  }
+
+  .app:hover .app-name {
+    @apply underline;
+  }
+
+  .app-actions {
+    @apply flex flex-wrap justify-center gap-1;
   }
 
   .sort-option {
