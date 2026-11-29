@@ -1,4 +1,9 @@
-@import "@fontsource-variable/outfit";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 
 @tailwind base;
 
@@ -7,9 +12,9 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-mono: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
   --font-size-offset: 0px;
   --pastel: 0.667;
   --text-tiny: 0.625rem;
@@ -39,7 +44,6 @@
   }
 }
 
-/* Outfit's small x-height reads tiny at the 16px desktop root */
 @media (min-width: 48em) {
   :root {
     font-size: 16px;

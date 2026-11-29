@@ -505,7 +505,7 @@
     display: none;
   }
 
-  .account-btn {
+  .action-btn.account-btn {
     @apply px-0;
   }
 
@@ -542,7 +542,10 @@
 
   .avatar,
   .initial {
-    @apply h-8 w-8 rounded-full;
+    @apply shrink-0 rounded-full;
+    --circle: calc(var(--btn-height, 2.75rem) - 0.625rem);
+    width: var(--circle);
+    height: var(--circle);
   }
 
   .initial {
@@ -585,16 +588,41 @@
       @apply bg-colorTextSoft;
     }
 
-    /* The tabs reach down to the divider, which doubles as the bottom edge of
-       the selected one; the height keeps their text level with the tiles. */
     .desktop-nav {
       @apply justify-center;
       margin-bottom: -0.625rem;
     }
 
     .desktop-nav-link {
-      @apply rounded-b-none border-b-0;
-      height: calc(var(--tile-size) + 1.25rem);
+      @apply items-end rounded-b-none border-b-0;
+      height: 2.5rem;
+      line-height: 1.125rem;
+      padding-bottom: 0.685rem;
+    }
+
+    .actions {
+      @apply items-end;
+      margin-bottom: -0.625rem;
+    }
+
+    .settings-menu > .action-btn,
+    .account-btn {
+      @apply items-end rounded-b-none border-b-0;
+      height: 2.5rem;
+      line-height: 1.125rem;
+      padding-bottom: 0.685rem;
+    }
+
+    .action-btn.account-btn {
+      padding-bottom: calc(
+        0.685rem - (var(--btn-height) - 0.625rem - 1.125rem) / 2
+      );
+    }
+
+    .sign-in-btn {
+      margin-bottom: calc(
+        0.625rem - (var(--btn-height) - var(--tile-size)) / 2
+      );
     }
   }
 

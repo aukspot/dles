@@ -28,7 +28,7 @@
 
 <style lang="postcss">
   .logo-link {
-    @apply inline-flex text-colorText no-underline rounded-md;
+    @apply inline-flex no-underline rounded-md text-colorText;
     --tile-width: 1.5rem;
     --tile-border-width: 0.125rem;
     --tile-border-color: rgb(var(--colors-colorTextSoft));
@@ -48,7 +48,7 @@
   }
 
   .tiles {
-    @apply flex overflow-hidden rounded-md;
+    @apply flex overflow-hidden;
     border-width: var(--tile-border-width);
     border-color: var(--tile-border-color);
   }
@@ -61,11 +61,11 @@
   }
 
   .tile {
-    @apply flex items-center justify-center border-colorBorder
-           text-colorText dark:text-white leading-none;
+    @apply flex items-center justify-center
+            leading-none;
     width: var(--tile-width);
     height: calc(var(--tile-width) - var(--tile-border-width));
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     &:last-child {
       width: calc(var(--tile-width) - var(--tile-border-width));
     }

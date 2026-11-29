@@ -1,7 +1,7 @@
 id: 387
 name: The Wiki Game Daily
 url: https://www.thewikigamedaily.com
-description: Race from one Wikipedia page to the target page using as few links as possible
+description: Race from one Wikipedia page to the target page using as few links as possible.
 category: Trivia
 themes:
 - Wikipedia

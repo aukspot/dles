@@ -512,7 +512,7 @@
             />
           </li>
           <li class="option-row">
-            <label for="random-open"> Open dles instantly when you roll </label>
+            <label for="random-open"> Open right when you roll </label>
             <ToggleSwitch
               id="random-open"
               checked={$randomSettings.openRightAway}

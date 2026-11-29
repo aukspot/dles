@@ -1,5 +1,6 @@
 <script>
   import GameIcon from "./GameIcon.svelte"
+  import AppIcon from "./AppIcon.svelte"
   import { onDestroy, onMount, tick } from "svelte"
   import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import {
@@ -51,11 +52,17 @@
   const COLUMN_CHOICES = [1, 2, 3]
   let columnChoice = "auto"
   let iconsHidden = false
+  let layout = "list"
   onMount(() => {
     const saved = Number(getLocalStorage("favoritesColumns"))
     if (COLUMN_CHOICES.includes(saved)) columnChoice = String(saved)
     iconsHidden = getLocalStorage("favoritesHideIcons") === "true"
+    if (getLocalStorage("favoritesLayout") === "apps") layout = "apps"
   })
+  function chooseLayout(choice) {
+    layout = choice
+    setLocalStorage("favoritesLayout", choice)
+  }
   function chooseColumns(count) {
     columnChoice = String(count)
     setLocalStorage("favoritesColumns", columnChoice)
@@ -66,6 +73,7 @@
   }
   $: showIcons = showGameIcons && !iconsHidden
   $: hasViewMenu = showGameIcons || viewMode === "grid"
+  $: appsView = viewMode === "grid" && layout === "apps"
 
   // Dragging across multiple columns is awkward, so reorder in one column
   $: columns = viewMode === "grid" && !dragEnabled && columnChoice !== "1"
@@ -139,6 +147,13 @@
     items = e.detail.items
     $favoriteIds = items.map((item) => item.id)
     localStorage.favorites = JSON.stringify($favoriteIds)
+  }
+
+  function removeFavorite(favorite) {
+    saveToHistory()
+    $favoriteIds = $favoriteIds.filter((id) => id !== favorite.id)
+    localStorage.favorites = JSON.stringify($favoriteIds)
+    if ($favoriteIds.length === 0) dragEnabled = false
   }
 
   function moveToTop(index) {
@@ -266,21 +281,23 @@
     </div>
   {:else}
     <div class="dle-card fav-card">
-      <div
-        class="slim-bar"
-        class:edit-mode={dragEnabled}
-      >
+      <div class="slim-bar" class:edit-mode={dragEnabled}>
         <span class="slim-status">
           {#if dragEnabled}
             <span class="edit-mode-text"
-              >Drag <span class="drag-grip"><IconDragHandle /></span> to reorder</span
+              >{#if appsView}Drag icons to reorder, tap <span class="drag-grip"
+                  ><HeaderIcon name="close" size={14} strokeWidth={2.5} /></span
+                > to remove{:else}Drag <span class="drag-grip"
+                  ><IconDragHandle /></span
+                > to reorder{/if}</span
             >
           {:else}
             <span class="slim-hint"
               >{$favorites.length === 1
                 ? "1 favorite"
-                : `${$favorites.length} favorites`}, {$clickWord.toLowerCase()} a
-              {columnCount === 1 ? "line" : "cell"} to play</span
+                : `${$favorites.length} favorites`}, {$clickWord.toLowerCase()}
+              {appsView ? "an icon" : columnCount === 1 ? "a line" : "a cell"} to
+              play</span
             >
           {/if}
         </span>
@@ -298,10 +315,11 @@
           {:else}
             {#if hasViewMenu}
               <div
-                  class="menu-anchor"
-                  use:clickOutside
-                  on:click_outside={() => openMenu === "view" && (openMenu = null)}
-                >
+                class="menu-anchor"
+                use:clickOutside
+                on:click_outside={() =>
+                  openMenu === "view" && (openMenu = null)}
+              >
                 <button
                   type="button"
                   class="ghost-btn"
@@ -316,7 +334,28 @@
                 </button>
                 {#if openMenu === "view"}
                   <div class="slim-menu">
-                    {#if showGameIcons}
+                    {#if viewMode === "grid"}
+                      <div class="menu-row">
+                        <span class="menu-label">Layout</span>
+                        <div
+                          class="menu-columns"
+                          role="group"
+                          aria-label="Layout"
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={layout === "list"}
+                            on:click={() => chooseLayout("list")}>List</button
+                          >
+                          <button
+                            type="button"
+                            aria-pressed={layout === "apps"}
+                            on:click={() => chooseLayout("apps")}>Apps</button
+                          >
+                        </div>
+                      </div>
+                    {/if}
+                    {#if showGameIcons && !appsView}
                       <div class="menu-row">
                         <span class="menu-label">Icons</span>
                         <div
@@ -337,7 +376,7 @@
                         </div>
                       </div>
                     {/if}
-                    {#if viewMode === "grid"}
+                    {#if viewMode === "grid" && !appsView}
                       <div class="menu-row">
                         <span class="menu-label">Columns</span>
                         <div
@@ -349,7 +388,9 @@
                             <button
                               type="button"
                               aria-pressed={columnCount === count}
-                              aria-label="{count} column{count === 1 ? '' : 's'}"
+                              aria-label="{count} column{count === 1
+                                ? ''
+                                : 's'}"
                               disabled={count > maxColumns}
                               title={count > maxColumns
                                 ? "Not enough room"
@@ -366,10 +407,11 @@
               </div>
             {/if}
             <div
-                class="menu-anchor"
-                use:clickOutside
-                on:click_outside={() => openMenu === "options" && (openMenu = null)}
-              >
+              class="menu-anchor"
+              use:clickOutside
+              on:click_outside={() =>
+                openMenu === "options" && (openMenu = null)}
+            >
               <button
                 type="button"
                 class="ghost-btn"
@@ -385,7 +427,7 @@
               {#if openMenu === "options"}
                 <div class="slim-menu">
                   <button type="button" on:click={toggleDragMode}
-                    >Reorder</button
+                    >Reorder / remove</button
                   >
                   <button type="button" on:click={sortAlphabetically}
                     >Sort A-Z by name</button
@@ -403,138 +445,203 @@
         </div>
       </div>
 
-      <ol
-        class="fav-rows"
-        bind:this={listEl}
-        class:columns
-        class:multi={columns && columnCount >= 2}
-        class:three={columns && columnCount >= 3}
-        style="--col-min: {columnMin}"
-        class:reorder-mode={dragEnabled}
-        use:dndzone={{
-          items,
-          dragDisabled: !dragEnabled || touchOffHandle,
-          dropTargetStyle: {},
-          type: section,
-          transformDraggedElement: (el) => {
-            preventDragScroll(el)
-            el.style.willChange = "transform"
-            el.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)"
-            el.style.opacity = "0.95"
-          },
-        }}
-        use:touchDragHandle={{ onChange: (v) => (touchOffHandle = v) }}
-        on:consider={handleDndConsider}
-        on:finalize={handleDndFinalize}
-      >
-        {#each items as favorite, index (favorite.id)}
-          {@const popupKey = `${section}-${favorite.id}`}
-          <li
-            class="fav-row"
-            class:alt={Math.floor(index / columnCount) % 2 === 0}
-            class:drag-enabled={dragEnabled}
-            class:faded={highlightCategories &&
-              !highlightCategories.has(favorite.category)}
-            class:highlighted={highlightCategories?.has(favorite.category)}
-          >
-            {#if dragEnabled}
-              <span class="position">{index + 1}</span>
-              {#if showIcons}<GameIcon dle={favorite} placeholder />{/if}
-              <span class="name-line">
-                <span
-                  class="name drag-mode"
-                  bind:this={referenceElements[popupKey]}>{favorite.name}</span
-                >{#if showCategory && categoryIcons[favorite.category]}<span
-                    class="category-icon"
-                    title={favorite.category}
-                    ><svelte:component
-                      this={categoryIcons[favorite.category]}
-                    /></span
-                  >{/if}
-              </span>
-              <span class="row-end">
+      {#if appsView}
+        <ol
+          class="fav-apps"
+          class:editing={dragEnabled}
+          use:dndzone={{
+            items,
+            dragDisabled: !dragEnabled || touchOffHandle,
+            dropTargetStyle: {},
+            type: section,
+            flipDurationMs: 150,
+            transformDraggedElement: (el) => {
+              preventDragScroll(el)
+              el.style.willChange = "transform"
+            },
+          }}
+          use:touchDragHandle={{
+            handle: ".app-tile",
+            onChange: (v) => (touchOffHandle = v),
+          }}
+          on:consider={handleDndConsider}
+          on:finalize={handleDndFinalize}
+        >
+          {#each items as favorite (favorite.id)}
+            <li
+              class:faded={highlightCategories &&
+                !highlightCategories.has(favorite.category)}
+            >
+              {#if dragEnabled}
                 <button
-                  class="move-btn"
-                  on:click={() => moveToTop(index)}
-                  disabled={index === 0}
-                  title="Move to top"
-                  aria-label="Move {favorite.name} to top"
+                  type="button"
+                  class="app-remove"
+                  title="Remove from favorites"
+                  aria-label="Remove {favorite.name} from favorites"
+                  on:click={() => removeFavorite(favorite)}
+                  ><HeaderIcon name="close" size={14} strokeWidth={3} /></button
                 >
-                  <span class="rotate-180 flex"
-                    ><HeaderIcon name="chevronDown" size={18} /></span
-                  >
-                </button>
-                <button
-                  class="move-btn"
-                  on:click={() => moveToBottom(index)}
-                  disabled={index === items.length - 1}
-                  title="Move to bottom"
-                  aria-label="Move {favorite.name} to bottom"
-                >
-                  <HeaderIcon name="chevronDown" size={18} />
-                </button>
-                <span class="drag-handle"
-                  ><span class="drag-grip"><IconDragHandle /></span></span
-                >
-              </span>
-            {:else}
-              <a
-                class="row-link"
-                href={favorite.url}
-                target="_blank"
-                rel="noopener"
-                aria-label="Play {favorite.name} (opens in a new tab)"
-                on:pointerdown={notePopupOpen}
-                on:click={(e) => {
-                  if (consumeDismissTap()) e.preventDefault()
-                  else recordOpen(favorite)
-                }}
-                on:auxclick={() => recordOpen(favorite)}
-                on:contextmenu={() => playedDles.markAsPlayed(favorite)}
-              ></a>
-              {#if showIcons}<GameIcon
-                  size="22"
+                <AppIcon dle={favorite} />
+              {:else}
+                <AppIcon
                   dle={favorite}
-                  placeholder
-                />{/if}
-              <span
-                class="name-line hit"
-                role="button"
-                tabindex="0"
-                aria-label="{favorite.name} - show details"
-                bind:this={referenceElements[popupKey]}
-                on:click={(e) => handleNameClick(e, favorite)}
-                on:auxclick={() => handleOpen(favorite)}
-                on:keydown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault()
-                    handleNameClick(e, favorite)
-                  }
-                }}
-              >
-                <span class="name-text"
-                  ><span class="name">{favorite.name}</span
-                  >{#if $playedDleIdsSet.has(favorite.id)}<span
-                      class="played-check"
-                      role="img"
-                      aria-label="Played"
-                      title="Played"><IconCheckBold /></span
-                    >{:else if showCategory && categoryIcons[favorite.category]}<span
+                  href={favorite.url}
+                  external
+                  played={$playedDleIdsSet.has(favorite.id)}
+                  onPlay={() => recordOpen(favorite)}
+                  onContextMenu={() => playedDles.markAsPlayed(favorite)}
+                  onName={(el) => {
+                    referenceElements[`${section}-${favorite.id}`] = el
+                    handleNameClick({}, favorite)
+                  }}
+                />
+              {/if}
+            </li>
+          {/each}
+        </ol>
+      {:else}
+        <ol
+          class="fav-rows"
+          bind:this={listEl}
+          class:columns
+          class:multi={columns && columnCount >= 2}
+          class:three={columns && columnCount >= 3}
+          style="--col-min: {columnMin}"
+          class:reorder-mode={dragEnabled}
+          use:dndzone={{
+            items,
+            dragDisabled: !dragEnabled || touchOffHandle,
+            dropTargetStyle: {},
+            type: section,
+            transformDraggedElement: (el) => {
+              preventDragScroll(el)
+              el.style.willChange = "transform"
+              el.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)"
+              el.style.opacity = "0.95"
+            },
+          }}
+          use:touchDragHandle={{ onChange: (v) => (touchOffHandle = v) }}
+          on:consider={handleDndConsider}
+          on:finalize={handleDndFinalize}
+        >
+          {#each items as favorite, index (favorite.id)}
+            {@const popupKey = `${section}-${favorite.id}`}
+            <li
+              class="fav-row"
+              class:alt={Math.floor(index / columnCount) % 2 === 0}
+              class:drag-enabled={dragEnabled}
+              class:faded={highlightCategories &&
+                !highlightCategories.has(favorite.category)}
+              class:highlighted={highlightCategories?.has(favorite.category)}
+            >
+              {#if dragEnabled}
+                <span class="position">{index + 1}</span>
+                {#if showIcons}<GameIcon dle={favorite} placeholder />{/if}
+                <span class="name-line">
+                  <span
+                    class="name drag-mode"
+                    bind:this={referenceElements[popupKey]}
+                    >{favorite.name}</span
+                  >{#if showCategory && categoryIcons[favorite.category]}<span
                       class="category-icon"
                       title={favorite.category}
                       ><svelte:component
                         this={categoryIcons[favorite.category]}
                       /></span
-                    >{/if}</span
+                    >{/if}
+                </span>
+                <button
+                  class="move-btn remove-btn"
+                  on:click={() => removeFavorite(favorite)}
+                  title="Remove from favorites"
+                  aria-label="Remove {favorite.name} from favorites"
                 >
-              </span>
-              <span class="open-hint" aria-hidden="true"
-                ><HeaderIcon name="external" size={16} /></span
-              >
-            {/if}
-          </li>
-        {/each}
-      </ol>
+                  <HeaderIcon name="close" size={16} strokeWidth={2.5} />
+                </button>
+                <span class="row-end">
+                  <button
+                    class="move-btn"
+                    on:click={() => moveToTop(index)}
+                    disabled={index === 0}
+                    title="Move to top"
+                    aria-label="Move {favorite.name} to top"
+                  >
+                    <span class="rotate-180 flex"
+                      ><HeaderIcon name="chevronDown" size={18} /></span
+                    >
+                  </button>
+                  <button
+                    class="move-btn"
+                    on:click={() => moveToBottom(index)}
+                    disabled={index === items.length - 1}
+                    title="Move to bottom"
+                    aria-label="Move {favorite.name} to bottom"
+                  >
+                    <HeaderIcon name="chevronDown" size={18} />
+                  </button>
+                  <span class="drag-handle"
+                    ><span class="drag-grip"><IconDragHandle /></span></span
+                  >
+                </span>
+              {:else}
+                <a
+                  class="row-link"
+                  href={favorite.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Play {favorite.name} (opens in a new tab)"
+                  on:pointerdown={notePopupOpen}
+                  on:click={(e) => {
+                    if (consumeDismissTap()) e.preventDefault()
+                    else recordOpen(favorite)
+                  }}
+                  on:auxclick={() => recordOpen(favorite)}
+                  on:contextmenu={() => playedDles.markAsPlayed(favorite)}
+                ></a>
+                {#if showIcons}<GameIcon
+                    size="22"
+                    dle={favorite}
+                    placeholder
+                  />{/if}
+                <span
+                  class="name-line hit"
+                  role="button"
+                  tabindex="0"
+                  aria-label="{favorite.name} - show details"
+                  bind:this={referenceElements[popupKey]}
+                  on:click={(e) => handleNameClick(e, favorite)}
+                  on:auxclick={() => handleOpen(favorite)}
+                  on:keydown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      handleNameClick(e, favorite)
+                    }
+                  }}
+                >
+                  <span class="name-text"
+                    ><span class="name">{favorite.name}</span
+                    >{#if $playedDleIdsSet.has(favorite.id)}<span
+                        class="played-check"
+                        role="img"
+                        aria-label="Played"
+                        title="Played"><IconCheckBold /></span
+                      >{:else if showCategory && categoryIcons[favorite.category]}<span
+                        class="category-icon"
+                        title={favorite.category}
+                        ><svelte:component
+                          this={categoryIcons[favorite.category]}
+                        /></span
+                      >{/if}</span
+                  >
+                </span>
+                <span class="open-hint" aria-hidden="true"
+                  ><HeaderIcon name="external" size={16} /></span
+                >
+              {/if}
+            </li>
+          {/each}
+        </ol>
+      {/if}
     </div>
 
     {#each items as favorite (favorite.id)}
@@ -699,6 +806,75 @@
     min-height: 0;
   }
 
+  .fav-apps {
+    @apply m-0 grid list-none gap-x-2 gap-y-5 px-2 pb-4 pt-3;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  }
+
+  @media (max-width: 29.99em) {
+    .fav-apps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .fav-apps > li {
+    @apply flex min-w-0 justify-center transition-opacity;
+  }
+
+  .fav-apps > li.faded {
+    opacity: 0.3;
+  }
+
+  .fav-apps > li {
+    @apply relative;
+  }
+
+  .fav-apps.editing :global(.app-tile) {
+    animation: wiggle 0.3s ease-in-out infinite alternate;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .fav-apps.editing :global(.app-tile:active) {
+    cursor: grabbing;
+  }
+
+  .fav-apps.editing > li {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .fav-apps.editing > li:nth-child(even) :global(.app-tile) {
+    animation-delay: -0.15s;
+  }
+
+  @keyframes wiggle {
+    from {
+      transform: rotate(-1.5deg);
+    }
+    to {
+      transform: rotate(1.5deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fav-apps.editing :global(.app-tile) {
+      animation: none;
+    }
+  }
+
+  .app-remove {
+    @apply absolute z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full
+           border-2 border-colorBackground bg-colorText p-0 text-colorBackground shadow
+           hover:bg-red-600 hover:text-white;
+    top: -0.5rem;
+    left: calc(50% - 2rem - 0.5rem);
+  }
+
+  .app-remove:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
   /* Fills rows left to right, so the top favorites stay on the first line
      however many columns fit. The negative margins tuck the outer divider
      lines under the card's edge. */
@@ -861,6 +1037,10 @@
 
   .move-btn {
     @apply flex cursor-pointer border-none bg-transparent p-1 text-colorTextSofter hover:text-colorText;
+  }
+
+  .remove-btn {
+    @apply shrink-0 hover:text-red-600 dark:hover:text-red-400;
   }
 
   .move-btn:disabled {

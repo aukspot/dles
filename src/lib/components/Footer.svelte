@@ -9,9 +9,10 @@
       title: "About",
       color: "orange",
       links: [
-        { label: "What's this site?", href: `${base}/about/` },
+        { label: "What is this site?", href: `${base}/about/` },
         ...(BLOG_ENABLED ? [{ label: "Blog", href: `${base}/blog/` }] : []),
         { label: "Changelog", href: `${base}/changelog/` },
+        { label: "All dles", href: `${base}/all-dles/` },
         { label: "All categories", href: `${base}/categories/` },
         { label: "Archived games", href: `${base}/archived/` },
       ],
@@ -75,7 +76,7 @@
 
   <div class="bottom-row">
     <p class="site-line">
-      THE DLES - by <a href={SITE_LINKS.aukspot}>aukspot</a> - {$dles.length} free
+      THE DLES, by <a href={SITE_LINKS.aukspot}>aukspot</a> - {$dles.length} free
       daily games
     </p>
 

@@ -212,7 +212,7 @@
       value={sans}
       on:change={(e) => setFont("sans", e.currentTarget.value)}
     >
-      <option value="">Sans: Default (Outfit)</option>
+      <option value="">Sans: Default (IBM Plex Sans)</option>
       {#each sansFonts as [name]}
         <option value={name}>Sans: {name}</option>
       {/each}
@@ -223,7 +223,7 @@
       value={mono}
       on:change={(e) => setFont("mono", e.currentTarget.value)}
     >
-      <option value="">Mono: Default (Outfit)</option>
+      <option value="">Mono: Default (Space Mono)</option>
       <option value={SAME_AS_SANS}>Mono: Same as sans</option>
       {#each monoFonts as [name]}
         <option value={name}>Mono: {name}</option>
