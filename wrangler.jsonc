@@ -1,0 +1,11 @@
+{
+  "name": "dles-staging",
+  "compatibility_date": "2026-11-19",
+  "assets": {
+    "directory": "./docs"
+  },
+  "previews": {},
+  "routes": [
+    { "pattern": "staging-dles.aukspot.com", "custom_domain": true }
+  ]
+}

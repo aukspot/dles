@@ -5,9 +5,9 @@
   import { useTheme } from "$lib/composables/useTheme.js"
 
   const palettes = [
-    { id: "", label: "OLED" },
+    { id: "", label: "Classic" },
+    { id: "oled", label: "OLED" },
     { id: "midnight", label: "Midnight" },
-    { id: "classic", label: "Classic" },
     { id: "slate", label: "Slate" },
     { id: "slate-plus", label: "Slate+" },
     { id: "graphite", label: "Graphite" },
@@ -56,7 +56,7 @@
   const KEY = "devDarkPalette"
   const SANS_KEY = "devFontSans"
   const MONO_KEY = "devFontMono"
-  const VIVID_KEY = "devVivid"
+  const PASTEL_LIGHT_KEY = "devPastelLight"
   const PASTEL_DARK_KEY = "devPastelDark"
   const COLLAPSED_KEY = "devPaletteCollapsed"
 
@@ -64,7 +64,7 @@
 
   let active = ""
   let dark = true
-  let vivid = false
+  let pastelLight = false
   let pastelDark = false
   let collapsed = false
   let sans = ""
@@ -110,11 +110,11 @@
     } catch {}
   }
 
-  function setVivid(on) {
-    vivid = on
-    document.documentElement.classList.toggle("vivid", on)
+  function setPastelLight(on) {
+    pastelLight = on
+    document.documentElement.classList.toggle("pastel-light", on)
     try {
-      localStorage.setItem(VIVID_KEY, on ? "1" : "")
+      localStorage.setItem(PASTEL_LIGHT_KEY, on ? "1" : "")
     } catch {}
   }
 
@@ -148,7 +148,7 @@
     } catch {}
     apply(saved)
     try {
-      setVivid(localStorage.getItem(VIVID_KEY) === "1")
+      setPastelLight(localStorage.getItem(PASTEL_LIGHT_KEY) === "1")
     } catch {}
     try {
       setPastelDark(localStorage.getItem(PASTEL_DARK_KEY) === "1")
@@ -193,10 +193,10 @@
     {:else}
       <button
         type="button"
-        aria-pressed={vivid}
-        on:click={() => setVivid(!vivid)}
+        aria-pressed={pastelLight}
+        on:click={() => setPastelLight(!pastelLight)}
       >
-        Vivid
+        Pastel
       </button>
     {/if}
     {#each palettes as p}

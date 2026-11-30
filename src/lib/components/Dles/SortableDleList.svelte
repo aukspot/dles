@@ -36,7 +36,7 @@
     { id: "apps", label: "App icons", icon: "apps" },
   ]
   const VIEW_KEY = "dleListView"
-  let view = "list"
+  let view = "apps"
 
   onMount(() => {
     try {
@@ -265,14 +265,6 @@
 <svelte:window bind:scrollY />
 
 <style lang="postcss">
-  /* Stop at the search bar's left edge once PageIntro puts the toolbar
-     (28rem wide) beside the title instead of below it */
-  @media (min-width: 53em) {
-    .sortable-list {
-      padding-right: calc(28rem + 0.5rem);
-    }
-  }
-
   .list-bar {
     @apply mb-3 flex flex-wrap items-center gap-x-4 gap-y-2;
   }
@@ -297,7 +289,7 @@
   }
 
   .view-group {
-    @apply ml-auto flex shrink-0 overflow-hidden rounded-md border-[1.5px] border-colorBorder;
+    @apply flex shrink-0 overflow-hidden rounded-md border-[1.5px] border-colorBorder;
   }
 
   .view-option {
@@ -320,12 +312,6 @@
   .dle-grid {
     @apply m-0 mb-5 grid list-none gap-x-2 gap-y-3 p-0;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  }
-
-  @media (min-width: 53em) {
-    .dle-grid {
-      margin-right: calc(-28rem - 0.5rem);
-    }
   }
 
   @media (max-width: 47.99em) {
@@ -412,12 +398,6 @@
     grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
   }
 
-  @media (min-width: 53em) {
-    .app-grid {
-      margin-right: calc(-28rem - 0.5rem);
-    }
-  }
-
   @media (max-width: 29.99em) {
     .app-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -470,7 +450,8 @@
   }
 
   .to-top {
-    @apply pointer-events-none sticky bottom-4 mb-4 flex justify-end;
+    @apply pointer-events-none sticky mb-4 flex justify-end;
+    bottom: calc(3rem + var(--bottom-ad-offset, 0px));
   }
 
   .to-top button {

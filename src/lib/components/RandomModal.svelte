@@ -583,6 +583,7 @@
   .random-modal {
     width: min(26rem, 94vw);
     max-height: 92vh;
+    max-height: calc(92dvh - var(--bottom-ad-offset, 0px));
   }
 
   .body {

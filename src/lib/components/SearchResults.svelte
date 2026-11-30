@@ -7,6 +7,7 @@
     searchShowHidden,
     hiddenDleIdsSet,
     categoryColors,
+    poppedUpDle,
   } from "$lib/stores"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { onDestroy } from "svelte"
@@ -14,6 +15,7 @@
   import { base } from "$app/paths"
   import { searchEntry, searchDles, dleSlug } from "$lib/js/utilities.js"
   import IconFavoriteFilled from "./Icons/IconFavoriteFilled.svelte"
+  import DlePopUp from "./Dles/DlePopUp.svelte"
 
   export let query = ""
 
@@ -81,8 +83,30 @@
     })
   }
 
+  const SECTION = "search"
+  const keyFor = (dle) => `${SECTION}-${dle.id}`
+  let nameEls = {}
+
+  function togglePopup(dle) {
+    const key = keyFor(dle)
+    $poppedUpDle = $poppedUpDle === key ? "" : key
+  }
+
+  function handleClickOutside(event) {
+    const target = event.detail?.originalEvent?.target
+    if (target?.closest(".dlePopUp") || target?.closest(".name-hit")) return
+    $poppedUpDle = ""
+  }
+
+  function closePopup() {
+    if ($poppedUpDle.startsWith?.(`${SECTION}-`)) $poppedUpDle = ""
+  }
+
+  $: popupIndex = filteredDles.findIndex((dle) => $poppedUpDle === keyFor(dle))
+
   onDestroy(() => {
     if (searchRaf) cancelAnimationFrame(searchRaf)
+    closePopup()
   })
 </script>
 
@@ -99,7 +123,11 @@
     </div>
   {/if}
 
-  <div class="results-container" bind:this={resultsContainer}>
+  <div
+    class="results-container"
+    bind:this={resultsContainer}
+    on:scroll={closePopup}
+  >
     {#if query.trim() && filteredDles.length === 0}
       <div class="no-results">
         No dles found.
@@ -116,12 +144,16 @@
       <div class="results">
         {#each filteredDles as dle, index (dle.id)}
           {@const isFavorited = favoriteIdsSet.has(dle.id)}
-          <a
-            href="{base}/games/{dleSlug(dle.name)}/"
-            class="result-item"
+          <div
+            class="result-row"
             class:even-row={index % 2 === 0}
             class:odd-row={index % 2 !== 0}
           >
+            <a
+              href="{base}/games/{dleSlug(dle.name)}/"
+              class="result-item"
+              aria-label={dle.name}
+            ></a>
             <div class="dle-info">
               <div
                 class="category-icon"
@@ -130,8 +162,20 @@
                 <svelte:component this={categoryIcons[dle.category]} />
               </div>
               <div class="dle-details">
-                <div class="dle-name">{dle.name}</div>
-                <!-- <div class="dle-category">{dle.category}</div> -->
+                <span
+                  class="dle-name name-hit"
+                  role="button"
+                  tabindex="0"
+                  aria-label="{dle.name} - show details"
+                  bind:this={nameEls[dle.id]}
+                  on:click={() => togglePopup(dle)}
+                  on:keydown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      togglePopup(dle)
+                    }
+                  }}>{dle.name}</span
+                >
               </div>
             </div>
             {#if $hiddenDleIdsSet.has(dle.id)}
@@ -142,7 +186,7 @@
                 <IconFavoriteFilled />
               </div>
             {/if}
-          </a>
+          </div>
         {/each}
       </div>
     {/if}
@@ -162,6 +206,19 @@
     {/if}
   </div>
 </div>
+
+{#if popupIndex !== -1}
+  {@const dle = filteredDles[popupIndex]}
+  {#key dle.id}
+    <DlePopUp
+      {dle}
+      {handleClickOutside}
+      section={SECTION}
+      position={popupIndex}
+      referenceEl={nameEls[dle.id]}
+    />
+  {/key}
+{/if}
 
 <style lang="postcss">
   .search-results {
@@ -189,22 +246,29 @@
     @apply flex flex-col;
   }
 
-  .result-item {
-    @apply flex w-full cursor-pointer items-center justify-between border-none p-1 pr-2 text-left
-           text-colorText no-underline hover:text-colorText;
+  .result-row {
+    @apply relative flex w-full items-center justify-between p-1 pr-2;
     transition: background-color 0.15s ease;
   }
 
-  .result-item.even-row {
+  .result-row.even-row {
     @apply bg-colorCardB;
   }
 
-  .result-item.odd-row {
+  .result-row.odd-row {
     @apply bg-colorCardA;
   }
 
-  .result-item:hover {
+  .result-row:hover {
     @apply bg-hover;
+  }
+
+  .result-item {
+    @apply absolute inset-0 cursor-pointer;
+  }
+
+  .result-row > :not(.result-item) {
+    @apply pointer-events-none relative;
   }
 
   .result-item:focus-visible {
@@ -220,11 +284,21 @@
   }
 
   .dle-details {
-    @apply min-w-0 flex-1;
+    @apply flex min-w-0 flex-1;
   }
 
   .dle-name {
-    @apply truncate text-sm font-medium leading-tight text-colorText;
+    @apply pointer-events-auto min-w-0 cursor-pointer truncate text-sm font-medium leading-tight text-colorText
+           underline decoration-colorTextSoftest underline-offset-2;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .dle-name:hover {
+    @apply decoration-colorText;
+  }
+
+  .dle-name:focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-1 outline-blue-500;
   }
 
   .dle-category {

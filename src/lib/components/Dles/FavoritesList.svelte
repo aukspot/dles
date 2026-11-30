@@ -52,12 +52,12 @@
   const COLUMN_CHOICES = [1, 2, 3]
   let columnChoice = "auto"
   let iconsHidden = false
-  let layout = "list"
+  let layout = "apps"
   onMount(() => {
     const saved = Number(getLocalStorage("favoritesColumns"))
     if (COLUMN_CHOICES.includes(saved)) columnChoice = String(saved)
     iconsHidden = getLocalStorage("favoritesHideIcons") === "true"
-    if (getLocalStorage("favoritesLayout") === "apps") layout = "apps"
+    if (getLocalStorage("favoritesLayout") === "list") layout = "list"
   })
   function chooseLayout(choice) {
     layout = choice

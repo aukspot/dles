@@ -283,6 +283,7 @@
   .modal-container {
     width: min(450px, 90vw);
     max-height: 85vh;
+    max-height: calc(85dvh - var(--bottom-ad-offset, 0px));
     display: flex;
     flex-direction: column;
   }

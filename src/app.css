@@ -16,7 +16,7 @@
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: "Space Mono", ui-monospace, monospace;
   --font-size-offset: 0px;
-  --pastel: 0.667;
+  --pastel: 1;
   --text-tiny: 0.625rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -84,6 +84,7 @@ body {
     border-top-left-radius: 0.875rem;
     border-top-right-radius: 0.875rem;
     max-height: 92vh;
+    max-height: calc(92dvh - var(--bottom-ad-offset, 0px));
   }
 }
 
@@ -714,6 +715,7 @@ div[aria-dropeffect] {
   filter: saturate(0.6);
 }
 
+:root.dark:not([class*="palette-"]),
 :root.dark.palette-classic {
   --colors-colorText: 242 242 242;
   --colors-colorTextSoft: 210 210 210;
@@ -739,6 +741,7 @@ div[aria-dropeffect] {
   --accent-alpha: 0.45;
 }
 
+:root.dark:not([class*="palette-"]) :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange),
 :root.dark.palette-classic :is(.rainbow-gradient, .random-btn, .roll-btn, .modal-header-section.orange) {
   filter: none;
 }
@@ -920,8 +923,8 @@ div[aria-dropeffect] {
   --accent-alpha: .42;
 }
 
-:root.vivid {
-  --pastel: 1;
+:root.pastel-light:not(.dark) {
+  --pastel: 0.667;
 }
 
 :root.dark.pastel-dark {

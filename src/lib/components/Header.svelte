@@ -599,31 +599,6 @@
       line-height: 1.125rem;
       padding-bottom: 0.685rem;
     }
-
-    .actions {
-      @apply items-end;
-      margin-bottom: -0.625rem;
-    }
-
-    .settings-menu > .action-btn,
-    .account-btn {
-      @apply items-end rounded-b-none border-b-0;
-      height: 2.5rem;
-      line-height: 1.125rem;
-      padding-bottom: 0.685rem;
-    }
-
-    .action-btn.account-btn {
-      padding-bottom: calc(
-        0.685rem - (var(--btn-height) - 0.625rem - 1.125rem) / 2
-      );
-    }
-
-    .sign-in-btn {
-      margin-bottom: calc(
-        0.625rem - (var(--btn-height) - var(--tile-size)) / 2
-      );
-    }
   }
 
   /* Mobile menu sheet */
@@ -631,6 +606,7 @@
     @apply flex flex-col bg-colorBackground border-t-2 border-colorBorder;
     border-radius: 0.875rem 0.875rem 0 0;
     max-height: 92vh;
+    max-height: calc(92dvh - var(--bottom-ad-offset, 0px));
   }
 
   .sheet-header {

@@ -234,6 +234,7 @@
   .modal-container {
     width: min(30rem, 94vw);
     max-height: 85vh;
+    max-height: calc(85dvh - var(--bottom-ad-offset, 0px));
   }
 
   .tabs {

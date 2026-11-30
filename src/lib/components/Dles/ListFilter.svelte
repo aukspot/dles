@@ -1,5 +1,6 @@
 <script>
   import IconReset from "$lib/components/Icons/IconReset.svelte"
+  import HeaderIcon from "$lib/components/Header/HeaderIcon.svelte"
 
   export let id
   export let label
@@ -14,22 +15,27 @@
 
 <div class="list-filter">
   <label for={id} class="bar-label" class:sr-only={hideLabel}>{label}</label>
-  <select {id} bind:value>
-    <option value="">{allLabel}</option>
-    {#each groups as group (group.label)}
-      {#if groups.length > 1}
-        <optgroup label={group.label}>
+  <span class="select-wrap">
+    <select {id} bind:value>
+      <option value="">{allLabel}</option>
+      {#each groups as group (group.label)}
+        {#if groups.length > 1}
+          <optgroup label={group.label}>
+            {#each group.options as option (option.value)}
+              <option value={option.value}>{option.label}</option>
+            {/each}
+          </optgroup>
+        {:else}
           {#each group.options as option (option.value)}
             <option value={option.value}>{option.label}</option>
           {/each}
-        </optgroup>
-      {:else}
-        {#each group.options as option (option.value)}
-          <option value={option.value}>{option.label}</option>
-        {/each}
-      {/if}
-    {/each}
-  </select>
+        {/if}
+      {/each}
+    </select>
+    <span class="select-arrow" aria-hidden="true"
+      ><HeaderIcon name="chevronDown" size={14} /></span
+    >
+  </span>
   {#if value}
     <button
       type="button"
@@ -46,10 +52,28 @@
     @apply flex min-w-0 items-center;
   }
 
-  select {
-    @apply min-w-0 cursor-pointer rounded-md border-[1.5px] border-colorBorder bg-colorCardB py-1 pl-2
-           pr-1 text-sm font-semibold text-colorText;
+  .select-wrap {
+    @apply relative flex min-w-0;
     max-width: min(16rem, 100%);
+  }
+
+  select {
+    @apply w-full min-w-0 cursor-pointer appearance-none rounded-md border-[1.5px] border-colorBorder
+           bg-colorCardB py-1 pl-2.5 pr-8 text-sm font-semibold text-colorText;
+  }
+
+  .select-arrow {
+    @apply pointer-events-none absolute right-2.5 top-1/2 flex -translate-y-1/2 text-colorText;
+  }
+
+  @media (max-width: 47.99em) {
+    select {
+      @apply pl-2 pr-6;
+    }
+
+    .select-arrow {
+      @apply right-1.5;
+    }
   }
 
   .filter-reset {

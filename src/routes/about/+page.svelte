@@ -39,14 +39,21 @@
     </p>
   </section>
   <section>
-    <h2>Who adds the dles here?</h2>
+    <h2>Who curates the dles here?</h2>
     <p>
       <a href={SITE_LINKS.aukspot}>aukspot</a> does, they are the singular person
       responsible for adding and removing dles on the site. They test each game extensively
       before adding it, nothing is automated by AI.
     </p>
   </section>
-
+  <section>
+    <h2>Why are some games added and others not?</h2>
+    <p>
+      There are countless daily games now and most of the new ones are
+      low-quality "AI slop". If they all got added to the directory, then it
+      would be very difficult to find any good ones.
+    </p>
+  </section>
   <section>
     <h2>Can I help?</h2>
     <p>

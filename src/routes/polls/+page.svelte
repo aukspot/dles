@@ -1,6 +1,5 @@
 <script>
   import { allPolls, getActivePolls, pollResponses } from "$lib/stores"
-  import { formatDate } from "$lib/js/siteLinks"
   import PageIntro from "$lib/components/PageIntro.svelte"
   import CurrentPolls from "$lib/components/CurrentPolls.svelte"
   import PollResults from "$lib/components/PollResults.svelte"
@@ -95,11 +94,6 @@
     return { ...results, total, percentages }
   }
 
-  function formatDateRange({ start, end }) {
-    const sameYear = start.slice(0, 4) === end.slice(0, 4)
-    return `${formatDate(start, { year: !sameYear })} - ${formatDate(end)}`
-  }
-
   function getWinner(poll, results) {
     if (!results) return null
 
@@ -186,12 +180,11 @@
                   {/if}
                 </div>
 
-                <footer class="poll-foot">
-                  <span>{formatDateRange(poll.timeRange)}</span>
-                  {#if results && !isLoading && !error}<span
-                      >{results.total} votes</span
-                    >{/if}
-                </footer>
+                {#if results && !isLoading && !error}
+                  <footer class="poll-foot">
+                    <span>{results.total} votes</span>
+                  </footer>
+                {/if}
               </article>
             {/each}
           </div>

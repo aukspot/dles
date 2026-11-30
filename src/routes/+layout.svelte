@@ -218,15 +218,24 @@
     document.documentElement.classList.toggle("reserve-sticky-ad", adFree)
   }
 
+  const KEEP_ADS_ROUTES = new Set(["/games/[slug]"])
+  let adsShowing = false
+
   afterNavigate(() => {
     const fusetag = getFusetag()
+    const keepAds = KEEP_ADS_ROUTES.has($page.route.id ?? "")
     fusetag.que.push(() => {
       if (adFree) {
         if (sidebarZonesRegistered) destroySidebarZones(fusetag)
-      } else if (!sidebarZonesRegistered) {
-        fusetag.registerZone("sidebar-lhs")
-        fusetag.registerZone("sidebar-rhs")
-        sidebarZonesRegistered = true
+        adsShowing = false
+      } else {
+        if (keepAds && adsShowing) return
+        if (!sidebarZonesRegistered) {
+          fusetag.registerZone("sidebar-lhs")
+          fusetag.registerZone("sidebar-rhs")
+          sidebarZonesRegistered = true
+        }
+        adsShowing = true
       }
       fusetag.pageInit()
     })

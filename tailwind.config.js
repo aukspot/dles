@@ -166,18 +166,13 @@ export default {
   },
   plugins: [
     require("tailwindcss-themer")({
-      defaultTheme: { extend: { colors: pastel(vividLight, PASTEL_LIGHT) } },
+      defaultTheme: { extend: { colors: vividLight } },
       themes: [
         { name: "dark", extend: { colors: vividDark } },
         {
-          name: "vivid",
-          selectors: [":root.vivid"],
-          extend: { colors: vividLight },
-        },
-        {
-          name: "vivid-dark",
-          selectors: [":root.dark.vivid"],
-          extend: { colors: vividDark },
+          name: "pastel-light",
+          selectors: [":root.pastel-light:not(.dark)"],
+          extend: { colors: pastel(vividLight, PASTEL_LIGHT) },
         },
         {
           name: "pastel-dark",

@@ -57,6 +57,7 @@
   .modal-panel {
     width: min(var(--modal-panel-width), 92vw);
     max-height: calc(85vh - var(--bottom-ad-offset, 0px));
+    max-height: calc(85dvh - var(--bottom-ad-offset, 0px));
   }
 
   .modal-panel-body {
@@ -72,6 +73,7 @@
     :global(.sheet-mobile) .modal-panel {
       width: 100%;
       max-height: 92vh;
+      max-height: calc(92dvh - var(--bottom-ad-offset, 0px));
     }
 
     :global(.sheet-mobile) .modal-panel-body {
