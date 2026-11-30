@@ -70,7 +70,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-11-22`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-11-29`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -532,7 +532,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Worpel](https://playworpel.com) - Guess the player in the Australian Football League (AFL).
 - [WrestlePlay](https://wrestleplay.com) - A collection of daily games related to wrestling.
 
-### Trivia (38)
+### Trivia (39)
 
 - [Brainer](https://gamebunny.app/brainer) - A weekday quiz show with creative questions from several categories.
 - [Catfishing](https://catfishing.net) - Guess the Wikipedia article by its categories. 10 rounds per day.
@@ -549,6 +549,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Google Feud](https://googlefeud.com) - Guess how Google auto-completes the search query, click on "Question of the Day".
 - [Jeopardiem](https://jeopardiem.com) - Answer 10 historical Jeopardy questions, then wager your winnings in Final Jeopardy.
 - [Jeopardy 6](https://www.jeopardy.com/play/j6) - Weekday jeopardy game where you answer 12 multiple choice questions.
+- [Jinxed Daily Brew](https://jinxed.party) - Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press "Daily Brew" for today's game.
 - [Krillion](https://krillion.io) - Dive as deep as you can by giving rare answers to each trivia question.
 - [New Yorker - Catalogues](https://www.newyorker.com/puzzles-and-games-dept/catalogues) - Arrange the items into the correct order in 5 guesses.
 - [On the Record](https://www.washingtonpost.com/news-quiz) - Answer the question based on the given quote, Monday through Thursday. Every Friday, you get 10 questions that will last through the weekend.
@@ -693,7 +694,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 - [Weather Darts](http://www.weatherdarts.com) - Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!
 
-### Words (247)
+### Words (248)
 
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
 - [4 x 3](https://www.hankgreen.com/fourbythree/) - Group the words into 4 categories of 3 words apiece. One word is shared by each group.
@@ -897,6 +898,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Traindle](https://www.traindle.io) - Chain together words to form familiar phrases. Timed-based word game.
 - [trms](https://impliedampersand.itch.io/trms) - Restore the vowels in each clue to find answers that reduce to the same consonants. Try the "How to Play"!
 - [Truncate](https://truncate.town) - Place a chain of tiles on the board and reach the opponent's base before they reach yours.
+- [Uncrossy](https://uncrossy.com) - Uncross words in the grid to build new words, eventually clearing the board.
 - [Underline](https://www.fromthethink.com/underline) - A word chain game with multiple routes to the final word.
 - [Unolingo](https://games.usatoday.com/games/uclick-unolingo) - Solve the clueless crossword by using each letter of the English alphabet exactly once.
 - [Verticle](https://verticle.netlify.app) - A vertical variant of Wordle.

@@ -1,5 +1,15 @@
 # Changelog - The Dles
 
+## 2026-11-29
+
+Add 2 dles. 
+
+dles added: 
+|    | name                                      | url                                          |   id |
+|---:|:------------------------------------------|:---------------------------------------------|-----:|
+|  1 | [Jinxed Daily Brew](https://jinxed.party) | [https://jinxed.party](https://jinxed.party) |  894 |
+|  2 | [Uncrossy](https://uncrossy.com)          | [https://uncrossy.com](https://uncrossy.com) |  893 |
+
 ## 2026-11-22
 
 Add 7 dles. Remove 3 dles. Archive 1 dle. 

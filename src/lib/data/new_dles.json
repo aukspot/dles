@@ -1,21 +1,9 @@
 [
   {
-    "name": "Collagedle",
-    "url": "https://collagedle.com",
-    "id": 870,
-    "date_added": "2026-10-27"
-  },
-  {
     "name": "Dot Hopper",
     "url": "https://dothopper.com",
     "id": 880,
     "date_added": "2026-11-15"
-  },
-  {
-    "name": "Energle",
-    "url": "https://energle.org",
-    "id": 871,
-    "date_added": "2026-10-27"
   },
   {
     "name": "Factual",
@@ -30,10 +18,10 @@
     "date_added": "2026-11-22"
   },
   {
-    "name": "Language Tree",
-    "url": "https://languagetree.app",
-    "id": 872,
-    "date_added": "2026-10-27"
+    "name": "Jinxed Daily Brew",
+    "url": "https://jinxed.party",
+    "id": 894,
+    "date_added": "2026-11-29"
   },
   {
     "name": "Letterrankd",
@@ -84,12 +72,6 @@
     "date_added": "2026-11-22"
   },
   {
-    "name": "PetGuessr",
-    "url": "https://petguessr.com",
-    "id": 873,
-    "date_added": "2026-10-27"
-  },
-  {
     "name": "picklechess",
     "url": "https://playpicklechess.com",
     "id": 878,
@@ -114,22 +96,16 @@
     "date_added": "2026-11-15"
   },
   {
-    "name": "Summit",
-    "url": "https://summitgame.io",
-    "id": 874,
-    "date_added": "2026-10-27"
-  },
-  {
-    "name": "Tagline",
-    "url": "https://www.merriam-webster.com/games/tagline",
-    "id": 875,
-    "date_added": "2026-10-27"
-  },
-  {
     "name": "Tower of Questions",
     "url": "https://towerofquestions.com",
     "id": 885,
     "date_added": "2026-11-15"
+  },
+  {
+    "name": "Uncrossy",
+    "url": "https://uncrossy.com",
+    "id": 893,
+    "date_added": "2026-11-29"
   },
   {
     "name": "Unlabeled",

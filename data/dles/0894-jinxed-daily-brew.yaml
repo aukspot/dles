@@ -1,0 +1,9 @@
+id: 894
+name: Jinxed Daily Brew
+url: https://jinxed.party
+description: Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press "Daily Brew" for today's game.
+category: Trivia
+status: active
+history:
+- date: '2026-11-29'
+  event: added

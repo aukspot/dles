@@ -2475,6 +2475,13 @@
     "id": 532
   },
   {
+    "name": "Jinxed Daily Brew",
+    "url": "https://jinxed.party",
+    "description": "Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press \"Daily Brew\" for today's game.",
+    "category": "Trivia",
+    "id": 894
+  },
+  {
     "name": "Jojodle",
     "url": "https://www.jojodle.app",
     "description": "Guess the secret Stand User of the day from Jojo's Bizarre Adventure.",
@@ -5814,6 +5821,17 @@
     "description": "A collection of daily guessing games related to Umamusume.",
     "category": "Video Games",
     "id": 635
+  },
+  {
+    "name": "Uncrossy",
+    "url": "https://uncrossy.com",
+    "description": "Uncross words in the grid to build new words, eventually clearing the board.",
+    "category": "Words",
+    "themes": [
+      "Word Searches",
+      "Rearranging"
+    ],
+    "id": 893
   },
   {
     "name": "Underline",
