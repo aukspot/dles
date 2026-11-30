@@ -3,9 +3,19 @@
     "date": "2026-11-29",
     "dles added": [
       {
+        "name": "Albumdle",
+        "url": "https://statt-land-song.ch/albumdle",
+        "id": 895
+      },
+      {
         "name": "Jinxed Daily Brew",
         "url": "https://jinxed.party",
         "id": 894
+      },
+      {
+        "name": "Ohrwurmdle",
+        "url": "https://statt-land-song.ch/ohrwurmdle",
+        "id": 896
       },
       {
         "name": "Uncrossy",
@@ -13,7 +23,7 @@
         "id": 893
       }
     ],
-    "description": "Add 2 dles. "
+    "description": "Add 4 dles. "
   },
   {
     "date": "2026-11-22",

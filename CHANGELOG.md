@@ -2,13 +2,15 @@
 
 ## 2026-11-29
 
-Add 2 dles. 
+Add 4 dles. 
 
 dles added: 
-|    | name                                      | url                                          |   id |
-|---:|:------------------------------------------|:---------------------------------------------|-----:|
-|  1 | [Jinxed Daily Brew](https://jinxed.party) | [https://jinxed.party](https://jinxed.party) |  894 |
-|  2 | [Uncrossy](https://uncrossy.com)          | [https://uncrossy.com](https://uncrossy.com) |  893 |
+|    | name                                                | url                                                                            |   id |
+|---:|:----------------------------------------------------|:-------------------------------------------------------------------------------|-----:|
+|  1 | [Albumdle](https://statt-land-song.ch/albumdle)     | [https://statt-land-song.ch/albumdle](https://statt-land-song.ch/albumdle)     |  895 |
+|  2 | [Jinxed Daily Brew](https://jinxed.party)           | [https://jinxed.party](https://jinxed.party)                                   |  894 |
+|  3 | [Ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) | [https://statt-land-song.ch/ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) |  896 |
+|  4 | [Uncrossy](https://uncrossy.com)                    | [https://uncrossy.com](https://uncrossy.com)                                   |  893 |
 
 ## 2026-11-22
 

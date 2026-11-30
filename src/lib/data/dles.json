@@ -109,6 +109,13 @@
     "id": 567
   },
   {
+    "name": "Albumdle",
+    "url": "https://statt-land-song.ch/albumdle",
+    "description": "Guess the album, artist, and release year of today's album cover.",
+    "category": "Music",
+    "id": 895
+  },
+  {
     "name": "Alphalock",
     "url": "https://alphalockgame.net",
     "description": "Word puzzle game inspired by Wordle and Mastermind.",
@@ -3661,6 +3668,13 @@
     "id": 267
   },
   {
+    "name": "Ohrwurmdle",
+    "url": "https://statt-land-song.ch/ohrwurmdle",
+    "description": "Starting from a split-second clip, guess the artist, title, and year of today's song.",
+    "category": "Music",
+    "id": 896
+  },
+  {
     "name": "Omiword",
     "url": "https://www.omiword.com",
     "description": "Form 4 common words by arranging letter tiles that are locked to different regions of the grid.",
@@ -6533,7 +6547,8 @@
     "description": "Trace letters to find all the hidden words in the grid.",
     "category": "Words",
     "themes": [
-      "Word Searches Boggle-likes"
+      "Word Searches",
+      "Boggle-likes"
     ],
     "id": 864
   },

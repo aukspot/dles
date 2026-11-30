@@ -392,8 +392,9 @@ This will update the `./docs` directory with a new build of the site.
 - [TV Circuit](https://www.wfhgames.com/tv-circuit) - Connect the two TV actors in the fewest links possible.
 - [Whodle](https://whodle.dixonary.co.uk) - Guess the Doctor Who episode based on the frames, audio, or transcripts.
 
-### Music (42)
+### Music (44)
 
+- [Albumdle](https://statt-land-song.ch/albumdle) - Guess the album, artist, and release year of today's album cover.
 - [Bandle](https://bandle.app) - Guess the song, one instrument at a time (sort of).
 - [Beatdle](https://beatdle.fun) - Recreate the drum beat on the sequencer after listening to it.
 - [BopMatch](https://bopmatch.com) - Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.
@@ -419,6 +420,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Music Timeliner](https://musictimeliner.com) - Place each song on the timeline based on its audio preview.
 - [Musicle](https://musicle.app) - Match the song audio to the correct album art. Lots of categories.
 - [MusicVidle](https://www.musicvidle.com) - Guess the song based on selected frames from its music video.
+- [Ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) - Starting from a split-second clip, guess the artist, title, and year of today's song.
 - [Perfect Pitch Puzzle](https://www.perfectpitchpuzzle.com) - After listening to a short tune, identify the first 6 notes that were played.
 - [ReHeardle](https://reheardle.com) - Guess the song from listening to small parts of it.
 - [ReHeardle Video Games](https://reheardle.com/videogames) - Guess the video game track from listening to small parts of it.
