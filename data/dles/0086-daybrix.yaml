@@ -3,6 +3,8 @@ name: DayBrix
 url: https://vole.wtf/daybrix
 description: Daily tetris-style falling blocks game.
 category: Arcade
+themes: 
+- Tetris
 status: active
 history:
 - date: '2024-05-28'
