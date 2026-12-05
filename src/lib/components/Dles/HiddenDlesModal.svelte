@@ -8,7 +8,7 @@
   import ModalHeader from "../ModalHeader.svelte"
   import SearchInput from "../SearchInput.svelte"
   import Button from "../Button.svelte"
-  import DleActionList from "./DleActionList.svelte"
+  import DleResultRows from "./DleResultRows.svelte"
   import ListFilter from "./ListFilter.svelte"
 
   export let onClose
@@ -152,7 +152,7 @@
                 </button>
               {/if}
             </div>
-            <DleActionList
+            <DleResultRows
               dles={hiddenRows}
               section="hidden-modal"
               actionLabel={(dle) =>
@@ -175,7 +175,7 @@
                   <span>{$clickWord} to undo</span>
                 </span>
               {/if}
-            </DleActionList>
+            </DleResultRows>
           {/if}
         </div>
       {:else}
@@ -197,7 +197,7 @@
               groups={[{ label: "Categories", options: categoryOptions }]}
             />
           </div>
-          <DleActionList
+          <DleResultRows
             dles={visibleDles}
             section="hidden-modal"
             actionLabel={(dle) =>
@@ -215,7 +215,7 @@
             {:else}
               <span class="action-text hide-text">Hide</span>
             {/if}
-          </DleActionList>
+          </DleResultRows>
         </div>
       {/if}
     </div>

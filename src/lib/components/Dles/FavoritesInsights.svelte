@@ -1,11 +1,6 @@
 <script>
   import { base } from "$app/paths"
-  import {
-    categoryColors,
-    dles,
-    favorites,
-    hiddenDleIdsSet,
-  } from "$lib/stores"
+  import { categoryColors, dles, favorites, hiddenDleIdsSet } from "$lib/stores"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { dleSlug } from "$lib/js/utilities"
   import { recommendFromFavorites, categoryBreakdown } from "$lib/js/recommend"
@@ -22,9 +17,7 @@
       ? categoryBreakdown($favorites, { maxRows: Infinity })
       : grouped
   $: slices = pieSlices(breakdown, $favorites.length, $categoryColors)
-  $: pieLabel = breakdown
-    .map((r) => `${r.category}: ${r.count}`)
-    .join(", ")
+  $: pieLabel = breakdown.map((r) => `${r.category}: ${r.count}`).join(", ")
   $: categoryCount = new Set($favorites.map((d) => d.category)).size
   $: recommendations = recommendFromFavorites($favorites, $dles, {
     hiddenIds: $hiddenDleIdsSet,
@@ -124,8 +117,7 @@
             <span
               class="slice-icon"
               style="left: {slice.iconX}%; top: {slice.iconY}%"
-              aria-hidden="true"
-              ><svelte:component this={slice.icon} /></span
+              aria-hidden="true"><svelte:component this={slice.icon} /></span
             >
           {/if}
         {/each}
@@ -146,7 +138,9 @@
                 style="background-image: linear-gradient({slice.color}, {slice.color})"
               ></span>
               <span class="legend-name"
-                >{slice.other ? `Other (${slice.rest.length})` : slice.category}</span
+                >{slice.other
+                  ? `Other (${slice.rest.length})`
+                  : slice.category}</span
               >
               <span class="legend-value">{slice.count}</span>
               <span class="legend-percent">{slice.percent}%</span>
@@ -202,6 +196,13 @@
   .insights {
     @apply flex flex-col gap-3;
     --slice-other: hsl(0 0% 60% / 0.35);
+  }
+
+  @media (min-width: 48em) and (max-width: 63.99em) {
+    .insights {
+      @apply grid items-start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .pie-wrap {

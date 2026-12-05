@@ -13,7 +13,7 @@
   import ModalHeader from "../ModalHeader.svelte"
   import Button from "../Button.svelte"
   import IconX from "../Icons/IconX.svelte"
-  import DleActionList from "./DleActionList.svelte"
+  import DleResultRows from "./DleResultRows.svelte"
 
   export let onClose
 
@@ -94,7 +94,7 @@
 
 <Modal {onClose} overlay={true} zIndex={1000} {lockScroll} fullscreenMobile>
   <div class="modal-container modal-frame">
-    <ModalHeader title="Mark as played today" {onClose} variant="section" />
+    <ModalHeader title="Marked as played today" {onClose} variant="section" />
 
     <div class="modal-content">
       <!-- List Section -->
@@ -119,7 +119,7 @@
               </button>
             {/if}
           </div>
-          <DleActionList
+          <DleResultRows
             dles={rows}
             section="played-modal"
             actionLabel={(dle) =>
@@ -138,7 +138,7 @@
                 <span>{$clickWord} to undo</span>
               </span>
             {/if}
-          </DleActionList>
+          </DleResultRows>
         {/if}
       </div>
 

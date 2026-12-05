@@ -3,6 +3,12 @@
   // trial fonts, until they're offered to users as themes.
   import { onMount } from "svelte"
   import { useTheme } from "$lib/composables/useTheme.js"
+  import {
+    clearStreaks,
+    getDayOffset,
+    seedStreaks,
+    setDayOffset,
+  } from "$lib/js/devStreaks.js"
 
   const palettes = [
     { id: "", label: "Classic" },
@@ -161,7 +167,22 @@
       setFont("sans", localStorage.getItem(SANS_KEY) ?? "")
       setFont("mono", localStorage.getItem(MONO_KEY) ?? "")
     } catch {}
+    dayOffset = getDayOffset()
   })
+
+  let dayOffset = 0
+
+  function shiftDay(days) {
+    dayOffset = days === 0 ? 0 : dayOffset + days
+    setDayOffset(dayOffset)
+  }
+
+  function streakAction(e) {
+    const action = e.currentTarget.value
+    e.currentTarget.value = ""
+    if (action === "seed") seedStreaks()
+    if (action === "clear") clearStreaks()
+  }
 </script>
 
 <div class="switcher" role="group" aria-label="Dark palette (dev only)">
@@ -229,6 +250,22 @@
         <option value={name}>Mono: {name}</option>
       {/each}
     </select>
+    <select aria-label="Streaks" title="Simulate streaks" on:change={streakAction}>
+      <option value="">Streaks...</option>
+      <option value="seed">Seed favorites + 25 random</option>
+      <option value="clear">Clear all streaks</option>
+    </select>
+    <span class="day-shift" title="Pretend today is shifted (streaks only)">
+      <button type="button" on:click={() => shiftDay(-1)}>-1d</button>
+      <button
+        type="button"
+        aria-pressed={dayOffset !== 0}
+        title="Reset to real today"
+        on:click={() => shiftDay(0)}
+        >Day {dayOffset > 0 ? "+" : ""}{dayOffset}</button
+      >
+      <button type="button" on:click={() => shiftDay(1)}>+1d</button>
+    </span>
   {/if}
 </div>
 
@@ -277,6 +314,11 @@
     padding: 6px 7px;
     border-color: transparent;
     font-size: 14px;
+  }
+
+  .day-shift {
+    display: flex;
+    gap: 2px;
   }
 
   .dark-btn {

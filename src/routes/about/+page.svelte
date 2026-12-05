@@ -89,7 +89,7 @@
 
 <style lang="postcss">
   .page {
-    @apply flex max-w-2xl flex-col gap-5 px-2 pb-5;
+    @apply flex flex-col gap-5 px-2 pb-5 lg:max-w-2xl;
   }
 
   section {

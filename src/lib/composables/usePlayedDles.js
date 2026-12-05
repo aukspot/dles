@@ -1,6 +1,7 @@
 import { playedDleIds, autoMarkPlayed } from "$lib/stores"
 import { isLocalStorageAvailable } from "$lib/js/utilities"
 import { get } from "svelte/store"
+import { recordPlayToday, removePlayToday } from "$lib/js/streaks.js"
 
 export function usePlayedDles() {
 
@@ -16,6 +17,7 @@ export function usePlayedDles() {
     }
 
     try {
+      recordPlayToday(dle.id)
       const currentPlayedDles = get(playedDleIds)
 
       if (currentPlayedDles.includes(dle.id)) {
@@ -38,6 +40,7 @@ export function usePlayedDles() {
 
   function unmarkAsPlayed(dle) {
     try {
+      removePlayToday(dle.id)
       const currentPlayedDles = get(playedDleIds)
       const newPlayedDles = currentPlayedDles.filter(id => id !== dle.id)
 

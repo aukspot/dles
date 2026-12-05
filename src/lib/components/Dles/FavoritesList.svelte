@@ -1,8 +1,9 @@
 <script>
+  import DleNameText from "./DleNameText.svelte"
+  import PlayedMarks from "./PlayedMarks.svelte"
   import GameIcon from "./GameIcon.svelte"
   import AppIcon from "./AppIcon.svelte"
   import { onDestroy, onMount, tick } from "svelte"
-  import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import {
     favorites,
     favoritesShown,
@@ -619,19 +620,20 @@
                   }}
                 >
                   <span class="name-text"
-                    ><span class="name">{favorite.name}</span
-                    >{#if $playedDleIdsSet.has(favorite.id)}<span
-                        class="played-check"
-                        role="img"
-                        aria-label="Played"
-                        title="Played"><IconCheckBold /></span
-                      >{:else if showCategory && categoryIcons[favorite.category]}<span
-                        class="category-icon"
-                        title={favorite.category}
-                        ><svelte:component
-                          this={categoryIcons[favorite.category]}
-                        /></span
-                      >{/if}</span
+                    ><span class="name"
+                      ><DleNameText name={favorite.name}
+                        ><PlayedMarks
+                          dle={favorite}
+                          streak={false}
+                        />{#if !$playedDleIdsSet.has(favorite.id) && showCategory && categoryIcons[favorite.category]}<span
+                            class="category-icon"
+                            title={favorite.category}
+                            ><svelte:component
+                              this={categoryIcons[favorite.category]}
+                            /></span
+                          >{/if}</DleNameText
+                      ></span
+                    ></span
                   >
                 </span>
                 <span class="open-hint" aria-hidden="true"
@@ -934,16 +936,6 @@
 
   :global(.dark) .fav-row:not(.drag-enabled):hover {
     @apply bg-hover;
-  }
-
-  .played-check {
-    @apply ml-1 inline-block text-green-700 dark:text-green-400;
-  }
-
-  .played-check :global(svg) {
-    width: 0.8rem;
-    height: 0.8rem;
-    vertical-align: baseline;
   }
 
   .row-link {

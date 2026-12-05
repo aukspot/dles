@@ -24,6 +24,8 @@
   } from "$lib/stores"
   import DleNameList from "$lib/components/Dles/DleNameList.svelte"
   import ResetClock from "$lib/components/Dles/ResetClock.svelte"
+  import ResetTime from "$lib/components/Dles/ResetTime.svelte"
+  import StreakSummary from "$lib/components/Dles/StreakSummary.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { CATEGORY_PAGES, categorySlug } from "$lib/js/categoryPages"
 
@@ -165,29 +167,40 @@
     <div class="main-col">
       <div class="main-inner">
         <header class="game-head">
-          <div class="title-line" class:short-title={dle.name.length <= 14}>
+          <div
+            class="title-line"
+            class:short-title={dle.name.length <= 14}
+            style="--title-len: {dle.name.length + (isActive ? 0 : 7)}"
+          >
             <GameIcon {dle} size={40} />
             <!-- Before the title so it can float beside it on phones -->
             {#if !isRemoved}
               <div class="title-play" class:is-played={isPlayed}>
-                <PlayButton
-                  {dle}
-                  played={isPlayed}
-                  on:click={handlePlay}
-                  on:auxclick={handlePlay}
-                  on:contextmenu={() => playedDles.markAsPlayed(dle)}
-                />
-                {#if isPlayed}
-                  <button
-                    type="button"
-                    class="unplay-btn"
-                    title="Mark as not played"
-                    aria-label="Mark {dle.name} as not played"
-                    on:click={markUnplayed}
-                  >
-                    <IconReset />
-                  </button>
-                {/if}
+                <div class="play-row">
+                  <PlayButton
+                    {dle}
+                    played={isPlayed}
+                    on:click={handlePlay}
+                    on:auxclick={handlePlay}
+                    on:contextmenu={() => playedDles.markAsPlayed(dle)}
+                  />
+                  {#if isPlayed}
+                    <button
+                      type="button"
+                      class="unplay-btn"
+                      title="Mark as not played"
+                      aria-label="Mark {dle.name} as not played"
+                      on:click={markUnplayed}
+                    >
+                      <IconReset />
+                    </button>
+                  {/if}
+                </div>
+                <div class="mt-0.5">
+                  {#if isActive && dle.reset}
+                    <ResetClock reset={dle.reset} layout="short" />
+                  {/if}
+                </div>
               </div>
             {/if}
             <h1>{dle.name}</h1>
@@ -245,12 +258,8 @@
                 </div>
               {/if}
             </div>
+            {#if !isRemoved}<StreakSummary {dle} />{/if}
           </div>
-          {#if isActive && dle.reset}
-            <div class="intro-reset">
-              <ResetClock reset={dle.reset} layout="inline" />
-            </div>
-          {/if}
         </header>
 
         {#if dle.screenshot}
@@ -291,7 +300,7 @@
 
             {#if dle.archive_url}
               <dt>Archive</dt>
-              <dd class="break-words">
+              <dd class="website-row break-words">
                 {#if isRemoved}
                   <span class="dead-url">{dle.archive_url}</span>
                 {:else}
@@ -299,6 +308,11 @@
                   >
                 {/if}
               </dd>
+            {/if}
+
+            {#if isActive && dle.reset}
+              <dt>Reset time</dt>
+              <dd><ResetTime reset={dle.reset} /></dd>
             {/if}
 
             {#if dle.previous_names?.length}
@@ -616,7 +630,7 @@
   }
 
   .page {
-    @apply w-full max-w-xl px-0 pb-4 flex flex-col gap-4 md:px-2;
+    @apply w-full px-0 pb-4 flex flex-col gap-4 md:px-2;
   }
 
   .main-col {
@@ -706,11 +720,15 @@
   }
 
   .intro-buttons {
-    @apply mt-3 flex max-w-[24rem] flex-col gap-2;
+    @apply mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
   }
 
   .title-play {
-    @apply order-last ml-auto flex shrink-0;
+    @apply order-last ml-auto flex shrink-0 flex-col items-end;
+  }
+
+  .play-row {
+    @apply flex;
   }
 
   /* Played + reset read as one split button: the link's right border is the divider */
@@ -749,7 +767,16 @@
 
   .secondary-buttons .pill-btn:not(.fav-pill),
   .fav-pill :global(.favorite-button) {
-    @apply px-3;
+    @apply px-2.5 text-[0.8125rem];
+  }
+
+  .secondary-buttons .pill-btn,
+  .fav-pill :global(.favorite-button) {
+    min-height: 2rem;
+  }
+
+  .secondary-buttons :global(svg) {
+    @apply h-[1.125rem] w-[1.125rem];
   }
 
   .fav-pill :global(.favorite-button) {
@@ -767,7 +794,7 @@
   }
 
   .title-line {
-    @apply flex min-w-0 items-center gap-2.5;
+    @apply flex min-w-0 items-start gap-2.5;
   }
 
   h1 {
@@ -823,7 +850,7 @@
     /* Hangs in the left padding so wrapped title lines never run under it */
     .title-line > :global(.game-icon) {
       @apply absolute left-0;
-      top: 0.4rem;
+      top: 0.1rem;
       /* Overrides GameIcon's inline size, which is set for desktop */
       width: 28px !important;
       height: 28px !important;
@@ -841,15 +868,73 @@
   }
 
   .intro-description {
-    @apply m-0 mt-1.5 max-w-2xl text-lg text-colorText;
+    @apply m-0 mt-1.5 max-w-2xl text-[1.1875rem] leading-snug text-colorText;
   }
 
-  .intro-reset {
-    @apply mt-1.5;
+  @media (min-width: 48em) {
+    .title-line {
+      @apply relative block text-3xl leading-tight;
+    }
+
+    .game-head :global(.title-line:has(> .game-icon)) {
+      padding-left: calc(40px + 0.625rem);
+    }
+
+    .title-line > :global(.game-icon) {
+      @apply absolute left-0 top-0 m-0;
+    }
+
+    .title-play {
+      @apply float-right mb-2 ml-3;
+    }
+
+    h1 {
+      @apply inline;
+      overflow-wrap: normal;
+    }
+
+    .title-line .status-badge {
+      @apply ml-2 inline-block align-middle;
+    }
+
+    .intro-buttons {
+      clear: right;
+    }
   }
 
-  .intro-reset :global(.reset-clock) {
-    @apply justify-start;
+  .game-head {
+    container-type: inline-size;
+  }
+
+  @media (min-width: 48em) {
+    .title-line::before {
+      content: "";
+      float: right;
+      height: clamp(
+        0rem,
+        (40px + 0.625rem + var(--title-len) * 1rem + 10rem - 100cqi) * 999,
+        2.5rem
+      );
+    }
+
+    .title-line .title-play {
+      clear: right;
+    }
+  }
+
+  @container (max-width: 22rem) {
+    .title-line,
+    h1 {
+      @apply text-2xl;
+    }
+  }
+
+  .title-play :global(.reset-clock) {
+    @apply mt-1 gap-1 text-xs;
+  }
+
+  .title-play :global(.reset-clock svg) {
+    @apply h-3.5 w-3.5;
   }
 
   .status-badge {
@@ -882,7 +967,7 @@
   }
 
   .website-row {
-    @apply flex items-start justify-between gap-3;
+    @apply flex items-start justify-between gap-3 text-xs;
   }
 
   .options-mobile {
@@ -899,16 +984,16 @@
   }
 
   .facts {
-    @apply m-0 grid gap-x-4 gap-y-2 rounded-sm bg-colorCardB p-3 text-sm;
+    @apply m-0 grid items-baseline gap-x-4 gap-y-2 rounded-sm bg-colorCardB p-3 text-sm;
     grid-template-columns: max-content 1fr;
   }
 
   .facts dt {
-    @apply font-bold text-colorTextSoft;
+    @apply font-bold text-colorTextSoft text-sm;
   }
 
   .facts dd {
-    @apply text-colorText min-w-0;
+    @apply text-colorText min-w-0 text-xs;
   }
 
   .facts a {
@@ -954,7 +1039,7 @@
   }
 
   .history {
-    @apply flex flex-col gap-2 text-sm;
+    @apply flex flex-col gap-2 text-xs;
   }
 
   .videos {

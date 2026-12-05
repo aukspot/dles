@@ -1,9 +1,9 @@
 <script>
+  import PlayedMarks from "./PlayedMarks.svelte"
   import { playedDleIdsSet, favoriteIds } from "$lib/stores"
   import GameIcon from "./GameIcon.svelte"
   import DleNameLink from "./DleNameLink.svelte"
   import IconNew from "../Icons/IconNew.svelte"
-  import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import IconFavoriteFilled from "../Icons/IconFavoriteFilled.svelte"
 
   export let dles
@@ -24,12 +24,10 @@
           aria-label="Favorite"
           title="In your favorites"><IconFavoriteFilled /></span
         >{/if}
-      {#if $playedDleIdsSet.has(dle.id)}<span
-          class="played-check"
-          role="img"
-          aria-label="Played"
-          title="Played"><IconCheckBold /></span
-        >{:else if newUrls.has(dle.url)}<IconNew />{/if}
+      <span class="marks"
+        ><PlayedMarks {dle} />{#if !$playedDleIdsSet.has(dle.id) && newUrls.has(dle.url)}<IconNew
+          />{/if}</span
+      >
     </li>
   {/each}
 </ul>
@@ -60,13 +58,8 @@
     height: 0.95rem;
   }
 
-  .played-check {
-    @apply inline-block text-green-700 dark:text-green-400;
-  }
-
-  .played-check :global(svg) {
-    width: 0.8rem;
-    height: 0.8rem;
-    vertical-align: baseline;
+  .marks {
+    @apply shrink-0 whitespace-nowrap;
+    margin-left: -0.375rem;
   }
 </style>

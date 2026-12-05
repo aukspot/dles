@@ -7,21 +7,27 @@ description: Guess the 5-letter word in six or fewer attempts.
 category: Words
 themes:
 - Wordle-likes
+reset:
+  time: '00:00'
+  timezone: Local
 status: active
 history:
 - date: '2024-02-13'
   event: added
 news:
+- url: https://lite.cnn.com/2022/01/08/business/wordle-internet-game-explainer
+  source: CNN
+  headline: Meet Wordle, the internet's latest obsession
+  date: '2022-01-08'
 - url: https://apnews.com/article/new-york-times-buys-wordle-c1e77bd65f21464f98f8cf4246457d6b
   source: AP News
   headline: New York Times buys viral word game Wordle
   date: '2022-01-31'
   snippet: The New York Times buys Wordle for a price in "the low-seven figures."
-- url: https://www.bbc.com/news/business-60208463
+- url: https://www.bbc.com/news/world-us-canada-63895493
   source: BBC News
-  headline: Wordle inventor 'overwhelmed' as New York Times buys game
-  date: '2022-02-01'
-  snippet: Creator Josh Wardle says "it is important to me that, as Wordle grows, it continues to provide a great experience to everyone."
+  headline: "Wordle: The most Googled word globally and in the US in 2022"
+  date: '2022-12-07'
 links:
 - url: https://en.wikipedia.org/wiki/Wordle
   title: Wordle - Wikipedia

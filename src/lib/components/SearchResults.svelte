@@ -6,16 +6,13 @@
     searchAllGames,
     searchShowHidden,
     hiddenDleIdsSet,
-    categoryColors,
-    poppedUpDle,
   } from "$lib/stores"
-  import { categoryIcons } from "$lib/js/categoryIcons"
   import { onDestroy } from "svelte"
   import { browser } from "$app/environment"
   import { base } from "$app/paths"
   import { searchEntry, searchDles, dleSlug } from "$lib/js/utilities.js"
   import IconFavoriteFilled from "./Icons/IconFavoriteFilled.svelte"
-  import DlePopUp from "./Dles/DlePopUp.svelte"
+  import DleResultRows from "./Dles/DleResultRows.svelte"
 
   export let query = ""
 
@@ -23,7 +20,7 @@
   let dlesCache = new Map()
   let allDlesSorted = []
   let searchRaf = null
-  let resultsContainer
+  let rowsList
   let prevQuery = ""
 
   $: scoped = Boolean($pageScope) && !$searchAllGames
@@ -75,38 +72,16 @@
     const queryChanged = query !== prevQuery
     searchRaf = requestAnimationFrame(() => {
       performSearch(query)
-      if (queryChanged && resultsContainer) {
-        resultsContainer.scrollTop = 0
+      if (queryChanged && rowsList) {
+        rowsList.scrollToTop()
         prevQuery = query
       }
       searchRaf = null
     })
   }
 
-  const SECTION = "search"
-  const keyFor = (dle) => `${SECTION}-${dle.id}`
-  let nameEls = {}
-
-  function togglePopup(dle) {
-    const key = keyFor(dle)
-    $poppedUpDle = $poppedUpDle === key ? "" : key
-  }
-
-  function handleClickOutside(event) {
-    const target = event.detail?.originalEvent?.target
-    if (target?.closest(".dlePopUp") || target?.closest(".name-hit")) return
-    $poppedUpDle = ""
-  }
-
-  function closePopup() {
-    if ($poppedUpDle.startsWith?.(`${SECTION}-`)) $poppedUpDle = ""
-  }
-
-  $: popupIndex = filteredDles.findIndex((dle) => $poppedUpDle === keyFor(dle))
-
   onDestroy(() => {
     if (searchRaf) cancelAnimationFrame(searchRaf)
-    closePopup()
   })
 </script>
 
@@ -123,110 +98,61 @@
     </div>
   {/if}
 
-  <div
-    class="results-container"
-    bind:this={resultsContainer}
-    on:scroll={closePopup}
+  <DleResultRows
+    bind:this={rowsList}
+    dles={filteredDles}
+    section="search"
+    variant="search"
+    href={(dle) => `${base}/games/${dleSlug(dle.name)}/`}
+    let:dle
   >
-    {#if query.trim() && filteredDles.length === 0}
-      <div class="no-results">
-        No dles found.
-        {#if scoped}
-          <button
-            class="search-all-link"
-            on:click={() => ($searchAllGames = true)}
-          >
-            Search all dles
-          </button>
-        {/if}
-      </div>
-    {:else if filteredDles.length > 0}
-      <div class="results">
-        {#each filteredDles as dle, index (dle.id)}
-          {@const isFavorited = favoriteIdsSet.has(dle.id)}
-          <div
-            class="result-row"
-            class:even-row={index % 2 === 0}
-            class:odd-row={index % 2 !== 0}
-          >
-            <a
-              href="{base}/games/{dleSlug(dle.name)}/"
-              class="result-item"
-              aria-label={dle.name}
-            ></a>
-            <div class="dle-info">
-              <div
-                class="category-icon"
-                style="background-color: {$categoryColors[dle.category]};"
-              >
-                <svelte:component this={categoryIcons[dle.category]} />
-              </div>
-              <div class="dle-details">
-                <span
-                  class="dle-name name-hit"
-                  role="button"
-                  tabindex="0"
-                  aria-label="{dle.name} - show details"
-                  bind:this={nameEls[dle.id]}
-                  on:click={() => togglePopup(dle)}
-                  on:keydown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault()
-                      togglePopup(dle)
-                    }
-                  }}>{dle.name}</span
-                >
-              </div>
-            </div>
-            {#if $hiddenDleIdsSet.has(dle.id)}
-              <span class="hidden-tag">Hidden</span>
-            {/if}
-            {#if isFavorited}
-              <div class="favorite-badge">
-                <IconFavoriteFilled />
-              </div>
-            {/if}
-          </div>
-        {/each}
-      </div>
+    <svelte:fragment slot="empty">
+      {#if query.trim() && filteredDles.length === 0}
+        <div class="no-results">
+          No dles found.
+          {#if scoped}
+            <button
+              class="search-all-link"
+              on:click={() => ($searchAllGames = true)}
+            >
+              Search all dles
+            </button>
+          {/if}
+        </div>
+      {/if}
+    </svelte:fragment>
+    {#if $hiddenDleIdsSet.has(dle.id)}
+      <span class="hidden-tag">Hidden</span>
     {/if}
-    {#if hiddenMatchCount > 0}
-      <p class="hidden-note">
-        {hiddenMatchCount} hidden {hiddenMatchCount === 1 ? "dle" : "dles"}
-        {query.trim()
-          ? hiddenMatchCount === 1
-            ? "matches"
-            : "match"
-          : "not listed"}
-        -
-        <button type="button" on:click={() => (revealHidden = true)}
-          >Show</button
-        >
-      </p>
+    {#if favoriteIdsSet.has(dle.id)}
+      <span class="favorite-badge"><IconFavoriteFilled /></span>
     {/if}
-  </div>
+    <svelte:fragment slot="footer">
+      {#if hiddenMatchCount > 0}
+        <p class="hidden-note">
+          {hiddenMatchCount} hidden {hiddenMatchCount === 1 ? "dle" : "dles"}
+          {query.trim()
+            ? hiddenMatchCount === 1
+              ? "matches"
+              : "match"
+            : "not listed"}
+          -
+          <button type="button" on:click={() => (revealHidden = true)}
+            >Show</button
+          >
+        </p>
+      {/if}
+    </svelte:fragment>
+  </DleResultRows>
 </div>
-
-{#if popupIndex !== -1}
-  {@const dle = filteredDles[popupIndex]}
-  {#key dle.id}
-    <DlePopUp
-      {dle}
-      {handleClickOutside}
-      section={SECTION}
-      position={popupIndex}
-      referenceEl={nameEls[dle.id]}
-    />
-  {/key}
-{/if}
 
 <style lang="postcss">
   .search-results {
     @apply flex w-full min-h-0 flex-1 flex-col;
   }
 
-  .results-container {
-    @apply w-full min-h-0 flex-1 overflow-y-auto rounded-lg border border-colorNeutralSoft bg-colorCardC;
+  .search-results :global(.results-container) {
+    @apply min-h-0 flex-1;
     max-height: var(--results-max-height, none);
   }
 
@@ -240,69 +166,6 @@
 
   .search-all-link {
     @apply mt-1 block w-full border-none bg-transparent p-0 text-sm text-colorLink underline;
-  }
-
-  .results {
-    @apply flex flex-col;
-  }
-
-  .result-row {
-    @apply relative flex w-full items-center justify-between p-1 pr-2;
-    transition: background-color 0.15s ease;
-  }
-
-  .result-row.even-row {
-    @apply bg-colorCardB;
-  }
-
-  .result-row.odd-row {
-    @apply bg-colorCardA;
-  }
-
-  .result-row:hover {
-    @apply bg-hover;
-  }
-
-  .result-item {
-    @apply absolute inset-0 cursor-pointer;
-  }
-
-  .result-row > :not(.result-item) {
-    @apply pointer-events-none relative;
-  }
-
-  .result-item:focus-visible {
-    @apply outline outline-2 -outline-offset-2 outline-blue-500;
-  }
-
-  .dle-info {
-    @apply flex min-w-0 flex-1 items-center gap-2;
-  }
-
-  .category-icon {
-    @apply flex h-6 w-6 flex-shrink-0 items-center justify-center rounded p-1 text-colorText;
-  }
-
-  .dle-details {
-    @apply flex min-w-0 flex-1;
-  }
-
-  .dle-name {
-    @apply pointer-events-auto min-w-0 cursor-pointer truncate text-sm font-medium leading-tight text-colorText
-           underline decoration-colorTextSoftest underline-offset-2;
-    text-decoration-thickness: 1.5px;
-  }
-
-  .dle-name:hover {
-    @apply decoration-colorText;
-  }
-
-  .dle-name:focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-1 outline-blue-500;
-  }
-
-  .dle-category {
-    @apply truncate text-xs text-colorTextSoft;
   }
 
   .hidden-tag {
@@ -320,7 +183,7 @@
   }
 
   .favorite-badge {
-    @apply flex-shrink-0 pr-2 text-colorTextSofter;
+    @apply flex h-7 w-7 flex-shrink-0 text-colorTextSofter;
   }
 
   .favorite-badge :global(svg) {

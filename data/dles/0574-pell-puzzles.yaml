@@ -6,6 +6,14 @@ category: Math/Logic
 themes:
 - Paths
 status: active
+archive_url: https://pell.achromath.com/archive
 history:
 - date: '2025-12-11'
   event: added
+links:
+- url: https://achromath.substack.com/p/pell-puzzles
+  title: "Pell Puzzles: Permutations, Probabilities, 'Prose'"
+- url: https://achromath.substack.com/p/pell-cuboids
+  title: "Pell Cuboids: A side quest into the third dimension and beyond"
+- url: https://achromath.substack.com/p/pell-puzzles-and-the-dle-ocean
+  title: "Pell Puzzles and the DLE Ocean: A 1-Year Retrospective"

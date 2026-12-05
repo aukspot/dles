@@ -14,6 +14,12 @@ import {
 import { randomSettings } from "$lib/js/random"
 import { mergeWithDefaults } from "$lib/js/categoryRanks"
 import { getSupabase } from "$lib/js/supabase.js"
+import {
+  streaks,
+  setStreaks,
+  cleanStreaks,
+  mergeStreaks,
+} from "$lib/js/streaks.js"
 
 const TABLE = "user_state"
 const PUSH_DELAY = 1000
@@ -167,6 +173,13 @@ const ITEMS = {
     clean: plainObject,
     merge: (local, remote) => ({ ...local, ...remote }),
     pull: (local, remote) => ({ ...local, ...remote }),
+  },
+  streaks: {
+    read: () => get(streaks),
+    write: setStreaks,
+    clean: cleanStreaks,
+    merge: (local, remote) => mergeStreaks(remote, local),
+    pull: (local, remote) => mergeStreaks(remote, local),
   },
   polls: {
     read: () => get(pollResponses),
@@ -357,6 +370,7 @@ function watchStores() {
     ],
     layout: [categoryRanks, completelyHiddenSections],
     polls: [pollResponses],
+    streaks: [streaks],
   }
   for (const [item, stores] of Object.entries(watched)) {
     for (const store of stores) {
@@ -435,6 +449,7 @@ export function clearSyncedData() {
     ITEMS.hidden.write([])
     ITEMS.played.write({ ids: [], lastReset: today() })
     ITEMS.polls.write({})
+    ITEMS.streaks.write({})
     ITEMS.options.write({
       autoMarkPlayed: true,
       autoResetPlayed: true,

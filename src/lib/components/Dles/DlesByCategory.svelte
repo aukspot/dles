@@ -217,7 +217,6 @@
           <a
             href="{base}/favorites/"
             class="header-arrow"
-            data-sveltekit-reload
             aria-label="Go to the favorites page"
             title="Go to the favorites page"
             ><HeaderIcon name="arrowRight" size={18} strokeWidth={1.75} /></a

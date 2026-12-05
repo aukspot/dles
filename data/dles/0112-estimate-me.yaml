@@ -9,6 +9,7 @@ reset:
   time: '00:00'
   timezone: America/New_York
 status: active
+archive_url: https://estimate-me.aukspot.com/archive
 history:
 - date: '2025-06-29'
   event: added

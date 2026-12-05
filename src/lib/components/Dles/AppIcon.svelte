@@ -1,5 +1,6 @@
 <script>
   import GameIcon from "./GameIcon.svelte"
+  import StreakBadge from "./StreakBadge.svelte"
   import IconCheckBold from "../Icons/IconCheckBold.svelte"
   import IconFavoriteFilled from "../Icons/IconFavoriteFilled.svelte"
 
@@ -40,6 +41,7 @@
     on:contextmenu={fire(onContextMenu, onName)}
   >
     <GameIcon {dle} size={64} placeholder />
+    <StreakBadge {dle} tile />
     {#if played}<span
         class="app-badge played"
         role="img"

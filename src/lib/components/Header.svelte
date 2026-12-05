@@ -140,11 +140,20 @@
       openSearch()
     }
   }
+
+  let headerWidth = 0
+  $: compact = headerWidth > 0 && headerWidth < 1040
+  $: tight = headerWidth > 0 && headerWidth < 832
 </script>
 
 <svelte:window on:keydown={handleKeydown} />
 
-<header class="site-header">
+<header
+  class="site-header"
+  class:compact
+  class:tight
+  bind:clientWidth={headerWidth}
+>
   <div class="top-bar">
     <div class="brand">
       <Logo heading={isHome} />
@@ -210,6 +219,7 @@
             aria-haspopup="dialog"
             aria-expanded={settingsOpen}
             aria-controls="settings-dropdown"
+            title="Settings"
             on:click={openSettings}
           >
             <HeaderIcon name="gear" size={20} />
@@ -436,7 +446,7 @@
 
   /* Mobile tabs */
   .mobile-tabs {
-    @apply grid grid-cols-5 border-t-[1.5px] border-colorNeutral;
+    @apply grid grid-cols-5 border-t-[1.5px] border-colorNeutral bg-colorCardB dark:bg-black/25;
   }
 
   .tab {
@@ -627,5 +637,53 @@
   .site-header :is(a, button):focus-visible,
   .sheet button:focus-visible {
     @apply outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
+  @media (min-width: 48em) and (max-width: 64.99em) {
+    .top-bar {
+      @apply px-3;
+      column-gap: 0.75rem;
+    }
+
+    .desktop-nav-link {
+      @apply px-2;
+    }
+
+    a.desktop-nav-link > :global(svg) {
+      @apply hidden;
+    }
+
+    .settings-menu .action-label {
+      @apply sr-only;
+    }
+  }
+
+  @media (min-width: 48em) {
+    .compact .top-bar {
+      @apply px-3;
+      column-gap: 0.75rem;
+    }
+
+    .compact .desktop-nav-link {
+      @apply px-2;
+    }
+
+    .compact a.desktop-nav-link > :global(svg) {
+      @apply hidden;
+    }
+
+    .compact .settings-menu .action-label {
+      @apply sr-only;
+    }
+
+    .tight .by {
+      @apply hidden;
+    }
+  }
+
+  @media (min-width: 48em) and (max-width: 51.99em) {
+    .by {
+      @apply hidden;
+    }
   }
 </style>

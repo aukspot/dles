@@ -95,13 +95,13 @@
   }
 
   .favorites-side {
-    @apply w-full max-w-lg;
+    @apply w-full;
   }
 
   @media (min-width: 64em) {
     .favorites-layout {
       @apply grid items-start gap-6 pr-2;
-      grid-template-columns: minmax(0, 1fr) 28rem;
+      grid-template-columns: minmax(0, 1fr) min(28rem, 40%);
     }
   }
 

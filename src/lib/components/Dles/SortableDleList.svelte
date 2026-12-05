@@ -1,4 +1,7 @@
 <script>
+  import DleNameText from "./DleNameText.svelte"
+  import PlayedMarks from "./PlayedMarks.svelte"
+  import StreakBadge from "./StreakBadge.svelte"
   import { newDles, playedDleIdsSet, favoriteIds } from "$lib/stores"
   import { onMount, tick } from "svelte"
   import { base } from "$app/paths"
@@ -6,7 +9,6 @@
   import GameIcon from "$lib/components/Dles/GameIcon.svelte"
   import AppIcon from "$lib/components/Dles/AppIcon.svelte"
   import IconNew from "$lib/components/Icons/IconNew.svelte"
-  import IconCheckBold from "$lib/components/Icons/IconCheckBold.svelte"
   import IconFavoriteFilled from "$lib/components/Icons/IconFavoriteFilled.svelte"
   import HeaderIcon from "$lib/components/Header/HeaderIcon.svelte"
 
@@ -163,30 +165,30 @@
       {#each sorted as dle (dle.id)}
         <li>
           <a class="grid-shot" href="{base}/games/{dleSlug(dle.name)}/">
-            <span class="grid-frame">
-              {#if dle.screenshot}
-                <img src={dle.screenshot} alt="" loading="lazy" />
-              {:else}
-                <span class="grid-placeholder"
-                  ><GameIcon {dle} size={40} /></span
-                >
-              {/if}
-            </span>
-            <span class="grid-caption" style="--len: {dle.name.length}">
-              <GameIcon {dle} size={16} />
-              <span class="grid-name">{dle.name}</span>
+            <span class="grid-media">
+              <span class="grid-frame">
+                {#if dle.screenshot}
+                  <img src={dle.screenshot} alt="" loading="lazy" />
+                {:else}
+                  <span class="grid-placeholder"
+                    ><GameIcon {dle} size={40} /></span
+                  >
+                {/if}
+              </span>
               {#if favorited.has(dle.id)}<span
-                  class="favorite-mark"
+                  class="grid-favorite"
                   role="img"
                   aria-label="Favorite"
                   title="In your favorites"><IconFavoriteFilled /></span
                 >{/if}
-              {#if $playedDleIdsSet.has(dle.id)}<span
-                  class="played-check"
-                  role="img"
-                  aria-label="Played"
-                  title="Played"><IconCheckBold /></span
-                >{/if}
+              <StreakBadge {dle} tile />
+            </span>
+            <span class="grid-caption" style="--len: {dle.name.length}">
+              <GameIcon {dle} size={16} />
+              <span class="grid-name">{dle.name}</span>
+              <span class="grid-marks"
+                ><PlayedMarks {dle} streak={false} /></span
+              >
             </span>
           </a>
           {#if $$slots["row-actions"]}
@@ -217,22 +219,19 @@
             <div class="row-title">
               <GameIcon {dle} size={22} />
               <a class="row-name" href="{base}/games/{dleSlug(dle.name)}/"
-                >{dle.name}</a
+                ><DleNameText name={dle.name}
+                  >{#if favorited.has(dle.id)}<span
+                      class="favorite-mark"
+                      role="img"
+                      aria-label="Favorite"
+                      title="In your favorites"><IconFavoriteFilled /></span
+                    >{/if}<PlayedMarks
+                    {dle}
+                  />{#if !$playedDleIdsSet.has(dle.id) && newUrls.has(dle.url)}<span
+                      class="row-new"><IconNew /></span
+                    >{/if}</DleNameText
+                ></a
               >
-              {#if favorited.has(dle.id)}<span
-                  class="favorite-mark"
-                  role="img"
-                  aria-label="Favorite"
-                  title="In your favorites"><IconFavoriteFilled /></span
-                >{/if}
-              {#if $playedDleIdsSet.has(dle.id)}<span
-                  class="played-check"
-                  role="img"
-                  aria-label="Played"
-                  title="Played"><IconCheckBold /></span
-                >{:else if newUrls.has(dle.url)}<span class="row-new"
-                  ><IconNew /></span
-                >{/if}
             </div>
             {#if dle.description}
               <p class="row-desc">{dle.description}</p>
@@ -310,7 +309,7 @@
   }
 
   .dle-grid {
-    @apply m-0 mb-5 grid list-none gap-x-2 gap-y-3 p-0;
+    @apply m-0 mb-5 grid list-none gap-x-5 gap-y-6 p-1;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   }
 
@@ -326,16 +325,17 @@
   }
 
   .grid-shot {
-    @apply flex flex-1 flex-col text-colorText no-underline;
+    @apply flex flex-1 flex-col rounded-lg text-colorText no-underline shadow-md
+           ring-1 ring-black/5 dark:ring-white/10;
     container-type: inline-size;
   }
 
   .grid-shot:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
+    @apply rounded-lg outline outline-2 outline-offset-2 outline-blue-500;
   }
 
   .grid-frame {
-    @apply block overflow-hidden bg-colorCardB;
+    @apply block overflow-hidden rounded-t-lg bg-colorCardB;
     aspect-ratio: 4 / 3;
   }
 
@@ -367,7 +367,7 @@
   }
 
   .grid-caption {
-    @apply flex flex-1 items-center gap-1 bg-colorNeutralSofter px-1.5 py-1 font-semibold leading-tight;
+    @apply flex flex-1 items-center gap-1 rounded-b-lg bg-colorNeutralSofter px-1.5 py-1 font-semibold leading-tight;
     font-size: clamp(
       0.7rem,
       calc((100cqi - 2.25rem) / (var(--len) * 0.55)),
@@ -384,9 +384,38 @@
     overflow-wrap: anywhere;
   }
 
-  .grid-caption .favorite-mark,
-  .grid-caption .played-check {
-    @apply ml-0 shrink-0;
+  .grid-media {
+    @apply relative block;
+  }
+
+  .grid-media :global(.streak.tile) {
+    @apply -right-1.5 left-auto;
+  }
+
+  .grid-favorite {
+    @apply absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full
+           border-2 border-colorBackground bg-rose-500 text-white;
+  }
+
+  .grid-favorite :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (max-width: 47.99em) {
+    .grid-favorite {
+      @apply -right-1.5 -top-1.5 h-6 w-6;
+    }
+
+    .grid-favorite :global(svg) {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+
+  .grid-marks {
+    @apply shrink-0 whitespace-nowrap;
+    margin-left: -0.375rem;
   }
 
   .grid-actions {
@@ -507,16 +536,6 @@
   .favorite-mark :global(svg) {
     width: var(--size);
     height: var(--size);
-  }
-
-  .played-check {
-    @apply ml-1 inline-block text-green-700 dark:text-green-400;
-  }
-
-  .played-check :global(svg) {
-    width: 0.8rem;
-    height: 0.8rem;
-    vertical-align: baseline;
   }
 
   .row-desc {

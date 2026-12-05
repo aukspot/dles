@@ -206,7 +206,7 @@
 
   .inline-search-input {
     @apply m-0 w-full appearance-none rounded-md border-[1.5px] border-colorTextSofter bg-colorCardC
-           pl-10 pr-10 text-sm text-colorText placeholder-colorTextSoft
+           pl-10 pr-10 font-sans text-sm text-colorText placeholder-colorTextSoft
            hover:border-colorText focus:border-colorText focus:outline-none focus:ring-2
            focus:ring-blue-500;
     height: 2.75rem;

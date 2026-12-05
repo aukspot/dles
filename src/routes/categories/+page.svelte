@@ -55,7 +55,10 @@
 
   @media (min-width: 48em) {
     .category-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(max(16rem, calc((100% - 1rem) / 3)), 1fr)
+      );
     }
   }
 

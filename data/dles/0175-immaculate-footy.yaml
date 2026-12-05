@@ -6,7 +6,11 @@ category: Sports
 themes:
 - Soccer
 - Grids
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
+archive_url: https://www.sports-reference.com/immaculate-footy/world/stats#grid-archives-table
 history:
 - date: '2024-02-13'
   event: added

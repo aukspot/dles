@@ -21,8 +21,8 @@
 
   $: searchLabel =
     $pageScope && !$searchAllGames
-      ? `Search ${$pageScope.dlesLabel ?? $pageScope.label}...`
-      : "Search all dles..."
+      ? `Search ${$pageScope.label}...`
+      : "Search dles..."
 </script>
 
 <section
@@ -88,7 +88,7 @@
 
 <style lang="postcss">
   .page-intro {
-    @apply flex flex-col gap-2.5 px-2 pb-3 pt-1;
+    @apply flex flex-col gap-2.5 px-2 pb-3 pt-2;
   }
 
   .intro-text {
@@ -227,7 +227,7 @@
     }
 
     .intro-text {
-      flex: 1 1 22rem;
+      flex: 1 1 12rem;
     }
 
     .crumbs {

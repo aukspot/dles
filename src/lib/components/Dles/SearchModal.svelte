@@ -8,7 +8,7 @@
   import SearchInput from "../SearchInput.svelte"
   import { searchEntry, searchDles } from "$lib/js/utilities.js"
   import IconPlus from "../Icons/IconPlus.svelte"
-  import DleActionList from "./DleActionList.svelte"
+  import DleResultRows from "./DleResultRows.svelte"
 
   export let onClose
   export let zIndex = 100
@@ -142,7 +142,7 @@
       </div>
     {/if}
 
-    <DleActionList
+    <DleResultRows
       bind:this={resultsList}
       dles={filteredDles}
       section="add-favorites"
@@ -172,7 +172,7 @@
       {:else}
         <span class="plus-icon" class:touch={isTouchDevice}><IconPlus /></span>
       {/if}
-    </DleActionList>
+    </DleResultRows>
   </div>
 </svelte:component>
 

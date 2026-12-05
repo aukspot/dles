@@ -267,6 +267,10 @@
     @apply flex flex-wrap gap-2;
   }
 
+  .actions :global(button > span:first-child) {
+    margin-right: 0;
+  }
+
   .paste {
     @apply flex flex-col items-start gap-2;
   }

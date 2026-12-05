@@ -1,11 +1,13 @@
 <script>
   import { onMount } from "svelte"
+  import { resetZone, secondsToReset } from "$lib/js/reset.js"
 
-  // reset: { time: "HH:MM", timezone: IANA zone, e.g. "America/New_York" }
+  // reset: { time: "HH:MM", timezone: IANA zone or "Local" }
   export let reset
 
   // "stacked": ring over a short countdown (popup side column)
   // "inline": ring beside a full sentence (details page)
+  // "short": ring beside "Resets in 3h 12m"
   // "text": just "resets in 3h 12m"
   export let layout = "stacked"
 
@@ -22,23 +24,6 @@
     const timer = setInterval(() => (now = Date.now()), 1000)
     return () => clearInterval(timer)
   })
-
-  function wallSeconds(ms, timeZone) {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hourCycle: "h23",
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-    }).formatToParts(new Date(ms))
-    const get = (type) => +parts.find((p) => p.type === type).value
-    return get("hour") * 3600 + get("minute") * 60 + get("second")
-  }
-
-  function parseTime(time) {
-    const [h, m = 0] = time.split(":").map(Number)
-    return h * 3600 + m * 60
-  }
 
   function formatRemaining(s) {
     const h = Math.floor(s / 3600)
@@ -72,23 +57,23 @@
     return h === 0 && m === 0 ? `midnight ${zone}` : `${t} ${zone}`
   }
 
-  // time since the game's last reset
-  $: elapsed =
-    (wallSeconds(now, reset.timezone) - parseTime(reset.time) + DAY) % DAY
-  $: remaining = DAY - elapsed
+  $: zone = resetZone(reset)
+  $: remaining = secondsToReset(reset, now)
   $: fractionLeft = remaining / DAY
   $: urgent = remaining < 3600
   $: label = formatRemaining(remaining)
   $: localResetTime = formatLocalTime(now + remaining * 1000)
-  $: title = `Resets in ${label} (${localResetTime} your time) — ${formatZoneTime(
-    reset.time,
-    reset.timezone,
-  )}`
+  $: title = !zone
+    ? `Resets in ${label} (${localResetTime} your time)`
+    : `Resets in ${label} (${localResetTime} your time) — ${formatZoneTime(
+        reset.time,
+        zone,
+      )}`
 </script>
 
 <div
   class="reset-clock"
-  class:inline={layout === "inline"}
+  class:inline={layout === "inline" || layout === "short"}
   class:text={layout === "text"}
   class:urgent
   class:pending={!mounted}
@@ -113,10 +98,12 @@
       <path class="hands" d="M16 9.5V16l4 2.5" />
     </svg>
   {/if}
-  {#if layout === "inline"}
+  {#if layout === "inline" || layout === "short"}
     <span class="sentence">
       Resets in <strong>{label}</strong>
-      <span class="resets-at">({localResetTime} your time)</span>
+      {#if layout === "inline"}<span class="resets-at"
+          >({localResetTime} your time)</span
+        >{/if}
     </span>
   {:else if layout !== "text"}
     <span class="label">{label}</span>
@@ -189,5 +176,9 @@
 
   .label {
     @apply text-[0.625rem] leading-none font-medium tabular-nums whitespace-nowrap;
+  }
+
+  .sentence {
+    @apply text-tiny;
   }
 </style>

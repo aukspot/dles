@@ -1,5 +1,6 @@
 <script>
-  import IconCheckBold from "../Icons/IconCheckBold.svelte"
+  import DleNameText from "./DleNameText.svelte"
+  import PlayedMarks from "./PlayedMarks.svelte"
   import {
     poppedUpDle,
     newDles,
@@ -123,24 +124,17 @@
                     : ($poppedUpDle = popupKey)
                 }}
                 on:auxclick={() => handleOpen(dle)}
+                ><DleNameText name={dle.name}
+                  ><PlayedMarks {dle} streak={false} />{#if !$playedDleIdsSet.has(dle.id)}{#if showCategoryIcon && dle.category && categoryIcons[dle.category]}<span
+                        class="category-icon"
+                        ><svelte:component
+                          this={categoryIcons[dle.category]}
+                        /></span
+                      >{/if}{#if section !== "new" && isNewDle(dle)}<span
+                        class="new-icon"><IconNew /></span
+                      >{/if}{/if}</DleNameText
+                ></span
               >
-                {dle.name}
-              </span>
-              {#if $playedDleIdsSet.has(dle.id)}<span
-                  class="played-check"
-                  role="img"
-                  aria-label="Played"
-                  title="Played"><IconCheckBold /></span
-                >{:else}
-                {#if showCategoryIcon && dle.category && categoryIcons[dle.category]}
-                  <span class="category-icon">
-                    <svelte:component this={categoryIcons[dle.category]} />
-                  </span>
-                {/if}
-                {#if section !== "new" && isNewDle(dle)}
-                  <IconNew />
-                {/if}
-              {/if}
             </div>
           </div>
           {#if reorderable && editMode}
@@ -178,16 +172,6 @@
       opacity 200ms ease,
       transform 200ms ease,
       border-color 200ms ease;
-  }
-
-  .played-check {
-    @apply ml-1 inline-block text-green-700 dark:text-green-400;
-  }
-
-  .played-check :global(svg) {
-    width: 0.8rem;
-    height: 0.8rem;
-    vertical-align: baseline;
   }
 
   :global(.dark) .dleContainer:nth-child(odd) {
@@ -236,15 +220,19 @@
     display: inline;
   }
 
-  .dle-name-container :global(svg) {
+  .new-icon :global(svg) {
     display: inline-block;
     vertical-align: middle;
-    margin-left: 0.1rem;
+  }
+
+  .new-icon {
+    margin-left: 0.35rem;
   }
 
   .category-icon {
     display: inline-block;
     vertical-align: top;
+    margin-left: 0.35rem;
     margin-right: 0.25rem;
     opacity: 0.25;
   }

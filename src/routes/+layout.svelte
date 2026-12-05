@@ -62,6 +62,7 @@
   import SignInModal from "$lib/components/SignInModal.svelte"
   import AccountChoiceModal from "$lib/components/AccountChoiceModal.svelte"
   import { accountChoice } from "$lib/js/sync.js"
+  import { loadStreaks } from "$lib/js/streaks.js"
 
   function initializeDles() {
     $dles = dles_json
@@ -135,6 +136,8 @@
 
       // Load hidden dles from localStorage
       $hiddenDleIds = JSON.parse(localStorage.hiddenDles || "[]")
+
+      loadStreaks()
 
       // Load played dles from localStorage
       $playedDleIds = JSON.parse(localStorage.playedDles || "[]")
@@ -276,7 +279,7 @@
     >
       <Header />
       <main
-        class="flex flex-col flex-1 justify-between px-1.5 py-2 lg:px-3 lg:py-3 min-h-screen w-full mx-auto box-border"
+        class="flex flex-col flex-1 justify-between lg:px-2 lg:py-2 min-h-screen w-full mx-auto box-border"
       >
         <div>
           <slot />

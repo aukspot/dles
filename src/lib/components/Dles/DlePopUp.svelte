@@ -21,6 +21,7 @@
   import IconImage from "../Icons/IconImage.svelte"
   import DleFavorite from "../Buttons/FavoriteButton.svelte"
   import PlayedButton from "../Buttons/PlayedButton.svelte"
+  import StreakBadge from "./StreakBadge.svelte"
   import PlayButton from "../Buttons/PlayButton.svelte"
   import Popover from "../Popover.svelte"
   import ResetClock from "./ResetClock.svelte"
@@ -163,6 +164,7 @@
             <IconImage />
           </button>
         {/if}
+        <StreakBadge {dle} min={1} pill />
       </div>
       {#if dle.reset}
         <ResetClock reset={dle.reset} layout="text" />
@@ -177,9 +179,11 @@
       {hidePending
         ? "Now hidden! You won't see this game anymore."
         : "This game is hidden."}
-      <button class="note-link" on:click={seeHiddenGames}>
-        See all hidden games
-      </button>
+      {#if section !== "hidden-modal"}
+        <button class="note-link" on:click={seeHiddenGames}>
+          See all hidden games
+        </button>
+      {/if}
     </p>
   {/if}
 
