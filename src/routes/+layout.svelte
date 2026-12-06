@@ -203,7 +203,11 @@
     document.documentElement.classList.toggle("reserve-sticky-ad", adFree)
   }
 
-  afterNavigate(() => {
+  afterNavigate(({ from }) => {
+    if (!from) {
+      sidebarZonesRegistered = !adFree
+      return
+    }
     const fusetag = getFusetag()
     fusetag.que.push(() => {
       if (adFree) {
