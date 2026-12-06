@@ -448,5 +448,32 @@
       "end": "2026-11-24"
     },
     "showResultsImmediately": true
+  },
+  {
+    "id": "poll-23",
+    "question": "How do you feel about daily games that use Generative AI?",
+    "options": [
+      {
+        "id": "avoid",
+        "label": "I avoid them at all costs"
+      },
+      {
+        "id": "dont-like-it",
+        "label": "I don't like it, but I still play them"
+      },
+      {
+        "id": "dont-care",
+        "label": "I don't care"
+      },
+      {
+        "id": "whats-generative-ai",
+        "label": "What's Generative AI?"
+      }
+    ],
+    "timeRange": {
+      "start": "2026-12-06",
+      "end": "2027-02-06"
+    },
+    "showResultsImmediately": true
   }
 ]
