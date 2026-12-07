@@ -48,12 +48,6 @@
     "date_added": "2026-11-15"
   },
   {
-    "name": "Mirror Mirror",
-    "url": "https://mirrormirrorgame.com",
-    "id": 876,
-    "date_added": "2026-11-06"
-  },
-  {
     "name": "Movie Timeliner",
     "url": "https://movietimeliner.com",
     "id": 892,
@@ -66,12 +60,6 @@
     "date_added": "2026-11-22"
   },
   {
-    "name": "Neograms",
-    "url": "https://neograms.app",
-    "id": 877,
-    "date_added": "2026-11-06"
-  },
-  {
     "name": "Ohrwurmdle",
     "url": "https://statt-land-song.ch/ohrwurmdle",
     "id": 896,
@@ -82,12 +70,6 @@
     "url": "https://panigma.fr",
     "id": 887,
     "date_added": "2026-11-22"
-  },
-  {
-    "name": "picklechess",
-    "url": "https://playpicklechess.com",
-    "id": 878,
-    "date_added": "2026-11-06"
   },
   {
     "name": "Platedle",
@@ -118,11 +100,5 @@
     "url": "https://uncrossy.com",
     "id": 893,
     "date_added": "2026-11-29"
-  },
-  {
-    "name": "Unlabeled",
-    "url": "https://unlabeled.dev",
-    "id": 879,
-    "date_added": "2026-11-06"
   }
 ]
