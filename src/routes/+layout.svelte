@@ -62,7 +62,8 @@
   import SignInModal from "$lib/components/SignInModal.svelte"
   import AccountChoiceModal from "$lib/components/AccountChoiceModal.svelte"
   import { accountChoice } from "$lib/js/sync.js"
-  import { loadStreaks } from "$lib/js/streaks.js"
+  import { loadStreaks, loadPlayTimes } from "$lib/js/streaks.js"
+  import { loadPlayedAt, applyGameResets } from "$lib/js/playedResets.js"
 
   function initializeDles() {
     $dles = dles_json
@@ -138,6 +139,7 @@
       $hiddenDleIds = JSON.parse(localStorage.hiddenDles || "[]")
 
       loadStreaks()
+      loadPlayTimes()
 
       // Load played dles from localStorage
       $playedDleIds = JSON.parse(localStorage.playedDles || "[]")
@@ -145,20 +147,18 @@
       // Load auto-mark played setting
       $autoMarkPlayed = localStorage.autoMarkPlayed !== "false"
 
-      // Load auto-reset played setting and check for midnight reset
       $autoResetPlayed = localStorage.autoResetPlayed !== "false"
+      loadPlayedAt()
+    }
 
-      if ($autoResetPlayed) {
-        const today = new Date().toDateString()
-        const lastResetDate = localStorage.playedDlesLastReset
-
-        if (lastResetDate !== today) {
-          // Reset played dles at midnight
-          $playedDleIds = []
-          localStorage.playedDles = JSON.stringify([])
-          localStorage.playedDlesLastReset = today
-        }
-      }
+    applyGameResets()
+    const resetTimer = setInterval(() => applyGameResets(), 20000)
+    const onVisible = () =>
+      document.visibilityState === "visible" && applyGameResets()
+    document.addEventListener("visibilitychange", onVisible)
+    return () => {
+      clearInterval(resetTimer)
+      document.removeEventListener("visibilitychange", onVisible)
     }
   })
 

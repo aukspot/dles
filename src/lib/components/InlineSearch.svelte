@@ -1,7 +1,7 @@
 <script>
   import { tick, onMount, onDestroy } from "svelte"
   import { afterNavigate } from "$app/navigation"
-  import { clickOutside } from "$lib/js/clickOutside"
+  import { clickOutside, isInside } from "$lib/js/clickOutside"
   import HeaderIcon from "./Header/HeaderIcon.svelte"
   import IconX from "./Icons/IconX.svelte"
   import SearchResults from "./SearchResults.svelte"
@@ -115,7 +115,7 @@
 
   function handleFocusOut(event) {
     const next = event.relatedTarget
-    if (next && !event.currentTarget.contains(next)) closePanel()
+    if (next && !isInside(event.currentTarget, next)) closePanel()
   }
 
   function clear() {

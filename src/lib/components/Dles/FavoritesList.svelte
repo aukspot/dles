@@ -11,7 +11,10 @@
     categoryColors,
     poppedUpDle,
     playedDleIdsSet,
+    favoritesZen,
   } from "$lib/stores"
+  import { showRandomModal } from "$lib/js/random"
+  import IconDice from "../Icons/IconDice.svelte"
   import { openInNewTab } from "$lib/js/utilities"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import HeaderIcon from "../Header/HeaderIcon.svelte"
@@ -36,7 +39,6 @@
   export let searchModalZIndex = 1100
   export let viewMode = "row"
   /** Set of category names to emphasise; the rest of the rows fade back */
-  export let highlightCategories = null
 
   export let dragEnabled = false
   let items = []
@@ -67,6 +69,11 @@
   function chooseColumns(count) {
     columnChoice = String(count)
     setLocalStorage("favoritesColumns", columnChoice)
+  }
+  $: zenAvailable = section === "favorites-page"
+  function setZen(on) {
+    $favoritesZen = on
+    setLocalStorage("favoritesZen", String(on))
   }
   function setIconsHidden(hidden) {
     iconsHidden = hidden
@@ -256,6 +263,11 @@
     showSearchModal = true
   }
 
+  function toggleSearchModal(event) {
+    if (showSearchModal) closeSearchModal()
+    else openSearchModal(event)
+  }
+
   function closeSearchModal() {
     showSearchModal = false
   }
@@ -282,7 +294,11 @@
     </div>
   {:else}
     <div class="dle-card fav-card">
-      <div class="slim-bar" class:edit-mode={dragEnabled}>
+      <div
+        class="slim-bar"
+        class:edit-mode={dragEnabled}
+        class:zen={zenAvailable && $favoritesZen}
+      >
         <span class="slim-status">
           {#if dragEnabled}
             <span class="edit-mode-text"
@@ -296,9 +312,11 @@
             <span class="slim-hint"
               >{$favorites.length === 1
                 ? "1 favorite"
-                : `${$favorites.length} favorites`}, {$clickWord.toLowerCase()}
-              {appsView ? "an icon" : columnCount === 1 ? "a line" : "a cell"} to
-              play</span
+                : `${$favorites.length} favorites`}<span class="hint-rest"
+                >, {$clickWord.toLowerCase()}
+                {appsView ? "an icon" : columnCount === 1 ? "a line" : "a cell"}
+                to play</span
+              ></span
             >
           {/if}
         </span>
@@ -314,6 +332,26 @@
               on:click={toggleDragMode}>Done</button
             >
           {:else}
+            {#if zenAvailable && $favoritesZen}
+              <div class="zen-actions">
+                <button
+                  type="button"
+                  class="zen-btn"
+                  title="Add a game to favorites"
+                  aria-expanded={showSearchModal}
+                  on:click={toggleSearchModal}><IconPlus /> Add</button
+                >
+                <button
+                  type="button"
+                  class="zen-btn dice-btn"
+                  aria-haspopup="dialog"
+                  title="Random"
+                  aria-label="Random"
+                  on:click={() => ($showRandomModal = true)}
+                  ><IconDice /><span class="dice-label">Random</span></button
+                >
+              </div>
+            {/if}
             {#if hasViewMenu}
               <div
                 class="menu-anchor"
@@ -403,6 +441,27 @@
                         </div>
                       </div>
                     {/if}
+                    {#if zenAvailable}
+                      <div class="menu-row">
+                        <span class="menu-label">Zen mode</span>
+                        <div
+                          class="menu-columns"
+                          role="group"
+                          aria-label="Zen mode"
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={!$favoritesZen}
+                            on:click={() => setZen(false)}>Off</button
+                          >
+                          <button
+                            type="button"
+                            aria-pressed={$favoritesZen}
+                            on:click={() => setZen(true)}>On</button
+                          >
+                        </div>
+                      </div>
+                    {/if}
                   </div>
                 {/if}
               </div>
@@ -469,10 +528,7 @@
           on:finalize={handleDndFinalize}
         >
           {#each items as favorite (favorite.id)}
-            <li
-              class:faded={highlightCategories &&
-                !highlightCategories.has(favorite.category)}
-            >
+            <li>
               {#if dragEnabled}
                 <button
                   type="button"
@@ -530,10 +586,10 @@
             <li
               class="fav-row"
               class:alt={Math.floor(index / columnCount) % 2 === 0}
+              class:short-row-end={columns &&
+                index === items.length - 1 &&
+                items.length % columnCount !== 0}
               class:drag-enabled={dragEnabled}
-              class:faded={highlightCategories &&
-                !highlightCategories.has(favorite.category)}
-              class:highlighted={highlightCategories?.has(favorite.category)}
             >
               {#if dragEnabled}
                 <span class="position">{index + 1}</span>
@@ -691,7 +747,8 @@
   }
 
   .slim-bar {
-    @apply flex items-center justify-between gap-2 border-b border-colorNeutralSofter py-0.5 pl-3 pr-1;
+    @apply flex items-center justify-between gap-2 border-b border-colorNeutralSofter bg-colorCardB py-0.5 pl-3 pr-1;
+    container: favbar / inline-size;
     --btn-h: 1.75rem;
   }
 
@@ -725,6 +782,64 @@
     @apply flex cursor-pointer items-center gap-1 rounded-md border-none bg-transparent px-2
            text-xs font-medium text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
     height: var(--btn-h);
+  }
+
+  .zen-actions {
+    @apply mr-2 flex items-center gap-2 p-1;
+  }
+
+  .zen-btn {
+    @apply flex cursor-pointer items-center gap-1 rounded-md border border-colorNeutralSoft
+           bg-transparent text-xs font-medium text-colorTextSoft hover:border-colorTextSofter
+           hover:bg-hover hover:text-colorText active:bg-pressed;
+    height: var(--zen-h, var(--btn-h));
+    padding-inline: var(--zen-px, 0.625rem);
+  }
+
+  @media (min-width: 48em) and (pointer: fine) {
+    .zen-actions {
+      --zen-h: 2.25rem;
+      --zen-px: 0.75rem;
+    }
+
+    .zen-btn {
+      @apply gap-1.5;
+    }
+  }
+
+  @media (max-width: 47.99em) {
+    .slim-bar.zen .hint-rest {
+      display: none;
+    }
+  }
+
+  .zen-btn :global(svg) {
+    @apply h-6 w-6 shrink-0;
+  }
+
+  .dice-btn {
+    @apply justify-center;
+    width: var(--zen-h, var(--btn-h));
+    padding-inline: 0;
+  }
+
+  .dice-btn :global(svg) {
+    @apply h-6 w-6;
+  }
+
+  .dice-label {
+    display: none;
+  }
+
+  @container favbar (min-width: 26rem) {
+    .dice-btn {
+      @apply w-auto;
+      padding-inline: var(--zen-px, 0.625rem);
+    }
+
+    .dice-label {
+      display: inline;
+    }
   }
 
   .ghost-btn[aria-expanded="true"] {
@@ -823,10 +938,6 @@
     @apply flex min-w-0 justify-center transition-opacity;
   }
 
-  .fav-apps > li.faded {
-    opacity: 0.3;
-  }
-
   .fav-apps > li {
     @apply relative;
   }
@@ -906,14 +1017,6 @@
       opacity 0.15s ease;
   }
 
-  .fav-row.faded {
-    opacity: 0.3;
-  }
-
-  .fav-row.highlighted {
-    box-shadow: inset 3px 0 0 rgb(var(--colors-colorText) / 0.7);
-  }
-
   .fav-row.alt {
     @apply bg-colorCardB;
   }
@@ -928,6 +1031,15 @@
 
   .columns .fav-row {
     @apply border-b border-l border-colorNeutralSofter;
+  }
+
+  .columns .fav-row.short-row-end::after {
+    @apply pointer-events-none absolute bg-colorNeutralSofter;
+    content: "";
+    top: 0;
+    bottom: -1px;
+    right: -1px;
+    width: 1px;
   }
 
   .fav-row:not(.drag-enabled):hover {

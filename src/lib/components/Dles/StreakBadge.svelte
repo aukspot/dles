@@ -7,7 +7,7 @@
   export let tile = false
   export let pill = tile
 
-  $: streak = $streakInfo(dle.id)
+  $: streak = $streakInfo(dle.id, dle.schedule)
 </script>
 
 {#if streak.current >= min}

@@ -8,11 +8,9 @@
   } from "$lib/stores"
   import { useHiddenDles } from "$lib/composables/useHiddenDles.js"
   import { useFavorites } from "$lib/composables/useFavorites.js"
-  import { isLocalStorageAvailable } from "$lib/js/utilities"
   import { toasts, toastName } from "$lib/stores/toastStore.js"
   import IconEye from "../Icons/IconEye.svelte"
   import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
-  import HideConfirmModal from "../Dles/HideConfirmModal.svelte"
 
   export let dle
   export let size = "normal" // "normal" or "small"
@@ -23,8 +21,6 @@
 
   let isHovered = false
   let isTouchDevice = false
-  let showConfirmModal = false
-  let hasHiddenBefore = false
 
   // Use reactive store subscription instead of composable getter
   $: isHidden = $hiddenDleIds.includes(dle.id)
@@ -32,9 +28,6 @@
 
   onMount(() => {
     isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0
-    if (isLocalStorageAvailable()) {
-      hasHiddenBefore = localStorage.getItem("hasHiddenDle") === "true"
-    }
   })
 
   function toggleHidden() {
@@ -54,25 +47,9 @@
       return
     }
 
-    // If first time hiding, show confirmation modal
-    if (!hasHiddenBefore) {
-      showConfirmModal = true
-      return
-    }
-
-    performHide()
-  }
-
-  function performHide() {
     const result = hiddenDles.toggleHidden(dle)
 
     if (result.success && result.action === "hide") {
-      // Mark that user has hidden a dle before
-      if (isLocalStorageAvailable()) {
-        localStorage.setItem("hasHiddenDle", "true")
-        hasHiddenBefore = true
-      }
-
       // Show toast notification (favorites removal is handled in useHiddenDles)
       const message = result.wasFavorited
         ? `${toastName(dle.name)} hidden and removed from favorites`
@@ -107,14 +84,6 @@
     }
   }
 
-  function handleConfirm() {
-    showConfirmModal = false
-    performHide()
-  }
-
-  function handleCancel() {
-    showConfirmModal = false
-  }
 </script>
 
 <button
@@ -136,14 +105,6 @@
     <span>{label}</span>
   {/if}
 </button>
-
-{#if showConfirmModal}
-  <HideConfirmModal
-    dleName={dle.name}
-    onConfirm={handleConfirm}
-    onCancel={handleCancel}
-  />
-{/if}
 
 <style lang="postcss">
   .hide-button {

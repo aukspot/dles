@@ -18,7 +18,24 @@
   const KINDS = [
     { id: "broken", label: "The link is broken" },
     { id: "wrong", label: "The link goes to the wrong page" },
-    { id: "general", label: "Something else" },
+    {
+      id: "reset",
+      label: "The reset time is wrong",
+      details: "Please provide more details",
+      placeholder: "When does it reset? Locally or on the server?",
+    },
+    {
+      id: "ai",
+      label: "This game uses generative AI",
+      details: "Specifics, if you know",
+      placeholder: "Where is Generative AI used?",
+    },
+    {
+      id: "general",
+      label: "Something else",
+      details: "Your feedback",
+      placeholder: "What's up?",
+    },
   ]
   const MAX_LENGTH = 1000
 
@@ -27,6 +44,7 @@
   let message = ""
   let sending = false
 
+  $: selected = KINDS.find((option) => option.id === kind)
   $: canSend = kind === "general" ? Boolean(message.trim()) : Boolean(kind)
 
   async function handleSend() {
@@ -35,8 +53,15 @@
       id: dle.id,
       name: dle.name,
       url: dle.url,
-      ...(kind === "general"
-        ? { type: "general", message: message.trim() }
+      ...(selected.details
+        ? {
+            type: "general",
+            topic: kind,
+            message:
+              kind === "general"
+                ? message.trim()
+                : [selected.label, message.trim()].filter(Boolean).join(": "),
+          }
         : {
             type: "link",
             linkProblem: kind,
@@ -88,10 +113,10 @@
     </div>
   </svelte:fragment>
 
-  <div class="feedback">
+  <div class="popover-form">
     <div class="field">
       <label class="field-label" for="feedback-kind">What's wrong?</label>
-      <select id="feedback-kind" class="select" bind:value={kind}>
+      <select id="feedback-kind" class="popover-control" bind:value={kind}>
         <option value="" disabled>Choose one</option>
         {#each KINDS as option (option.id)}
           <option value={option.id}>{option.label}</option>
@@ -122,14 +147,16 @@
           fullWidth
         />
       </div>
-    {:else if kind === "general"}
+    {:else if selected?.details}
       <div class="field">
-        <label class="field-label" for="feedback-message">Your feedback</label>
+        <label class="field-label" for="feedback-message"
+          >{selected.details}</label
+        >
         <Input
           id="feedback-message"
           type="textarea"
           bind:value={message}
-          placeholder="What's up?"
+          placeholder={selected.placeholder}
           rows={5}
           maxlength={MAX_LENGTH}
           fullWidth
@@ -143,22 +170,18 @@
     <div class="footer">
       <Button
         variant="primary"
-        class="send-btn"
+        class="popover-submit"
         disabled={!canSend || sending}
         on:click={handleSend}
-        >{#if sending}<span class="send-spinner" aria-hidden="true"
-          ></span>Sending{:else}Send{/if}</Button
+        >{#if sending}<span class="load-spinner mr-2" aria-hidden="true"
+          ></span>Sending{:else}Send feedback{/if}</Button
       >
     </div>
   </div>
 </Popover>
 
 <style lang="postcss">
-  .feedback {
-    @apply flex flex-col gap-3 bg-colorCardC px-3.5 py-3.5 dark:bg-colorCardA;
-  }
-
-  .feedback :global(.input) {
+  .popover-form :global(.input) {
     @apply m-0 box-border rounded-md text-sm;
     font-family: inherit;
   }
@@ -180,53 +203,12 @@
     @apply text-xs font-semibold text-colorTextSoft;
   }
 
-  .select:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  .select {
-    @apply m-0 w-full rounded-md border border-colorTextSofter bg-colorCardB px-2 py-1.5 text-sm
-           text-colorText;
-    font-family: inherit;
-  }
-
-  @media (max-width: 47.99em) {
-    .select {
-      font-size: 16px;
-    }
-  }
-
   .counter {
     @apply self-end text-xs text-colorTextSoft;
   }
 
   .footer {
-    @apply flex pt-1;
-  }
-
-  .footer :global(.send-btn) {
-    @apply min-h-[2.75rem] flex-1 text-base;
-  }
-
-  .subtitle-name {
-    @apply font-semibold text-zinc-900;
-  }
-
-  :global(.dark) .subtitle-name {
-    @apply text-white;
-  }
-
-  .send-spinner {
-    @apply mr-2 inline-block h-3.5 w-3.5 rounded-full border-2 border-current;
-    border-right-color: transparent;
-    vertical-align: -0.1em;
-    animation: spin 0.6s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+    @apply pt-1;
   }
 
   :global(.popover.feedback-popup) {

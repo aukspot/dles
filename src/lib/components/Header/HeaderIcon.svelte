@@ -48,6 +48,11 @@
     clock: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7.5V12l3 2"],
     chevronDown: ["m6 9 6 6 6-6"],
     chevronRight: ["m9 6 6 6-6 6"],
+    chevronLeft: ["m15 6-6 6 6 6"],
+    calendar: [
+      "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+      "M4 10h16M8 3v4M16 3v4",
+    ],
     arrowRight: ["M5 12h14", "m13 6 6 6-6 6"],
     arrowUp: ["M12 19V5", "m6 11 6-6 6 6"],
     chevronsDown: ["m7 6 5 5 5-5", "m7 13 5 5 5-5"],

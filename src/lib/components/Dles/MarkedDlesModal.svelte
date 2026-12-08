@@ -8,6 +8,7 @@
     autoResetPlayed,
   } from "$lib/stores"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
+  import { setPlayedAt } from "$lib/js/playedResets.js"
   import { isLocalStorageAvailable } from "$lib/js/utilities"
   import Modal from "../Modal.svelte"
   import ModalHeader from "../ModalHeader.svelte"
@@ -89,6 +90,10 @@
         localStorage.playedDlesLastReset = new Date().toDateString()
       }
     }
+    if ($autoResetPlayed) {
+      const now = Date.now()
+      setPlayedAt(Object.fromEntries($playedDleIds.map((id) => [id, now])))
+    }
   }
 </script>
 
@@ -160,7 +165,7 @@
               checked={$autoResetPlayed}
               on:change={toggleAutoResetPlayed}
             />
-            <span>Auto-reset at midnight</span>
+            <span>Unmark each game when it resets</span>
           </label>
         </li>
       </ul>

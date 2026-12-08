@@ -1,4 +1,4 @@
-function isInside(node, target) {
+export function isInside(node, target) {
   if (node.contains(target)) return true
   const layer = target instanceof Element && target.closest("[data-floating-layer]")
   return Boolean(layer && !layer.contains(node))

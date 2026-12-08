@@ -21,10 +21,16 @@
     playedDleIdsSet,
     feedbackDle,
     favoriteIds,
+    categoryColors,
   } from "$lib/stores"
   import DleNameList from "$lib/components/Dles/DleNameList.svelte"
   import ResetClock from "$lib/components/Dles/ResetClock.svelte"
   import ResetTime from "$lib/components/Dles/ResetTime.svelte"
+  import { DEFAULT_RESET, scheduleLabel } from "$lib/js/reset.js"
+  import ResetChangerPopup from "$lib/components/Dles/ResetChangerPopup.svelte"
+  import ThemeSuggestPopup from "$lib/components/Dles/ThemeSuggestPopup.svelte"
+  import IconPencil from "$lib/components/Icons/IconPencil.svelte"
+  import { resetOverrides } from "$lib/stores/resetOverrides.js"
   import StreakSummary from "$lib/components/Dles/StreakSummary.svelte"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import { CATEGORY_PAGES, categorySlug } from "$lib/js/categoryPages"
@@ -55,6 +61,26 @@
   $: puzzlePicker = isArchived ? ARCHIVE_PUZZLES[dle.id] : null
   let pickerOpen = false
   $: dle, (pickerOpen = false)
+
+  $: myReset = $resetOverrides[dle.id]
+  $: activeReset = myReset ?? dle.reset ?? DEFAULT_RESET
+  $: puzzleSchedule = scheduleLabel(dle.schedule)
+
+  let resetChangerBtn
+  let resetChanger = null
+  $: dle, (resetChanger = null)
+
+  function toggleResetChanger(event) {
+    resetChanger = resetChanger ? null : { point: clickPoint(event) }
+  }
+
+  let themeSuggestBtn
+  let themeSuggest = null
+  $: dle, (themeSuggest = null)
+
+  function toggleThemeSuggest(event) {
+    themeSuggest = themeSuggest ? null : { point: clickPoint(event) }
+  }
   $: history = [...(dle.history ?? [])].sort((a, b) =>
     a.date.localeCompare(b.date),
   )
@@ -64,10 +90,8 @@
 
   $: notHidden = (list) => list.filter((d) => !$hiddenDleIdsSet.has(d.id))
   $: sameSiteDles = notHidden(data.sameSite.dles)
-  $: related = data.related
-    .map((group) => ({ ...group, dles: notHidden(group.dles) }))
-    .filter((group) => group.dles.length)
-  $: sameCategory = related.length ? [] : notHidden(data.sameCategory)
+  $: related = notHidden(data.related)
+  $: sameCategory = notHidden(data.sameCategory)
 
   function markUnplayed() {
     playedDles.unmarkAsPlayed(dle)
@@ -197,8 +221,12 @@
                   {/if}
                 </div>
                 <div class="mt-0.5">
-                  {#if isActive && dle.reset}
-                    <ResetClock reset={dle.reset} layout="short" />
+                  {#if isActive}
+                    <ResetClock
+                      reset={activeReset}
+                      schedule={dle.schedule}
+                      layout="short"
+                    />
                   {/if}
                 </div>
               </div>
@@ -310,9 +338,65 @@
               </dd>
             {/if}
 
-            {#if isActive && dle.reset}
+            {#if isActive}
               <dt>Reset time</dt>
-              <dd><ResetTime reset={dle.reset} /></dd>
+              <dd>
+                <button
+                  type="button"
+                  class="suggest-btn"
+                  bind:this={resetChangerBtn}
+                  aria-expanded={Boolean(resetChanger)}
+                  title={myReset
+                    ? "Change your reset time"
+                    : "Set your own reset time"}
+                  on:click={toggleResetChanger}
+                >
+                  {#if myReset}
+                    <span
+                      ><ResetTime reset={myReset} />
+                      <span class="reset-default">- set by you</span></span
+                    >
+                  {:else if dle.reset}
+                    <span><ResetTime reset={dle.reset} /></span>
+                  {:else}
+                    <span
+                      >12AM local time <span class="reset-default"
+                        >(site default)</span
+                      ></span
+                    >
+                  {/if}
+                  <IconPencil />
+                </button>
+              </dd>
+              {#if puzzleSchedule}
+                <dt>Schedule</dt>
+                <dd>{puzzleSchedule}</dd>
+              {/if}
+            {/if}
+
+            {#if !isRemoved}
+              <dt>Themes</dt>
+              <dd>
+                <button
+                  type="button"
+                  class="suggest-btn"
+                  bind:this={themeSuggestBtn}
+                  aria-expanded={Boolean(themeSuggest)}
+                  title="Suggest themes"
+                  on:click={toggleThemeSuggest}
+                >
+                  {#if dle.themes?.length}
+                    <span class="fact-themes">
+                      {#each dle.themes as theme}
+                        <span class="theme-chip">{theme}</span>
+                      {/each}
+                    </span>
+                  {:else}
+                    <span class="reset-default">None yet</span>
+                  {/if}
+                  <IconPencil />
+                </button>
+              </dd>
             {/if}
 
             {#if dle.previous_names?.length}
@@ -350,7 +434,7 @@
               <div class="options-desktop">
                 <GameOptionsMenu {dle} />
               </div>
-              <BadgeEmbed {dle} />
+              <!-- <BadgeEmbed {dle} /> -->
             </div>
           {/if}
 
@@ -546,35 +630,16 @@
               <h3 class="section-title">
                 <svg
                   class="section-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
                   aria-hidden="true"
-                  ><path d="m12 3-9 5 9 5 9-5-9-5Z" /><path
-                    d="m3 13 9 5 9-5"
+                  ><path
+                    d="M3.06,9.64A4.68,4.68,0,1,1,9.64,3.06L10,3a7.83,7.83,0,0,1,1.29.12,6,6,0,1,0-8.13,8.13A7.83,7.83,0,0,1,3,10C3,9.88,3.05,9.76,3.06,9.64Zm8.68-5.38A5.74,5.74,0,0,0,10.24,4H10a6,6,0,0,0-6,6c0,.08,0,.16,0,.24a5.74,5.74,0,0,0,.25,1.5,6,6,0,1,0,7.48-7.48ZM10,14.7A4.7,4.7,0,0,1,5.76,12H6a6,6,0,0,0,6-6c0-.08,0-.16,0-.24a4.69,4.69,0,0,1-2,8.94Z"
                   /></svg
                 >
                 Similar dles
               </h3>
-              {#each related as group (group.label)}
-                <div class="related-group">
-                  {#if related.length > 1}
-                    <div class="group-label">
-                      {#each group.themes as theme, t}
-                        {#if t > 0}<span class="plus">+</span>{/if}
-                        <span class="theme-chip">{theme}</span>
-                      {/each}
-                      {#if group.otherCategory}
-                        <span>other categories</span>
-                      {/if}
-                    </div>
-                  {/if}
-                  <DleNameList dles={group.dles} />
-                </div>
-              {/each}
+              <DleNameList dles={related} />
             </section>
           {/if}
 
@@ -584,7 +649,11 @@
                 <span class="section-icon">
                   <svelte:component this={categoryIcons[dle.category]} />
                 </span>
-                More from <span class="site">{dle.category}</span>
+                More from {#if CATEGORY_PAGES[dleCategorySlug]}<a
+                    class="site site-link"
+                    style:--category-color={$categoryColors[dle.category]}
+                    href="/categories/{dleCategorySlug}/">{dle.category}</a
+                  >{:else}<span class="site">{dle.category}</span>{/if}
               </h3>
               <DleNameList dles={sameCategory} />
             </section>
@@ -614,6 +683,25 @@
     sets={puzzlePicker.sets}
     calendar={puzzlePicker.calendar}
     onClose={() => (pickerOpen = false)}
+  />
+{/if}
+
+{#if themeSuggest}
+  <ThemeSuggestPopup
+    {dle}
+    categoryThemes={data.categoryThemes}
+    anchor={themeSuggestBtn}
+    point={themeSuggest.point}
+    onClose={() => (themeSuggest = null)}
+  />
+{/if}
+
+{#if resetChanger}
+  <ResetChangerPopup
+    {dle}
+    anchor={resetChangerBtn}
+    point={resetChanger.point}
+    onClose={() => (resetChanger = null)}
   />
 {/if}
 
@@ -1004,6 +1092,32 @@
     @apply text-colorTextSoft;
   }
 
+  .reset-default {
+    @apply text-colorTextSoft;
+  }
+
+  .suggest-btn {
+    @apply -mx-1.5 -my-1 inline-flex items-center gap-1.5 rounded-md border-none bg-transparent
+           px-1.5 py-1 text-left text-xs text-colorText hover:bg-hover active:bg-pressed;
+    font-family: inherit;
+  }
+
+  .fact-themes {
+    @apply flex flex-wrap gap-1;
+  }
+
+  .suggest-btn :global(svg) {
+    @apply h-3.5 w-3.5 shrink-0 text-colorTextSoft;
+  }
+
+  .suggest-btn:hover :global(svg) {
+    @apply text-colorText;
+  }
+
+  .suggest-btn:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
   .more-card {
     @apply gap-0;
   }
@@ -1036,6 +1150,11 @@
   .site {
     @apply px-1.5 py-0.5 rounded-md text-colorText
            bg-colorCardC border border-colorTextSoftest;
+  }
+
+  .site-link {
+    @apply text-colorText no-underline hover:underline;
+    background-color: var(--category-color);
   }
 
   .history {
@@ -1184,14 +1303,6 @@
   .date,
   .reason {
     @apply text-colorTextSoft;
-  }
-
-  .related-group {
-    @apply flex flex-col gap-1.5;
-  }
-
-  .group-label {
-    @apply flex flex-wrap items-center gap-1 text-xs text-colorTextSofter;
   }
 
   .theme-chip {

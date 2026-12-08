@@ -12,13 +12,27 @@ import {
   pollResponses,
 } from "$lib/stores"
 import { randomSettings } from "$lib/js/random"
+import {
+  resetOverrides,
+  sendResetSuggestions,
+} from "$lib/stores/resetOverrides.js"
 import { mergeWithDefaults } from "$lib/js/categoryRanks"
 import { getSupabase } from "$lib/js/supabase.js"
+import {
+  playedAt,
+  setPlayedAt,
+  cleanPlayedAt,
+  applyGameResets,
+} from "$lib/js/playedResets.js"
 import {
   streaks,
   setStreaks,
   cleanStreaks,
   mergeStreaks,
+  playTimes,
+  setPlayTimes,
+  cleanPlayTimes,
+  mergePlayTimes,
 } from "$lib/js/streaks.js"
 
 const TABLE = "user_state"
@@ -96,8 +110,10 @@ const ITEMS = {
     read: () => ({
       ids: get(playedDleIds),
       lastReset: readRaw("playedDlesLastReset"),
+      at: get(playedAt),
     }),
-    write: ({ ids, lastReset }) => {
+    write: ({ ids, lastReset, at }) => {
+      setPlayedAt(at ?? {})
       playedDleIds.set(ids)
       writeLS("playedDles", ids)
       writeRaw("playedDlesLastReset", lastReset)
@@ -108,6 +124,7 @@ const ITEMS = {
         ids: idList(played.ids),
         lastReset:
           typeof played.lastReset === "string" ? played.lastReset : null,
+        at: cleanPlayedAt(played.at),
       }
     },
     merge: (local, remote) => resolvePlayed(local, remote, true),
@@ -122,6 +139,8 @@ const ITEMS = {
         randomSettings: random,
         randomHiddenCategories: get(randomHiddenCategories),
         searchShowHidden: get(searchShowHidden),
+        resetTimes: get(resetOverrides),
+        sendResetSuggestions: get(sendResetSuggestions),
       }
     },
     write: (options) => {
@@ -148,9 +167,20 @@ const ITEMS = {
       if (typeof options.searchShowHidden === "boolean") {
         searchShowHidden.set(options.searchShowHidden)
       }
+      if (options.resetTimes) resetOverrides.replace(options.resetTimes)
+      if (typeof options.sendResetSuggestions === "boolean") {
+        sendResetSuggestions.set(options.sendResetSuggestions)
+      }
     },
     clean: plainObject,
-    merge: (local, remote) => ({ ...local, ...remote }),
+    merge: (local, remote) => ({
+      ...local,
+      ...remote,
+      resetTimes: {
+        ...plainObject(local.resetTimes),
+        ...plainObject(remote.resetTimes),
+      },
+    }),
     pull: (local, remote) => ({ ...local, ...remote }),
   },
   layout: {
@@ -181,6 +211,13 @@ const ITEMS = {
     merge: (local, remote) => mergeStreaks(remote, local),
     pull: (local, remote) => mergeStreaks(remote, local),
   },
+  play_times: {
+    read: () => get(playTimes),
+    write: setPlayTimes,
+    clean: cleanPlayTimes,
+    merge: (local, remote) => mergePlayTimes(remote, local),
+    pull: (local, remote) => mergePlayTimes(remote, local),
+  },
   polls: {
     read: () => get(pollResponses),
     write: (responses) => pollResponses.replace(responses),
@@ -196,7 +233,11 @@ function resolvePlayed(local, remote, sameDayUnion) {
   if (localTime > remoteTime) return local
   if (remoteTime > localTime) return remote
   return sameDayUnion
-    ? { ids: union(remote.ids, local.ids), lastReset: remote.lastReset }
+    ? {
+      ids: union(remote.ids, local.ids),
+      lastReset: remote.lastReset,
+      at: { ...local.at, ...remote.at },
+    }
     : remote
 }
 
@@ -240,11 +281,7 @@ function apply(item, value) {
 }
 
 function applyDailyReset() {
-  if (!get(autoResetPlayed)) return
-  const played = ITEMS.played.read()
-  if (played.lastReset === today()) return
-  apply("played", { ids: [], lastReset: today() })
-  markDirty("played")
+  if (applyGameResets()) markDirty("played")
 }
 
 function markSynced(updatedAt) {
@@ -360,17 +397,20 @@ function watchStores() {
   const watched = {
     favorites: [favoriteIds],
     hidden: [hiddenDleIds],
-    played: [playedDleIds],
+    played: [playedDleIds, playedAt],
     options: [
       autoMarkPlayed,
       autoResetPlayed,
       randomSettings,
       randomHiddenCategories,
       searchShowHidden,
+      resetOverrides,
+      sendResetSuggestions,
     ],
     layout: [categoryRanks, completelyHiddenSections],
     polls: [pollResponses],
     streaks: [streaks],
+    play_times: [playTimes],
   }
   for (const [item, stores] of Object.entries(watched)) {
     for (const store of stores) {
@@ -447,13 +487,16 @@ export function clearSyncedData() {
   try {
     ITEMS.favorites.write([])
     ITEMS.hidden.write([])
-    ITEMS.played.write({ ids: [], lastReset: today() })
+    ITEMS.played.write({ ids: [], lastReset: today(), at: {} })
     ITEMS.polls.write({})
     ITEMS.streaks.write({})
+    ITEMS.play_times.write({})
     ITEMS.options.write({
       autoMarkPlayed: true,
       autoResetPlayed: true,
       searchShowHidden: false,
+      resetTimes: {},
+      sendResetSuggestions: true,
     })
     randomHiddenCategories.reset()
     categoryRanks.reset()

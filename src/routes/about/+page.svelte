@@ -1,5 +1,6 @@
 <script>
   import PageIntro from "$lib/components/PageIntro.svelte"
+  import { base } from "$app/paths"
   import { dles } from "$lib/stores"
   import { SITE_LINKS } from "$lib/js/siteLinks"
 </script>
@@ -47,11 +48,13 @@
     </p>
   </section>
   <section>
-    <h2>Why are some games added and others not?</h2>
+    <h2>Where do I start?</h2>
     <p>
-      There are countless daily games now and most of the new ones are
-      low-quality "AI slop". If they all got added to the directory, then it
-      would be very difficult to find any good ones.
+      Browse the <a href="{base}/">homepage</a> and try some dles, press the
+      heart to add them to <a href="{base}/favorites">your favorites</a>! Or try
+      sorting and filtering
+      <a href="{base}/all-dles">all of the dles</a>, if that works better for
+      you. The Random button in the top right is also a great place to start!
     </p>
   </section>
   <section>

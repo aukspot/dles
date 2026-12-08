@@ -25,6 +25,7 @@ export let playedDleIdsSet = derived(
   ($playedDleIds) => new Set($playedDleIds)
 )
 export let autoMarkPlayed = writable(true)
+export let favoritesZen = writable(false)
 export let autoResetPlayed = writable(true)
 export let poppedUpDle = writable("")
 

@@ -50,6 +50,7 @@
   let rollButton
   let reducedMotion = false
   let opened = false
+  let chosenFrom = ""
 
   $: poolSize = $randomPool.length
   $: scopeLabel = $randomScope
@@ -104,8 +105,17 @@
 
   function closeLogPopup(event) {
     const target = event?.detail?.originalEvent?.target
-    if (target?.closest?.(".dlePopUp, .log-btn")) return
+    if (target?.closest?.(".dlePopUp, .log-btn, .about-btn")) return
     if (logPopupOpen) $poppedUpDle = ""
+  }
+
+  const ABOUT_POPUP = `${LOG_POPUP}about`
+  let aboutBtn
+  function openAbout(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)
+      return
+    event.preventDefault()
+    $poppedUpDle = $poppedUpDle === ABOUT_POPUP ? "" : ABOUT_POPUP
   }
 
   let clearedLog = null
@@ -146,6 +156,8 @@
     }
     const dle = pickRandom($randomPool)
     if (!dle) return
+    if ($poppedUpDle === ABOUT_POPUP) $poppedUpDle = ""
+    chosenFrom = `${poolSize} ${poolNoun}`
     rollId++
     spin?.cancel()
     openInNewTab(dle.url)
@@ -160,7 +172,9 @@
 
   async function roll() {
     opened = false
+    if ($poppedUpDle === ABOUT_POPUP) $poppedUpDle = ""
     const pool = $randomPool
+    chosenFrom = `${poolSize} ${poolNoun}`
     const id = ++rollId
     spin?.cancel()
     const final = pickRandom(pool)
@@ -303,11 +317,11 @@
           {#if poolSize === 0}
             No dles match your settings
           {:else if rolling}
-            Rolling {poolSize} {poolNoun}...
+            Rolling {chosenFrom}...
           {:else if opened}
-            Opened in a new tab - chosen from {poolSize} {poolNoun}
+            Opened in a new tab - chosen from {chosenFrom}
           {:else if result}
-            Chosen from {poolSize} {poolNoun}
+            Chosen from {chosenFrom}
           {:else}
             Ready to roll from {poolSize} {poolNoun}
           {/if}
@@ -398,6 +412,9 @@
           <a
             class="about-btn"
             href={result ? `${base}/games/${dleSlug(result.name)}/` : undefined}
+            aria-expanded={$poppedUpDle === ABOUT_POPUP}
+            bind:this={aboutBtn}
+            on:click={openAbout}
           >
             About this dle
           </a>
@@ -407,6 +424,16 @@
         </div>
       </div>
     </div>
+
+    {#if result && $poppedUpDle === ABOUT_POPUP}
+      <DlePopUp
+        dle={result}
+        section="random"
+        referenceEl={aboutBtn}
+        handleClickOutside={closeLogPopup}
+        onPlay={(dle) => rollLog.markOpened(dle)}
+      />
+    {/if}
 
     <div class="options">
       <div class="panel-tabs">

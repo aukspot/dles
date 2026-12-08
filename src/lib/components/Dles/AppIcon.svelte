@@ -134,12 +134,16 @@
     overflow-wrap: anywhere;
   }
 
-  a.app:hover .app-name,
-  .name-btn:hover {
+  a.app:hover .app-name {
     @apply underline;
   }
 
   .name-btn {
-    @apply cursor-pointer border-0 bg-transparent p-0 text-colorText;
+    @apply cursor-pointer border-0 bg-transparent p-0 text-colorText underline underline-offset-2;
+    text-decoration-color: color-mix(in srgb, theme("colors.colorTextSoftest") 50%, transparent);
+  }
+
+  .name-btn:hover {
+    @apply decoration-colorText;
   }
 </style>

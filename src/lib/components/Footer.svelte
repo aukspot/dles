@@ -7,7 +7,7 @@
   const groups = [
     {
       title: "About",
-      color: "orange",
+      color: "red",
       links: [
         { label: "What is this site?", href: `${base}/about/` },
         ...(BLOG_ENABLED ? [{ label: "Blog", href: `${base}/blog/` }] : []),
@@ -30,21 +30,10 @@
     },
     {
       title: "Community",
-      color: "teal",
+      color: "blue",
       links: [
         { label: "Discord", href: SITE_LINKS.discord, external: true },
         { label: "Polls", href: `${base}/polls/` },
-      ],
-    },
-    {
-      title: "For creators",
-      color: "blue",
-      links: [
-        {
-          label: "Suggest your game",
-          href: SITE_LINKS.suggest,
-          external: true,
-        },
       ],
     },
   ]
@@ -110,17 +99,17 @@
     @apply m-0 mb-1.5 text-lg font-bold;
   }
 
-  h2.orange {
-    @apply text-orange-300;
+  h2.red {
+    @apply text-red-300;
   }
   h2.green {
     @apply text-green-300;
   }
-  h2.teal {
-    @apply text-teal-300;
-  }
   h2.blue {
     @apply text-blue-300;
+  }
+  h2.purple {
+    @apply text-purple-300;
   }
 
   ul {

@@ -6,15 +6,12 @@
     favoriteIds,
     showHiddenDlesModal,
     feedbackDle,
+    dles,
   } from "$lib/stores"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { useHiddenDles } from "$lib/composables/useHiddenDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
-  import {
-    clickPoint,
-    dleSlug,
-    isLocalStorageAvailable,
-  } from "$lib/js/utilities.js"
+  import { clickPoint, dleSlug } from "$lib/js/utilities.js"
   import IconFeedback from "../Icons/IconFeedback.svelte"
   import IconEye from "../Icons/IconEye.svelte"
   import IconEyeSlash from "../Icons/IconEyeSlash.svelte"
@@ -25,6 +22,8 @@
   import PlayButton from "../Buttons/PlayButton.svelte"
   import Popover from "../Popover.svelte"
   import ResetClock from "./ResetClock.svelte"
+  import { resetOverrides } from "$lib/stores/resetOverrides.js"
+  import { DEFAULT_RESET } from "$lib/js/reset.js"
   import GameIcon from "./GameIcon.svelte"
   import { onDestroy, tick } from "svelte"
   import { scale } from "svelte/transition"
@@ -39,6 +38,9 @@
   export let dle, handleClickOutside, referenceEl
   export let section = "regular"
   export let position = null
+
+  $: isActiveGame = $dles.some((d) => d.id === dle.id)
+  $: activeReset = $resetOverrides[dle.id] ?? dle.reset ?? DEFAULT_RESET
 
   export let onPlay = null
 
@@ -121,7 +123,6 @@
     closeOwnFeedback()
     if (!hidePending) return
     hiddenDles.hideDle(dle)
-    if (isLocalStorageAvailable()) localStorage.setItem("hasHiddenDle", "true")
   })
 
   function handlePlay() {
@@ -166,8 +167,8 @@
         {/if}
         <StreakBadge {dle} min={1} pill />
       </div>
-      {#if dle.reset}
-        <ResetClock reset={dle.reset} layout="text" />
+      {#if isActiveGame}
+        <ResetClock reset={activeReset} schedule={dle.schedule} layout="text" />
       {/if}
     </div>
   </svelte:fragment>
@@ -283,7 +284,7 @@
   }
 
   .popover-heading :global(.reset-clock) {
-    @apply font-mono text-[0.6875rem] text-zinc-700;
+    @apply text-[0.6875rem] text-zinc-700;
   }
 
   :global(.dark) .popover-heading :global(.reset-clock) {

@@ -130,8 +130,8 @@ export const mechanicThemes = new Set([
   // Geography
   "Pinpointing",
   "Photos/Streetview",
-  "Satellite",
-  "Borders/Shapes",
+  "Satellite Images",
+  "Borders",
   "Statistics",
   "Time/Place",
   "Estimation",

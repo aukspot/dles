@@ -3,7 +3,7 @@ import dlePages from "$lib/data/dle_pages.json"
 
 export const prerender = true
 
-const RELATED_LIMIT = 20
+const RELATED_LIMIT = 5
 const SAME_SITE_LIMIT = 20
 
 const SHARED_HOSTS = [
@@ -137,11 +137,7 @@ function relatedTo(dle, exclude) {
     .sort((a, b) => byGroup(a, b) || a.key - b.key)
     .slice(0, RELATED_LIMIT)
     .sort((a, b) => byGroup(a, b) || a.other.name.localeCompare(b.other.name))
-    .map(({ other, sharedThemes, otherCategory }) => ({
-      ...summary(other),
-      sharedThemes,
-      otherCategory: Boolean(otherCategory),
-    }))
+    .map(({ other }) => summary(other))
 }
 
 function sameCategoryAs(dle, exclude) {
@@ -160,23 +156,6 @@ function sameCategoryAs(dle, exclude) {
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
-function groupRelated(related) {
-  const groups = []
-  for (const dle of related) {
-    const label =
-      dle.sharedThemes.join(" + ") + (dle.otherCategory ? " (other categories)" : "")
-    const last = groups[groups.length - 1]
-    if (last?.label === label) last.dles.push(dle)
-    else
-      groups.push({
-        label,
-        themes: dle.sharedThemes,
-        otherCategory: dle.otherCategory,
-        dles: [dle],
-      })
-  }
-  return groups
-}
 
 export function load({ params }) {
   const renamedTo = dlePages.redirects[params.slug]
@@ -194,7 +173,24 @@ export function load({ params }) {
   return {
     dle,
     sameSite,
-    related: groupRelated(related),
-    sameCategory: sameCategoryAs(dle, exclude),
+    related,
+    sameCategory: sameCategoryAs(
+      dle,
+      new Set([...exclude, ...related.map((d) => d.slug)]),
+    ),
+    categoryThemes: themesInCategory(dle.category),
   }
+}
+
+function themesInCategory(category) {
+  const counts = new Map()
+  for (const other of dlePages.dles) {
+    if (other.category !== category || other.status === "removed") continue
+    for (const theme of other.themes ?? []) {
+      counts.set(theme, (counts.get(theme) ?? 0) + 1)
+    }
+  }
+  return [...counts]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([theme]) => theme)
 }

@@ -21,10 +21,11 @@
   export let el = null
   export let point = null
   export let pointTarget = null
+  export let pointAbove = false
   let className = ""
   export { className as class }
 
-  const atPoint = Boolean(point && pointTarget)
+  const atPoint = Boolean(point && (pointTarget || pointAbove))
 
   $: anchored = !atPoint && Boolean(referenceEl?.isConnected)
 
@@ -36,11 +37,16 @@
 
   function placeAtPoint() {
     const box = el.getBoundingClientRect()
-    const target = el.querySelector(pointTarget)?.getBoundingClientRect()
+    const target =
+      pointTarget && el.querySelector(pointTarget)?.getBoundingClientRect()
     const dx = target
       ? target.left - box.left + target.width / 2
       : box.width / 2
-    const dy = target ? target.top - box.top + target.height / 2 : 0
+    const dy = target
+      ? target.top - box.top + target.height / 2
+      : pointAbove
+        ? box.height + 6
+        : 0
     Object.assign(el.style, {
       left: `${clamp(point.x - dx, box.width, window.innerWidth)}px`,
       top: `${clamp(point.y - dy, box.height, window.innerHeight)}px`,
@@ -164,6 +170,46 @@
 
   :global(.dark) .strip :global(.popover-subtitle) {
     @apply text-zinc-300;
+  }
+
+  .strip :global(.subtitle-name) {
+    @apply font-semibold text-zinc-900;
+  }
+
+  :global(.dark) .strip :global(.subtitle-name) {
+    @apply text-white;
+  }
+
+  .popover :global(.popover-form) {
+    @apply m-0 flex flex-col gap-3 bg-colorCardC px-3.5 py-3.5 dark:bg-colorCardA;
+  }
+
+  .popover :global(.popover-intro) {
+    @apply m-0 text-sm leading-snug text-colorText;
+  }
+
+  .popover :global(.popover-control) {
+    @apply m-0 box-border h-10 w-full min-w-0 rounded-md border border-colorTextSofter bg-colorCardB
+           px-2 py-0 text-sm text-colorText;
+    font-family: inherit;
+  }
+
+  :global(.dark) .popover :global(.popover-control) {
+    color-scheme: dark;
+  }
+
+  .popover :global(.popover-control:focus-visible) {
+    @apply outline outline-2 outline-offset-2 outline-blue-500;
+  }
+
+  @media (max-width: 47.99em) {
+    .popover :global(.popover-control) {
+      font-size: 16px;
+    }
+  }
+
+  .popover :global(.popover-submit) {
+    @apply min-h-[2.75rem] w-full text-base;
   }
 
   .close-btn {

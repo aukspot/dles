@@ -3,6 +3,8 @@
   import PlayedMarks from "./PlayedMarks.svelte"
   import StreakBadge from "./StreakBadge.svelte"
   import { newDles, playedDleIdsSet, favoriteIds } from "$lib/stores"
+  import { streaks } from "$lib/js/streaks.js"
+  import ListFilter from "./ListFilter.svelte"
   import { onMount, tick } from "svelte"
   import { base } from "$app/paths"
   import { dleSlug } from "$lib/js/utilities.js"
@@ -16,21 +18,44 @@
   export let sort = "name"
   export let forward = true
 
-  // "Forward" is A-Z for names and newest first for dates
+  // "Forward" is A-Z for names, newest first for dates and most recent first for plays
   const SORTS = [
+    { value: "name", label: "Name (A-Z)", sort: "name", forward: true },
     {
-      id: "name",
-      label: (forward) => (forward ? "A-Z" : "Z-A"),
-      order: (forward) => (forward ? "A to Z" : "Z to A"),
+      value: "name-reverse",
+      label: "Name (Z-A)",
+      sort: "name",
+      forward: false,
+    },
+    { value: "date", label: "Newest added", sort: "date", forward: true },
+    {
+      value: "date-reverse",
+      label: "Oldest added",
+      sort: "date",
+      forward: false,
     },
     {
-      id: "date",
-      label: () => "Date",
-      // Dropped on narrow screens so the sort and theme controls fit one line
-      suffix: "added",
-      order: (forward) => (forward ? "newest first" : "oldest first"),
+      value: "played",
+      label: "Recently played",
+      sort: "played",
+      forward: true,
     },
   ]
+  const sortValue = (sort, forward) =>
+    SORTS.find((s) => s.sort === sort && s.forward === forward)?.value ??
+    SORTS[0].value
+
+  let sortKey = sortValue(sort, forward)
+  $: syncSortKey(sort, forward)
+  function syncSortKey(sort, forward) {
+    sortKey = sortValue(sort, forward)
+  }
+  $: chooseSort(sortKey)
+  function chooseSort(value) {
+    const option = SORTS.find((s) => s.value === value)
+    if (!option || (option.sort === sort && option.forward === forward)) return
+    withSpinner("sort", () => ([sort, forward] = [option.sort, option.forward]))
+  }
 
   const VIEWS = [
     { id: "list", label: "List view", icon: "list" },
@@ -63,12 +88,6 @@
     pending = null
   }
 
-  const choose = (id) =>
-    withSpinner(id, () => {
-      if (sort === id) forward = !forward
-      else [sort, forward] = [id, true]
-    })
-
   const chooseView = (id) =>
     id !== view &&
     withSpinner(id, () => {
@@ -78,10 +97,22 @@
       } catch {}
     })
 
+  $: lastPlayed = new Map(
+    Object.entries($streaks).map(([id, runs]) => [
+      Number(id),
+      Math.max(...runs.map(([, end]) => end)),
+    ]),
+  )
+
+  const byName = (a, b) => a.name.localeCompare(b.name)
   $: compare =
     sort === "name"
-      ? (a, b) => a.name.localeCompare(b.name)
-      : (a, b) => (b.added ?? "").localeCompare(a.added ?? "") || b.id - a.id
+      ? byName
+      : sort === "played"
+        ? (a, b) =>
+            (lastPlayed.get(b.id) ?? -Infinity) -
+              (lastPlayed.get(a.id) ?? -Infinity) || byName(a, b)
+        : (a, b) => (b.added ?? "").localeCompare(a.added ?? "") || b.id - a.id
   $: sorted = [...dles].sort(forward ? compare : (a, b) => compare(b, a))
   $: newUrls = new Set($newDles.map((d) => d.url))
   $: favorited = new Set($favoriteIds)
@@ -89,33 +120,15 @@
 
 <div class="sortable-list px-2">
   <div class="list-bar">
-    <div class="sort-group" role="group" aria-label="Sort dles">
-      <span class="bar-label">Sort by</span>
-      {#each SORTS as option (option.id)}
-        {@const active = sort === option.id}
-        <button
-          type="button"
-          class="sort-option"
-          aria-pressed={active}
-          title={active ? "Click to reverse" : null}
-          aria-label="{option.label(true)}{option.suffix
-            ? ` ${option.suffix}`
-            : ''}, {option.order(!active || forward)}"
-          aria-busy={pending === option.id}
-          on:click={() => choose(option.id)}
-          >{option.label(!active || forward)}{#if option.suffix}<span
-              class="label-suffix">{option.suffix}</span
-            >{/if}{#if pending === option.id}<span
-              class="sort-spinner"
-              aria-hidden="true"
-            ></span>{:else}<span
-              class="sort-arrow"
-              class:reversed={active && !forward}
-              aria-hidden="true"
-              ><HeaderIcon name="chevronDown" size={14} /></span
-            >{/if}</button
-        >
-      {/each}
+    <div class="sort-group" aria-busy={pending === "sort"}>
+      <ListFilter
+        id="sort-select"
+        label="Sort by"
+        bind:value={sortKey}
+        groups={[{ label: "Sort", options: SORTS }]}
+      />
+      {#if pending === "sort"}<span class="load-spinner" aria-hidden="true"
+        ></span>{/if}
     </div>
     <slot name="controls" />
     <div class="view-group" role="group" aria-label="View">
@@ -129,7 +142,7 @@
           aria-label={option.label}
           on:click={() => chooseView(option.id)}
           >{#if pending === option.id}<span
-              class="sort-spinner"
+              class="load-spinner"
               aria-hidden="true"
             ></span>{:else}<HeaderIcon
               name={option.icon}
@@ -269,7 +282,7 @@
   }
 
   .sort-group {
-    @apply flex shrink-0 items-center gap-1.5;
+    @apply flex min-w-0 items-center gap-1.5;
   }
 
   .list-bar :global(.bar-label) {
@@ -281,8 +294,7 @@
       @apply flex-nowrap gap-x-2;
     }
 
-    .list-bar :global(.bar-label),
-    .label-suffix {
+    .list-bar :global(.bar-label) {
       @apply sr-only;
     }
   }
@@ -292,7 +304,7 @@
   }
 
   .view-option {
-    @apply flex h-8 w-8 cursor-pointer items-center justify-center border-0 bg-colorCardB p-0
+    @apply flex h-6 w-6 md:h-7 md:w-7 cursor-pointer items-center justify-center border-0 bg-colorCardB p-0
            text-colorText hover:bg-hover active:bg-pressed;
   }
 
@@ -441,43 +453,6 @@
     @apply flex flex-wrap justify-center gap-1;
   }
 
-  .sort-option {
-    @apply flex cursor-pointer items-center gap-1 rounded-md border-[1.5px] border-colorBorder bg-colorCardB
-           px-2.5 py-1 text-sm font-semibold text-colorText hover:bg-hover active:bg-pressed;
-  }
-
-  .sort-option[aria-pressed="true"] {
-    @apply bg-colorText text-colorBackground;
-  }
-
-  .sort-option:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  .sort-arrow {
-    @apply flex opacity-40 transition-transform;
-  }
-
-  .sort-option[aria-pressed="true"] .sort-arrow {
-    @apply opacity-100;
-  }
-
-  .sort-arrow.reversed {
-    transform: rotate(180deg);
-  }
-
-  .sort-spinner {
-    @apply block h-3.5 w-3.5 rounded-full border-2 border-current;
-    border-right-color: transparent;
-    animation: spin 0.6s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   .to-top {
     @apply pointer-events-none sticky mb-4 flex justify-end;
     bottom: calc(3rem + var(--bottom-ad-offset, 0px));
@@ -519,7 +494,7 @@
   }
 
   .row-name {
-    @apply font-semibold text-colorLink underline text-xl;
+    @apply font-semibold text-colorLink underline text-lg;
   }
 
   .row-new :global(svg) {

@@ -1,8 +1,10 @@
 <script>
-  import { favorites, pageScope } from "$lib/stores"
+  import { favorites, pageScope, favoritesZen } from "$lib/stores"
+  import { getLocalStorage } from "$lib/js/localStorage.js"
   import PageIntro from "../PageIntro.svelte"
   import FavoritesList from "./FavoritesList.svelte"
   import FavoritesInsights from "./FavoritesInsights.svelte"
+  import PlayHistory from "./PlayHistory.svelte"
   import SearchModal from "./SearchModal.svelte"
   import IconPlus from "../Icons/IconPlus.svelte"
   import { onMount, onDestroy } from "svelte"
@@ -11,9 +13,9 @@
   let showSearchModal = false
   let addAnchor = null
   let listEl = null
-  let highlightCategories = null
 
   onMount(() => {
+    $favoritesZen = getLocalStorage("favoritesZen") === "true"
     mounted = true
   })
 
@@ -21,23 +23,25 @@
   onDestroy(() => ($pageScope = null))
 </script>
 
-<PageIntro title="Your favorites">
-  <svelte:fragment slot="actions">
-    {#if mounted}
-      <button
-        type="button"
-        class="card-btn add-btn"
-        on:click={(e) => {
-          addAnchor = e.currentTarget
-          showSearchModal = true
-        }}
-        title="Add a game to favorites"
-      >
-        <IconPlus /> Add
-      </button>
-    {/if}
-  </svelte:fragment>
-</PageIntro>
+{#if !$favoritesZen}
+  <PageIntro title="Your favorites">
+    <svelte:fragment slot="actions">
+      {#if mounted}
+        <button
+          type="button"
+          class="card-btn add-btn"
+          on:click={(e) => {
+            addAnchor = e.currentTarget
+            showSearchModal = true
+          }}
+          title="Add a game to favorites"
+        >
+          <IconPlus /> Add
+        </button>
+      {/if}
+    </svelte:fragment>
+  </PageIntro>
+{/if}
 
 {#if showSearchModal}
   <SearchModal
@@ -48,7 +52,7 @@
   />
 {/if}
 
-<div class="favorites-layout">
+<div class="favorites-layout" class:zen={$favoritesZen}>
   <div class="favorites-container" bind:this={listEl}>
     {#if !mounted}
       <div class="loading-container js-only">
@@ -66,13 +70,15 @@
         showCategory={false}
         showGameIcons
         viewMode="grid"
-        {highlightCategories}
       />
     {/if}
   </div>
-  {#if mounted && $favorites.length > 0}
+  {#if mounted && !$favoritesZen}
     <aside class="favorites-side" aria-label="Favorites overview">
-      <FavoritesInsights bind:highlightCategories />
+      <PlayHistory />
+      {#if $favorites.length > 0}
+        <FavoritesInsights />
+      {/if}
     </aside>
   {/if}
 </div>
@@ -95,7 +101,7 @@
   }
 
   .favorites-side {
-    @apply w-full;
+    @apply flex w-full flex-col gap-3;
   }
 
   @media (min-width: 64em) {
@@ -103,6 +109,24 @@
       @apply grid items-start gap-6 pr-2;
       grid-template-columns: minmax(0, 1fr) min(28rem, 40%);
     }
+  }
+
+  :global(main > div:has(> .favorites-layout.zen)) {
+    @apply flex flex-1 flex-col;
+  }
+
+  .favorites-layout.zen {
+    @apply mx-auto flex w-full flex-1 flex-col pb-0;
+    max-width: 52rem;
+  }
+
+  .zen .favorites-container,
+  .zen .favorites-container :global(.favorites-list-container) {
+    @apply flex flex-1 flex-col;
+  }
+
+  .zen .favorites-container :global(.fav-card) {
+    @apply flex-1;
   }
 
   .noscript-note {

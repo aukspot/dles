@@ -5,7 +5,7 @@
   export let id
   export let label
   export let value = ""
-  export let allLabel
+  export let allLabel = null
   // [{ label, options: [{ value, label }] }]; a group's label is only shown
   // as an optgroup when there's more than one group
   export let groups = []
@@ -17,7 +17,7 @@
   <label for={id} class="bar-label" class:sr-only={hideLabel}>{label}</label>
   <span class="select-wrap">
     <select {id} bind:value>
-      <option value="">{allLabel}</option>
+      {#if allLabel}<option value="">{allLabel}</option>{/if}
       {#each groups as group (group.label)}
         {#if groups.length > 1}
           <optgroup label={group.label}>
@@ -36,7 +36,7 @@
       ><HeaderIcon name="chevronDown" size={14} /></span
     >
   </span>
-  {#if value}
+  {#if value && allLabel}
     <button
       type="button"
       class="filter-reset"
@@ -59,7 +59,7 @@
 
   select {
     @apply w-full min-w-0 cursor-pointer appearance-none rounded-md border-[1.5px] border-colorBorder
-           bg-colorCardB py-1 pl-2.5 pr-8 text-sm font-semibold text-colorText;
+           bg-colorCardB py-1 pl-2.5 pr-8 text-xs md:text-sm font-semibold text-colorText;
   }
 
   .select-arrow {

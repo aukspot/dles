@@ -67,7 +67,7 @@
   }
 
   .label {
-    @apply m-0 flex min-w-0 flex-1 items-center gap-2 font-bold text-colorText whitespace-nowrap;
+    @apply m-0 flex min-w-0 flex-1 items-center gap-2 font-semibold text-colorText whitespace-nowrap;
     line-height: 1.25;
     font-size: var(
       --fit-size,

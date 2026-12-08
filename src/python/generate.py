@@ -14,7 +14,7 @@ DLES_METADATA_FILE = "../lib/data/dles_metadata.json"
 DLE_PAGES_FILE = "../lib/data/dle_pages.json"
 SCREENSHOTS_DIR = "../../static/screenshots"
 
-ACTIVE_FIELDS = ["name", "aliases", "url", "description", "category", "themes", "reset", "id"]
+ACTIVE_FIELDS = ["name", "aliases", "url", "description", "category", "themes", "reset", "schedule", "id"]
 
 FULL_FIELDS = [
     "id",
@@ -25,6 +25,7 @@ FULL_FIELDS = [
     "category",
     "themes",
     "reset",
+    "schedule",
     "tags",
     "archive_url",
     "notes",
@@ -45,6 +46,7 @@ YAML_FIELD_ORDER = [
     "category",
     "themes",
     "reset",
+    "schedule",
     "tags",
     "status",
     "archive_url",

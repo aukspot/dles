@@ -108,6 +108,23 @@ body {
   @apply m-0 border-b border-colorNeutralSofter px-3 py-1.5 text-xs text-colorTextSoft;
 }
 
+.group-card-title-group {
+  @apply flex min-w-0 items-baseline gap-2;
+}
+
+.group-card-toggle {
+  @apply cursor-pointer border-none bg-transparent p-0 text-[0.6875rem] text-colorTextSoft underline decoration-dotted underline-offset-2 hover:text-colorText;
+  font-family: inherit;
+}
+
+.group-card-toggle:focus-visible {
+  @apply rounded-sm outline outline-2 outline-offset-2 outline-blue-500;
+}
+
+.group-card.collapsed .group-card-head {
+  @apply border-b-0;
+}
+
 .group-card-rows {
   @apply m-0 list-none p-0;
 }
@@ -616,6 +633,19 @@ td {
 }
 
 @layer components {
+  .load-spinner {
+    @apply inline-block h-3.5 w-3.5 shrink-0 rounded-full border-2 border-current;
+    border-right-color: transparent;
+    vertical-align: -0.1em;
+    animation: load-spin 0.6s linear infinite;
+  }
+
+  @keyframes load-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .cardComponent {
     background-color: var(--color-white);
     border-radius: var(--rounded-lg);

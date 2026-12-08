@@ -52,8 +52,6 @@
     return () => clearInterval(timer)
   })
 
-
-
   async function continueWith(provider) {
     busy = provider
     errorMessage = ""
@@ -201,7 +199,11 @@
         {#if !editingName}
           <div class="name-row">
             <p class="name">{$user.name ?? "No display name"}</p>
-            <button type="button" class="link-btn edit-name" on:click={startEditingName}>
+            <button
+              type="button"
+              class="link-btn edit-name"
+              on:click={startEditingName}
+            >
               Edit
             </button>
           </div>
@@ -221,9 +223,12 @@
           bind:this={nameInput}
           bind:value={nameDraft}
           disabled={busy === "name"}
-          on:keydown={(e) => e.key === "Escape" && (e.stopPropagation(), (editingName = false))}
+          on:keydown={(e) =>
+            e.key === "Escape" && (e.stopPropagation(), (editingName = false))}
         />
-        <p class="hint">Leave empty to use the name from your sign-in provider.</p>
+        <p class="hint">
+          Leave empty to use the name from your sign-in provider.
+        </p>
         <div class="confirm-actions">
           <button
             type="button"
@@ -236,7 +241,11 @@
           >
             Cancel
           </button>
-          <button type="submit" class="btn-primary auth-btn" disabled={busy === "name"}>
+          <button
+            type="submit"
+            class="btn-primary auth-btn"
+            disabled={busy === "name"}
+          >
             {busy === "name" ? "Saving..." : "Save"}
           </button>
         </div>
@@ -322,16 +331,17 @@
           {#each providers.oauth as id}
             <button
               type="button"
-              class="btn-secondary auth-btn"
+              class="btn-secondary auth-btn provider-btn"
+              class:is-busy={busy === id}
               disabled={busy !== null}
+              aria-label="Continue with {PROVIDERS[id].label}"
+              aria-busy={busy === id}
               on:click={() => continueWith(id)}
             >
               <span class="provider-icon"
                 ><svelte:component this={PROVIDERS[id].icon} /></span
               >
-              {busy === id
-                ? "Redirecting..."
-                : `Continue with ${PROVIDERS[id].label}`}
+              {PROVIDERS[id].label}
             </button>
           {/each}
         </div>
@@ -368,7 +378,7 @@
     {/if}
 
     <p class="small-print">
-      Signing in saves your email, name and synced data. See the
+      Signing in saves your email and synced data on a server, see the
       <a href="{base}/privacy/#accounts">privacy policy</a>.
     </p>
   {/if}
@@ -384,7 +394,15 @@
   }
 
   .providers {
-    @apply flex flex-col gap-2;
+    @apply flex gap-2;
+  }
+
+  .provider-btn {
+    @apply min-w-0 flex-1 gap-1.5 px-2;
+  }
+
+  .provider-btn.is-busy:disabled {
+    @apply opacity-100;
   }
 
   .auth-btn {

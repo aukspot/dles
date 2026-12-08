@@ -2,6 +2,7 @@ import { playedDleIds, autoMarkPlayed } from "$lib/stores"
 import { isLocalStorageAvailable } from "$lib/js/utilities"
 import { get } from "svelte/store"
 import { recordPlayToday, removePlayToday } from "$lib/js/streaks.js"
+import { stampPlayed, unstampPlayed } from "$lib/js/playedResets.js"
 
 export function usePlayedDles() {
 
@@ -25,6 +26,7 @@ export function usePlayedDles() {
       }
 
       const newPlayedDles = [...currentPlayedDles, dle.id]
+      stampPlayed(dle.id)
       playedDleIds.set(newPlayedDles)
 
       if (isLocalStorageAvailable()) {
@@ -44,6 +46,7 @@ export function usePlayedDles() {
       const currentPlayedDles = get(playedDleIds)
       const newPlayedDles = currentPlayedDles.filter(id => id !== dle.id)
 
+      unstampPlayed([dle.id])
       playedDleIds.set(newPlayedDles)
 
       if (isLocalStorageAvailable()) {
@@ -59,6 +62,7 @@ export function usePlayedDles() {
 
   function resetPlayedDles() {
     const previousPlayedDles = get(playedDleIds)
+    unstampPlayed(previousPlayedDles)
     playedDleIds.set([])
     if (isLocalStorageAvailable()) {
       localStorage.playedDles = JSON.stringify([])

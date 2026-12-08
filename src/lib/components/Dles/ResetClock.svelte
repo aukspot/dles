@@ -4,6 +4,7 @@
 
   // reset: { time: "HH:MM", timezone: IANA zone or "Local" }
   export let reset
+  export let schedule = null
 
   // "stacked": ring over a short countdown (popup side column)
   // "inline": ring beside a full sentence (details page)
@@ -26,6 +27,8 @@
   })
 
   function formatRemaining(s) {
+    const d = Math.floor(s / DAY)
+    if (d > 0) return `${d}d ${Math.floor((s % DAY) / 3600)}h`
     const h = Math.floor(s / 3600)
     const m = Math.floor((s % 3600) / 60)
     if (h > 0) return `${h}h ${m}m`
@@ -33,8 +36,9 @@
     return `${s}s`
   }
 
-  function formatLocalTime(ms) {
-    return new Date(ms).toLocaleTimeString([], {
+  function formatLocalTime(ms, withWeekday) {
+    return new Date(ms).toLocaleString([], {
+      ...(withWeekday && { weekday: "short" }),
       hour: "numeric",
       minute: "2-digit",
     })
@@ -58,11 +62,11 @@
   }
 
   $: zone = resetZone(reset)
-  $: remaining = secondsToReset(reset, now)
-  $: fractionLeft = remaining / DAY
+  $: remaining = secondsToReset(reset, now, schedule)
+  $: fractionLeft = Math.min(1, remaining / DAY)
   $: urgent = remaining < 3600
   $: label = formatRemaining(remaining)
-  $: localResetTime = formatLocalTime(now + remaining * 1000)
+  $: localResetTime = formatLocalTime(now + remaining * 1000, remaining >= DAY)
   $: title = !zone
     ? `Resets in ${label} (${localResetTime} your time)`
     : `Resets in ${label} (${localResetTime} your time) — ${formatZoneTime(
@@ -154,7 +158,7 @@
   }
 
   .inline {
-    @apply flex-row justify-center gap-2 text-sm text-colorTextSoft;
+    @apply flex-row justify-center gap-2 text-xs text-colorTextSoft;
   }
 
   .inline svg {

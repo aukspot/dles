@@ -4,7 +4,7 @@
 
   export let dle
 
-  $: streak = $streakInfo(dle.id)
+  $: streak = $streakInfo(dle.id, dle.schedule)
 </script>
 
 {#if streak.current || streak.best >= 2}
