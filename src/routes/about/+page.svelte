@@ -3,6 +3,7 @@
   import { base } from "$app/paths"
   import { dles } from "$lib/stores"
   import { SITE_LINKS } from "$lib/js/siteLinks"
+  import { showRandomModal } from "$lib/js/random"
 </script>
 
 <svelte:head>
@@ -54,7 +55,13 @@
       heart to add them to <a href="{base}/favorites">your favorites</a>! Or try
       sorting and filtering
       <a href="{base}/all-dles">all of the dles</a>, if that works better for
-      you. The Random button in the top right is also a great place to start!
+      you. The
+      <button
+        type="button"
+        class="link-button"
+        aria-haspopup="dialog"
+        on:click={() => ($showRandomModal = true)}>Random modal</button
+      > is also a great place to start!
     </p>
   </section>
   <section>
@@ -107,8 +114,14 @@
     @apply m-0 leading-relaxed;
   }
 
-  a {
+  a,
+  .link-button {
     @apply underline;
+  }
+
+  .link-button {
+    @apply inline cursor-pointer border-0 bg-transparent p-0 text-colorLink hover:text-colorLinkHover active:text-colorLinkActive;
+    font: inherit;
   }
 
   blockquote {

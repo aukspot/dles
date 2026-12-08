@@ -380,7 +380,7 @@
   /* Phones: centre the whole logo block (and the buttons) in the bar */
   @media (max-width: 47.99em) {
     .top-bar {
-      @apply items-center py-3;
+      @apply items-center pt-3 pb-2;
     }
 
     .actions {
