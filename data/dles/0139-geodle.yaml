@@ -5,6 +5,7 @@ description: Guess today's mystery country within 7 guesses.
 category: Geography
 themes:
 - Countries
+- Narrowing Down
 status: active
 history:
 - date: '2025-01-31'

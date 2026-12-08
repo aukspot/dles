@@ -3,9 +3,8 @@ name: Thinky Dailies
 url: https://thinkygames.com/dailies/today/
 description: Handcrafted daily puzzles of all different kinds with a fun connected story.
 category: Miscellaneous
-themes:
-- Collections
 status: active
+archive_url: https://thinkygames.com/dailies/
 history:
 - date: '2026-03-06'
   event: added

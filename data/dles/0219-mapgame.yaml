@@ -5,6 +5,7 @@ description: Use the map to guess a country, getting new hints after each guess.
 category: Geography
 themes:
 - Countries
+- Narrowing Down
 status: active
 history:
 - date: '2024-04-10'

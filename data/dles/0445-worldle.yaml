@@ -5,7 +5,8 @@ description: Guess the country by its shape on the world map.
 category: Geography
 themes:
 - Countries
-- Borders/Shapes
+- Borders
+- Narrowing Down
 status: active
 history:
 - date: '2024-02-13'

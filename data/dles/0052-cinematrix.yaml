@@ -1,7 +1,7 @@
 id: 52
 name: Cinematrix
 url: https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html
-description: Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.
+description: Fill out the grid with movies matching the criteria of each cell's row and column.
 category: Movies/TV
 themes:
 - Movies

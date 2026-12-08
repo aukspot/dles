@@ -5,7 +5,8 @@ description: Guess the city based on the satellite image.
 category: Geography
 themes:
 - Cities
-- Satellite
+- Satellite Images
+- Narrowing Down
 status: active
 history:
 - date: '2026-01-28'

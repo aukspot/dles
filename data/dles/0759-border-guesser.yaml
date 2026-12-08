@@ -5,7 +5,7 @@ description: Guess the country by its partially-drawn border, up to 50% drawn.
 category: Geography
 themes:
 - Countries
-- Borders/Shapes
+- Borders
 status: active
 history:
 - date: '2026-05-18'

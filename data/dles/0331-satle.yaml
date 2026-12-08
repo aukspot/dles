@@ -5,7 +5,8 @@ description: Guess the city given a satellite image, zooming out after each gues
 category: Geography
 themes:
 - Cities
-- Satellite
+- Satellite Images
+- Narrowing Down
 status: active
 history:
 - date: '2024-04-10'

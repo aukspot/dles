@@ -5,7 +5,7 @@ description: Draw the outline of a country as close as you can to the country's 
 category: Geography
 themes:
 - Countries
-- Borders/Shapes
+- Borders
 status: active
 history:
 - date: '2025-11-23'

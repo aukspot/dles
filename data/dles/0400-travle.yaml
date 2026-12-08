@@ -5,6 +5,8 @@ description: Connect the starting country to the ending country by naming countr
 category: Geography
 themes:
 - Countries
+- Connecting
+- Borders
 status: active
 history:
 - date: '2024-02-13'

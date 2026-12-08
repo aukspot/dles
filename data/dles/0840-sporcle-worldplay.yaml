@@ -5,6 +5,7 @@ description: Find today's city by exploring the world, revealing a new clue afte
 category: Geography
 themes:
 - Cities
+- Narrowing Down
 status: active
 history:
 - date: '2026-09-27'

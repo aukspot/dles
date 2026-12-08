@@ -174,7 +174,7 @@
   {
     "name": "Amountle",
     "url": "https://amountle.dev",
-    "description": "Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)",
+    "description": "Guess how many objects went into the container before time runs out, 5 rounds every day.",
     "category": "Estimation",
     "themes": [
       "Counting"
@@ -574,7 +574,7 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Borders/Shapes"
+      "Borders"
     ],
     "id": 759,
     "screenshot": "/screenshots/0759-border-guesser.webp",
@@ -646,6 +646,7 @@
     "themes": [
       "Quizzes"
     ],
+    "schedule": "weekdays",
     "id": 601,
     "screenshot": "/screenshots/0601-brainer.webp",
     "added": "2026-01-01"
@@ -655,6 +656,9 @@
     "url": "https://breadle.us/Breadle_Home/Breadle_Classic/breadle-classic.html",
     "description": "Solve the daily 5-letter word that is related to food.",
     "category": "Food",
+    "themes": [
+      "Wordle-likes"
+    ],
     "id": 30,
     "screenshot": "/screenshots/0030-breadle.webp",
     "added": "2025-05-08"
@@ -1095,7 +1099,7 @@
   {
     "name": "Cinematrix",
     "url": "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
-    "description": "Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.",
+    "description": "Fill out the grid with movies matching the criteria of each cell's row and column.",
     "category": "Movies/TV",
     "themes": [
       "Movies",
@@ -2894,7 +2898,8 @@
     "description": "Guess today's mystery country within 7 guesses.",
     "category": "Geography",
     "themes": [
-      "Countries"
+      "Countries",
+      "Narrowing Down"
     ],
     "id": 139,
     "screenshot": "/screenshots/0139-geodle.webp",
@@ -2906,7 +2911,8 @@
     "description": "Guess the mystery country in as few guesses as possible, watch the map for hints after each guess.",
     "category": "Geography",
     "themes": [
-      "Countries"
+      "Countries",
+      "Narrowing Down"
     ],
     "id": 590,
     "screenshot": "/screenshots/0590-geografind.webp",
@@ -2931,6 +2937,7 @@
     "description": "Connections but you group countries based on StreetView images.",
     "category": "Geography",
     "themes": [
+      "Countries",
       "Grouping",
       "Photos/Streetview"
     ],
@@ -3056,7 +3063,8 @@
     "description": "Guess the mystery country, given how close it is to each guessed country.",
     "category": "Geography",
     "themes": [
-      "Countries"
+      "Countries",
+      "Narrowing Down"
     ],
     "id": 141,
     "screenshot": "/screenshots/0141-globle.webp",
@@ -3068,7 +3076,8 @@
     "description": "Guess the mystery world capital, given how close it is to each guessed world capital.",
     "category": "Geography",
     "themes": [
-      "Cities"
+      "Cities",
+      "Narrowing Down"
     ],
     "id": 142,
     "screenshot": "/screenshots/0142-globle-capitals.webp",
@@ -3797,6 +3806,7 @@
       "Jeopardy",
       "Quizzes"
     ],
+    "schedule": "weekdays",
     "id": 475,
     "screenshot": "/screenshots/0475-jeopardy-6.webp",
     "added": "2025-08-30"
@@ -4620,7 +4630,8 @@
     "description": "Use the map to guess a country, getting new hints after each guess.",
     "category": "Geography",
     "themes": [
-      "Countries"
+      "Countries",
+      "Narrowing Down"
     ],
     "id": 219,
     "screenshot": "/screenshots/0219-mapgame.webp",
@@ -4645,7 +4656,7 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Borders/Shapes"
+      "Borders"
     ],
     "id": 550,
     "screenshot": "/screenshots/0550-mapster.webp",
@@ -5184,7 +5195,7 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Borders/Shapes"
+      "Borders"
     ],
     "id": 250,
     "screenshot": "/screenshots/0250-neighborle.webp",
@@ -6735,9 +6746,6 @@
     "url": "https://nibble.games/refiner/",
     "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
     "category": "Math/Logic",
-    "themes": [
-      "Sum Puzzles"
-    ],
     "id": 668,
     "screenshot": "/screenshots/0668-refiner.webp",
     "added": "2026-02-07"
@@ -6997,7 +7005,8 @@
     "category": "Geography",
     "themes": [
       "Cities",
-      "Satellite"
+      "Satellite Images",
+      "Narrowing Down"
     ],
     "id": 331,
     "screenshot": "/screenshots/0331-satle.webp",
@@ -7009,7 +7018,7 @@
     "description": "Pin the world locations on the map based on satellite images.",
     "category": "Geography",
     "themes": [
-      "Satellite",
+      "Satellite Images",
       "Pinpointing"
     ],
     "id": 655,
@@ -7023,7 +7032,8 @@
     "category": "Geography",
     "themes": [
       "Cities",
-      "Satellite"
+      "Satellite Images",
+      "Narrowing Down"
     ],
     "id": 656,
     "screenshot": "/screenshots/0656-satzoom.webp",
@@ -7071,7 +7081,8 @@
     "description": "Guess the sea of the day in as few attempts as possible.",
     "category": "Geography",
     "themes": [
-      "Bodies of Water"
+      "Bodies of Water",
+      "Narrowing Down"
     ],
     "id": 614,
     "screenshot": "/screenshots/0614-seadle.webp",
@@ -7603,7 +7614,8 @@
     "description": "Find today's city by exploring the world, revealing a new clue after each guess.",
     "category": "Geography",
     "themes": [
-      "Cities"
+      "Cities",
+      "Narrowing Down"
     ],
     "id": 840,
     "screenshot": "/screenshots/0840-sporcle-worldplay.webp",
@@ -7818,6 +7830,7 @@
     "themes": [
       "Crosswords"
     ],
+    "schedule": "weekdays",
     "id": 671,
     "screenshot": "/screenshots/0671-stat-mini-crossword.webp",
     "added": "2026-02-07"
@@ -7829,7 +7842,8 @@
     "category": "Geography",
     "themes": [
       "USA",
-      "Borders/Shapes"
+      "Borders",
+      "Narrowing Down"
     ],
     "id": 367,
     "screenshot": "/screenshots/0367-statele.webp",
@@ -8267,6 +8281,7 @@
     "themes": [
       "Cryptics"
     ],
+    "schedule": "weekdays",
     "id": 698,
     "screenshot": "/screenshots/0698-the-guardian-cryptic-crossword.webp",
     "added": "2026-02-24"
@@ -8345,9 +8360,6 @@
     "url": "https://thinkygames.com/dailies/today/",
     "description": "Handcrafted daily puzzles of all different kinds with a fun connected story.",
     "category": "Miscellaneous",
-    "themes": [
-      "Collections"
-    ],
     "id": 717,
     "screenshot": "/screenshots/0717-thinky-dailies.webp",
     "added": "2026-03-06"
@@ -8696,7 +8708,9 @@
     "description": "Connect the starting country to the ending country by naming countries in between them.",
     "category": "Geography",
     "themes": [
-      "Countries"
+      "Countries",
+      "Connecting",
+      "Borders"
     ],
     "id": 400,
     "screenshot": "/screenshots/0400-travle.webp",
@@ -8708,7 +8722,8 @@
     "description": "Narrow down a location on the world map.",
     "category": "Geography",
     "themes": [
-      "Pinpointing"
+      "Pinpointing",
+      "Narrowing Down"
     ],
     "id": 508,
     "screenshot": "/screenshots/0508-treasure-guessr.webp",
@@ -8901,7 +8916,8 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Photos/Streetview"
+      "Photos/Streetview",
+      "Narrowing Down"
     ],
     "id": 673,
     "screenshot": "/screenshots/0673-viewdle.webp",
@@ -9143,7 +9159,8 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Photos/Streetview"
+      "Photos/Streetview",
+      "Narrowing Down"
     ],
     "id": 419,
     "screenshot": "/screenshots/0419-wheretaken.webp",
@@ -9156,7 +9173,8 @@
     "category": "Geography",
     "themes": [
       "USA",
-      "Photos/Streetview"
+      "Photos/Streetview",
+      "Narrowing Down"
     ],
     "id": 420,
     "screenshot": "/screenshots/0420-wheretaken-usa.webp",
@@ -9581,7 +9599,8 @@
     "category": "Geography",
     "themes": [
       "Countries",
-      "Borders/Shapes"
+      "Borders",
+      "Narrowing Down"
     ],
     "id": 445,
     "screenshot": "/screenshots/0445-worldle.webp",

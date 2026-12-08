@@ -5,6 +5,7 @@ description: A weekday quiz show with creative questions from several categories
 category: Trivia
 themes:
 - Quizzes
+schedule: weekdays
 status: active
 history:
 - date: '2026-01-01'

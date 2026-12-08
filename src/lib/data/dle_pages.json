@@ -276,10 +276,13 @@
       "id": 708,
       "name": "Amountle",
       "url": "https://amountle.dev",
-      "description": "Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)",
+      "description": "Guess how many objects went into the container before time runs out, 5 rounds every day.",
       "category": "Estimation",
       "themes": [
         "Counting"
+      ],
+      "previous_names": [
+        "Ballpark"
       ],
       "history": [
         {
@@ -911,7 +914,7 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Borders/Shapes"
+        "Borders"
       ],
       "history": [
         {
@@ -1025,6 +1028,7 @@
       "themes": [
         "Quizzes"
       ],
+      "schedule": "weekdays",
       "history": [
         {
           "date": "2026-01-01",
@@ -1041,6 +1045,9 @@
       "url": "https://breadle.us/Breadle_Home/Breadle_Classic/breadle-classic.html",
       "description": "Solve the daily 5-letter word that is related to food.",
       "category": "Food",
+      "themes": [
+        "Wordle-likes"
+      ],
       "history": [
         {
           "date": "2025-05-08",
@@ -1733,7 +1740,7 @@
       "id": 52,
       "name": "Cinematrix",
       "url": "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
-      "description": "Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.",
+      "description": "Fill out the grid with movies matching the criteria of each cell's row and column.",
       "category": "Movies/TV",
       "themes": [
         "Movies",
@@ -4624,7 +4631,8 @@
       "description": "Guess today's mystery country within 7 guesses.",
       "category": "Geography",
       "themes": [
-        "Countries"
+        "Countries",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -4643,7 +4651,8 @@
       "description": "Guess the mystery country in as few guesses as possible, watch the map for hints after each guess.",
       "category": "Geography",
       "themes": [
-        "Countries"
+        "Countries",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -4682,6 +4691,7 @@
       "description": "Connections but you group countries based on StreetView images.",
       "category": "Geography",
       "themes": [
+        "Countries",
         "Grouping",
         "Photos/Streetview"
       ],
@@ -4877,7 +4887,8 @@
       "description": "Guess the mystery country, given how close it is to each guessed country.",
       "category": "Geography",
       "themes": [
-        "Countries"
+        "Countries",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -4896,7 +4907,8 @@
       "description": "Guess the mystery world capital, given how close it is to each guessed world capital.",
       "category": "Geography",
       "themes": [
-        "Cities"
+        "Cities",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -6103,6 +6115,7 @@
         "Jeopardy",
         "Quizzes"
       ],
+      "schedule": "weekdays",
       "history": [
         {
           "date": "2025-08-30",
@@ -7413,7 +7426,8 @@
       "description": "Use the map to guess a country, getting new hints after each guess.",
       "category": "Geography",
       "themes": [
-        "Countries"
+        "Countries",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -7452,7 +7466,7 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Borders/Shapes"
+        "Borders"
       ],
       "history": [
         {
@@ -8332,7 +8346,7 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Borders/Shapes"
+        "Borders"
       ],
       "history": [
         {
@@ -10838,9 +10852,6 @@
       "url": "https://nibble.games/refiner/",
       "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
       "category": "Math/Logic",
-      "themes": [
-        "Sum Puzzles"
-      ],
       "history": [
         {
           "date": "2026-02-07",
@@ -11247,7 +11258,8 @@
       "category": "Geography",
       "themes": [
         "Cities",
-        "Satellite"
+        "Satellite Images",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -11266,7 +11278,7 @@
       "description": "Pin the world locations on the map based on satellite images.",
       "category": "Geography",
       "themes": [
-        "Satellite",
+        "Satellite Images",
         "Pinpointing"
       ],
       "history": [
@@ -11287,7 +11299,8 @@
       "category": "Geography",
       "themes": [
         "Cities",
-        "Satellite"
+        "Satellite Images",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -11363,7 +11376,8 @@
       "description": "Guess the sea of the day in as few attempts as possible.",
       "category": "Geography",
       "themes": [
-        "Bodies of Water"
+        "Bodies of Water",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -12212,7 +12226,8 @@
       "description": "Find today's city by exploring the world, revealing a new clue after each guess.",
       "category": "Geography",
       "themes": [
-        "Cities"
+        "Cities",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -12553,6 +12568,7 @@
       "themes": [
         "Crosswords"
       ],
+      "schedule": "weekdays",
       "history": [
         {
           "date": "2026-02-07",
@@ -12571,7 +12587,8 @@
       "category": "Geography",
       "themes": [
         "USA",
-        "Borders/Shapes"
+        "Borders",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -13261,6 +13278,7 @@
       "themes": [
         "Cryptics"
       ],
+      "schedule": "weekdays",
       "history": [
         {
           "date": "2026-02-24",
@@ -13397,9 +13415,7 @@
       "url": "https://thinkygames.com/dailies/today/",
       "description": "Handcrafted daily puzzles of all different kinds with a fun connected story.",
       "category": "Miscellaneous",
-      "themes": [
-        "Collections"
-      ],
+      "archive_url": "https://thinkygames.com/dailies/",
       "history": [
         {
           "date": "2026-03-06",
@@ -13951,7 +13967,9 @@
       "description": "Connect the starting country to the ending country by naming countries in between them.",
       "category": "Geography",
       "themes": [
-        "Countries"
+        "Countries",
+        "Connecting",
+        "Borders"
       ],
       "history": [
         {
@@ -13970,7 +13988,8 @@
       "description": "Narrow down a location on the world map.",
       "category": "Geography",
       "themes": [
-        "Pinpointing"
+        "Pinpointing",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -14275,7 +14294,8 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Photos/Streetview"
+        "Photos/Streetview",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -14657,7 +14677,8 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Photos/Streetview"
+        "Photos/Streetview",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -14677,7 +14698,8 @@
       "category": "Geography",
       "themes": [
         "USA",
-        "Photos/Streetview"
+        "Photos/Streetview",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -15353,7 +15375,8 @@
       "category": "Geography",
       "themes": [
         "Countries",
-        "Borders/Shapes"
+        "Borders",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -17902,6 +17925,7 @@
     }
   ],
   "redirects": {
+    "ballpark": "amountle",
     "catalogues": "new-yorker-catalogues",
     "lazy-river": "loopy-river",
     "redividers": "redividers-storylines",

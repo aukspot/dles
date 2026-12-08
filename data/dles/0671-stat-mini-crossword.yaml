@@ -5,6 +5,7 @@ description: A weekday mini crossword that's often health and medicine focused.
 category: Words
 themes:
 - Crosswords
+schedule: weekdays
 status: active
 history:
 - date: '2026-02-07'

@@ -5,6 +5,7 @@ description: Guess the mystery country in as few guesses as possible, watch the 
 category: Geography
 themes:
 - Countries
+- Narrowing Down
 status: active
 history:
 - date: '2025-12-20'

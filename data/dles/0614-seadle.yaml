@@ -5,6 +5,7 @@ description: Guess the sea of the day in as few attempts as possible.
 category: Geography
 themes:
 - Bodies of Water
+- Narrowing Down
 status: active
 history:
 - date: '2026-01-06'

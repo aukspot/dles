@@ -5,7 +5,7 @@ description: Guess the countries that border the highlighted country on the map.
 category: Geography
 themes:
 - Countries
-- Borders/Shapes
+- Borders
 status: active
 history:
 - date: '2024-04-10'

@@ -5,6 +5,7 @@ description: A weekday cryptic crossword from The Guardian.
 category: Words
 themes:
 - Cryptics
+schedule: weekdays
 status: active
 history:
 - date: '2026-02-24'

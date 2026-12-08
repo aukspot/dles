@@ -5,6 +5,7 @@ description: Guess the mystery world capital, given how close it is to each gues
 category: Geography
 themes:
 - Cities
+- Narrowing Down
 status: active
 history:
 - date: '2024-02-16'

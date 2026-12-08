@@ -4,6 +4,7 @@ url: https://geonections.com
 description: Connections but you group countries based on StreetView images.
 category: Geography
 themes:
+- Countries
 - Grouping
 - Photos/Streetview
 status: active
