@@ -1,0 +1,11 @@
+id: 902
+name: Rhyme and Reason
+url: https://www.merriam-webster.com/games/rhyme-and-reason
+description: Solve each clue by finding two words that combine to form the answer. One just rhymes, the other uses its meaning. Don't skip the tutorial.
+category: Words
+themes:
+- Clues
+status: active
+history:
+- date: '2026-12-08'
+  event: added

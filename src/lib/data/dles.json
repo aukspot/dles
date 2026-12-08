@@ -223,6 +223,13 @@
     "id": 658
   },
   {
+    "name": "Badly Drawn",
+    "url": "https://badlydrawn.com",
+    "description": "Do your best to recreate today's drawing.",
+    "category": "Novelty",
+    "id": 897
+  },
+  {
     "name": "Balatrodle",
     "url": "https://www.balatrodle.com",
     "description": "Guess the Joker from the game Balatro.",
@@ -1200,6 +1207,13 @@
     "id": 588
   },
   {
+    "name": "Daily Salami",
+    "url": "https://dailysalami.com",
+    "description": "Figure out what the 3D object is based on its 2D slice.",
+    "category": "Shapes/Patterns",
+    "id": 898
+  },
+  {
     "name": "Daily Tens",
     "url": "https://dailytens.com",
     "description": "Guess the top 10 items of today's category.",
@@ -1821,6 +1835,13 @@
     "description": "Create a daily message using magnet-style words you might find on a fridge.",
     "category": "Novelty",
     "id": 811
+  },
+  {
+    "name": "Frogscotch",
+    "url": "https://frognoggin.com/games/frogscotch/today/",
+    "description": "Rotate the frogs so that they jump on top of each other, causing them to disappear.",
+    "category": "Math/Logic",
+    "id": 899
   },
   {
     "name": "Fusele",
@@ -3170,6 +3191,13 @@
     "id": 226
   },
   {
+    "name": "Middle Word",
+    "url": "https://pzlgames.com/games/middleword/",
+    "description": "Guess the word that is alphabetically in the middle of the two starting words.",
+    "category": "Words",
+    "id": 900
+  },
+  {
     "name": "Minecraftle",
     "url": "https://minecraftle.zachmanson.com",
     "description": "Guess the crafting recipe from the game Minecraft.",
@@ -3562,6 +3590,13 @@
     "description": "Divide the number board into islands that match the target sums.",
     "category": "Math/Logic",
     "id": 255
+  },
+  {
+    "name": "Number Waffle",
+    "url": "https://wafflegame.net/numberwaffle",
+    "description": "Swap numbers so that each row and column contains the numbers 1 through 7.",
+    "category": "Math/Logic",
+    "id": 901
   },
   {
     "name": "Numble",
@@ -4512,6 +4547,16 @@
       "Rearranging"
     ],
     "id": 644
+  },
+  {
+    "name": "Rhyme and Reason",
+    "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+    "description": "Solve each clue by finding two words that combine to form the answer. One just rhymes, the other uses its meaning. Don't skip the tutorial.",
+    "category": "Words",
+    "themes": [
+      "Clues"
+    ],
+    "id": 902
   },
   {
     "name": "Rhyme Time",

@@ -6,6 +6,18 @@
     "date_added": "2026-11-29"
   },
   {
+    "name": "Badly Drawn",
+    "url": "https://badlydrawn.com",
+    "id": 897,
+    "date_added": "2026-12-08"
+  },
+  {
+    "name": "Daily Salami",
+    "url": "https://dailysalami.com",
+    "id": 898,
+    "date_added": "2026-12-08"
+  },
+  {
     "name": "Dot Hopper",
     "url": "https://dothopper.com",
     "id": 880,
@@ -16,6 +28,12 @@
     "url": "https://playfactual.com",
     "id": 881,
     "date_added": "2026-11-15"
+  },
+  {
+    "name": "Frogscotch",
+    "url": "https://frognoggin.com/games/frogscotch/today/",
+    "id": 899,
+    "date_added": "2026-12-08"
   },
   {
     "name": "Huedle",
@@ -48,6 +66,12 @@
     "date_added": "2026-11-15"
   },
   {
+    "name": "Middle Word",
+    "url": "https://pzlgames.com/games/middleword/",
+    "id": 900,
+    "date_added": "2026-12-08"
+  },
+  {
     "name": "Movie Timeliner",
     "url": "https://movietimeliner.com",
     "id": 892,
@@ -58,6 +82,12 @@
     "url": "https://musictimeliner.com",
     "id": 890,
     "date_added": "2026-11-22"
+  },
+  {
+    "name": "Number Waffle",
+    "url": "https://wafflegame.net/numberwaffle",
+    "id": 901,
+    "date_added": "2026-12-08"
   },
   {
     "name": "Ohrwurmdle",
@@ -76,6 +106,12 @@
     "url": "https://platedle.day",
     "id": 889,
     "date_added": "2026-11-22"
+  },
+  {
+    "name": "Rhyme and Reason",
+    "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+    "id": 902,
+    "date_added": "2026-12-08"
   },
   {
     "name": "Sporcle - Boxed In",

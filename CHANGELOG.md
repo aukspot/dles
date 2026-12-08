@@ -1,5 +1,19 @@
 # Changelog - The Dles
 
+## 2026-12-08
+
+Add 6 dles. 
+
+dles added: 
+|    | name                                                                       | url                                                                                                              |   id |
+|---:|:---------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------|-----:|
+|  1 | [Badly Drawn](https://badlydrawn.com)                                      | [https://badlydrawn.com](https://badlydrawn.com)                                                                 |  897 |
+|  2 | [Daily Salami](https://dailysalami.com)                                    | [https://dailysalami.com](https://dailysalami.com)                                                               |  898 |
+|  3 | [Frogscotch](https://frognoggin.com/games/frogscotch/today/)               | [https://frognoggin.com/games/frogscotch/today/](https://frognoggin.com/games/frogscotch/today/)                 |  899 |
+|  4 | [Middle Word](https://pzlgames.com/games/middleword/)                      | [https://pzlgames.com/games/middleword/](https://pzlgames.com/games/middleword/)                                 |  900 |
+|  5 | [Number Waffle](https://wafflegame.net/numberwaffle)                       | [https://wafflegame.net/numberwaffle](https://wafflegame.net/numberwaffle)                                       |  901 |
+|  6 | [Rhyme and Reason](https://www.merriam-webster.com/games/rhyme-and-reason) | [https://www.merriam-webster.com/games/rhyme-and-reason](https://www.merriam-webster.com/games/rhyme-and-reason) |  902 |
+
 ## 2026-11-29
 
 Add 4 dles. 

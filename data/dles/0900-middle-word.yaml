@@ -1,0 +1,9 @@
+id: 900
+name: Middle Word
+url: https://pzlgames.com/games/middleword/
+description: Guess the word that is alphabetically in the middle of the two starting words.
+category: Words
+status: active
+history:
+- date: '2026-12-08'
+  event: added

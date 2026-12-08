@@ -70,7 +70,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-11-29`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-12-08`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -265,7 +265,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Yeardle](https://histordle.com/yeardle) - Guess the year based on the given historical events of that year.
 - [Yearly Daily](https://coffeefirst.games/yearly-daily) - Guess the year of each of these events that all happened today's month and day.
 
-### Math/Logic (70)
+### Math/Logic (72)
 
 - [3Doku](https://www.andrewt.net/puzzles/3doku/) - 3D Sudoku on a cube using the numbers 1 to 16.
 - [Bells & Whistles](https://puzzmallow.com/bells) - Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
@@ -287,6 +287,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Fields](https://inkwellgames.com/games/fields) - Fill the grid with colorful fields that never connect.
 - [Figure](https://figure.game) - Clear all of the tiles before running out of moves.
 - [Five Fold](https://fivefold.ca) - Fill in the 5x5 grid based on rules that change each day.
+- [Frogscotch](https://frognoggin.com/games/frogscotch/today/) - Rotate the frogs so that they jump on top of each other, causing them to disappear.
 - [Jihanki](https://puzzmallow.com/jihanki) - Restock the vending machine by loading every product and obeying all the rules.
 - [Knotilus](https://knotil.us) - Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.
 - [Kuromasu](https://nibble.games/kuromasu/kuromasu-small.html) - Fill the board with either black or teal squares based on the numbered cells.
@@ -308,6 +309,7 @@ This will update the `./docs` directory with a new build of the site.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
 - [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
+- [Number Waffle](https://wafflegame.net/numberwaffle) - Swap numbers so that each row and column contains the numbers 1 through 7.
 - [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
 - [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
 - [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
@@ -439,8 +441,9 @@ This will update the `./docs` directory with a new build of the site.
 - [vocalstim](https://vocalstim.app) - Guess when the singing begins after listening to the song's intro, 3 rounds every day.
 - [Year To Beat](https://yeartobeat.com) - Guess the year each music video came out, 5 rounds daily.
 
-### Novelty (11)
+### Novelty (12)
 
+- [Badly Drawn](https://badlydrawn.com) - Do your best to recreate today's drawing.
 - [Coindle](https://muhashi.com/coindle/) - Get as many coin flips correct in a row as you can. Only one attempt per day.
 - [Collagedle](https://collagedle.com) - Make a collage with the available supplies, then see what everyone else made.
 - [fridgle](https://fridgle.net) - Create a daily message using magnet-style words you might find on a fridge.
@@ -471,11 +474,12 @@ This will update the `./docs` directory with a new build of the site.
 - [Stardle](https://stardlegame.github.io/stardle) - Wordle except the secret word is related to Astronomy in some way.
 - [Wildlife Sudoku](https://flagdoku.com/wildlife.html) - Guess 9 animals that properly fill in the grid.
 
-### Shapes/Patterns (31)
+### Shapes/Patterns (32)
 
 - [Bean Sort](https://coffeefirst.games/bean-sort) - Sort the colorful coffee beans so that each tube contains only one color.
 - [Celtix](https://www.andrewt.net/puzzles/celtix/) - Divide the Celtic knot into separate loops, one for each color.
 - [Cramdle](https://cramdle.com) - Cram the objects into the smallest area possible, you have 90 seconds.
+- [Daily Salami](https://dailysalami.com) - Figure out what the 3D object is based on its 2D slice.
 - [Daydoku](https://www.daydoku.com) - Place the polyominoes on the calendar so that every cell is covered except ones that correspond to today's date.
 - [Dialed - Shape Game](https://dialed.gg/shape) - Recreate the shape from memory after watching how it was moved, rotated, and scaled. Click the calendar for the daily mode.
 - [FlashPopTiles](https://flashpoptiles.com) - Traverse the grid while changing either shape or color, never both!
@@ -696,7 +700,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 - [Weather Darts](http://www.weatherdarts.com) - Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!
 
-### Words (248)
+### Words (250)
 
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
 - [4 x 3](https://www.hankgreen.com/fourbythree/) - Group the words into 4 categories of 3 words apiece. One word is shared by each group.
@@ -801,6 +805,7 @@ This will update the `./docs` directory with a new build of the site.
 - [LinkedIn - Wend](https://www.linkedin.com/games/wend/) - Find the hidden words that partition the grid of letters. Does not require a LinkedIn account.
 - [Linxicon](https://linxicon.com) - Connect two random words by creating a chain of new words that bridge the gap in their meanings.
 - [Lirdle](https://lirdle.com) - Wordle except each line contains a lie. (Like Fibble)
+- [Middle Word](https://pzlgames.com/games/middleword/) - Guess the word that is alphabetically in the middle of the two starting words.
 - [Minute Cryptic](https://www.minutecryptic.com) - Solve today's cryptic clue.
 - [Mislettered](https://tryhardguides.com/mislettered) - Solve the word or phrase by guessing one letter at a time.
 - [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
@@ -843,6 +848,7 @@ This will update the `./docs` directory with a new build of the site.
 - [regexle.ithea.de](https://regexle.ithea.de) - Guess the secret regular expression by testing sequences of characters.
 - [Reversle](https://reversle.net) - Basically the reverse of Wordle. You start with the solution and walk backwards.
 - [Rewordio](https://rewordio.com) - Move stacks of letters between columns to solve the clues.
+- [Rhyme and Reason](https://www.merriam-webster.com/games/rhyme-and-reason) - Solve each clue by finding two words that combine to form the answer. One just rhymes, the other uses its meaning. Don't skip the tutorial.
 - [Rhyme Time](https://www.rhymetime.co) - Guess the three words that all rhyme.
 - [Scramble](https://playscramble.vercel.app/?daily=1) - Guess as many valid words as possible for each row of a scrambled grid of letters.
 - [Searchle](https://searchle.net) - Guess the secret word of the day by completing the Google search prompt.

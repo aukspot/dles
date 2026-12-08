@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-08",
+    "dles added": [
+      {
+        "name": "Badly Drawn",
+        "url": "https://badlydrawn.com",
+        "id": 897
+      },
+      {
+        "name": "Daily Salami",
+        "url": "https://dailysalami.com",
+        "id": 898
+      },
+      {
+        "name": "Frogscotch",
+        "url": "https://frognoggin.com/games/frogscotch/today/",
+        "id": 899
+      },
+      {
+        "name": "Middle Word",
+        "url": "https://pzlgames.com/games/middleword/",
+        "id": 900
+      },
+      {
+        "name": "Number Waffle",
+        "url": "https://wafflegame.net/numberwaffle",
+        "id": 901
+      },
+      {
+        "name": "Rhyme and Reason",
+        "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+        "id": 902
+      }
+    ],
+    "description": "Add 6 dles. "
+  },
+  {
     "date": "2026-11-29",
     "dles added": [
       {

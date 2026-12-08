@@ -1,0 +1,9 @@
+id: 899
+name: Frogscotch
+url: https://frognoggin.com/games/frogscotch/today/
+description: Rotate the frogs so that they jump on top of each other, causing them to disappear.
+category: Math/Logic
+status: active
+history:
+- date: '2026-12-08'
+  event: added
