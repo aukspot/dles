@@ -27,7 +27,7 @@
     {
       id: "ai",
       label: "This game uses generative AI",
-      details: "Specifics, if you know",
+      details: "Be specific",
       placeholder: "Where is Generative AI used?",
     },
     {

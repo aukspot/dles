@@ -5,7 +5,7 @@ description: A mini crossword puzzle mixed with Wordle. Three wrong guesses on a
 category: Words
 themes:
 - Crosswords
-- Wordle
+- Wordle-likes
 status: active
 history:
 - date: '2025-06-11'

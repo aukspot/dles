@@ -5,6 +5,7 @@ description: Guess words to see how close they are to the secret word semantical
 category: Words
 themes:
 - Semantics
+- Hot/Cold
 status: active
 history:
 - date: '2024-02-13'

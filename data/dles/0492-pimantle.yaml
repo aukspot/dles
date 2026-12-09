@@ -5,6 +5,7 @@ description: Guess words to see how close they are to the secret word on a graph
 category: Words
 themes:
 - Semantics
+- Hot/Cold
 status: active
 history:
 - date: '2025-08-30'

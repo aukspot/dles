@@ -853,12 +853,12 @@
   }
 
   .log-opened {
-    @apply flex-shrink-0 rounded px-1.5 py-0.5 text-[0.6875rem] font-semibold
-           bg-green-100 text-green-900;
+    @apply flex-shrink-0 px-1.5 py-0.5 text-tiny font-semibold rounded border border-green-700
+            text-green-700;
   }
 
   :global(.dark) .log-opened {
-    @apply bg-green-900/40 text-green-200;
+    @apply text-green-300 border-green-300;
   }
 
   .log-time {

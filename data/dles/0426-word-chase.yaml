@@ -5,6 +5,7 @@ description: Guess the secret word within 5 tries, receiving a new word as a hin
 category: Words
 themes:
 - Semantics
+- Hot/Cold
 status: active
 history:
 - date: '2024-04-10'
