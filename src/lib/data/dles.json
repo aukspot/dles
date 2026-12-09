@@ -3301,6 +3301,12 @@
     "id": 785
   },
   {
+    "name": "Movie Chat",
+    "url": "https://moviechat.es",
+    "description": "Guess the daily movie by asking an AI up to 10 yes/no questions, starting from just the decade. English and Spanish.",
+    "category": "Movies/TV"
+  },
+  {
     "name": "Movie Grid",
     "url": "https://moviegrid.io",
     "description": "Fill out the grid with movies matching the criteria of each cell's row and column.",
