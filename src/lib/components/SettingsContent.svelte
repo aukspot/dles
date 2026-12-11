@@ -13,7 +13,7 @@
   import HeaderIcon from "./Header/HeaderIcon.svelte"
   import { onMount } from "svelte"
   import { page } from "$app/stores"
-  import { isLocalStorageAvailable } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import { useTheme } from "$lib/composables/useTheme"
   import { authEnabled } from "$lib/js/supabase.js"
   import { user, authReady, showSignInModal } from "$lib/stores/authStore.js"

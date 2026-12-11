@@ -1,5 +1,5 @@
 import { hiddenDleIds, favoriteIds } from "$lib/stores"
-import { isLocalStorageAvailable } from "$lib/js/utilities"
+import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
 import { useFavorites } from "$lib/composables/useFavorites.js"
 import { get } from "svelte/store"
 

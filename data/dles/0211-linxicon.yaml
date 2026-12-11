@@ -5,6 +5,9 @@ description: Connect two random words by creating a chain of new words that brid
 category: Words
 themes:
 - Semantics
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-05-28'

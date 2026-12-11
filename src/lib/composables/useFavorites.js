@@ -1,5 +1,5 @@
 import { favoriteIds } from "$lib/stores"
-import { isLocalStorageAvailable } from "$lib/js/utilities"
+import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
 import { get } from "svelte/store"
 
 // Debounce timer for batching favorite updates

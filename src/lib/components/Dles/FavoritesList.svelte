@@ -12,6 +12,9 @@
     poppedUpDle,
     playedDleIdsSet,
     favoritesZen,
+    favoritesLayout,
+    favoritesColumns,
+    favoritesHideIcons,
   } from "$lib/stores"
   import { showRandomModal } from "$lib/js/random"
   import IconDice from "../Icons/IconDice.svelte"
@@ -32,6 +35,7 @@
   import { getLocalStorage, setLocalStorage } from "$lib/js/localStorage.js"
   import { clickOutside } from "$lib/js/clickOutside"
   import { clickWord } from "$lib/js/clickWord"
+  import { countGridColumns } from "$lib/js/gridColumns.js"
 
   export let section = "favorites"
   export let showCategory = false
@@ -53,22 +57,22 @@
   $: canUndo = undoStack.length > 0
   // Until someone picks a number, "auto" fits as many columns as there's room for
   const COLUMN_CHOICES = [1, 2, 3]
-  let columnChoice = "auto"
-  let iconsHidden = false
-  let layout = "apps"
+  $: columnChoice = $favoritesColumns
+  $: iconsHidden = $favoritesHideIcons
+  $: layout = $favoritesLayout
   onMount(() => {
     const saved = Number(getLocalStorage("favoritesColumns"))
-    if (COLUMN_CHOICES.includes(saved)) columnChoice = String(saved)
-    iconsHidden = getLocalStorage("favoritesHideIcons") === "true"
-    if (getLocalStorage("favoritesLayout") === "list") layout = "list"
+    if (COLUMN_CHOICES.includes(saved)) $favoritesColumns = String(saved)
+    $favoritesHideIcons = getLocalStorage("favoritesHideIcons") === "true"
+    if (getLocalStorage("favoritesLayout") === "list") $favoritesLayout = "list"
   })
   function chooseLayout(choice) {
-    layout = choice
+    $favoritesLayout = choice
     setLocalStorage("favoritesLayout", choice)
   }
   function chooseColumns(count) {
-    columnChoice = String(count)
-    setLocalStorage("favoritesColumns", columnChoice)
+    $favoritesColumns = String(count)
+    setLocalStorage("favoritesColumns", $favoritesColumns)
   }
   $: zenAvailable = section === "favorites-page"
   function setZen(on) {
@@ -76,7 +80,7 @@
     setLocalStorage("favoritesZen", String(on))
   }
   function setIconsHidden(hidden) {
-    iconsHidden = hidden
+    $favoritesHideIcons = hidden
     setLocalStorage("favoritesHideIcons", String(hidden))
   }
   $: showIcons = showGameIcons && !iconsHidden
@@ -95,10 +99,7 @@
   let maxColumns = 1
   function measureColumns() {
     if (!listEl) return
-    columnCount = columns
-      ? getComputedStyle(listEl).gridTemplateColumns.split(" ").filter(Boolean)
-          .length || 1
-      : 1
+    columnCount = columns ? countGridColumns(listEl) : 1
     // Matches --col-floor in the styles below
     const desktop = matchMedia("(min-width: 48em)").matches
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
@@ -119,6 +120,7 @@
 
   /** "view" | "options" | null */
   let openMenu = null
+  let helpOpen = false
   let showTransferModal = false
 
   function toggleMenu(name) {
@@ -316,6 +318,23 @@
                 >, {$clickWord.toLowerCase()}
                 {appsView ? "an icon" : columnCount === 1 ? "a line" : "a cell"}
                 to play</span
+              ></span
+            ><span
+              class="help"
+              class:open={helpOpen}
+              use:clickOutside
+              on:click_outside={() => (helpOpen = false)}
+              ><button
+                type="button"
+                class="help-btn"
+                aria-label="More about playing"
+                aria-expanded={helpOpen}
+                aria-describedby="favorites-help-tip"
+                on:click={() => (helpOpen = !helpOpen)}
+                on:keydown={(e) => e.key === "Escape" && (helpOpen = false)}
+                ><HeaderIcon name="help" size={20} /></button
+              ><span id="favorites-help-tip" class="help-tip" role="tooltip"
+                >or {$clickWord.toLowerCase()} the text for more details</span
               ></span
             >
           {/if}
@@ -742,7 +761,8 @@
   }
 
   /* The card clips its corners, which would cut off an open menu */
-  .fav-card:has(.slim-menu) {
+  .fav-card:has(.slim-menu),
+  .fav-card:has(.help:hover, .help:focus-within, .help.open) {
     overflow: visible;
   }
 
@@ -763,11 +783,48 @@
   }
 
   .slim-status {
-    @apply flex min-w-0 items-baseline whitespace-nowrap text-xs text-colorTextSoft;
+    @apply flex min-w-0 items-center whitespace-nowrap text-xs text-colorTextSoft;
   }
 
   .slim-hint {
     @apply min-w-0 overflow-hidden text-ellipsis;
+  }
+
+  .help {
+    @apply relative flex;
+  }
+
+  .help-btn {
+    @apply flex cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0
+           text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
+    width: var(--btn-h);
+    height: var(--btn-h);
+  }
+
+  .help-btn:focus-visible {
+    @apply outline outline-2 outline-offset-1 outline-blue-500;
+  }
+
+  .help-tip {
+    @apply pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-1 w-max max-w-[18rem]
+           -translate-x-1/2 whitespace-normal rounded-md bg-colorText px-2.5 py-1.5 text-xs
+           font-medium leading-snug text-colorBackground opacity-0 shadow-md transition-opacity;
+  }
+
+  .help-tip::before {
+    @apply absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-colorText;
+    content: "";
+  }
+
+  @media (hover: hover) {
+    .help:hover .help-tip {
+      @apply visible opacity-100;
+    }
+  }
+
+  .help-btn:focus-visible + .help-tip,
+  .help.open .help-tip {
+    @apply visible opacity-100;
   }
 
   .slim-actions {
@@ -808,7 +865,8 @@
   }
 
   @media (max-width: 47.99em) {
-    .slim-bar.zen .hint-rest {
+    .slim-bar.zen .hint-rest,
+    .slim-bar.zen .help {
       display: none;
     }
   }
@@ -918,160 +976,11 @@
     @apply h-4 w-4;
   }
 
-  .fav-rows {
-    @apply m-0 list-none overflow-y-auto p-0;
-    min-height: 0;
-  }
-
-  .fav-apps {
-    @apply m-0 grid list-none gap-x-2 gap-y-5 px-2 pb-4 pt-3;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  }
-
-  @media (max-width: 29.99em) {
-    .fav-apps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .fav-apps > li {
-    @apply flex min-w-0 justify-center transition-opacity;
-  }
-
-  .fav-apps > li {
-    @apply relative;
-  }
-
-  .fav-apps.editing :global(.app-tile) {
-    animation: wiggle 0.3s ease-in-out infinite alternate;
-    cursor: grab;
-    touch-action: none;
-  }
-
-  .fav-apps.editing :global(.app-tile:active) {
-    cursor: grabbing;
-  }
-
-  .fav-apps.editing > li {
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .fav-apps.editing > li:nth-child(even) :global(.app-tile) {
-    animation-delay: -0.15s;
-  }
-
-  @keyframes wiggle {
-    from {
-      transform: rotate(-1.5deg);
-    }
-    to {
-      transform: rotate(1.5deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fav-apps.editing :global(.app-tile) {
-      animation: none;
-    }
-  }
-
-  .app-remove {
-    @apply absolute z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full
-           border-2 border-colorBackground bg-colorText p-0 text-colorBackground shadow
-           hover:bg-red-600 hover:text-white;
-    top: -0.5rem;
-    left: calc(50% - 2rem - 0.5rem);
-  }
-
-  .app-remove:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-500;
-  }
-
-  /* Fills rows left to right, so the top favorites stay on the first line
-     however many columns fit. The negative margins tuck the outer divider
-     lines under the card's edge. */
-  .fav-rows.columns {
-    @apply -mb-px -ml-px grid overflow-hidden;
-    grid-template-columns: repeat(auto-fill, minmax(var(--col-min), 1fr));
-    /* Narrowest a chosen column may get before the grid drops one */
-    --col-floor: 6rem;
-  }
-
-  @media (min-width: 48em) {
-    .fav-rows.columns {
-      --col-floor: 12rem;
-    }
-  }
-
-  .fav-rows.reorder-mode {
-    @apply bg-blue-50 dark:bg-blue-900/20;
-  }
-
-  .fav-row {
-    @apply relative flex items-center gap-1.5 bg-colorCardC px-2 py-1;
-    min-height: 2.25rem;
-    break-inside: avoid;
-    transition:
-      background-color 0.15s ease,
-      opacity 0.15s ease;
-  }
-
-  .fav-row.alt {
-    @apply bg-colorCardB;
-  }
-
-  :global(.dark) .fav-row {
-    @apply bg-colorCardB;
-  }
-
-  :global(.dark) .fav-row.alt {
-    @apply bg-colorCardA;
-  }
-
-  .columns .fav-row {
-    @apply border-b border-l border-colorNeutralSofter;
-  }
-
-  .columns .fav-row.short-row-end::after {
-    @apply pointer-events-none absolute bg-colorNeutralSofter;
-    content: "";
-    top: 0;
-    bottom: -1px;
-    right: -1px;
-    width: 1px;
-  }
-
-  .fav-row:not(.drag-enabled):hover {
-    @apply bg-hover;
-  }
-
-  :global(.dark) .fav-row:not(.drag-enabled):hover {
-    @apply bg-hover;
-  }
-
-  .row-link {
-    @apply absolute inset-0;
-  }
-
-  .row-link:focus-visible {
-    @apply outline outline-2 -outline-offset-2 outline-blue-500;
-  }
-
   /* Hovering the name opens the details popup instead, so the hint hides there */
-  .open-hint {
-    @apply pointer-events-none order-last ml-auto flex shrink-0 pl-1 text-colorTextSoft opacity-0;
-    transition: opacity 0.15s ease;
-  }
-
   @media (hover: hover) {
     .fav-row:hover:not(:has(.name-line.hit:hover)) .open-hint {
       @apply opacity-100;
     }
-  }
-
-  .fav-row:has(.row-link:focus-visible) .open-hint {
-    @apply opacity-100;
   }
 
   /* Three columns on a phone: smaller names so they fit */

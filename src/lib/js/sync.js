@@ -1,4 +1,5 @@
 import { get, writable } from "svelte/store"
+import { isCustomId } from "./trackedIds.js"
 import {
   favoriteIds,
   hiddenDleIds,
@@ -34,6 +35,16 @@ import {
   cleanPlayTimes,
   mergePlayTimes,
 } from "$lib/js/streaks.js"
+import {
+  customLinks,
+  removedCustomLinks,
+  loadCustomLinks,
+  readCustomLinksState,
+  writeCustomLinksState,
+  cleanCustomLinksState,
+  mergeCustomLinksState,
+  pullCustomLinksState,
+} from "$lib/composables/useCustomLinks.js"
 
 const TABLE = "user_state"
 const PUSH_DELAY = 1000
@@ -77,6 +88,10 @@ function writeRaw(key, value) {
 
 const idList = (value) =>
   Array.isArray(value) ? value.filter((id) => Number.isInteger(id)) : []
+const playedIdList = (value) =>
+  Array.isArray(value)
+    ? value.filter((id) => Number.isInteger(id) || isCustomId(id))
+    : []
 const plainObject = (value) =>
   value && typeof value === "object" && !Array.isArray(value) ? value : {}
 const union = (first, second) => [
@@ -121,7 +136,7 @@ const ITEMS = {
     clean: (value) => {
       const played = plainObject(value)
       return {
-        ids: idList(played.ids),
+        ids: playedIdList(played.ids),
         lastReset:
           typeof played.lastReset === "string" ? played.lastReset : null,
         at: cleanPlayedAt(played.at),
@@ -217,6 +232,13 @@ const ITEMS = {
     clean: cleanPlayTimes,
     merge: (local, remote) => mergePlayTimes(remote, local),
     pull: (local, remote) => mergePlayTimes(remote, local),
+  },
+  custom_links: {
+    read: readCustomLinksState,
+    write: writeCustomLinksState,
+    clean: cleanCustomLinksState,
+    merge: mergeCustomLinksState,
+    pull: pullCustomLinksState,
   },
   polls: {
     read: () => get(pollResponses),
@@ -411,6 +433,7 @@ function watchStores() {
     polls: [pollResponses],
     streaks: [streaks],
     play_times: [playTimes],
+    custom_links: [customLinks, removedCustomLinks],
   }
   for (const [item, stores] of Object.entries(watched)) {
     for (const store of stores) {
@@ -444,6 +467,7 @@ export async function startSync(id) {
   userId = id
   supabase = await getSupabase()
   if (!supabase || userId !== id) return
+  loadCustomLinks()
   watchStores()
   document.addEventListener("visibilitychange", onVisibilityChange)
   enqueue(() => (readRaw("syncedUserId") === id ? pull() : firstSync()))
@@ -491,6 +515,7 @@ export function clearSyncedData() {
     ITEMS.polls.write({})
     ITEMS.streaks.write({})
     ITEMS.play_times.write({})
+    ITEMS.custom_links.write({ links: [], removed: {} })
     ITEMS.options.write({
       autoMarkPlayed: true,
       autoResetPlayed: true,

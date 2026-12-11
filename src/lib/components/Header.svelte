@@ -17,6 +17,7 @@
   import Modal from "./Modal.svelte"
   import SettingsContent from "./SettingsContent.svelte"
   import { user, authReady, showSignInModal } from "$lib/stores/authStore.js"
+  import IconProfile from "./Icons/IconProfile.svelte"
   import { authConfigured } from "$lib/js/supabase.js"
 
   $: initial = ($user?.name || $user?.email || "?")
@@ -264,9 +265,7 @@
               aria-haspopup="dialog"
               on:click={() => ($showSignInModal = true)}
             >
-              <span class="mobile-only flex"
-                ><HeaderIcon name="person" size={20} /></span
-              >
+              <span class="mobile-only flex"><IconProfile size={20} /></span>
               <span class="action-label">Sign in</span>
             </button>
           {/if}
@@ -282,9 +281,7 @@
             class="action-btn sign-in-btn placeholder signed-out-placeholder"
             aria-hidden="true"
           >
-            <span class="mobile-only flex"
-              ><HeaderIcon name="person" size={20} /></span
-            >
+            <span class="mobile-only flex"><IconProfile size={20} /></span>
             <span class="action-label">Sign in</span>
           </span>
         {/if}

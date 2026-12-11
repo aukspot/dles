@@ -26,7 +26,14 @@
     <span class="search-icon"><HeaderIcon name="search" size={20} /></span>
   {/if}
   <input
-    type="text"
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    data-1p-ignore
+    data-lpignore="true"
+    data-bwignore
+    data-form-type="other"
+    aria-label={placeholder}
     {placeholder}
     bind:value
     bind:this={input}
@@ -54,7 +61,12 @@
   }
 
   .search-input {
-    @apply m-0 w-full p-3 pr-10 border-[1.5px] border-colorTextSofter rounded-md bg-colorCardC text-colorText placeholder-colorTextSofter focus:outline-none focus:border-colorText focus:ring-2 focus:ring-blue-500 font-sans text-sm;
+    @apply m-0 w-full appearance-none p-3 pr-10 border-[1.5px] border-colorTextSofter rounded-md bg-colorCardC text-colorText placeholder-colorTextSofter focus:outline-none focus:border-colorText focus:ring-2 focus:ring-blue-500 font-sans text-sm;
+  }
+
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    @apply appearance-none;
   }
 
   .search-icon {

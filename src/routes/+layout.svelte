@@ -27,7 +27,6 @@
     showSearchModal,
     showSettingsModal,
     showCategoriesModal,
-    searchAllGames,
     randomAllGames,
   } from "$lib/stores"
 
@@ -44,10 +43,8 @@
   import SettingsModal from "$lib/components/SettingsModal.svelte"
   import CategoriesModal from "$lib/components/CategoriesModal.svelte"
   import SearchModalPanel from "$lib/components/SearchModalPanel.svelte"
-  import {
-    getCurrentDlesOfTheWeek,
-    isLocalStorageAvailable,
-  } from "$lib/js/utilities"
+  import { getCurrentDlesOfTheWeek } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import {
     migrateFavoritesToIds,
     needsFavoritesMigration,
@@ -85,7 +82,6 @@
   initializeChangelog()
 
   afterNavigate(({ from }) => {
-    $searchAllGames = false
     $randomAllGames = false
     if (!from) return
     $showSearchModal = false

@@ -1,4 +1,8 @@
-import { readable, writable, derived } from "svelte/store"
+import { readable, writable, derived, get } from "svelte/store"
+import { persisted } from "$lib/js/persisted.js"
+
+const plainObject = (value) =>
+  value && typeof value === "object" && !Array.isArray(value) ? value : {}
 import { getFavoritesFromIds } from "$lib/js/favoritesMigration"
 
 export let dles = writable([])
@@ -26,6 +30,9 @@ export let playedDleIdsSet = derived(
 )
 export let autoMarkPlayed = writable(true)
 export let favoritesZen = writable(false)
+export let favoritesLayout = writable("apps")
+export let favoritesColumns = writable("auto")
+export let favoritesHideIcons = writable(false)
 export let autoResetPlayed = writable(true)
 export let poppedUpDle = writable("")
 
@@ -121,24 +128,24 @@ export let showSearchModal = writable(false)
 export let pageScope = writable(null)
 export let searchAllGames = writable(false)
 
-function createSearchShowHidden() {
-  const KEY = "searchShowHidden"
-  let initial = false
-  if (typeof localStorage !== "undefined") {
-    try {
-      initial = localStorage.getItem(KEY) === "true"
-    } catch { }
+const scopeTabs = persisted("searchScopeTabs", {}, { clean: plainObject })
+let lastScopeKey
+pageScope.subscribe((scope) => {
+  const key = scope?.memoryKey ?? null
+  if (key === lastScopeKey) return
+  lastScopeKey = key
+  searchAllGames.set(key ? get(scopeTabs)[key] === "all" : false)
+})
+export function chooseSearchScope(all) {
+  searchAllGames.set(all)
+  if (lastScopeKey) {
+    scopeTabs.update((tabs) => ({ ...tabs, [lastScopeKey]: all ? "all" : "page" }))
   }
-  const store = writable(initial)
-  store.subscribe((value) => {
-    if (typeof localStorage === "undefined") return
-    try {
-      localStorage.setItem(KEY, String(value))
-    } catch { }
-  })
-  return store
 }
-export const searchShowHidden = createSearchShowHidden()
+
+export const searchShowHidden = persisted("searchShowHidden", false, {
+  clean: (value) => value === true,
+})
 export let randomAllGames = writable(false)
 export let showSettingsModal = writable(false)
 export let showCategoriesModal = writable(false)

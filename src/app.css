@@ -972,3 +972,147 @@ div[aria-dropeffect] {
   width: 1em;
   height: 1em;
 }
+
+.fav-rows {
+  @apply m-0 list-none overflow-y-auto p-0;
+  min-height: 0;
+}
+
+.fav-apps {
+  @apply m-0 grid list-none gap-x-2 gap-y-5 px-2 pb-4 pt-3;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+}
+
+@media (max-width: 29.99em) {
+  .fav-apps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fav-apps>li {
+  @apply flex min-w-0 justify-center transition-opacity;
+}
+
+.fav-apps>li {
+  @apply relative;
+}
+
+.fav-apps.editing .app-tile {
+  animation: wiggle 0.3s ease-in-out infinite alternate;
+  cursor: grab;
+  touch-action: none;
+}
+
+.fav-apps.editing .app-tile:active {
+  cursor: grabbing;
+}
+
+.fav-apps.editing>li {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fav-apps.editing>li:nth-child(even) .app-tile {
+  animation-delay: -0.15s;
+}
+
+@keyframes wiggle {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav-apps.editing .app-tile {
+    animation: none;
+  }
+}
+
+.app-remove {
+  @apply absolute z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-2 border-colorBackground bg-colorText p-0 text-colorBackground shadow hover:bg-red-600 hover:text-white;
+  top: -0.5rem;
+  left: calc(50% - 2rem - 0.5rem);
+}
+
+.app-remove:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-blue-500;
+}
+
+.fav-rows.columns {
+  @apply -mb-px -ml-px grid overflow-hidden;
+  grid-template-columns: repeat(auto-fill, minmax(var(--col-min), 1fr));
+  --col-floor: 6rem;
+}
+
+@media (min-width: 48em) {
+  .fav-rows.columns {
+    --col-floor: 12rem;
+  }
+}
+
+.fav-rows.reorder-mode {
+  @apply bg-blue-50 dark:bg-blue-900/20;
+}
+
+.fav-row {
+  @apply relative flex items-center gap-1.5 bg-colorCardB px-2 py-1;
+  min-height: 2.25rem;
+  break-inside: avoid;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.fav-row.alt {
+  @apply bg-colorCardC;
+}
+
+.dark .fav-row {
+  @apply bg-colorCardB;
+}
+
+.dark .fav-row.alt {
+  @apply bg-colorCardA;
+}
+
+.fav-rows.columns .fav-row {
+  @apply border-b border-l border-colorNeutralSofter;
+}
+
+.fav-rows.columns .fav-row.short-row-end::after {
+  @apply pointer-events-none absolute bg-colorNeutralSofter;
+  content: "";
+  top: 0;
+  bottom: -1px;
+  right: -1px;
+  width: 1px;
+}
+
+.fav-row:not(.drag-enabled):hover {
+  @apply bg-hover;
+}
+
+.dark .fav-row:not(.drag-enabled):hover {
+  @apply bg-hover;
+}
+
+.row-link {
+  @apply absolute inset-0;
+}
+
+.row-link:focus-visible {
+  @apply outline outline-2 -outline-offset-2 outline-blue-500;
+}
+
+.open-hint {
+  @apply pointer-events-none order-last ml-auto flex shrink-0 pl-1 text-colorTextSoft opacity-0;
+  transition: opacity 0.15s ease;
+}
+
+.fav-row:has(.row-link:focus-visible) .open-hint {
+  @apply opacity-100;
+}

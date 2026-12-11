@@ -1,7 +1,7 @@
 <script>
   import Modal from "../Modal.svelte"
   import ModalHeader from "../ModalHeader.svelte"
-  import { isLocalStorageAvailable } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import { onMount } from "svelte"
   import { cubicOut } from "svelte/easing"
 

@@ -990,7 +990,7 @@
       "description": "Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.",
       "category": "Math/Logic",
       "themes": [
-        "Mental Math",
+        "Quick Math",
         "Arithmetic"
       ],
       "history": [
@@ -2613,6 +2613,10 @@
       "themes": [
         "Perception"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-01",
@@ -3364,7 +3368,8 @@
       "category": "Words",
       "themes": [
         "Semantics",
-        "Linguistics"
+        "Linguistics",
+        "Hot/Cold"
       ],
       "history": [
         {
@@ -5062,9 +5067,6 @@
       "url": "https://hryanjones.com/guess-my-word",
       "description": "Make guesses and see if they are alphabetically before or after the secret word.",
       "category": "Words",
-      "themes": [
-        "Hot/Cold"
-      ],
       "history": [
         {
           "date": "2024-05-28",
@@ -7715,7 +7717,7 @@
       "description": "Answer the arithmetic problems as quickly as you can.",
       "category": "Math/Logic",
       "themes": [
-        "Mental Math",
+        "Quick Math",
         "Arithmetic"
       ],
       "history": [
@@ -9668,7 +9670,8 @@
       "description": "Guess words to see how close they are to the secret word on a graph, and see where others are guessing as well!",
       "category": "Words",
       "themes": [
-        "Semantics"
+        "Semantics",
+        "Hot/Cold"
       ],
       "history": [
         {
@@ -11454,7 +11457,8 @@
       "description": "Guess words to see how close they are to the secret word semantically, eventually guessing the secret word.",
       "category": "Words",
       "themes": [
-        "Semantics"
+        "Semantics",
+        "Hot/Cold"
       ],
       "history": [
         {
@@ -11777,6 +11781,10 @@
         "Songs",
         "Guess the year"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-03-22",
@@ -14873,7 +14881,8 @@
       "description": "Guess the secret word within 5 tries, receiving a new word as a hint before each guess.",
       "category": "Words",
       "themes": [
-        "Semantics"
+        "Semantics",
+        "Hot/Cold"
       ],
       "history": [
         {
@@ -15129,7 +15138,7 @@
       "category": "Words",
       "themes": [
         "Crosswords",
-        "Wordle"
+        "Wordle-likes"
       ],
       "history": [
         {

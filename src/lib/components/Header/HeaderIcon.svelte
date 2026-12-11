@@ -11,8 +11,10 @@
     menu: ["M4 7h16M4 12h16M4 17h16"],
     list: ["M9 6h11M9 12h11M9 18h11", "M4.5 6h.01M4.5 12h.01M4.5 18h.01"],
     close: ["M6 6l12 12M18 6 6 18"],
-    person: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4.5 20c.8-3.4 3.8-5.5 7.5-5.5s6.7 2.1 7.5 5.5"],
-    search: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z", "m20 20-3.5-3.5"],
+    help: [
+      "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+      "M9.6 9.4a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2.2-2.5 3.8",
+    ],
     home: [
       "M4 10.2a2 2 0 0 1 .7-1.5l6-5.1a2 2 0 0 1 2.6 0l6 5.1a2 2 0 0 1 .7 1.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z",
       "M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21",
@@ -64,8 +66,16 @@
     ],
   }
 
+  const filled = {
+    search: {
+      viewBox: "0 0 32 32",
+      d: "M27.414 24.586l-5.077-5.077C23.386 17.928 24 16.035 24 14c0-5.514-4.486-10-10-10S4 8.486 4 14s4.486 10 10 10c2.035 0 3.928-.614 5.509-1.663l5.077 5.077c.78.781 2.048.781 2.828 0 .781-.781.781-2.047 0-2.828zM7 14c0-3.86 3.14-7 7-7s7 3.14 7 7-3.14 7-7 7-7-3.14-7-7z",
+    },
+  }
+
   // Pips are filled dots, so they're drawn separately from the stroked paths
   const dots = {
+    help: [[12, 17]],
     dice: [
       [8.5, 8.5],
       [12, 12],
@@ -74,28 +84,42 @@
   }
 </script>
 
-<svg
-  class="header-icon"
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width={strokeWidth}
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
-  focusable="false"
->
-  {#each paths[name] ?? [] as d}<path {d} />{/each}
-  {#each dots[name] ?? [] as [cx, cy]}<circle
-      {cx}
-      {cy}
-      r="1.3"
-      fill="currentColor"
-      stroke="none"
-    />{/each}
-</svg>
+{#if filled[name]}
+  <svg
+    class="header-icon"
+    width={size}
+    height={size}
+    viewBox={filled[name].viewBox}
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={filled[name].d} />
+  </svg>
+{:else}
+  <svg
+    class="header-icon"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width={strokeWidth}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {#each paths[name] ?? [] as d}<path {d} />{/each}
+    {#each dots[name] ?? [] as [cx, cy]}<circle
+        {cx}
+        {cy}
+        r="1.3"
+        fill="currentColor"
+        stroke="none"
+      />{/each}
+  </svg>
+{/if}
 
 <style>
   .header-icon {

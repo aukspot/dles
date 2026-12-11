@@ -11,6 +11,7 @@
   export let groups = []
   export let resetLabel = allLabel
   export let hideLabel = false
+  export let reserveReset = false
 </script>
 
 <div class="list-filter">
@@ -44,6 +45,8 @@
       aria-label={resetLabel}
       on:click={() => (value = "")}><IconReset /></button
     >
+  {:else if reserveReset}
+    <span class="filter-reset spacer" aria-hidden="true"></span>
   {/if}
 </div>
 
@@ -79,6 +82,10 @@
   .filter-reset {
     @apply ml-1 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0
            bg-transparent p-0 text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
+  }
+
+  .filter-reset.spacer {
+    @apply invisible;
   }
 
   .filter-reset :global(svg) {

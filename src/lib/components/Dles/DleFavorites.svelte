@@ -3,6 +3,7 @@
   import { getLocalStorage } from "$lib/js/localStorage.js"
   import PageIntro from "../PageIntro.svelte"
   import FavoritesList from "./FavoritesList.svelte"
+  import CustomLinks from "./CustomLinks.svelte"
   import FavoritesInsights from "./FavoritesInsights.svelte"
   import PlayHistory from "./PlayHistory.svelte"
   import SearchModal from "./SearchModal.svelte"
@@ -19,7 +20,11 @@
     mounted = true
   })
 
-  $: $pageScope = { label: "your favorites", dles: $favorites }
+  $: $pageScope = {
+    label: "your favorites",
+    dles: $favorites,
+    memoryKey: "favorites",
+  }
   onDestroy(() => ($pageScope = null))
 </script>
 
@@ -71,6 +76,7 @@
         showGameIcons
         viewMode="grid"
       />
+      <CustomLinks zen={$favoritesZen} />
     {/if}
   </div>
   {#if mounted && !$favoritesZen}

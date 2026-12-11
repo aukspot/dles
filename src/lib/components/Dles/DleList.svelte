@@ -4,7 +4,7 @@
   import DlesByCategory from "./DlesByCategory.svelte"
   import DlesByCategoryNoScript from "./DlesByCategoryNoScript.svelte"
   import { onMount } from "svelte"
-  import { isLocalStorageAvailable } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
 
   // Migrate DetailedView to Category View (deprecation)
   onMount(() => {

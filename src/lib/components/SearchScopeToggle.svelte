@@ -3,10 +3,14 @@
     dles,
     pageScope,
     searchAllGames,
+    chooseSearchScope,
     searchShowHidden,
     hiddenDleIdsSet,
   } from "$lib/stores"
 
+  $: scopeLabel = $pageScope
+    ? ($pageScope.name ?? $pageScope.dlesLabel ?? $pageScope.label)
+    : ""
   $: allCount = $searchShowHidden
     ? $dles.length
     : $dles.filter((dle) => !$hiddenDleIdsSet.has(dle.id)).length
@@ -18,16 +22,16 @@
       type="button"
       class="scope-btn"
       aria-pressed={!$searchAllGames}
-      on:click={() => ($searchAllGames = false)}
+      on:click={() => chooseSearchScope(false)}
     >
-      {$pageScope.label[0].toUpperCase() + $pageScope.label.slice(1)}
+      {scopeLabel[0].toUpperCase() + scopeLabel.slice(1)}
       <span class="scope-count">{$pageScope.dles.length}</span>
     </button>
     <button
       type="button"
       class="scope-btn"
       aria-pressed={$searchAllGames}
-      on:click={() => ($searchAllGames = true)}
+      on:click={() => chooseSearchScope(true)}
     >
       All dles <span class="scope-count">{allCount}</span>
     </button>

@@ -8,7 +8,8 @@
     hiddenDleIdsSet,
     playedDleIdsSet,
   } from "$lib/stores"
-  import { openInNewTab, isLocalStorageAvailable } from "$lib/js/utilities"
+  import { openInNewTab } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { countClick, slugifySection } from "$lib/js/counter.js"
   import DlePopUp from "./DlePopUp.svelte"

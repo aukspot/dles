@@ -1,7 +1,7 @@
 <script>
   import { favorites, favoriteIds, filteredDles } from "$lib/stores"
   import { toasts } from "$lib/stores/toastStore.js"
-  import { isLocalStorageAvailable } from "$lib/js/utilities.js"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import ModalPanel from "../ModalPanel.svelte"
   import Button from "../Button.svelte"
   import Input from "../Input.svelte"

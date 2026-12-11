@@ -1,6 +1,11 @@
 <script>
   import { clickWord } from "$lib/js/clickWord"
-  import { dles, favoriteIds } from "$lib/stores"
+  import {
+    dles,
+    favoriteIds,
+    hiddenDleIdsSet,
+    searchShowHidden,
+  } from "$lib/stores"
   import { useFavorites } from "$lib/composables/useFavorites.js"
   import { onMount } from "svelte"
   import ModalPanel from "../ModalPanel.svelte"
@@ -45,6 +50,10 @@
   let resultsList
   let prevSearchQuery = ""
 
+  let revealHidden = false
+  $: includeHidden = $searchShowHidden || revealHidden
+  let hiddenMatchCount = 0
+
   // Rows the user has acted on this session. Their only job is to keep a row
   // on screen after it is favorited, so the action stays undoable — it must NOT
   // feed into `isFavorited`, or a row stays stuck reading "Click to remove"
@@ -80,22 +89,26 @@
   }
 
   function performSearch(query) {
-    if (!query.trim()) {
-      // Match the main search modal: show the full list before any typing
-      filteredDles = allCandidates
-      return
-    }
-
     // Same matching and ranking as the main search
-    filteredDles = searchDles(
-      allCandidates.map((dle) => dlesCache.get(dle.id) ?? searchEntry(dle)),
-      query,
-    )
+    const matches = query.trim()
+      ? searchDles(
+          allCandidates.map((dle) => dlesCache.get(dle.id) ?? searchEntry(dle)),
+          query,
+        )
+      : allCandidates
+    filteredDles = includeHidden
+      ? matches
+      : matches.filter(
+          (dle) => !$hiddenDleIdsSet.has(dle.id) || stickyIds.has(dle.id),
+        )
+    hiddenMatchCount = matches.length - filteredDles.length
   }
 
   // Use RAF to batch search updates and prevent UI freezing
   $: {
     allCandidates
+    includeHidden
+    $hiddenDleIdsSet
     if (searchRaf) cancelAnimationFrame(searchRaf)
     const queryChanged = searchQuery !== prevSearchQuery
     searchRaf = requestAnimationFrame(() => {
@@ -164,6 +177,9 @@
           </div>
         {/if}
       </svelte:fragment>
+      {#if $hiddenDleIdsSet.has(dle.id)}
+        <span class="hidden-tag">Hidden</span>
+      {/if}
       {#if favoriteIdsSet.has(dle.id)}
         <span class="favorite-message">
           <span class="favorite-text">Added!</span>
@@ -172,6 +188,22 @@
       {:else}
         <span class="plus-icon" class:touch={isTouchDevice}><IconPlus /></span>
       {/if}
+      <svelte:fragment slot="footer">
+        {#if hiddenMatchCount > 0}
+          <p class="hidden-note">
+            {hiddenMatchCount} hidden {hiddenMatchCount === 1 ? "dle" : "dles"}
+            {searchQuery.trim()
+              ? hiddenMatchCount === 1
+                ? "matches"
+                : "match"
+              : "not listed"}
+            -
+            <button type="button" on:click={() => (revealHidden = true)}
+              >Show</button
+            >
+          </p>
+        {/if}
+      </svelte:fragment>
     </DleResultRows>
   </div>
 </svelte:component>
@@ -181,6 +213,20 @@
     @apply flex flex-col items-center w-full;
     max-width: 300px;
     margin: 0 auto;
+  }
+
+  .hidden-tag {
+    @apply flex-shrink-0 rounded border border-colorNeutralSoft px-1.5 py-px text-[0.6875rem]
+           font-semibold text-colorTextSoft;
+  }
+
+  .hidden-note {
+    @apply m-0 px-3 py-2.5 text-center text-xs text-colorTextSoft;
+  }
+
+  .hidden-note button {
+    @apply cursor-pointer border-none bg-transparent p-0 text-xs font-semibold text-colorLink
+           underline;
   }
 
   .hint {

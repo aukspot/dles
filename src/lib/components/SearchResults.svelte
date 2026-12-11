@@ -93,7 +93,13 @@
         {filteredDles.length === 1 ? "dle" : "dles"}
       {:else}
         Showing <strong>{filteredDles.length}</strong>
-        {scoped ? $pageScope.label.replace(/^your /, "") : "dles"}
+        {scoped
+          ? (
+              $pageScope.countLabel ??
+              $pageScope.dlesLabel ??
+              $pageScope.label
+            ).replace(/^your /, "")
+          : "dles"}
       {/if}
     </div>
   {/if}

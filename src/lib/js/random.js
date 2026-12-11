@@ -1,5 +1,6 @@
 import { derived, get, writable } from "svelte/store"
 import { browser } from "$app/environment"
+import { persisted } from "$lib/js/persisted.js"
 import {
   dles,
   randomHiddenCategories,
@@ -29,21 +30,13 @@ function defaultSettings() {
 }
 
 function createRandomSettings() {
-  let initial = defaultSettings()
-  if (browser) {
-    try {
-      const saved = JSON.parse(localStorage[STORAGE_KEY] || "{}")
+  const store = persisted(STORAGE_KEY, defaultSettings(), {
+    clean: (saved) => {
       if (saved.panel === undefined && saved.showOptions) saved.panel = "settings"
       delete saved.showOptions
-      initial = { ...initial, ...saved }
-    } catch { }
-  }
-  const store = writable(initial)
-  if (browser) {
-    store.subscribe((value) => {
-      localStorage[STORAGE_KEY] = JSON.stringify(value)
-    })
-  }
+      return { ...defaultSettings(), ...saved }
+    },
+  })
   return {
     ...store,
     toggle: (key) => store.update((s) => ({ ...s, [key]: !s[key] })),
@@ -87,20 +80,9 @@ const LOG_KEY = "randomRollLog"
 const LOG_SIZE = 50
 
 function createRollLog() {
-  let initial = []
-  if (browser) {
-    try {
-      initial = JSON.parse(localStorage[LOG_KEY] || "[]")
-    } catch { }
-  }
-  const store = writable(initial)
-  if (browser) {
-    store.subscribe((value) => {
-      try {
-        localStorage[LOG_KEY] = JSON.stringify(value)
-      } catch { }
-    })
-  }
+  const store = persisted(LOG_KEY, [], {
+    clean: (log) => (Array.isArray(log) ? log : []),
+  })
   return {
     subscribe: store.subscribe,
     set: store.set,

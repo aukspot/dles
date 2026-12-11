@@ -60,6 +60,11 @@ export async function initAuth() {
   user.set(toUser(data.session?.user))
   if (data.session) startSync(data.session.user.id)
   authReady.set(true)
+  if (data.session) clearPendingEmail()
+  else if (pendingEmail()) {
+    answerEmailTabPings()
+    showSignInModal.set(true)
+  }
   watchForSignInPrompt()
 }
 
@@ -159,8 +164,35 @@ export async function signInWithEmail(email) {
     email,
     options: { emailRedirectTo: callbackUrl() },
   })
-  if (!result.error) answerEmailTabPings()
+  if (!result.error) {
+    savePendingEmail(email)
+    answerEmailTabPings()
+  }
   return result
+}
+
+const PENDING_KEY = "pendingEmailSignIn"
+const PENDING_FOR = 60 * 60 * 1000
+
+function savePendingEmail(email) {
+  try {
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify({ email, at: Date.now() }))
+  } catch { }
+}
+
+export function clearPendingEmail() {
+  try {
+    sessionStorage.removeItem(PENDING_KEY)
+  } catch { }
+}
+
+export function pendingEmail() {
+  try {
+    const { email, at } = JSON.parse(sessionStorage.getItem(PENDING_KEY) ?? "null") ?? {}
+    if (typeof email === "string" && Date.now() - at < PENDING_FOR) return email
+  } catch { }
+  clearPendingEmail()
+  return null
 }
 
 export async function verifyEmailCode(email, code) {

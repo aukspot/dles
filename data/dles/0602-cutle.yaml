@@ -5,6 +5,9 @@ description: Cut today's shape as evenly as you can.
 category: Estimation
 themes:
 - Perception
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-01'

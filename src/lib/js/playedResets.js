@@ -1,4 +1,5 @@
 import { get, writable } from "svelte/store"
+import { isTrackedKey } from "./trackedIds.js"
 import { dles, playedDleIds, autoResetPlayed } from "$lib/stores"
 import { resetOverrides } from "$lib/stores/resetOverrides.js"
 import { DEFAULT_RESET, secondsToReset } from "$lib/js/reset.js"
@@ -11,7 +12,7 @@ export function cleanPlayedAt(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {}
   return Object.fromEntries(
     Object.entries(value).filter(
-      ([id, ms]) => /^\d+$/.test(id) && Number.isFinite(ms) && ms > 0,
+      ([id, ms]) => isTrackedKey(id) && Number.isFinite(ms) && ms > 0,
     ),
   )
 }

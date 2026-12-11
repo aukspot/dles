@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte"
+  import { persisted } from "$lib/js/persisted.js"
   import { base } from "$app/paths"
   import {
     categoryColors,
@@ -19,26 +19,18 @@
   import GameIcon from "./GameIcon.svelte"
   import DlePopUp from "./DlePopUp.svelte"
 
-  const COLLAPSED_KEY = "favoritesInsightsCollapsed"
-  let collapsed = { categories: false, tryNext: false }
-  onMount(() => {
-    try {
-      collapsed = {
-        ...collapsed,
-        ...JSON.parse(localStorage.getItem(COLLAPSED_KEY) || "{}"),
-      }
-    } catch {}
-  })
+  const collapsed = persisted(
+    "favoritesInsightsCollapsed",
+    { categories: false, tryNext: false },
+    { clean: (saved) => ({ categories: false, tryNext: false, ...saved }) },
+  )
 
   function toggleCollapsed(section) {
-    collapsed = { ...collapsed, [section]: !collapsed[section] }
-    if (section === "categories" && collapsed.categories) {
+    $collapsed = { ...$collapsed, [section]: !$collapsed[section] }
+    if (section === "categories" && $collapsed.categories) {
       open = null
       showAll = false
     }
-    try {
-      localStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsed))
-    } catch {}
   }
 
   let showAll = false
@@ -280,7 +272,7 @@
 <div class="insights">
   <section
     class="group-card"
-    class:collapsed={collapsed.categories}
+    class:collapsed={$collapsed.categories}
     aria-labelledby="fav-categories"
   >
     <div class="group-card-head">
@@ -291,10 +283,10 @@
         <button
           type="button"
           class="group-card-toggle"
-          aria-expanded={!collapsed.categories}
+          aria-expanded={!$collapsed.categories}
           aria-controls="fav-categories-body"
           on:click={() => toggleCollapsed("categories")}
-          >{collapsed.categories ? "Show" : "Hide"}</button
+          >{$collapsed.categories ? "Show" : "Hide"}</button
         >
       </span>
       <span class="group-card-meta">
@@ -305,7 +297,7 @@
     <div
       class="breakdown"
       id="fav-categories-body"
-      hidden={collapsed.categories}
+      hidden={$collapsed.categories}
     >
       <ul class="bars">
         {#each slices as slice (slice.category)}
@@ -398,7 +390,7 @@
   {#if visibleRecommendations.length}
     <section
       class="group-card"
-      class:collapsed={collapsed.tryNext}
+      class:collapsed={$collapsed.tryNext}
       aria-labelledby="fav-try-next"
     >
       <div class="group-card-head">
@@ -407,14 +399,14 @@
           <button
             type="button"
             class="group-card-toggle"
-            aria-expanded={!collapsed.tryNext}
+            aria-expanded={!$collapsed.tryNext}
             aria-controls="fav-try-next-body"
             on:click={() => toggleCollapsed("tryNext")}
-            >{collapsed.tryNext ? "Show" : "Hide"}</button
+            >{$collapsed.tryNext ? "Show" : "Hide"}</button
           >
         </span>
         <span class="group-card-meta">
-          {#if !collapsed.tryNext && pages.length > 1}
+          {#if !$collapsed.tryNext && pages.length > 1}
             <nav class="pager" aria-label="Suggestion pages">
               <button
                 type="button"
@@ -444,7 +436,7 @@
       <ul
         class="group-card-rows"
         id="fav-try-next-body"
-        hidden={collapsed.tryNext}
+        hidden={$collapsed.tryNext}
       >
         {#each visibleRecommendations as { dle, because } (dle.id)}
           {#if pendingIds.has(dle.id)}

@@ -1,6 +1,6 @@
 <script>
   import { base } from "$app/paths"
-  import { onMount } from "svelte"
+  import { onMount, onDestroy } from "svelte"
   import ModalPanel from "./ModalPanel.svelte"
   import IconGoogle from "./Icons/IconGoogle.svelte"
   import IconDiscord from "./Icons/IconDiscord.svelte"
@@ -15,6 +15,8 @@
     verifyEmailCode,
     updateDisplayName,
     MAX_NAME_LENGTH,
+    pendingEmail,
+    clearPendingEmail,
   } from "$lib/stores/authStore.js"
   import { toasts } from "$lib/stores/toastStore.js"
   import { syncStatus, lastSyncedAt, syncLabel } from "$lib/js/sync.js"
@@ -29,7 +31,7 @@
 
   let providers = null
   let email = ""
-  let sentTo = ""
+  let sentTo = $user ? "" : (pendingEmail() ?? "")
   let busy = null // provider id or "email" while a request is in flight
   let errorMessage = ""
 
@@ -46,7 +48,10 @@
 
   let now = Date.now()
 
+  onDestroy(clearPendingEmail)
+
   onMount(() => {
+    if (sentTo) setTimeout(() => codeInput?.focus())
     getEnabledProviders().then((result) => (providers = result))
     const timer = setInterval(() => (now = Date.now()), 30000)
     return () => clearInterval(timer)
@@ -97,6 +102,7 @@
   }
 
   function useDifferentEmail() {
+    clearPendingEmail()
     sentTo = ""
     email = ""
     code = ""

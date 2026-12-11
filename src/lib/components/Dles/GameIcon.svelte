@@ -15,7 +15,7 @@
 
   $: file = favicons[dle.id]
   $: letter = dle.name?.match(/[a-z0-9]/i)?.[0].toUpperCase()
-  $: letterColor = $categoryColors[dle.category]
+  $: letterColor = dle.color ?? $categoryColors[dle.category]
 </script>
 
 {#if file}

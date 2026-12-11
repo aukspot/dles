@@ -9,7 +9,7 @@
   } from "$lib/stores"
   import { usePlayedDles } from "$lib/composables/usePlayedDles.js"
   import { setPlayedAt } from "$lib/js/playedResets.js"
-  import { isLocalStorageAvailable } from "$lib/js/utilities"
+  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import Modal from "../Modal.svelte"
   import ModalHeader from "../ModalHeader.svelte"
   import Button from "../Button.svelte"

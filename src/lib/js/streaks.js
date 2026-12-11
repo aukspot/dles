@@ -1,4 +1,5 @@
 import { derived, get, writable } from "svelte/store"
+import { isTrackedKey } from "./trackedIds.js"
 import { puzzleDays } from "$lib/js/reset.js"
 
 const DAY = 86400000
@@ -107,7 +108,7 @@ export function cleanStreaks(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {}
   const clean = {}
   for (const [id, runs] of Object.entries(value)) {
-    if (!/^\d+$/.test(id) || !Array.isArray(runs)) continue
+    if (!isTrackedKey(id) || !Array.isArray(runs)) continue
     const normalized = normalizeRuns(runs)
     if (normalized.length) clean[id] = normalized
   }
@@ -164,7 +165,7 @@ export function cleanPlayTimes(value, today = dayNumber()) {
     if (!/^\d+$/.test(day) || today - Number(day) >= KEPT_DAYS) continue
     if (!times || typeof times !== "object") continue
     const valid = Object.entries(times).filter(
-      ([id, ms]) => /^\d+$/.test(id) && Number.isFinite(ms) && ms > 0,
+      ([id, ms]) => isTrackedKey(id) && Number.isFinite(ms) && ms > 0,
     )
     if (valid.length) clean[day] = Object.fromEntries(valid)
   }

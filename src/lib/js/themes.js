@@ -154,7 +154,7 @@ export const mechanicThemes = new Set([
   "Queens/Stars",
   "Dominoes/Dice",
   "Paths",
-  "Mental Math",
+  "Quick Math",
   "Minesweeper",
   "Nonograms",
   // Estimation
@@ -242,4 +242,41 @@ export const themeLayouts = {
   Sports: { show: "topics", first: ["All Sports"] },
   "Movies/TV": { show: "topics" },
   "Video Games": { show: "topics", first: ["Any games"] },
+}
+
+export function buildThemeGroups(dles, category) {
+  const curated = themesByCategory[category] ?? null
+  const layout = themeLayouts[category] ?? { show: "split" }
+  const groups = curated
+    ? groupByTheme(dles, curated).map((group) => ({
+      ...group,
+      other: Boolean(group.untyped),
+    }))
+    : groupByTagged(dles, {
+      include:
+        layout.show === "topics"
+          ? (theme) => !mechanicThemes.has(theme)
+          : undefined,
+      first: layout.first,
+    })
+
+  if (layout.show !== "split") {
+    return { groups, rows: [{ id: "themes", label: "Themes", groups }] }
+  }
+  const tagged = groups.filter((g) => !g.other)
+  const rows = [
+    {
+      id: "topics",
+      label: "Topics",
+      groups: tagged.filter((g) => !mechanicThemes.has(g.theme)),
+    },
+    {
+      id: "how-you-play",
+      label: "How you play",
+      groups: tagged.filter((g) => mechanicThemes.has(g.theme)),
+    },
+  ].filter((row) => row.groups.length)
+  const other = groups.find((g) => g.other)
+  if (other && rows.length) rows.at(-1).groups.push(other)
+  return { groups, rows }
 }

@@ -10,7 +10,7 @@
   let searchQuery = ""
 
   $: placeholder =
-    $pageScope && !$searchAllGames ? `Search ${$pageScope.dlesLabel ?? $pageScope.label}...` : "Search all dles..."
+    $pageScope && !$searchAllGames ? `Search ${$pageScope.name ?? $pageScope.dlesLabel ?? $pageScope.label}...` : "Search all dles..."
 </script>
 
 <ModalPanel

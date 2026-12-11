@@ -9,12 +9,13 @@
   export let played = false
   export let favorite = false
   export let external = false
+  export let noreferrer = false
   export let onName = null
   export let onPlay = null
   export let onContextMenu = null
 
   $: target = external ? "_blank" : null
-  $: rel = external ? "noopener" : null
+  $: rel = external ? (noreferrer ? "noopener noreferrer" : "noopener") : null
   const fire = (handler, active) => (e) => active && handler?.(e)
 </script>
 

@@ -548,16 +548,16 @@
             />
           </li>
           <li class="option-row">
-            <label for="random-description">Show dle description</label>
+            <label for="random-description">Show descriptions</label>
             <ToggleSwitch
               id="random-description"
               checked={$randomSettings.showDescription}
-              label="Show dle description"
+              label="Show descriptions"
               on:click={() => randomSettings.toggle("showDescription")}
             />
           </li>
           <li class="option-row">
-            <label for="random-skip-hidden">Skip my hidden dles</label>
+            <label for="random-skip-hidden">Skip hidden dles</label>
             <button
               class="meta-link"
               on:click={() => ($showHiddenDlesModal = true)}
@@ -567,12 +567,12 @@
             <ToggleSwitch
               id="random-skip-hidden"
               checked={$randomSettings.skipHidden}
-              label="Skip my hidden dles"
+              label="Skip hidden dles"
               on:click={() => randomSettings.toggle("skipHidden")}
             />
           </li>
           <li class="option-row">
-            <label for="random-skip-played">Skip dles I played today</label>
+            <label for="random-skip-played">Skip played dles</label>
             <button
               class="meta-link"
               on:click={() => ($showMarkedDlesModal = true)}
@@ -582,7 +582,7 @@
             <ToggleSwitch
               id="random-skip-played"
               checked={$randomSettings.skipPlayed}
-              label="Skip dles I played today"
+              label="Skip played dles"
               on:click={() => randomSettings.toggle("skipPlayed")}
             />
           </li>

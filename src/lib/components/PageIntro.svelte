@@ -21,7 +21,7 @@
 
   $: searchLabel =
     $pageScope && !$searchAllGames
-      ? `Search ${$pageScope.label}...`
+      ? `Search ${$pageScope.name ?? $pageScope.dlesLabel ?? $pageScope.label}...`
       : "Search dles..."
 </script>
 

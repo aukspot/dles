@@ -1,5 +1,4 @@
-import { writable } from "svelte/store"
-import { browser } from "$app/environment"
+import { persisted } from "$lib/js/persisted.js"
 
 const KEY = "resetOverrides"
 
@@ -16,26 +15,9 @@ export function cleanResetOverrides(value) {
   )
 }
 
-function load() {
-  if (!browser) return {}
-  try {
-    return cleanResetOverrides(JSON.parse(localStorage.getItem(KEY) ?? "{}"))
-  } catch {
-    return {}
-  }
-}
-
 function createResetOverrides() {
-  const { subscribe, update } = writable(load())
-
-  const save = (fn) =>
-    update((all) => {
-      const next = fn({ ...all })
-      try {
-        localStorage.setItem(KEY, JSON.stringify(next))
-      } catch { }
-      return next
-    })
+  const { subscribe, update } = persisted(KEY, {}, { clean: cleanResetOverrides })
+  const save = (fn) => update((all) => fn({ ...all }))
 
   return {
     subscribe,
@@ -53,23 +35,6 @@ export const resetOverrides = createResetOverrides()
 
 const SUGGEST_KEY = "sendResetSuggestions"
 
-function createSendSuggestions() {
-  let initial = true
-  if (browser) {
-    try {
-      initial = localStorage.getItem(SUGGEST_KEY) !== "false"
-    } catch { }
-  }
-  const { subscribe, set } = writable(initial)
-  return {
-    subscribe,
-    set: (value) => {
-      set(value)
-      try {
-        localStorage.setItem(SUGGEST_KEY, String(value))
-      } catch { }
-    },
-  }
-}
-
-export const sendResetSuggestions = createSendSuggestions()
+export const sendResetSuggestions = persisted(SUGGEST_KEY, true, {
+  clean: (value) => value !== false,
+})

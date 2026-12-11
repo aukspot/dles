@@ -1,5 +1,5 @@
 import { playedDleIds, autoMarkPlayed } from "$lib/stores"
-import { isLocalStorageAvailable } from "$lib/js/utilities"
+import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
 import { get } from "svelte/store"
 import { recordPlayToday, removePlayToday } from "$lib/js/streaks.js"
 import { stampPlayed, unstampPlayed } from "$lib/js/playedResets.js"

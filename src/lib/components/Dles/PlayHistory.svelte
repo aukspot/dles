@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte"
+  import { persisted } from "$lib/js/persisted.js"
   import { dles, archivedDles, poppedUpDle } from "$lib/stores"
   import { streaks, playTimes, dayNumber } from "$lib/js/streaks.js"
   import { playedAt } from "$lib/js/playedResets.js"
@@ -8,29 +9,38 @@
   import HeaderIcon from "../Header/HeaderIcon.svelte"
   import DlePopUp from "./DlePopUp.svelte"
   import GameIcon from "./GameIcon.svelte"
+  import {
+    customLinks,
+    removedCustomLinks,
+    loadCustomLinks,
+    toDisplayLink,
+  } from "$lib/composables/useCustomLinks.js"
+  import { isCustomId } from "$lib/js/trackedIds.js"
 
   const DAY = 86400000
   const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"]
   const LEVELS = 4
   const SECTION = "history"
 
-  const COLLAPSED_KEY = "playHistoryCollapsed"
-  let collapsed = false
-  onMount(() => {
-    try {
-      collapsed = localStorage.getItem(COLLAPSED_KEY) === "true"
-    } catch {}
-  })
+  const collapsed = persisted("playHistoryCollapsed", false)
+  onMount(loadCustomLinks)
 
   function toggleCollapsed() {
-    collapsed = !collapsed
-    if (collapsed) closePopups()
-    try {
-      localStorage.setItem(COLLAPSED_KEY, String(collapsed))
-    } catch {}
+    $collapsed = !$collapsed
+    if ($collapsed) closePopups()
   }
 
   $: byId = new Map([...$archivedDles, ...$dles].map((dle) => [dle.id, dle]))
+  $: customById = new Map([
+    ...Object.entries($removedCustomLinks).map(([id, name]) => [
+      id,
+      { id, name, custom: true, color: "rgb(128 128 128 / 0.3)" },
+    ]),
+    ...$customLinks.map((link) => [
+      link.id,
+      { ...toDisplayLink(link), custom: true },
+    ]),
+  ])
 
   $: playTime = (day, id) => {
     const logged = $playTimes[day]?.[id]
@@ -42,7 +52,11 @@
   $: played = (() => {
     const games = new Map()
     for (const [id, runs] of Object.entries($streaks)) {
-      const dle = byId.get(Number(id)) ?? { id, name: `Game #${id}` }
+      const dle = byId.get(Number(id)) ??
+        customById.get(id) ?? {
+          id,
+          name: isCustomId(id) ? "Custom link" : `Game #${id}`,
+        }
       for (const [start, end] of runs) {
         for (let day = start; day <= end; day++) {
           if (!games.has(day)) games.set(day, [])
@@ -186,7 +200,7 @@
 {#if played.size}
   <section
     class="group-card"
-    class:collapsed
+    class:collapsed={$collapsed}
     aria-labelledby="play-history-title"
   >
     <div class="group-card-head">
@@ -195,12 +209,12 @@
         <button
           type="button"
           class="group-card-toggle"
-          aria-expanded={!collapsed}
+          aria-expanded={!$collapsed}
           aria-controls="play-history-body"
-          on:click={toggleCollapsed}>{collapsed ? "Show" : "Hide"}</button
+          on:click={toggleCollapsed}>{$collapsed ? "Show" : "Hide"}</button
         >
       </span>
-      {#if !collapsed}
+      {#if !$collapsed}
         <span class="day-nav">
           <button
             type="button"
@@ -237,13 +251,19 @@
         </span>
       {/if}
     </div>
-    <div id="play-history-body" hidden={collapsed}>
+    <div id="play-history-body" hidden={$collapsed}>
       {#if games.length}
         <ul class="group-card-rows day-games">
           {#each games as dle (dle.id)}
             <li class="game-row">
               <GameIcon {dle} size={18} />
-              {#if dle.url}
+              {#if dle.custom && dle.url}
+                <a href={dle.url} target="_blank" rel="noopener noreferrer"
+                  >{dle.name}<span class="sr-only">
+                    (opens in a new tab)</span
+                  ></a
+                >
+              {:else if dle.url}
                 <a
                   href="/games/{dleSlug(dle.name)}/"
                   aria-expanded={$poppedUpDle === gameKey(dle)}

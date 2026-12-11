@@ -4,18 +4,24 @@
     hiddenDleIds,
     showHiddenDlesModal,
     categories,
+    pageScope,
   } from "$lib/stores"
+  import { onDestroy } from "svelte"
   import PageIntro from "$lib/components/PageIntro.svelte"
   import SortableDleList from "$lib/components/Dles/SortableDleList.svelte"
   import ListFilter from "$lib/components/Dles/ListFilter.svelte"
+  import ThemeFilter from "$lib/components/Dles/ThemeFilter.svelte"
+  import { buildThemeGroups } from "$lib/js/themes"
+  import { categoryScopeLabels } from "$lib/js/categoryPages"
 
   let sort = "name"
   let forward = true
   let category = ""
+  let theme = ""
 
   export const snapshot = {
-    capture: () => ({ sort, forward, category }),
-    restore: (value) => ({ sort, forward, category } = value),
+    capture: () => ({ sort, forward, category, theme }),
+    restore: (value) => ({ sort, forward, category, theme = "" } = value),
   }
 
   $: visible = $filteredDles.filter((dle) => !$hiddenDleIds.includes(dle.id))
@@ -28,9 +34,22 @@
     }))
     .filter(({ count }) => count)
     .map(({ name, count }) => ({ value: name, label: `${name} (${count})` }))
-  $: shown = category
+  $: inCategory = category
     ? visible.filter((dle) => dle.category === category)
     : visible
+  $: themeGroups = category ? buildThemeGroups(inCategory, category) : null
+  $: if (!category) theme = ""
+  $: selectedGroup = theme && themeGroups?.groups.find((g) => g.theme === theme)
+  $: shown = selectedGroup ? selectedGroup.dles : inCategory
+
+  $: $pageScope = category
+    ? {
+        ...categoryScopeLabels(category, selectedGroup || null),
+        dles: shown,
+        memoryKey: "browse",
+      }
+    : null
+  onDestroy(() => ($pageScope = null))
 </script>
 
 <svelte:head>
@@ -58,21 +77,57 @@
   </PageIntro>
 
   <SortableDleList dles={shown} bind:sort bind:forward>
-    <ListFilter
-      slot="controls"
-      id="category-select"
-      label="Category"
-      bind:value={category}
-      allLabel="All categories ({visible.length})"
-      resetLabel="Show all categories"
-      groups={[{ label: "Categories", options: categoryOptions }]}
-    />
+    <div slot="controls" class="filters" class:stacked={Boolean(category)}>
+      <ListFilter
+        id="category-select"
+        label="Category"
+        bind:value={category}
+        allLabel="All categories ({visible.length})"
+        resetLabel="Show all categories"
+        groups={[{ label: "Categories", options: categoryOptions }]}
+      />
+      {#if themeGroups}
+        <ThemeFilter
+          {themeGroups}
+          total={inCategory.length}
+          bind:theme
+          reserveReset
+        />
+      {/if}
+    </div>
+    <svelte:fragment slot="above-list">
+      {#if selectedGroup?.description}
+        <p class="theme-desc">{selectedGroup.description}</p>
+      {/if}
+    </svelte:fragment>
   </SortableDleList>
 </div>
 
 <style lang="postcss">
   .all-dles-page :global(.title-line) {
     align-items: baseline;
+  }
+
+  .theme-desc {
+    @apply m-0 mb-3 text-sm text-colorTextSoft;
+  }
+
+  .filters {
+    display: contents;
+  }
+
+  @media (max-width: 47.99em) {
+    .filters {
+      @apply flex min-w-0;
+    }
+
+    .filters.stacked {
+      @apply flex-col items-end gap-y-2;
+    }
+
+    .all-dles-page :global(.list-bar:has(.filters.stacked)) {
+      align-items: flex-start;
+    }
   }
 
   .count {
