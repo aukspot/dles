@@ -334,7 +334,7 @@
                 on:keydown={(e) => e.key === "Escape" && (helpOpen = false)}
                 ><HeaderIcon name="help" size={20} /></button
               ><span id="favorites-help-tip" class="help-tip" role="tooltip"
-                >or {$clickWord.toLowerCase()} the text for more details</span
+                >or {$clickWord.toLowerCase()} a name for more details</span
               ></span
             >
           {/if}

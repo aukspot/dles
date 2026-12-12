@@ -27,7 +27,7 @@
     {
       id: "ai",
       label: "This game uses generative AI",
-      details: "Be specific",
+      details: "Be specific, with proof if you have it",
       placeholder: "Where is Generative AI used?",
     },
     {
@@ -137,7 +137,7 @@
     {#if kind === "wrong"}
       <div class="field">
         <label class="field-label" for="feedback-url"
-          >Correct link, if you know it</label
+          >Correct link (optional)</label
         >
         <Input
           id="feedback-url"

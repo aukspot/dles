@@ -35,13 +35,26 @@ export function hostnameOf(url) {
   }
 }
 
-export function urlKey(url) {
+function parseKey(url) {
   try {
     const u = new URL(url)
-    return (u.hostname.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase()
+    const path = (u.hostname.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "").toLowerCase()
+    return { path, search: u.search }
   } catch {
-    return ""
+    return null
   }
+}
+
+export function urlKey(url) {
+  const key = parseKey(url)
+  return key ? key.path + key.search : ""
+}
+
+export function isSameGameUrl(url, directoryUrl) {
+  const a = parseKey(url)
+  const b = parseKey(directoryUrl)
+  if (!a || !b || a.path !== b.path) return false
+  return !a.search || a.search === b.search
 }
 
 export function toDisplayLink(link) {

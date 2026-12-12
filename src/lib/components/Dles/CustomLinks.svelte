@@ -21,7 +21,7 @@
     setCustomLinkOrder,
     sanitizeUrl,
     hostnameOf,
-    urlKey,
+    isSameGameUrl,
     MAX_URL_LENGTH,
     MAX_NAME_LENGTH,
     MAX_CUSTOM_LINKS,
@@ -102,8 +102,7 @@
   }
 
   function findInDirectory(url) {
-    const key = urlKey(url)
-    return $dles.find((d) => d.url && urlKey(d.url) === key) ?? null
+    return $dles.find((d) => d.url && isSameGameUrl(url, d.url)) ?? null
   }
 
   function failureMessage(result) {
@@ -114,10 +113,19 @@
         : "That doesn't look like a web address."
   }
 
-  function submit(skipDirectoryCheck = false) {
+  function submit() {
     const clean = sanitizeUrl(urlInput)
     if (!clean) {
       error = "That doesn't look like a web address."
+      return
+    }
+    const match = findInDirectory(clean)
+    if (match && favoritesApi.isFavorited(match)) {
+      error = `${match.name} is already in your favorites.`
+      return
+    }
+    if (match) {
+      directoryMatch = match
       return
     }
     if (editingLink) {
@@ -137,10 +145,6 @@
       closeForm()
       return
     }
-    if (!skipDirectoryCheck) {
-      directoryMatch = findInDirectory(clean)
-      if (directoryMatch) return
-    }
     const result = addCustomLink({ url: clean, name: nameInput })
     if (!result.ok) {
       error = failureMessage(result)
@@ -155,7 +159,8 @@
 
   function favoriteMatch() {
     const dle = directoryMatch
-    if (!favoritesApi.isFavorited(dle)) favoritesApi.addToFavorites(dle)
+    favoritesApi.addToFavorites(dle)
+    if (editingLink) removeCustomLink(editingLink.id)
     toasts.show(`Added ${toastName(dle.name)} to favorites`, {
       type: "success",
       duration: 3000,
@@ -313,11 +318,6 @@
               <div class="notice-actions">
                 <button type="button" class="card-btn" on:click={favoriteMatch}
                   >Add it to your favorites</button
-                >
-                <button
-                  type="button"
-                  class="card-btn"
-                  on:click={() => submit(true)}>Add as custom link</button
                 >
               </div>
             </div>
