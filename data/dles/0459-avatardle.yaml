@@ -5,6 +5,7 @@ description: 'A daily guessing game based on the show Avatar: The Last Airbender
 category: Movies/TV
 themes:
 - 'Avatar: The Last Airbender'
+- TV Shows
 status: active
 history:
 - date: '2025-08-30'
