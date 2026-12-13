@@ -17,6 +17,7 @@
     MAX_NAME_LENGTH,
     pendingEmail,
     clearPendingEmail,
+    hideEmail,
   } from "$lib/stores/authStore.js"
   import { toasts } from "$lib/stores/toastStore.js"
   import { syncStatus, lastSyncedAt, syncLabel } from "$lib/js/sync.js"
@@ -214,7 +215,18 @@
             </button>
           </div>
         {/if}
-        {#if $user.email}<p class="email">{$user.email}</p>{/if}
+        {#if $user.email}
+          <div class="email-row">
+            <p class="email">{$hideEmail ? "Email hidden" : $user.email}</p>
+            <button
+              type="button"
+              class="link-btn hide-email"
+              on:click={() => ($hideEmail = !$hideEmail)}
+            >
+              {$hideEmail ? "Show" : "Hide"}
+            </button>
+          </div>
+        {/if}
       </div>
     </div>
     {#if editingName}
@@ -535,7 +547,16 @@
     @apply mb-1 text-xs;
   }
 
+  .email-row {
+    @apply flex items-baseline gap-2;
+  }
+
   .email {
     @apply m-0 truncate text-sm text-colorTextSoft;
+  }
+
+  .hide-email {
+    @apply shrink-0 text-colorTextSoft;
+    min-height: 0;
   }
 </style>
