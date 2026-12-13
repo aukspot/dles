@@ -450,7 +450,7 @@
                       target="_blank"
                       rel="noopener noreferrer">{link.title}</a
                     >
-                    <!-- <span class="link-host">{hostOf(link.url)}</span> -->
+                    <span class="link-host">{hostOf(link.url)}</span>
                     {#if link.description}
                       <div class="link-description">{link.description}</div>
                     {/if}
@@ -1162,7 +1162,7 @@
   }
 
   .videos {
-    @apply flex flex-col gap-2 pt-3 border-t border-colorTextSoftest;
+    @apply flex flex-col gap-2 pt-3;
   }
 
   .videos-title {

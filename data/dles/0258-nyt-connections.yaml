@@ -11,6 +11,9 @@ status: active
 history:
 - date: '2024-02-13'
   event: added
+quick_review:
+- text: Over a year after acquiring Wordle, The New York Times starts Connections, a clever daily puzzle where you make four groups of 4 while avoiding any red herrings.
+  author: aukspot
 links:
 - url: https://en.wikipedia.org/wiki/The_New_York_Times_Connections
   title: The New York Times Connections - Wikipedia

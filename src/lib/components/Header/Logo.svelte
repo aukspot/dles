@@ -17,7 +17,7 @@
     class="logo"
     aria-label={heading ? "The Dles" : undefined}
   >
-    <span class="the" aria-hidden="true">THE</span>
+    <span class="the" aria-hidden="true">The</span>
     <span class="tiles">
       {#each tiles as { letter, color }}
         <span class="tile {color}" aria-hidden="true">{letter}</span>
@@ -54,9 +54,8 @@
   }
 
   .the {
-    @apply leading-none text-colorTextSofter;
+    @apply leading-none text-colorTextSofter font-sans font-semibold;
     font-size: 0.625rem;
-    letter-spacing: 0.08em;
     padding-left: 0.45rem;
   }
 

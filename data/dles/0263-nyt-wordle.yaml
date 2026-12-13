@@ -14,6 +14,9 @@ status: active
 history:
 - date: '2024-02-13'
   event: added
+quick_review: 
+- text: Wordle began the daily trend with its simple UI and gameplay, as well as its fun share format.
+  author: aukspot
 news:
 - url: https://lite.cnn.com/2022/01/08/business/wordle-internet-game-explainer
   source: CNN

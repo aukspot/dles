@@ -10,6 +10,9 @@ status: active
 history:
 - date: '2025-06-11'
   event: added
+quick_review:
+- text: MapTap runs with the simple idea of guessing where cities are on the globe, creating a satisfying experience few games have come close to replicating. Don't skip the stories at the end of each day's game!
+  author: aukspot
 news:
 - url: https://techcrunch.com/2026/06/18/maptap-a-daily-geography-game-is-my-new-wordle/
   source: TechCrunch
