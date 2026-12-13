@@ -1,5 +1,5 @@
 <script>
-  import { createEventDispatcher, onDestroy } from "svelte"
+  import { createEventDispatcher, onDestroy, onMount } from "svelte"
   import { poppedUpDle, categoryColors } from "$lib/stores"
   import { categoryIcons } from "$lib/js/categoryIcons"
   import DlePopUp from "./DlePopUp.svelte"
@@ -36,6 +36,18 @@
     if ($poppedUpDle.startsWith?.(`${section}-`)) $poppedUpDle = ""
   }
 
+  let lastSize = ""
+  const measure = () => `${container.clientHeight}x${container.scrollHeight}`
+
+  onMount(() => (lastSize = measure()))
+
+  function handleScroll() {
+    const size = measure()
+    const resized = size !== lastSize
+    lastSize = size
+    if (!resized) closeOwnPopup()
+  }
+
   onDestroy(closeOwnPopup)
 
   export function scrollToTop() {
@@ -49,7 +61,7 @@
   class="results-container"
   class:search={variant === "search"}
   bind:this={container}
-  on:scroll={closeOwnPopup}
+  on:scroll={handleScroll}
 >
   <slot name="empty" />
   {#if dles.length}
