@@ -2,7 +2,7 @@ id: 501
 name: Stars
 url: https://inkwellgames.com/games/stars
 description: Distribute stars strategically across the grid without letting them touch.
-category: Math/Logic
+category: Logic
 themes:
 - Queens/Stars
 status: active

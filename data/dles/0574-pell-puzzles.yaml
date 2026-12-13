@@ -2,7 +2,7 @@ id: 574
 name: Pell Puzzles
 url: https://pell.achromath.com
 description: Fill the entire 6x6 grid by properly drawing paths between the O's and X's.
-category: Math/Logic
+category: Logic
 themes:
 - Paths
 - Partitioning

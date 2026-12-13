@@ -2,7 +2,7 @@ id: 735
 name: NextUp
 url: https://nextupgame.com
 description: Guess the next number in the sequence, five rounds every day.
-category: Math/Logic
+category: Math
 status: removed
 history:
 - date: '2026-03-28'

@@ -13,7 +13,14 @@ function readStorage(key) {
   }
 }
 
+function migrate(sections) {
+  if (!sections || !("Math/Logic" in sections)) return sections
+  const { "Math/Logic": hidden, ...rest } = sections
+  return { Logic: hidden, Math: hidden, ...rest }
+}
+
 function createHiddenStore(storageKey, initialValue) {
+  initialValue = migrate(initialValue)
   const { subscribe, set, update } = writable(initialValue)
 
   function persist(value) {
@@ -47,6 +54,7 @@ function createHiddenStore(storageKey, initialValue) {
       persist({})
     },
     replace: (value) => {
+      value = migrate(value)
       set(value)
       persist(value)
     },

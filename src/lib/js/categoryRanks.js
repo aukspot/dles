@@ -11,21 +11,29 @@ export const defaultRanks = {
   Food: 5,
   Geography: 6,
   History: 7,
-  "Math/Logic": 8,
-  "Movies/TV": 9,
-  Music: 10,
-  Novelty: 11,
-  "Science/Nature": 12,
-  "Shapes/Patterns": 13,
-  Sports: 14,
-  Trivia: 15,
-  Vehicles: 16,
-  "Video Games": 17,
-  Miscellaneous: 18,
-  Words: 19,
+  Logic: 8,
+  Math: 9,
+  "Movies/TV": 10,
+  Music: 11,
+  Novelty: 12,
+  "Science/Nature": 13,
+  "Shapes/Patterns": 14,
+  Sports: 15,
+  Trivia: 16,
+  Vehicles: 17,
+  "Video Games": 18,
+  Miscellaneous: 19,
+  Words: 20,
+}
+
+function migrateRanks(storedRanks) {
+  if (!("Math/Logic" in storedRanks)) return storedRanks
+  const { "Math/Logic": rank, ...rest } = storedRanks
+  return { ...rest, Logic: rank, Math: rank + 0.5 }
 }
 
 export function mergeWithDefaults(storedRanks) {
+  storedRanks = migrateRanks(storedRanks)
   const defaultOrder = Object.keys(defaultRanks).sort(
     (a, b) => defaultRanks[a] - defaultRanks[b],
   )

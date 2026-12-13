@@ -2,7 +2,7 @@ id: 337
 name: Sequences
 url: https://www.dailyfastgames.com/sequences/
 description: Guess the next number in today's sequence.
-category: Math/Logic
+category: Math
 themes:
 - Number Guessing
 status: active

@@ -2,7 +2,7 @@ id: 32
 name: Buzzled
 url: https://puzzmallow.com/buzzled
 description: Color each hex cell black or yellow to satisfy the target sums along the edges.
-category: Math/Logic
+category: Math
 themes:
 - Sum Puzzles
 status: active

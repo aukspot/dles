@@ -2,7 +2,7 @@ id: 657
 name: Sudoku Shift
 url: https://coffeefirst.games/sudoku-shift/
 description: Solve three sudokus in sequence, each one bigger than the previous.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

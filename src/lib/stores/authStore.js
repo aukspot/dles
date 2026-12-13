@@ -15,6 +15,21 @@ export const user = writable(null)
 export const authReady = writable(false)
 export const showSignInModal = writable(false)
 
+const HIDE_EMAIL_KEY = "hideAccountEmail"
+function readHideEmail() {
+  try {
+    return localStorage.getItem(HIDE_EMAIL_KEY) === "true"
+  } catch {
+    return false
+  }
+}
+export const hideEmail = writable(readHideEmail())
+hideEmail.subscribe((value) => {
+  try {
+    localStorage.setItem(HIDE_EMAIL_KEY, String(value))
+  } catch {}
+})
+
 const RETURN_KEY = "authReturnTo"
 
 function toUser(authUser) {

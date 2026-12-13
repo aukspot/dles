@@ -2,7 +2,7 @@ id: 224
 name: Mazele
 url: https://mazele.io
 description: Guess the correct maze path in the grid in 6 tries or less.
-category: Math/Logic
+category: Logic
 themes:
 - Grid Logic
 status: active

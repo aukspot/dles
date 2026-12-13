@@ -2,7 +2,7 @@ id: 251
 name: Nerdle
 url: https://nerdlegame.com
 description: Guess the secret arithmetic equation.
-category: Math/Logic
+category: Math
 themes:
 - Arithmetic
 - Number Guessing

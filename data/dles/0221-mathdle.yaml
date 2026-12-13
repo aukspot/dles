@@ -2,7 +2,7 @@ id: 221
 name: Mathdle
 url: https://mathdle.app
 description: Reach the target number using the given numbers and operations.
-category: Math/Logic
+category: Math
 themes:
 - Arithmetic
 status: active

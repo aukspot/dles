@@ -2,7 +2,7 @@ id: 262
 name: NYT Sudoku
 url: https://www.nytimes.com/puzzles/sudoku
 description: Daily Sudoku puzzles from the New York Times.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

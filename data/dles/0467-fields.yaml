@@ -2,7 +2,7 @@ id: 467
 name: Fields
 url: https://inkwellgames.com/games/fields
 description: Fill the grid with colorful fields that never connect.
-category: Math/Logic
+category: Logic
 themes:
 - Grid Logic
 status: active

@@ -15,7 +15,7 @@
     "name": "3Doku",
     "url": "https://www.andrewt.net/puzzles/3doku/",
     "description": "3D Sudoku on a cube using the numbers 1 to 16.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -450,7 +450,7 @@
     "name": "Bells & Whistles",
     "url": "https://puzzmallow.com/bells",
     "description": "Fill the grid with bells and whistles, matching the group numbers on the rows and columns.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -621,7 +621,7 @@
     "name": "BrainBashers Daily 30 Seconds",
     "url": "https://www.brainbashers.com/30seconds.asp",
     "description": "Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Quick Math",
       "Arithmetic"
@@ -634,7 +634,7 @@
     "name": "BrainBashers Daily Puzzle",
     "url": "https://www.brainbashers.com/dailypuzzle.asp",
     "description": "A daily brainteaser from BrainBashers.",
-    "category": "Math/Logic",
+    "category": "Miscellaneous",
     "id": 29,
     "screenshot": "/screenshots/0029-brainbashers-daily-puzzle.webp",
     "added": "2024-05-28"
@@ -680,7 +680,7 @@
     "name": "Buzzled",
     "url": "https://puzzmallow.com/buzzled",
     "description": "Color each hex cell black or yellow to satisfy the target sums along the edges.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -704,7 +704,7 @@
     "name": "Calcle",
     "url": "https://calclegame.com",
     "description": "Guess the numbers in the equation in 5 attempts or less.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic",
       "Number Guessing"
@@ -717,7 +717,7 @@
     "name": "Cancelwise",
     "url": "https://cancelwise.com",
     "description": "Cancel numbers such that the remaining tiles add up to the target numbers.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -1127,7 +1127,7 @@
     "name": "Circle Moon Puzzles",
     "url": "https://circle9puzzle.com",
     "description": "A collection of fun daily logic games.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "id": 585,
     "screenshot": "/screenshots/0585-circle-moon-puzzles.webp",
     "added": "2025-12-20"
@@ -1172,7 +1172,7 @@
     "name": "Clue Raider",
     "url": "https://clueraider.com",
     "description": "Find the hidden relic by placing each person based on their clues.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -1196,7 +1196,7 @@
     "name": "Clues By Sam",
     "url": "https://cluesbysam.com",
     "description": "Use the clues to figure out which characters are innocent and which are criminals.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -1433,7 +1433,7 @@
     "name": "Cracked Sudoku",
     "url": "https://danielchasehooper.com/projects/cracked-sudoku/",
     "description": "Fill the cells with numbers 1-9 without repeating numbers in a dark-outlined group or along a colored run line.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -1667,7 +1667,7 @@
     "name": "Daily Akari",
     "url": "https://dailyakari.com",
     "description": "A classic logic puzzle game where you must light up the grid.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -1945,7 +1945,7 @@
     "name": "Dimension Flux",
     "url": "https://dimensionflux.com",
     "description": "Solve the interdimensional mystery given the helpful clues.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -2007,7 +2007,7 @@
     "name": "Dodeku",
     "url": "https://dodeku.com",
     "description": "Make the sum of each row and column match the numbers on the perimeter.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -2045,7 +2045,7 @@
     "name": "Domino Fit",
     "url": "https://dominofit.isotropic.us",
     "description": "Fill the board with dominoes so that the dots add up in each row and column.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Dominoes/Dice",
       "Sum Puzzles"
@@ -2084,7 +2084,7 @@
     "name": "Dot Hopper",
     "url": "https://dothopper.com",
     "description": "Remove dots by making them hop over each other. Try to end with as few dots as you can.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "id": 880,
     "added": "2026-11-15"
   },
@@ -2228,7 +2228,7 @@
     "name": "enclose.horse",
     "url": "https://enclose.horse",
     "description": "Enclose the horse in the biggest possible pen.",
-    "category": "Miscellaneous",
+    "category": "Logic",
     "themes": [
       "Optimization"
     ],
@@ -2253,7 +2253,7 @@
     "name": "Equations",
     "url": "https://www.equations-game.com",
     "description": "Find 5 groups of 3 numbers, each of which represents an equation.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -2436,7 +2436,7 @@
     "name": "Fields",
     "url": "https://inkwellgames.com/games/fields",
     "description": "Fill the grid with colorful fields that never connect.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -2448,7 +2448,7 @@
     "name": "Figure",
     "url": "https://figure.game",
     "description": "Clear all of the tiles before running out of moves.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "id": 119,
     "screenshot": "/screenshots/0119-figure.webp",
     "added": "2024-05-28"
@@ -2470,7 +2470,7 @@
     "name": "Five Fold",
     "url": "https://fivefold.ca",
     "description": "Fill in the 5x5 grid based on rules that change each day.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -3844,7 +3844,7 @@
     "name": "Jihanki",
     "url": "https://puzzmallow.com/jihanki",
     "description": "Restock the vending machine by loading every product and obeying all the rules.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -3968,7 +3968,7 @@
     "name": "Knotilus",
     "url": "https://knotil.us",
     "description": "Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -3992,7 +3992,7 @@
     "name": "Kuromasu",
     "url": "https://nibble.games/kuromasu/kuromasu-small.html",
     "description": "Fill the board with either black or teal squares based on the numbered cells.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -4040,7 +4040,7 @@
     "name": "LA Times Sudoku",
     "url": "https://www.latimes.com/games/sudoku",
     "description": "Daily sudoku puzzles across 5 difficulties from the Los Angeles Times.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -4365,7 +4365,7 @@
     "name": "LinkedIn - Mini Sudoku",
     "url": "https://www.linkedin.com/games/mini-sudoku/",
     "description": "A daily 6x6 Sudoku puzzle. Does not require a LinkedIn account.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -4401,7 +4401,7 @@
     "name": "LinkedIn - Queens",
     "url": "https://www.linkedin.com/games/queens",
     "description": "Place queens on the board such that exactly one is in each row, column, and color region. Does not require a LinkedIn account.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Queens/Stars"
     ],
@@ -4413,7 +4413,7 @@
     "name": "LinkedIn - Tango",
     "url": "https://www.linkedin.com/games/tango",
     "description": "Fill in the grid properly with suns and moons. Does not require a LinkedIn account.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -4527,7 +4527,7 @@
     "name": "Logiquiz",
     "url": "https://www.logiquiz.com",
     "description": "A self-referential logic quiz with 5 difficulty modes.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -4716,7 +4716,7 @@
     "name": "Mathdle",
     "url": "https://mathdle.app",
     "description": "Reach the target number using the given numbers and operations.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -4728,7 +4728,7 @@
     "name": "Mathler",
     "url": "https://www.mathler.com",
     "description": "Find the hidden calculation that equals the given number.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic",
       "Number Guessing"
@@ -4754,7 +4754,7 @@
     "name": "Mazele",
     "url": "https://mazele.io",
     "description": "Guess the correct maze path in the grid in 6 tries or less.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -4816,7 +4816,7 @@
     "name": "Mentle",
     "url": "https://mentle.gg",
     "description": "Answer the arithmetic problems as quickly as you can.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Quick Math",
       "Arithmetic"
@@ -4865,7 +4865,7 @@
     "name": "Mineswifter",
     "url": "https://mineswifter.com",
     "description": "Solvable Minesweeper puzzles with daily challenges.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Minesweeper"
     ],
@@ -5146,7 +5146,7 @@
     "name": "Murdle",
     "url": "https://murdle.com",
     "description": "Solve today's murder-mystery logic puzzle.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -5256,7 +5256,7 @@
     "name": "Nerdle",
     "url": "https://nerdlegame.com",
     "description": "Guess the secret arithmetic equation.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic",
       "Number Guessing"
@@ -5305,7 +5305,7 @@
     "name": "Netflix - Starstruck",
     "url": "https://www.netflix.com/tudum/puzzled/starstruck/daily",
     "description": "Place a star in each row, column, and color area. Does not require a Netflix account.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Queens/Stars"
     ],
@@ -5317,7 +5317,7 @@
     "name": "Netflix - Sudoku",
     "url": "https://www.netflix.com/tudum/puzzled/sudoku/daily",
     "description": "A daily sudoku puzzle on Netflix, 3 difficulties. Does not require a Netflix account.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -5389,7 +5389,7 @@
     "name": "Noggle",
     "url": "https://nibble.games/noggle/noggle.html",
     "description": "A daily logic puzzle with a touch of learning and trivia.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -5401,7 +5401,7 @@
     "name": "NonoDaily",
     "url": "https://www.nonodaily.com",
     "description": "Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Nonograms"
     ],
@@ -5413,7 +5413,7 @@
     "name": "Nonodle",
     "url": "https://lab174.com/nonodle",
     "description": "A daily nonogram puzzle.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Nonograms"
     ],
@@ -5461,7 +5461,7 @@
     "name": "Number Island",
     "url": "https://numberisland.com",
     "description": "Divide the number board into islands that match the target sums.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -5473,7 +5473,7 @@
     "name": "Numble",
     "url": "https://numble.wtf",
     "description": "Reach the target number only using operations and each given number exactly once.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -5485,7 +5485,7 @@
     "name": "Numbobulate",
     "url": "https://www.numbobulate.com",
     "description": "Use the numbers and operations in the square to reach the target number.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -5528,7 +5528,7 @@
     ],
     "url": "https://www.nytimes.com/games/pips",
     "description": "Fill the board with all the dominoes and meet the conditions.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Dominoes/Dice"
     ],
@@ -5555,7 +5555,7 @@
     "name": "NYT Sudoku",
     "url": "https://www.nytimes.com/puzzles/sudoku",
     "description": "Daily Sudoku puzzles from the New York Times.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -5682,7 +5682,7 @@
     "name": "One Up Puzzle",
     "url": "https://www.oneuppuzzle.com",
     "description": "Sudoku-style game where you need to fill segmented rows and columns with numbers.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -5720,7 +5720,7 @@
     "name": "Ophex",
     "url": "https://www.andrewt.net/puzzles/ophex/",
     "description": "Combine the 7 numbers into the target number using the operations between them.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -5780,7 +5780,7 @@
     "name": "Padlock",
     "url": "https://www.padlockgame.net",
     "description": "Number puzzle game inspired by Wordle and Mastermind.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Number Guessing"
     ],
@@ -5824,7 +5824,7 @@
     "name": "Parlorbox",
     "url": "https://parlorbox.com/",
     "description": "Logic puzzle game based on the Parlor room puzzle from Blue Prince",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -5897,7 +5897,7 @@
     "name": "Pell Puzzles",
     "url": "https://pell.achromath.com",
     "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Paths",
       "Partitioning"
@@ -6032,9 +6032,9 @@
     "name": "Pipcross",
     "url": "https://puzzmallow.com/pipcross",
     "description": "Place every die onto the grid so that their pips form the pattern described by the numbered clues.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
-      "Dominoes/Dice"
+      "Nonograms"
     ],
     "id": 786,
     "screenshot": "/screenshots/0786-pipcross.webp",
@@ -6056,7 +6056,7 @@
     "name": "Pivots",
     "url": "https://playpivots.com",
     "description": "Sort the board by pivoting parts of it at a time.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "id": 281,
     "screenshot": "/screenshots/0281-pivots.webp",
     "added": "2024-09-18"
@@ -6308,7 +6308,7 @@
     "name": "Primel",
     "url": "https://converged.yt/primel",
     "description": "Guess the 5-digit prime number in six guesses or less.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Number Guessing"
     ],
@@ -6430,7 +6430,7 @@
     "name": "Puzzmo - Memoku",
     "url": "https://www.puzzmo.com/play/memoku",
     "description": "A daily sudoku game where you match numbers instead of entering them.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -6491,7 +6491,7 @@
     "name": "Puzzmo - Weather Memoku",
     "url": "https://www.puzzmo.com/play/weather-memoku",
     "description": "Fill out grid by finding matching tiles. Each row and column have the same number of each tile.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -6503,7 +6503,7 @@
     "name": "QueenSweep",
     "url": "https://playqueensweep.com",
     "description": "Find all 8 hidden queens using the number clues.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Queens/Stars",
       "Minesweeper"
@@ -6762,7 +6762,7 @@
     "name": "Refiner",
     "url": "https://nibble.games/refiner/",
     "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
-    "category": "Math/Logic",
+    "category": "Math",
     "id": 668,
     "screenshot": "/screenshots/0668-refiner.webp",
     "added": "2026-02-07"
@@ -6771,7 +6771,7 @@
     "name": "regexle.com",
     "url": "https://regexle.com",
     "description": "Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -7134,7 +7134,7 @@
     "name": "Seedle",
     "url": "https://seedle.io",
     "description": "Grow the perfect garden by properly placing tiles that complement each other.",
-    "category": "Miscellaneous",
+    "category": "Logic",
     "themes": [
       "Optimization"
     ],
@@ -7159,7 +7159,7 @@
     "name": "Sequences",
     "url": "https://www.dailyfastgames.com/sequences/",
     "description": "Guess the next number in today's sequence.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Number Guessing"
     ],
@@ -7836,7 +7836,7 @@
     "name": "Stars",
     "url": "https://inkwellgames.com/games/stars",
     "description": "Distribute stars strategically across the grid without letting them touch.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Queens/Stars"
     ],
@@ -7960,7 +7960,7 @@
     "name": "Sudoku Shift",
     "url": "https://coffeefirst.games/sudoku-shift/",
     "description": "Solve three sudokus in sequence, each one bigger than the previous.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Sudoku"
     ],
@@ -7993,7 +7993,7 @@
     "name": "Summle",
     "url": "https://summle.net",
     "description": "Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -8005,7 +8005,7 @@
     "name": "Sumplete",
     "url": "https://sumplete.com/daily",
     "description": "Delete numbers so that each row and column adds up to their target number.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -8117,7 +8117,7 @@
     "name": "Tally Game",
     "url": "https://tally-game.com",
     "description": "Partition the board of numbers such that each group sums to 10.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Sum Puzzles"
     ],
@@ -8190,7 +8190,7 @@
     "name": "Terraformation",
     "url": "https://puzzmallow.com/terraformation",
     "description": "Fill in the hex grid planet with the correct terrains.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Grid Logic"
     ],
@@ -8324,7 +8324,7 @@
     "name": "The Magical Ferry",
     "url": "https://magicalferry.com",
     "description": "Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],
@@ -8559,7 +8559,7 @@
     "name": "Timdle Math",
     "url": "https://timdle.com/math",
     "description": "Place each mathematical expression in its proper place on the number line.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Arithmetic"
     ],
@@ -9081,7 +9081,10 @@
     "name": "Weather Darts",
     "url": "http://www.weatherdarts.com",
     "description": "Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!",
-    "category": "Miscellaneous",
+    "category": "Geography",
+    "themes": [
+      "Cities"
+    ],
     "id": 583,
     "screenshot": "/screenshots/0583-weather-darts.webp",
     "added": "2025-12-11"
@@ -9716,7 +9719,7 @@
     "name": "xdle",
     "url": "https://zaratustra.itch.io/xdle",
     "description": "Guess the number between 1 and 999, receiving math clues related to each guess. You have 6 guesses.",
-    "category": "Math/Logic",
+    "category": "Math",
     "themes": [
       "Number Guessing"
     ],
@@ -9829,7 +9832,7 @@
     "name": "Zebra Puzzles",
     "url": "https://www.zebrapuzzles.com",
     "description": "A collection of 5 daily logic puzzles of increasing difficulty.",
-    "category": "Math/Logic",
+    "category": "Logic",
     "themes": [
       "Deduction"
     ],

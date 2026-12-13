@@ -16,7 +16,12 @@
   import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
   import { useTheme } from "$lib/composables/useTheme"
   import { authEnabled } from "$lib/js/supabase.js"
-  import { user, authReady, showSignInModal } from "$lib/stores/authStore.js"
+  import {
+    user,
+    authReady,
+    showSignInModal,
+    hideEmail,
+  } from "$lib/stores/authStore.js"
   import { syncStatus, lastSyncedAt, syncLabel } from "$lib/js/sync.js"
 
   let now = Date.now()
@@ -112,7 +117,9 @@
               on:click={() => ($showSignInModal = true)}
             >
               <span class="row-label truncate">
-                {$user.email ?? $user.name ?? "Signed in"}
+                {($hideEmail ? null : $user.email) ??
+                  $user.name ??
+                  "Signed in"}
               </span>
               <span class="row-meta">
                 Account

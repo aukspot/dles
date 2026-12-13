@@ -2,7 +2,7 @@ id: 490
 name: Parlorbox
 url: https://parlorbox.com/
 description: Logic puzzle game based on the Parlor room puzzle from Blue Prince
-category: Math/Logic
+category: Logic
 themes:
 - Deduction
 status: active

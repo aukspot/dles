@@ -2,7 +2,7 @@ id: 534
 name: Mineswifter
 url: https://mineswifter.com
 description: Solvable Minesweeper puzzles with daily challenges.
-category: Math/Logic
+category: Logic
 themes:
 - Minesweeper
 status: active

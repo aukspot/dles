@@ -2,7 +2,7 @@ id: 33
 name: Calcle
 url: https://calclegame.com
 description: Guess the numbers in the equation in 5 attempts or less.
-category: Math/Logic
+category: Math
 themes:
 - Arithmetic
 - Number Guessing

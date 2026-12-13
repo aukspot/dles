@@ -2,7 +2,7 @@ id: 273
 name: Padlock
 url: https://www.padlockgame.net
 description: Number puzzle game inspired by Wordle and Mastermind.
-category: Math/Logic
+category: Logic
 themes:
 - Number Guessing
 status: active

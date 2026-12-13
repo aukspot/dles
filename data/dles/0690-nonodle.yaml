@@ -2,7 +2,7 @@ id: 690
 name: Nonodle
 url: https://lab174.com/nonodle
 description: A daily nonogram puzzle.
-category: Math/Logic
+category: Logic
 themes:
 - Nonograms
 status: active
