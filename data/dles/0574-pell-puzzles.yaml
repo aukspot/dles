@@ -5,6 +5,7 @@ description: Fill the entire 6x6 grid by properly drawing paths between the O's 
 category: Math/Logic
 themes:
 - Paths
+- Partitioning
 status: active
 archive_url: https://pell.achromath.com/archive
 history:

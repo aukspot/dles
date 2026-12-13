@@ -5,6 +5,8 @@ description: Guess today's angle in 4 guesses or less.
 category: Estimation
 themes:
 - Perception
+same_as:
+- 10
 status: active
 history:
 - date: '2025-05-08'

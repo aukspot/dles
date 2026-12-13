@@ -4,7 +4,7 @@ url: https://mazetangle.com
 description: Go from the red tile to the blue tile in as many moves as possible.
 category: Shapes/Patterns
 themes:
-- Paths/Loops
+- Paths
 status: active
 history:
 - date: '2026-01-03'

@@ -5,6 +5,8 @@ description: Wordle except each line contains a lie. (Like Fibble)
 category: Words
 themes:
 - Wordle-likes
+same_as:
+- 118
 status: active
 history:
 - date: '2024-11-24'

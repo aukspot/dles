@@ -98,11 +98,23 @@ function pairHash(a, b) {
   return (h ^ (h >>> 16)) >>> 0
 }
 
-const CROSS_CATEGORY_THEMES = new Set(["Riddles/Clues"])
+const CROSS_CATEGORY_THEMES = new Set(["Riddles/Clues", "Paths", "Optimization", "Partitioning"])
+
+const sameAs = new Map()
+for (const dle of dlePages.dles) {
+  for (const otherId of dle.same_as ?? []) {
+    for (const [from, to] of [[dle.id, otherId], [otherId, dle.id]]) {
+      if (!sameAs.has(from)) sameAs.set(from, new Set())
+      sameAs.get(from).add(to)
+    }
+  }
+}
 
 function relatedTo(dle, exclude) {
   const themes = dle.themes ?? []
+  const pinned = sameAs.get(dle.id) ?? new Set()
   const byGroup = (a, b) =>
+    b.pinned - a.pinned ||
     b.sharedCount - a.sharedCount ||
     a.otherCategory - b.otherCategory ||
     a.firstTheme - b.firstTheme
@@ -128,12 +140,13 @@ function relatedTo(dle, exclude) {
         other,
         sharedThemes: shared.map((index) => themes[index]),
         sharedCount: shared.length,
+        pinned: pinned.has(other.id) ? 1 : 0,
         otherCategory: sameCategory ? 0 : 1,
         firstTheme: shared[0],
         key: pairHash(dle.id, other.id),
       }
     })
-    .filter(({ sharedCount }) => sharedCount > 0)
+    .filter(({ sharedCount, pinned }) => sharedCount > 0 || pinned)
     .sort((a, b) => byGroup(a, b) || a.key - b.key)
     .slice(0, RELATED_LIMIT)
     .sort((a, b) => byGroup(a, b) || a.other.name.localeCompare(b.other.name))

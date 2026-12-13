@@ -24,6 +24,7 @@ FULL_FIELDS = [
     "description",
     "category",
     "themes",
+    "same_as",
     "reset",
     "schedule",
     "tags",
@@ -45,6 +46,7 @@ YAML_FIELD_ORDER = [
     "description",
     "category",
     "themes",
+    "same_as",
     "reset",
     "schedule",
     "tags",
@@ -163,6 +165,19 @@ def check_duplicate_slugs(games):
                 clashes.append((slug, seen[slug], filename))
             seen[slug] = filename
     return clashes
+
+
+def check_same_as(games):
+    """Find same_as entries that point at no game, or at the game itself."""
+    ids = {dle["id"] for _, dle in games if "id" in dle}
+    problems = []
+    for filename, dle in games:
+        for other in dle.get("same_as") or []:
+            if other == dle.get("id"):
+                problems.append((filename, other, "points at itself"))
+            elif other not in ids:
+                problems.append((filename, other, "is not a known id"))
+    return problems
 
 
 def build_redirects(games):
@@ -332,6 +347,12 @@ def main(dry_run=False):
         for slug, first, second in clashes:
             print(f"ERROR: '{slug}' claimed by both {first} and {second}")
         print("Give the games distinct names, or fix the clashing previous_names entry.")
+        return 1
+
+    same_as_problems = check_same_as(games)
+    if same_as_problems:
+        for filename, other, reason in same_as_problems:
+            print(f"ERROR: {filename}: same_as {other} {reason}")
         return 1
 
     registered = register_new_games(games, dry_run)

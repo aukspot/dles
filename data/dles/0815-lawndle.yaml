@@ -4,7 +4,8 @@ url: https://johalloran.dev/lawndle/
 description: Mow today's lawn as efficiently as possible.
 category: Shapes/Patterns
 themes:
-- Paths/Loops
+- Paths
+- Optimization
 status: active
 history:
 - date: '2026-08-26'

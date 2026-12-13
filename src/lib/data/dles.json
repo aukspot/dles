@@ -301,7 +301,8 @@
     "description": "A daily guessing game based on the show Avatar: The Last Airbender.",
     "category": "Movies/TV",
     "themes": [
-      "Avatar: The Last Airbender"
+      "Avatar: The Last Airbender",
+      "TV Shows"
     ],
     "id": 459,
     "screenshot": "/screenshots/0459-avatardle.webp",
@@ -2399,7 +2400,9 @@
     "category": "Movies/TV",
     "themes": [
       "Anime",
-      "One Piece"
+      "One Piece",
+      "TV Shows",
+      "Narrowing Down"
     ],
     "id": 745,
     "screenshot": "/screenshots/0745-faustdle.webp",
@@ -2567,7 +2570,7 @@
     "description": "Traverse the grid while changing either shape or color, never both!",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 468,
     "screenshot": "/screenshots/0468-flashpoptiles.webp",
@@ -3868,7 +3871,8 @@
     "category": "Movies/TV",
     "themes": [
       "Anime",
-      "JoJo's Bizarre Adventure"
+      "JoJo's Bizarre Adventure",
+      "TV Shows"
     ],
     "id": 661,
     "screenshot": "/screenshots/0661-jojodle.webp",
@@ -4123,7 +4127,8 @@
     "description": "Mow today's lawn as efficiently as possible.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths",
+      "Optimization"
     ],
     "id": 815,
     "screenshot": "/screenshots/0815-lawndle.webp",
@@ -4434,7 +4439,7 @@
     "description": "Connect the numbered dots in the grid in order, starting at 1. Does not require a LinkedIn account.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 209,
     "screenshot": "/screenshots/0209-linkedin-zip.webp",
@@ -4446,7 +4451,8 @@
     "description": "Link each pair of numbered points together in three daily puzzles.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths",
+      "Partitioning"
     ],
     "id": 210,
     "screenshot": "/screenshots/0210-linkr.webp",
@@ -4460,6 +4466,10 @@
     "themes": [
       "Semantics"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 211,
     "screenshot": "/screenshots/0211-linxicon.webp",
     "added": "2024-05-28"
@@ -4543,7 +4553,7 @@
     "description": "Make a loop based on the numbers in the grid.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 623,
     "screenshot": "/screenshots/0623-loopy.webp",
@@ -4555,7 +4565,7 @@
     "description": "Draw a single continuous loop that flows through every cell.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 773,
     "screenshot": "/screenshots/0773-lazy-river.webp",
@@ -4746,7 +4756,7 @@
     "description": "Guess the correct maze path in the grid in 6 tries or less.",
     "category": "Math/Logic",
     "themes": [
-      "Paths"
+      "Grid Logic"
     ],
     "id": 224,
     "screenshot": "/screenshots/0224-mazele.webp",
@@ -4758,7 +4768,7 @@
     "description": "Go from the red tile to the blue tile in as many moves as possible.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 607,
     "screenshot": "/screenshots/0607-mazetangle.webp",
@@ -5125,7 +5135,8 @@
     "description": "A daily puzzle about mowing your lawn in the fewest number of moves.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths",
+      "Optimization"
     ],
     "id": 816,
     "screenshot": "/screenshots/0816-mowkoban.webp",
@@ -5184,7 +5195,8 @@
     "category": "Movies/TV",
     "themes": [
       "Anime",
-      "Naruto"
+      "Naruto",
+      "TV Shows"
     ],
     "id": 551,
     "screenshot": "/screenshots/0551-narutodle.webp",
@@ -5367,7 +5379,7 @@
     "description": "A puzzle game where you connect dots to reveal beautiful images.",
     "category": "Shapes/Patterns",
     "themes": [
-      "Paths/Loops"
+      "Paths"
     ],
     "id": 253,
     "screenshot": "/screenshots/0253-nodes.webp",
@@ -5697,7 +5709,8 @@
     "category": "Movies/TV",
     "themes": [
       "Anime",
-      "One Piece"
+      "One Piece",
+      "TV Shows"
     ],
     "id": 553,
     "screenshot": "/screenshots/0553-onepiecedle.webp",
@@ -5886,7 +5899,8 @@
     "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
     "category": "Math/Logic",
     "themes": [
-      "Paths"
+      "Paths",
+      "Partitioning"
     ],
     "id": 574,
     "screenshot": "/screenshots/0574-pell-puzzles.webp",
@@ -8473,9 +8487,9 @@
     "name": "Tile Knight",
     "url": "https://tileknight.com",
     "description": "Clear every tile on the board without landing on an empty tile.",
-    "category": "Math/Logic",
+    "category": "Card/Board Games",
     "themes": [
-      "Paths"
+      "Chess"
     ],
     "id": 683,
     "screenshot": "/screenshots/0683-tile-knight.webp",
@@ -8793,7 +8807,8 @@
     "category": "Movies/TV",
     "themes": [
       "Actors",
-      "Connecting"
+      "Connecting",
+      "TV Shows"
     ],
     "id": 562,
     "screenshot": "/screenshots/0562-tv-circuit.webp",

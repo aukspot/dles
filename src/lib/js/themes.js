@@ -153,7 +153,6 @@ export const mechanicThemes = new Set([
   "Number Guessing",
   "Queens/Stars",
   "Dominoes/Dice",
-  "Paths",
   "Quick Math",
   "Minesweeper",
   "Nonograms",
@@ -162,7 +161,7 @@ export const mechanicThemes = new Set([
   "Counting",
   "Timing",
   // Shapes/Patterns
-  "Paths/Loops",
+  "Paths",
   "Partitioning",
   "Tile Swapping/Rotating",
   "Packing/Tiling",

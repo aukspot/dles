@@ -134,7 +134,7 @@
   }
 
   .site-line {
-    @apply m-0 font-mono text-xs text-zinc-300;
+    @apply m-0 font-sans text-xs text-zinc-300;
   }
 
   .privacy-links {

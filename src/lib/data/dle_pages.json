@@ -476,7 +476,8 @@
       "description": "A daily guessing game based on the show Avatar: The Last Airbender.",
       "category": "Movies/TV",
       "themes": [
-        "Avatar: The Last Airbender"
+        "Avatar: The Last Airbender",
+        "TV Shows"
       ],
       "history": [
         {
@@ -2168,6 +2169,9 @@
       "themes": [
         "Grouping"
       ],
+      "same_as": [
+        258
+      ],
       "history": [
         {
           "date": "2024-02-17",
@@ -3845,7 +3849,9 @@
       "category": "Movies/TV",
       "themes": [
         "Anime",
-        "One Piece"
+        "One Piece",
+        "TV Shows",
+        "Narrowing Down"
       ],
       "history": [
         {
@@ -4111,7 +4117,7 @@
       "description": "Traverse the grid while changing either shape or color, never both!",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "history": [
         {
@@ -5085,6 +5091,9 @@
       "category": "Estimation",
       "themes": [
         "Perception"
+      ],
+      "same_as": [
+        10
       ],
       "history": [
         {
@@ -6212,7 +6221,8 @@
       "category": "Movies/TV",
       "themes": [
         "Anime",
-        "JoJo's Bizarre Adventure"
+        "JoJo's Bizarre Adventure",
+        "TV Shows"
       ],
       "history": [
         {
@@ -6614,7 +6624,8 @@
       "description": "Mow today's lawn as efficiently as possible.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths",
+        "Optimization"
       ],
       "history": [
         {
@@ -7108,7 +7119,7 @@
       "description": "Connect the numbered dots in the grid in order, starting at 1. Does not require a LinkedIn account.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "history": [
         {
@@ -7127,7 +7138,8 @@
       "description": "Link each pair of numbered points together in three daily puzzles.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths",
+        "Partitioning"
       ],
       "history": [
         {
@@ -7148,6 +7160,10 @@
       "themes": [
         "Semantics"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-05-28",
@@ -7166,6 +7182,9 @@
       "category": "Words",
       "themes": [
         "Wordle-likes"
+      ],
+      "same_as": [
+        118
       ],
       "history": [
         {
@@ -7280,7 +7299,7 @@
       "description": "Make a loop based on the numbers in the grid.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "history": [
         {
@@ -7299,7 +7318,7 @@
       "description": "Draw a single continuous loop that flows through every cell.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "previous_names": [
         "Lazy River"
@@ -7620,7 +7639,7 @@
       "description": "Guess the correct maze path in the grid in 6 tries or less.",
       "category": "Math/Logic",
       "themes": [
-        "Paths"
+        "Grid Logic"
       ],
       "history": [
         {
@@ -7639,7 +7658,7 @@
       "description": "Go from the red tile to the blue tile in as many moves as possible.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "history": [
         {
@@ -8225,7 +8244,8 @@
       "description": "A daily puzzle about mowing your lawn in the fewest number of moves.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths",
+        "Optimization"
       ],
       "history": [
         {
@@ -8328,7 +8348,8 @@
       "category": "Movies/TV",
       "themes": [
         "Anime",
-        "Naruto"
+        "Naruto",
+        "TV Shows"
       ],
       "history": [
         {
@@ -8616,7 +8637,7 @@
       "description": "A puzzle game where you connect dots to reveal beautiful images.",
       "category": "Shapes/Patterns",
       "themes": [
-        "Paths/Loops"
+        "Paths"
       ],
       "history": [
         {
@@ -9154,7 +9175,8 @@
       "category": "Movies/TV",
       "themes": [
         "Anime",
-        "One Piece"
+        "One Piece",
+        "TV Shows"
       ],
       "history": [
         {
@@ -9464,7 +9486,8 @@
       "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
       "category": "Math/Logic",
       "themes": [
-        "Paths"
+        "Paths",
+        "Partitioning"
       ],
       "archive_url": "https://pell.achromath.com/archive",
       "history": [
@@ -13592,9 +13615,9 @@
       "name": "Tile Knight",
       "url": "https://tileknight.com",
       "description": "Clear every tile on the board without landing on an empty tile.",
-      "category": "Math/Logic",
+      "category": "Card/Board Games",
       "themes": [
-        "Paths"
+        "Chess"
       ],
       "history": [
         {
@@ -14094,7 +14117,8 @@
       "category": "Movies/TV",
       "themes": [
         "Actors",
-        "Connecting"
+        "Connecting",
+        "TV Shows"
       ],
       "history": [
         {

@@ -619,7 +619,7 @@
   }
 
   .rec-actions {
-    @apply flex flex-shrink-0 flex-col items-end justify-between gap-1;
+    @apply flex flex-shrink-0 flex-col items-end justify-between gap-6;
   }
 
   .not-interested {
