@@ -36,6 +36,7 @@
   let errorMessage = ""
 
   let removeLocal = true
+  let confirmingSignOut = false
   let code = ""
   let codeInput
 
@@ -191,6 +192,31 @@
         {busy === "delete" ? "Deleting..." : "Delete account"}
       </button>
     </div>
+  {:else if $user && confirmingSignOut}
+    <p class="lead">Sign out?</p>
+    <p class="hint">Your synced data stays in your account.</p>
+    <label class="checkbox">
+      <input type="checkbox" bind:checked={removeLocal} />
+      Clear my data from this device
+    </label>
+    <div class="confirm-actions">
+      <button
+        type="button"
+        class="btn-secondary auth-btn"
+        disabled={busy === "signout"}
+        on:click={() => (confirmingSignOut = false)}
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn-primary auth-btn"
+        disabled={busy === "signout"}
+        on:click={handleSignOut}
+      >
+        {busy === "signout" ? "Signing out..." : "Sign out"}
+      </button>
+    </div>
   {:else if $user}
     <div class="signed-in">
       {#if $user.avatarUrl}
@@ -268,17 +294,12 @@
       {syncLabel($syncStatus, $lastSyncedAt, now)}
     </p>
     <div class="account-actions">
-      <label class="checkbox">
-        <input type="checkbox" bind:checked={removeLocal} />
-        Clear my data from this device
-      </label>
       <button
         type="button"
         class="btn-secondary auth-btn"
-        disabled={busy === "signout"}
-        on:click={handleSignOut}
+        on:click={() => (confirmingSignOut = true)}
       >
-        {busy === "signout" ? "Signing out..." : "Sign out"}
+        Sign out
       </button>
       <div class="account-links">
         <button
