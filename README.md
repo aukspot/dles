@@ -19,7 +19,7 @@ You can suggest a feature by [filling out this form](https://tally.so/r/Gx6kXZ).
 ### Current
 
 - A list of over 800 curated dles.
-- 19 categories to help with organization.
+- 20 categories to help with organization.
 - Users can select their favorite dles for quick access.
 - Randomly pick a dle to play.
 - Option to hide/show given dles.
@@ -74,7 +74,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Lettered](https://lettered.io) - Move letter tiles on the board to spell out the hidden phrase.
 - [Lexagon](https://lexagon.com) - Find words in the hexagon grid of letters. Use the clue to help you find the 'Lexagon', the longest word on the board.
 - [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
-- [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column
+- [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column.
 
 ### Arcade (10)
 
@@ -89,7 +89,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Tiltanic](https://tiltanic.com) - Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.
 - [Wantedle](https://wantedle.com) - Find the 'WANTED' character among all of the moving characters on the screen.
 
-### Card/Board Games (23)
+### Card/Board Games (24)
 
 - [Chess.com Daily Puzzle](https://www.chess.com/daily-chess-puzzle) - Solve the daily chess puzzle from chess.com.
 - [Chessguessr](https://www.chessguessr.com) - Given a snapshot from a chess game, guess the next 5 moves played.
@@ -112,6 +112,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Sporcle - Chess Attack](https://www.sporcle.com/chess-attack/play) - Checkmate the opponent in this 6x6 randomized Chess variant.
 - [Sudoker](https://sudoker.io) - Rearrange the cards to create better Poker hands and maximize scores across rows and columns.
 - [Takes](https://takes.clevergoat.com) - Capture Chess pieces until only one remains.
+- [Tile Knight](https://tileknight.com) - Clear every tile on the board without landing on an empty tile.
 - [YGOdle](https://www.ygodle.net/) - A collection of daily guessing games based on the card game 'Yu-Gi-Oh!'
 - [Zaku Chess](https://zakuchess.com) - A challenging chess game with fantasy pixel-art characters. Note that the chess board is rotated 90 degrees clockwise.
 
@@ -130,7 +131,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ### Estimation (34)
 
-- [Amountle](https://amountle.dev) - Guess how many objects went into the container before time runs out, 5 rounds every day. (Previously called Ballpark)
+- [Amountle](https://amountle.dev) - Guess how many objects went into the container before time runs out, 5 rounds every day.
 - [Angle](https://angle.wtf) - Guess the angle in 4 guesses or less.
 - [Auctimate](https://guessdash.com/auctimate) - Guess what the items in the auction lot sold for, 5 rounds every day.
 - [Brickdle](https://www.brickdle.com) - Guess the number of pieces in the pictured LEGO set.
@@ -173,7 +174,7 @@ This will update the `./docs` directory with a new build of the site.
 - [FoodGuessr](https://www.foodguessr.com) - Guess what country each of the food dishes are from.
 - [Scrandle](https://scrandle.com) - Guess which scran (stadium food) is more popular based on their pictures and prices.
 
-### Geography (64)
+### Geography (65)
 
 - [Babelle](https://babelle.terrylaire.fr/) - Guess which country the given city is in.
 - [Ballot Blocks](https://ballotblocks.com) - Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview
@@ -233,6 +234,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Treasure Guessr](https://play.treasureguessr.com) - Narrow down a location on the world map.
 - [Vexle](https://vexle.org) - Draw the country flag from memory.
 - [Viewdle](https://viewdle.org) - Guess the country based on the view.
+- [Weather Darts](http://www.weatherdarts.com) - Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!
 - [WhenTaken](https://whentaken.com) - Guess the year and location of the given photo.
 - [WhenTaken Movies](https://movies.whentaken.com) - Guess where and when the given movie scene was filmed.
 - [Whereabouts?](https://whereabouts.earth/daily/) - Five points are scattered across the world map, guess the countries they are located in.
@@ -261,78 +263,81 @@ This will update the `./docs` directory with a new build of the site.
 - [Yeardle](https://histordle.com/yeardle) - Guess the year based on the given historical events of that year.
 - [Yearly Daily](https://coffeefirst.games/yearly-daily) - Guess the year of each of these events that all happened today's month and day.
 
-### Math/Logic (70)
+### Logic (45)
 
 - [3Doku](https://www.andrewt.net/puzzles/3doku/) - 3D Sudoku on a cube using the numbers 1 to 16.
 - [Bells & Whistles](https://puzzmallow.com/bells) - Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
-- [BrainBashers Daily 30 Seconds](https://www.brainbashers.com/30seconds.asp) - Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.
-- [BrainBashers Daily Puzzle](https://www.brainbashers.com/dailypuzzle.asp) - A daily brainteaser from BrainBashers.
-- [Buzzled](https://puzzmallow.com/buzzled) - Color each hex cell black or yellow to satisfy the target sums along the edges.
-- [Calcle](https://calclegame.com) - Guess the numbers in the equation in 5 attempts or less.
-- [Cancelwise](https://cancelwise.com) - Cancel numbers such that the remaining tiles add up to the target numbers.
 - [Circle Moon Puzzles](https://circle9puzzle.com) - A collection of fun daily logic games.
 - [Clue Raider](https://clueraider.com) - Find the hidden relic by placing each person based on their clues.
 - [Clues By Sam](https://cluesbysam.com) - Use the clues to figure out which characters are innocent and which are criminals.
 - [Cracked Sudoku](https://danielchasehooper.com/projects/cracked-sudoku/) - Fill the cells with numbers 1-9 without repeating numbers in a dark-outlined group or along a colored run line.
 - [Daily Akari](https://dailyakari.com) - A classic logic puzzle game where you must light up the grid.
 - [Dimension Flux](https://dimensionflux.com) - Solve the interdimensional mystery given the helpful clues.
-- [Dodeku](https://dodeku.com) - Make the sum of each row and column match the numbers on the perimeter.
-- [Domino Fit](https://dominofit.isotropic.us) - Fill the board with dominoes so that the dots add up in each row and column.
 - [Dot Hopper](https://dothopper.com) - Remove dots by making them hop over each other. Try to end with as few dots as you can.
-- [Equations](https://www.equations-game.com) - Find 5 groups of 3 numbers, each of which represents an equation.
+- [enclose.horse](https://enclose.horse) - Enclose the horse in the biggest possible pen.
 - [Fields](https://inkwellgames.com/games/fields) - Fill the grid with colorful fields that never connect.
 - [Figure](https://figure.game) - Clear all of the tiles before running out of moves.
 - [Five Fold](https://fivefold.ca) - Fill in the 5x5 grid based on rules that change each day.
 - [Jihanki](https://puzzmallow.com/jihanki) - Restock the vending machine by loading every product and obeying all the rules.
-- [Knotilus](https://knotil.us) - Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.
 - [Kuromasu](https://nibble.games/kuromasu/kuromasu-small.html) - Fill the board with either black or teal squares based on the numbered cells.
 - [LA Times Sudoku](https://www.latimes.com/games/sudoku) - Daily sudoku puzzles across 5 difficulties from the Los Angeles Times.
 - [LinkedIn - Mini Sudoku](https://www.linkedin.com/games/mini-sudoku/) - A daily 6x6 Sudoku puzzle. Does not require a LinkedIn account.
 - [LinkedIn - Queens](https://www.linkedin.com/games/queens) - Place queens on the board such that exactly one is in each row, column, and color region. Does not require a LinkedIn account.
 - [LinkedIn - Tango](https://www.linkedin.com/games/tango) - Fill in the grid properly with suns and moons. Does not require a LinkedIn account.
 - [Logiquiz](https://www.logiquiz.com) - A self-referential logic quiz with 5 difficulty modes.
-- [Mathdle](https://mathdle.app) - Reach the target number using the given numbers and operations.
-- [Mathler](https://www.mathler.com) - Find the hidden calculation that equals the given number.
 - [Mazele](https://mazele.io) - Guess the correct maze path in the grid in 6 tries or less.
-- [Mentle](https://mentle.gg) - Answer the arithmetic problems as quickly as you can.
 - [Mineswifter](https://mineswifter.com) - Solvable Minesweeper puzzles with daily challenges.
 - [Murdle](https://murdle.com) - Solve today's murder-mystery logic puzzle.
-- [Nerdle](https://nerdlegame.com) - Guess the secret arithmetic equation.
 - [Netflix - Starstruck](https://www.netflix.com/tudum/puzzled/starstruck/daily) - Place a star in each row, column, and color area. Does not require a Netflix account.
 - [Netflix - Sudoku](https://www.netflix.com/tudum/puzzled/sudoku/daily) - A daily sudoku puzzle on Netflix, 3 difficulties. Does not require a Netflix account.
 - [Noggle](https://nibble.games/noggle/noggle.html) - A daily logic puzzle with a touch of learning and trivia.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
-- [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
-- [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
-- [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
-- [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
 - [NYT Sudoku](https://www.nytimes.com/puzzles/sudoku) - Daily Sudoku puzzles from the New York Times.
 - [One Up Puzzle](https://www.oneuppuzzle.com) - Sudoku-style game where you need to fill segmented rows and columns with numbers.
-- [Ophex](https://www.andrewt.net/puzzles/ophex/) - Combine the 7 numbers into the target number using the operations between them.
 - [Padlock](https://www.padlockgame.net) - Number puzzle game inspired by Wordle and Mastermind.
 - [Parlorbox](https://parlorbox.com/) - Logic puzzle game based on the Parlor room puzzle from Blue Prince
 - [Pell Puzzles](https://pell.achromath.com) - Fill the entire 6x6 grid by properly drawing paths between the O's and X's.
 - [Pipcross](https://puzzmallow.com/pipcross) - Place every die onto the grid so that their pips form the pattern described by the numbered clues.
 - [Pivots](https://playpivots.com) - Sort the board by pivoting parts of it at a time.
-- [Primel](https://converged.yt/primel) - Guess the 5-digit prime number in six guesses or less.
 - [Puzzmo - Memoku](https://www.puzzmo.com/play/memoku) - A daily sudoku game where you match numbers instead of entering them.
 - [Puzzmo - Weather Memoku](https://www.puzzmo.com/play/weather-memoku) - Fill out grid by finding matching tiles. Each row and column have the same number of each tile.
 - [QueenSweep](https://playqueensweep.com) - Find all 8 hidden queens using the number clues.
-- [Refiner](https://nibble.games/refiner/) - Refine the numbers in the grid by grouping them based on each of the requirements.
 - [regexle.com](https://regexle.com) - Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.
-- [Sequences](https://www.dailyfastgames.com/sequences/) - Guess the next number in today's sequence.
+- [Seedle](https://seedle.io) - Grow the perfect garden by properly placing tiles that complement each other.
 - [Stars](https://inkwellgames.com/games/stars) - Distribute stars strategically across the grid without letting them touch.
 - [Sudoku Shift](https://coffeefirst.games/sudoku-shift/) - Solve three sudokus in sequence, each one bigger than the previous.
+- [Terraformation](https://puzzmallow.com/terraformation) - Fill in the hex grid planet with the correct terrains.
+- [The Magical Ferry](https://magicalferry.com) - Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.
+- [Zebra Puzzles](https://www.zebrapuzzles.com) - A collection of 5 daily logic puzzles of increasing difficulty.
+
+### Math (25)
+
+- [BrainBashers Daily 30 Seconds](https://www.brainbashers.com/30seconds.asp) - Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.
+- [Buzzled](https://puzzmallow.com/buzzled) - Color each hex cell black or yellow to satisfy the target sums along the edges.
+- [Calcle](https://calclegame.com) - Guess the numbers in the equation in 5 attempts or less.
+- [Cancelwise](https://cancelwise.com) - Cancel numbers such that the remaining tiles add up to the target numbers.
+- [Dodeku](https://dodeku.com) - Make the sum of each row and column match the numbers on the perimeter.
+- [Domino Fit](https://dominofit.isotropic.us) - Fill the board with dominoes so that the dots add up in each row and column.
+- [Equations](https://www.equations-game.com) - Find 5 groups of 3 numbers, each of which represents an equation.
+- [Knotilus](https://knotil.us) - Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.
+- [Mathdle](https://mathdle.app) - Reach the target number using the given numbers and operations.
+- [Mathler](https://www.mathler.com) - Find the hidden calculation that equals the given number.
+- [Mentle](https://mentle.gg) - Answer the arithmetic problems as quickly as you can.
+- [Nerdle](https://nerdlegame.com) - Guess the secret arithmetic equation.
+- [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
+- [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
+- [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
+- [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
+- [Ophex](https://www.andrewt.net/puzzles/ophex/) - Combine the 7 numbers into the target number using the operations between them.
+- [Primel](https://converged.yt/primel) - Guess the 5-digit prime number in six guesses or less.
+- [Refiner](https://nibble.games/refiner/) - Refine the numbers in the grid by grouping them based on each of the requirements.
+- [Sequences](https://www.dailyfastgames.com/sequences/) - Guess the next number in today's sequence.
 - [Summle](https://summle.net) - Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.
 - [Sumplete](https://sumplete.com/daily) - Delete numbers so that each row and column adds up to their target number.
 - [Tally Game](https://tally-game.com) - Partition the board of numbers such that each group sums to 10.
-- [Terraformation](https://puzzmallow.com/terraformation) - Fill in the hex grid planet with the correct terrains.
-- [The Magical Ferry](https://magicalferry.com) - Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.
-- [Tile Knight](https://tileknight.com) - Clear every tile on the board without landing on an empty tile.
 - [Timdle Math](https://timdle.com/math) - Place each mathematical expression in its proper place on the number line.
 - [xdle](https://zaratustra.itch.io/xdle) - Guess the number between 1 and 999, receiving math clues related to each guess. You have 6 guesses.
-- [Zebra Puzzles](https://www.zebrapuzzles.com) - A collection of 5 daily logic puzzles of increasing difficulty.
 
 ### Movies/TV (51)
 
@@ -348,7 +353,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Cartoonguessr](https://cartoonguesser.pythonanywhere.com) - Guess the cartoon character within 15 guesses.
 - [CineLine](https://www.playcineline.com) - A daily movie puzzle where you place films in chronological order.
 - [Cinema Circuit](https://www.wfhgames.com/cinema-circuit) - Connect the two movie actors in the fewest links possible.
-- [Cinematrix](https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html) - Fill out the grid with movies matching the criteria of each cell's row and column. Changes every weekday.
+- [Cinematrix](https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html) - Fill out the grid with movies matching the criteria of each cell's row and column.
 - [CineNerdle](https://www.cinenerdle.app) - Rearrange the cells into groups that represent movies/themes. Includes Critical - a game where you guess a movie by revealing as few clues as you can.
 - [Cliffhanger](https://jumoh.com/games/cliffhanger/) - Hangman but it's always a movie title.
 - [faces](https://faces.wtf) - Guess the names of the movie stars that are blended together into a single image.
@@ -562,7 +567,7 @@ This will update the `./docs` directory with a new build of the site.
 - [riddl.ing](https://riddl.ing) - Guess the answer to the handmade daily riddle in five clues.
 - [TED - Cheat Sheet](https://www.ted.com/games/cheat-sheet) - Answer today's redacted question by investigating each of the clues.
 - [The New Daily - Trivia](https://www.thenewdaily.com.au/puzzles/quiz-trivia) - Daily trivia quizzes from multiple categories.
-- [The Wiki Game Daily](https://www.thewikigamedaily.com) - Race from one Wikipedia page to the target page using as few links as possible
+- [The Wiki Game Daily](https://www.thewikigamedaily.com) - Race from one Wikipedia page to the target page using as few links as possible.
 - [Thrice](https://thrice.geekswhodrink.com) - Answer today's 5 trivia questions, each from a different category.
 - [Thruline](https://cyllibi.com/thruline) - Determine the word that connects the four images.
 - [Tightrope](https://www.britannica.com/quiz/tightrope) - Answer 9 timed trivia questions without running out of lives!
@@ -647,19 +652,19 @@ This will update the `./docs` directory with a new build of the site.
 - [Zeldle](https://zeldle.xyz) - A collection of daily games related to Zelda.
 - [ZoomOut](https://zoomout.videoludid.com) - Guess the video game from the zoomed-in screenshot.
 
-### Miscellaneous (39)
+### Miscellaneous (37)
 
 - [AITA Guesser](https://muhashi.com/aita-guesser/) - Guess the verdict of Reddit AITA posts.
 - [Archiguessr](https://archiguesser.com) - Guess the name of the architecture, given a series of pictures.
 - [Artle](https://www.nga.gov/artle.html) - Guess the artist of the shown work of art.
 - [Baddle](https://tumblecricket.net/Baddle/) - A roguelike where you guess the arrangement of two armies on a battlefield, in Wordle-like fashion. Best played on desktop.
 - [Bibdle](https://bibdle.com) - Guess the bible book that the verse is from.
+- [BrainBashers Daily Puzzle](https://www.brainbashers.com/dailypuzzle.asp) - A daily brainteaser from BrainBashers.
 - [Clue Tube](https://thecluetube.com) - Guess the popular YouTube video based on its comments.
 - [Coastle](https://pkyu.github.io/coastle/) - Guess the daily rollercoaster.
 - [Cosmeredle](https://cosmeredle.net) - Guess the character from Brandon Sanderson's Cosmere universe by narrowing down their book, world, and abilities.
 - [Cropple](https://cropple.app) - Guess the thing based on a cropped image, you can zoom out or ask for letters.
 - [Dungleon](https://www.dungleon.com) - Guess the dungeon's composition in 6 guesses.
-- [enclose.horse](https://enclose.horse) - Enclose the horse in the biggest possible pen.
 - [Face Guessr](https://www.faceguesser.com) - Guess the pixelated face of today's notable figure.
 - [Facedle](https://facedle.app) - Guess the famous person in the partially covered picture.
 - [Forgeous](https://forgeous.fun) - Try to copy famous paintings as close as you can in 3 minutes!
@@ -675,7 +680,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Power Scadle](https://powerscadle.com) - Compare two fictional characters and guess which one is stronger.
 - [Quotadle](https://quotadle.com) - Daily typing challenge featuring memorable quotes.
 - [Rogule](https://rogule.com/game.html) - A daily emoji dungeon crawler roguelike.
-- [Seedle](https://seedle.io) - Grow the perfect garden by properly placing tiles that complement each other.
 - [Spot the differences](https://www.spot-differences.com) - Spot all of the differences in the two pictures.
 - [Story Sleuth](https://booksleuth.club/storysleuth/) - Guess the name of the book based on a short summary. More info is given after each guess.
 - [Talldle](https://www.talldle.com) - Sort the famous people from shortest to tallest.
@@ -687,13 +691,12 @@ This will update the `./docs` directory with a new build of the site.
 - [Unlabeled](https://unlabeled.dev) - Properly label the axes of each chart based on its data.
 - [VTuble](https://www.vtuble.moe) - Guess the daily VTuber.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
-- [Weather Darts](http://www.weatherdarts.com) - Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!
 
 ### Words (247)
 
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
 - [4 x 3](https://www.hankgreen.com/fourbythree/) - Group the words into 4 categories of 3 words apiece. One word is shared by each group.
-- [7 Little Words](https://7littlewords.com/7lw) - Combine tiles to create words matching the clues, 5 rounds everyday
+- [7 Little Words](https://7littlewords.com/7lw) - Combine tiles to create words matching the clues, 5 rounds everyday.
 - [Absurdle](https://qntm.org/files/absurdle/absurdle.html) - An adversarial version of Wordle that actively avoids giving you the answer.
 - [Adoptle](https://tryhardguides.com/adoptle) - Guess the name of a pet that is up for adoption, given a picture of them.
 - [Alphalock](https://alphalockgame.net) - Word puzzle game inspired by Wordle and Mastermind.
@@ -907,7 +910,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Word Chain](https://wordnerd.co/wordchain) - Connect the two unrelated words by adding a chain of related words between them.
 - [Word Chase](https://wordchase.semantle.com) - Guess the secret word within 5 tries, receiving a new word as a hint before each guess.
 - [Word Connection](https://www.thewordfinder.com/word-connection) - Link a chain of 4 relevant words together.
-- [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column
+- [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column.
 - [Word Ladder](https://wordladder.com) - Change one word into another by switching one letter at a time, keeping a valid word at each step.
 - [Word Peaks](https://vegeta897.github.io/word-peaks) - Guess the word in 6 tries. Each guess shows if letters come earlier or later in the alphabet than the answer.
 - [Word Salad](https://wordsalad.online) - Find all the words in the 4 by 4 grid that are part of today's theme. Refresh after doing the tutorial to get to the daily.
@@ -918,7 +921,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Word500](https://word500.com/game?mode=daily) - Guess the word in 8 tries, but you're only given how many guessed letters are in the right place or wrong place.
 - [WordAll](https://wordall.xyz) - Guess all of the Wordle words, given the starting clues.
 - [Wordamid](https://www.wordamid.com) - Solve the daily word pyramid by guessing words of increasing length.
-- [Wordcrux](https://wordcrux.com) - A mini crossword puzzle, but don't make too many wrong guesses.
+- [Wordcrux](https://wordcrux.com) - A mini crossword puzzle mixed with Wordle. Three wrong guesses on a single cell ends the game.
 - [Wordfall](https://play-wordfall.com) - Clear letters on the board by finding words, ending with as few letters as possible.
 - [Wordga](https://wordga.com/daily) - Find as many 4+ letter words using today's letters.
 - [Wordgy](https://wordgy.com) - Guess all five missing words by forming two-word phrases or compound words with the word below each tile.

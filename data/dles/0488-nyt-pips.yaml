@@ -4,7 +4,7 @@ aliases:
 - Pips
 url: https://www.nytimes.com/games/pips
 description: Fill the board with all the dominoes and meet the conditions.
-category: Math/Logic
+category: Math
 themes:
 - Dominoes/Dice
 status: active

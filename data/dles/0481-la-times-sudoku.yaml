@@ -2,7 +2,7 @@ id: 481
 name: LA Times Sudoku
 url: https://www.latimes.com/games/sudoku
 description: Daily sudoku puzzles across 5 difficulties from the Los Angeles Times.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

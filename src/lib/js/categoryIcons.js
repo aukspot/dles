@@ -5,6 +5,7 @@ import IconEstimation from "$lib/components/Icons/IconEstimation.svelte"
 import IconFood from "$lib/components/Icons/IconFood.svelte"
 import IconGeography from "$lib/components/Icons/IconGeography.svelte"
 import IconHistory from "$lib/components/Icons/IconHistory.svelte"
+import IconLogic from "$lib/components/Icons/IconLogic.svelte"
 import IconMath from "$lib/components/Icons/IconMath.svelte"
 import IconMovies from "$lib/components/Icons/IconMovies.svelte"
 import IconMusic from "$lib/components/Icons/IconMusic.svelte"
@@ -26,7 +27,8 @@ export const categoryIcons = {
   Food: IconFood,
   Geography: IconGeography,
   History: IconHistory,
-  "Math/Logic": IconMath,
+  Logic: IconLogic,
+  Math: IconMath,
   "Movies/TV": IconMovies,
   Music: IconMusic,
   Novelty: IconNovelty,

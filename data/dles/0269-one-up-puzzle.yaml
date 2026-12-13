@@ -2,7 +2,7 @@ id: 269
 name: One Up Puzzle
 url: https://www.oneuppuzzle.com
 description: Sudoku-style game where you need to fill segmented rows and columns with numbers.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

@@ -144,16 +144,17 @@ export const mechanicThemes = new Set([
   "Popular Answers",
   "Unpopular Answers",
   "Jeopardy",
-  // Math/Logic
+  // Math
   "Arithmetic",
+  "Sum Puzzles",
+  "Number Guessing",
+  "Dominoes/Dice",
+  "Quick Math",
+  // Logic
   "Deduction",
   "Sudoku",
   "Grid Logic",
-  "Sum Puzzles",
-  "Number Guessing",
   "Queens/Stars",
-  "Dominoes/Dice",
-  "Quick Math",
   "Minesweeper",
   "Nonograms",
   // Estimation
@@ -224,14 +225,15 @@ export function groupByTagged(dles, { include, first = [] } = {}) {
 // How each category's themes are shown on its page:
 //   "all"    - one "Themes" row, everything together
 //   "topics" - one "Themes" row of topics only (which sport, which show)
-//   "split"  - a "Topics" row and a "How you play" row (the default)
+//   "split"  - a "Topics" row and a "Mechanics" row (the default)
 export const themeLayouts = {
   Words: { show: "all" },
   Trivia: { show: "all" },
   Arcade: { show: "all" },
   Colors: { show: "all" },
   Estimation: { show: "all" },
-  "Math/Logic": { show: "all" },
+  Logic: { show: "all" },
+  Math: { show: "all" },
   "Shapes/Patterns": { show: "all" },
   Novelty: { show: "all" },
   "Science/Nature": { show: "all" },
@@ -270,8 +272,8 @@ export function buildThemeGroups(dles, category) {
       groups: tagged.filter((g) => !mechanicThemes.has(g.theme)),
     },
     {
-      id: "how-you-play",
-      label: "How you play",
+      id: "mechanics",
+      label: "Mechanics",
       groups: tagged.filter((g) => mechanicThemes.has(g.theme)),
     },
   ].filter((row) => row.groups.length)

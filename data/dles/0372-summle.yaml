@@ -2,7 +2,7 @@ id: 372
 name: Summle
 url: https://summle.net
 description: Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.
-category: Math/Logic
+category: Math
 themes:
 - Arithmetic
 status: active

@@ -2,7 +2,7 @@ id: 477
 name: Knotilus
 url: https://knotil.us
 description: Solve this daily puzzle by finding Fibonacci-like sequences from the given numbers.
-category: Math/Logic
+category: Math
 themes:
 - Arithmetic
 status: active

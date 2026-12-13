@@ -2,7 +2,7 @@ id: 246
 name: Murdle
 url: https://murdle.com
 description: Solve today's murder-mystery logic puzzle.
-category: Math/Logic
+category: Logic
 themes:
 - Deduction
 status: active

@@ -2,7 +2,7 @@ id: 565
 name: LinkedIn - Mini Sudoku
 url: https://www.linkedin.com/games/mini-sudoku/
 description: A daily 6x6 Sudoku puzzle. Does not require a LinkedIn account.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

@@ -2,7 +2,7 @@ id: 18
 name: Bells & Whistles
 url: https://puzzmallow.com/bells
 description: Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
-category: Math/Logic
+category: Logic
 themes:
 - Grid Logic
 status: active

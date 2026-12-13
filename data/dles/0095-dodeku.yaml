@@ -2,7 +2,7 @@ id: 95
 name: Dodeku
 url: https://dodeku.com
 description: Make the sum of each row and column match the numbers on the perimeter.
-category: Math/Logic
+category: Math
 themes:
 - Sum Puzzles
 status: active

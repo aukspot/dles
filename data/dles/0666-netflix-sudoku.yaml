@@ -2,7 +2,7 @@ id: 666
 name: Netflix - Sudoku
 url: https://www.netflix.com/tudum/puzzled/sudoku/daily
 description: A daily sudoku puzzle on Netflix, 3 difficulties. Does not require a Netflix account.
-category: Math/Logic
+category: Logic
 themes:
 - Sudoku
 status: active

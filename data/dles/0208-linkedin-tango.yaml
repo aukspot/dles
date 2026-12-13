@@ -2,7 +2,7 @@ id: 208
 name: LinkedIn - Tango
 url: https://www.linkedin.com/games/tango
 description: Fill in the grid properly with suns and moons. Does not require a LinkedIn account.
-category: Math/Logic
+category: Logic
 themes:
 - Grid Logic
 status: active
