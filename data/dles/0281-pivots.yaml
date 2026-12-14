@@ -3,6 +3,8 @@ name: Pivots
 url: https://playpivots.com
 description: Sort the board by pivoting parts of it at a time.
 category: Logic
+themes:
+- Sequencing
 status: active
 history:
 - date: '2024-09-18'

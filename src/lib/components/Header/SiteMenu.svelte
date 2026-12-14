@@ -123,8 +123,8 @@
   }
 
   .link-list a {
-    @apply flex items-center justify-between gap-2 px-3 text-sm text-colorText no-underline;
-    min-height: 2.75rem;
+    @apply flex items-center justify-between gap-2 px-2 text-sm text-colorText no-underline;
+    min-height: 2.4rem;
   }
 
   .link-list a:hover {

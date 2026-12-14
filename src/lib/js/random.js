@@ -22,7 +22,7 @@ function defaultSettings() {
   return {
     animation: !reducedMotion,
     openRightAway: false,
-    showDescription: true,
+    showDescription: false,
     skipHidden,
     skipPlayed: true,
     panel: "",

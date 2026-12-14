@@ -447,7 +447,9 @@
           <HeaderIcon name="gear" size={16} />
           <span class="options-title">Settings</span>
           {#if panel !== "settings" && changedCount}
-            <span class="meta">{changedCount} changed</span>
+            <span class="meta"
+              >{changedCount}<span class="meta-word"> changed</span></span
+            >
           {/if}
           <span class="chevron" class:open={panel === "settings"}>
             <HeaderIcon name="chevronDown" size={16} />
@@ -548,11 +550,11 @@
             />
           </li>
           <li class="option-row">
-            <label for="random-description">Show descriptions</label>
+            <label for="random-description">Show description</label>
             <ToggleSwitch
               id="random-description"
               checked={$randomSettings.showDescription}
-              label="Show descriptions"
+              label="Show description"
               on:click={() => randomSettings.toggle("showDescription")}
             />
           </li>
@@ -798,6 +800,7 @@
 
   .panel-tabs {
     @apply -mx-1 grid grid-cols-2 gap-1;
+    container: panel-tabs / inline-size;
   }
 
   .options-toggle {
@@ -870,15 +873,21 @@
   }
 
   .options-title {
-    @apply text-left;
+    @apply min-w-0 truncate text-left;
   }
 
   .options-toggle .meta {
-    @apply ml-0;
+    @apply ml-0 shrink-0 whitespace-nowrap;
+  }
+
+  @container panel-tabs (max-width: 25rem) {
+    .meta-word {
+      @apply hidden;
+    }
   }
 
   .chevron {
-    @apply ml-auto flex transition-transform duration-150;
+    @apply ml-auto flex shrink-0 transition-transform duration-150;
   }
 
   .chevron.open {

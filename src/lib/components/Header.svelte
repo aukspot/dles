@@ -422,6 +422,23 @@
     @apply text-xs text-colorTextSoft whitespace-nowrap;
   }
 
+  @media (max-width: 47.99em) {
+    .brand {
+      flex: 1 1 0;
+      container: brand / inline-size;
+    }
+
+    .nav-group {
+      flex: none;
+    }
+
+    @container brand (max-width: 11.5rem) {
+      .by {
+        @apply hidden;
+      }
+    }
+  }
+
   .actions {
     @apply flex items-center gap-1.5;
   }
@@ -473,7 +490,7 @@
   }
 
   .desktop-nav-link {
-    @apply relative flex items-center gap-1.5 rounded-md border-[1.5px] border-transparent
+    @apply relative flex items-center gap-1 rounded-md border-[1.5px] border-transparent
            bg-transparent px-2.5 text-sm text-colorTextSoft no-underline cursor-pointer;
     height: 2.5rem;
   }
@@ -491,9 +508,9 @@
   }
 
   .more-panel {
-    @apply absolute right-0 top-full z-50 mt-1.5 rounded-lg border-2 border-colorBorder
-           bg-colorBackground p-4 shadow-lg;
-    width: 22rem;
+    @apply absolute right-0 top-full z-50 mt-0 rounded-b-lg border-2 border-colorBorder
+           bg-colorBackground p-3 shadow-lg;
+    width: 20rem;
   }
 
   .settings-menu {

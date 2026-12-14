@@ -3,6 +3,8 @@ name: Figure
 url: https://figure.game
 description: Clear all of the tiles before running out of moves.
 category: Logic
+themes:
+- Sequencing
 status: active
 history:
 - date: '2024-05-28'

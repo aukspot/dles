@@ -117,9 +117,7 @@
               on:click={() => ($showSignInModal = true)}
             >
               <span class="row-label truncate">
-                {($hideEmail ? null : $user.email) ??
-                  $user.name ??
-                  "Signed in"}
+                {($hideEmail ? null : $user.email) ?? $user.name ?? "Signed in"}
               </span>
               <span class="row-meta">
                 Account
@@ -241,7 +239,7 @@
   }
 
   .row {
-    @apply flex w-full items-center justify-between gap-3 px-3 py-1 text-sm text-colorText;
+    @apply flex w-full items-center justify-between gap-2 px-2 text-sm text-colorText;
     min-height: 2.5rem;
   }
 
