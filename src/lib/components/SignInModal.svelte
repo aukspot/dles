@@ -21,6 +21,13 @@
   } from "$lib/stores/authStore.js"
   import { toasts } from "$lib/stores/toastStore.js"
   import { syncStatus, lastSyncedAt, syncLabel } from "$lib/js/sync.js"
+  import {
+    favoriteIds,
+    hiddenDleIds,
+    playedDleIds,
+    showHiddenDlesModal,
+    showMarkedDlesModal,
+  } from "$lib/stores"
 
   export let onClose
 
@@ -49,6 +56,8 @@
   }
 
   let now = Date.now()
+
+  const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
 
   onDestroy(clearPendingEmail)
 
@@ -298,6 +307,23 @@
         {/if}
       </form>
     {/if}
+    <p class="sync-summary">
+      <a href="{base}/favorites/" class="summary-link"
+        >{plural($favoriteIds.length, "favorite", "favorites")}</a
+      >
+      <button
+        type="button"
+        class="link-btn summary-link"
+        on:click={() => ($showHiddenDlesModal = true)}
+        >{plural($hiddenDleIds.length, "hidden dle", "hidden dles")}</button
+      >
+      <button
+        type="button"
+        class="link-btn summary-link"
+        on:click={() => ($showMarkedDlesModal = true)}
+        >{plural($playedDleIds.length, "dle", "dles")} played today</button
+      >
+    </p>
     <p
       class="sync-status"
       class:error-text={$syncStatus === "error"}
@@ -520,6 +546,15 @@
 
   .danger-text {
     @apply text-red-700 dark:text-red-400;
+  }
+
+  .sync-summary {
+    @apply m-0 mb-4 flex flex-col items-start gap-1.5 text-sm;
+  }
+
+  .summary-link {
+    @apply block text-sm text-colorLink underline;
+    min-height: 0;
   }
 
   .sync-status {

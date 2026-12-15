@@ -143,6 +143,13 @@
   }
 
   let headerWidth = 0
+  let headerHeight = 0
+
+  $: if (typeof document !== "undefined" && headerHeight)
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${headerHeight}px`,
+    )
   $: compact = headerWidth > 0 && headerWidth < 1040
   $: tight = headerWidth > 0 && headerWidth < 832
 </script>
@@ -154,6 +161,7 @@
   class:compact
   class:tight
   bind:clientWidth={headerWidth}
+  bind:offsetHeight={headerHeight}
 >
   <div class="top-bar">
     <div class="brand">
@@ -171,11 +179,7 @@
             class="desktop-nav-link"
             aria-current={isCurrent(item, routeId) ? "page" : undefined}
           >
-            <HeaderIcon
-              name={item.icon}
-              size={18}
-              strokeWidth={2.25}
-            />{item.label}
+            {item.label}
           </a>
         {/each}
         <div
@@ -663,10 +667,6 @@
       @apply px-2;
     }
 
-    a.desktop-nav-link > :global(svg) {
-      @apply hidden;
-    }
-
     .settings-menu .action-label {
       @apply sr-only;
     }
@@ -680,10 +680,6 @@
 
     .compact .desktop-nav-link {
       @apply px-2;
-    }
-
-    .compact a.desktop-nav-link > :global(svg) {
-      @apply hidden;
     }
 
     .compact .settings-menu .action-label {

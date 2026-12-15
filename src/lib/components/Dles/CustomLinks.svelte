@@ -406,6 +406,8 @@
               class:short-row-end={columns &&
                 index === items.length - 1 &&
                 items.length % columnCount !== 0}
+              class:first-row={columns && index < columnCount}
+              class:last-col={columns && (index + 1) % columnCount === 0}
               class:drag-enabled={editing}
               title={editing ? null : link.url}
             >

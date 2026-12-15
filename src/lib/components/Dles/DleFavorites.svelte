@@ -121,9 +121,37 @@
     @apply flex flex-1 flex-col;
   }
 
+  :global(main:has(> div > .favorites-layout.zen)) {
+    min-height: calc(
+      100dvh - var(--header-height, 0px) - var(--bottom-ad-offset, 0px)
+    );
+  }
+
   .favorites-layout.zen {
-    @apply mx-auto flex w-full flex-1 flex-col pb-0;
-    max-width: 52rem;
+    @apply flex w-full flex-1 flex-col pb-0;
+    --zen-width: 52rem;
+  }
+
+  .zen :global(:is(.fav-rows, .fav-apps)) {
+    @apply mx-auto w-full;
+    max-width: var(--zen-width);
+  }
+
+  .zen :global(:is(.fav-rows, .fav-apps)) {
+    @apply pt-6;
+  }
+
+  .zen :global(.fav-rows.columns .fav-row.first-row) {
+    @apply border-t;
+  }
+
+  .zen :global(.fav-rows.columns .fav-row.last-col) {
+    @apply border-r;
+  }
+
+  .zen :global(.slim-bar) {
+    padding-inline: max(0.75rem, calc((100% - var(--zen-width)) / 2))
+      max(0.25rem, calc((100% - var(--zen-width)) / 2));
   }
 
   .zen .favorites-container,

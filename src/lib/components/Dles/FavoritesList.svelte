@@ -608,6 +608,8 @@
               class:short-row-end={columns &&
                 index === items.length - 1 &&
                 items.length % columnCount !== 0}
+              class:first-row={columns && index < columnCount}
+              class:last-col={columns && (index + 1) % columnCount === 0}
               class:drag-enabled={dragEnabled}
             >
               {#if dragEnabled}
@@ -795,7 +797,7 @@
   }
 
   .help-btn {
-    @apply flex cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0
+    @apply flex cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0 ml-1
            text-colorTextSoft hover:bg-hover hover:text-colorText active:bg-pressed;
     width: var(--btn-h);
     height: var(--btn-h);
@@ -847,7 +849,7 @@
 
   .zen-btn {
     @apply flex cursor-pointer items-center gap-1 rounded-md border border-colorNeutralSoft
-           bg-transparent text-xs font-medium text-colorTextSoft hover:border-colorTextSofter
+           bg-colorCardC text-xs font-medium text-colorTextSoft hover:border-colorTextSofter
            hover:bg-hover hover:text-colorText active:bg-pressed;
     height: var(--zen-h, var(--btn-h));
     padding-inline: var(--zen-px, 0.625rem);

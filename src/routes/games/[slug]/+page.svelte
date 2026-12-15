@@ -105,7 +105,7 @@
   }
 
   function handlePlay() {
-    countClick(dle.id, slugifySection(dle.category))
+    countClick(dle.id, "game-play")
     playedDles.markAsPlayed(dle)
   }
 
@@ -621,7 +621,7 @@
                 >
                 More from <span class="site">{data.sameSite.site}</span>
               </h3>
-              <DleNameList dles={sameSiteDles} />
+              <DleNameList dles={sameSiteDles} section="game-more-from-domain" />
             </section>
           {/if}
 
@@ -639,7 +639,7 @@
                 >
                 Similar dles
               </h3>
-              <DleNameList dles={related} />
+              <DleNameList dles={related} section="game-similar" />
             </section>
           {/if}
 
@@ -655,7 +655,7 @@
                     href="/categories/{dleCategorySlug}/">{dle.category}</a
                   >{:else}<span class="site">{dle.category}</span>{/if}
               </h3>
-              <DleNameList dles={sameCategory} />
+              <DleNameList dles={sameCategory} section="game-more-from-category" />
             </section>
           {/if}
         </div>
