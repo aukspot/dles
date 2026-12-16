@@ -39,7 +39,7 @@
             addAnchor = e.currentTarget
             showSearchModal = true
           }}
-          title="Add a game to favorites"
+          title="Add a game to your favorites"
         >
           <IconPlus /> Add
         </button>
@@ -138,7 +138,7 @@
   }
 
   .zen :global(:is(.fav-rows, .fav-apps)) {
-    @apply pt-6;
+    @apply py-6;
   }
 
   .zen :global(.fav-rows.columns .fav-row.first-row) {

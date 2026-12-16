@@ -1,10 +1,6 @@
 <script>
   import { onMount } from "svelte"
-  import {
-    favoriteIds,
-    poppedUpDle,
-    lingeringFavorite,
-  } from "$lib/stores"
+  import { favoriteIds, poppedUpDle, lingeringFavorite } from "$lib/stores"
   import { goto } from "$app/navigation"
   import { base } from "$app/paths"
   import { page } from "$app/stores"

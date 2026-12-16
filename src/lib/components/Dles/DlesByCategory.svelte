@@ -239,7 +239,7 @@
               <button
                 class="card-btn icon-btn"
                 on:click={openSearchModal}
-                aria-label="Add a game to favorites"
+                aria-label="Add a game to your favorites"
                 title="Add a game to favorites"
               >
                 <IconPlus />

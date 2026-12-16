@@ -356,7 +356,7 @@
                 <button
                   type="button"
                   class="zen-btn"
-                  title="Add a game to favorites"
+                  title="Add a game to your favorites"
                   aria-expanded={showSearchModal}
                   on:click={toggleSearchModal}><IconPlus /> Add</button
                 >

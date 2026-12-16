@@ -17,6 +17,7 @@
   import HeaderIcon from "../Header/HeaderIcon.svelte"
   import Popover from "../Popover.svelte"
   import GameIcon from "./GameIcon.svelte"
+  import PlayedMarks from "./PlayedMarks.svelte"
   import DlePopUp from "./DlePopUp.svelte"
 
   const collapsed = persisted(
@@ -369,6 +370,7 @@
                 bind:this={gameAnchors[dle.id]}
                 on:click={(e) => openGame(e, dle)}>{dle.name}</a
               >
+              <PlayedMarks {dle} streak={false} />
             </li>
           {/each}
         </ul>
@@ -587,6 +589,10 @@
   .category-games a {
     @apply min-w-0 truncate font-medium text-colorText underline decoration-colorTextSoft
            underline-offset-2 hover:decoration-colorText;
+  }
+
+  .category-games :global(.played-check) {
+    @apply ml-0 flex-shrink-0;
   }
 
   .bar-count {
