@@ -223,7 +223,7 @@
   }
 
   .search .row {
-    @apply px-1 py-2 pr-2;
+    @apply px-1 py-3 pr-2;
     min-height: 2.25rem;
   }
 
@@ -232,6 +232,6 @@
   }
 
   .search .name-text {
-    @apply truncate text-base leading-tight;
+    @apply text-base leading-tight;
   }
 </style>

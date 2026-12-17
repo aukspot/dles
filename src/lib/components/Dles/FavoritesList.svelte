@@ -771,7 +771,7 @@
   .slim-bar {
     @apply flex items-center justify-between gap-2 border-b border-colorNeutralSofter bg-colorCardB py-0.5 pl-3 pr-1;
     container: favbar / inline-size;
-    --btn-h: 1.75rem;
+    --btn-h: 2.25rem;
   }
 
   @media (pointer: coarse) {

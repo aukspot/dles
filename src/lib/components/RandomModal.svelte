@@ -447,8 +447,8 @@
           <HeaderIcon name="gear" size={16} />
           <span class="options-title">Settings</span>
           {#if panel !== "settings" && changedCount}
-            <span class="meta"
-              >{changedCount}<span class="meta-word"> changed</span></span
+            <span class="meta">
+              {changedCount}<span class="meta-word"> changed</span></span
             >
           {/if}
           <span class="chevron" class:open={panel === "settings"}>
@@ -880,8 +880,12 @@
     @apply ml-0 shrink-0 whitespace-nowrap;
   }
 
+  .meta-word {
+    @apply ml-1;
+  }
+
   @container panel-tabs (max-width: 25rem) {
-    .meta-word {
+    .meta {
       @apply hidden;
     }
   }

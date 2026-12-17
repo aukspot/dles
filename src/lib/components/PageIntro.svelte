@@ -92,7 +92,7 @@
   }
 
   .intro-text {
-    @apply flex min-w-0 flex-col gap-0.5;
+    @apply flex min-w-0 flex-col gap-0.5 tracking-tight;
   }
 
   .title-badge {

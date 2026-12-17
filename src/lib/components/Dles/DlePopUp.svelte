@@ -292,7 +292,7 @@
   }
 
   .description {
-    @apply m-0 bg-colorCardC px-4 py-3.5 text-[0.9375rem] leading-snug text-colorText
+    @apply m-0 bg-colorCardC px-4 py-3.5 text-lg leading-snug text-colorText
            dark:bg-colorCardA;
   }
 

@@ -88,8 +88,8 @@
   hideToolbarOnMobile
 >
   <p class="intro-sub">
-    <span class="total added">+{totalAdded}</span> /
-    <span class="total removed">−{totalRemoved}</span> games
+    <span class="total added">+{totalAdded}</span> dles /
+    <span class="total removed">−{totalRemoved}</span> dles
   </p>
 </PageIntro>
 
@@ -121,8 +121,7 @@
                 />{/if}
               <div class="game-text">
                 {#if slug}
-                  <a class="game-name" href="{base}/games/{slug}/"
-                    >{dle.name}</a
+                  <a class="game-name" href="{base}/games/{slug}/">{dle.name}</a
                   >
                 {:else}
                   <span class="game-name">{dle.name}</span>
@@ -165,7 +164,7 @@
   }
 
   .total {
-    @apply font-mono font-semibold;
+    @apply font-sans font-semibold;
   }
 
   .total.added {
@@ -177,7 +176,7 @@
   }
 
   .counts {
-    @apply text-sm text-colorTextSoft;
+    @apply text-sm text-colorTextSoft font-sans;
   }
 
   .strip {
@@ -201,7 +200,7 @@
   }
 
   .strip-count {
-    @apply font-mono font-normal text-colorTextSoft;
+    @apply font-sans font-normal text-colorTextSoft;
   }
 
   .rows {
@@ -250,9 +249,6 @@
       @apply bg-colorCardA;
     }
   }
-
-
-
 
   .row > :global(.game-icon) {
     margin-top: 0.1875rem;

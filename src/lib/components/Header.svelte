@@ -178,7 +178,7 @@
             href="{base}{item.href}"
             class="desktop-nav-link"
             aria-current={isCurrent(item, routeId) ? "page" : undefined}
-          >
+            ><HeaderIcon name={item.icon} size={18} strokeWidth={2.25} />
             {item.label}
           </a>
         {/each}
@@ -423,7 +423,7 @@
   }
 
   .by {
-    @apply text-xs text-colorTextSoft whitespace-nowrap;
+    @apply text-xs text-colorTextSoft whitespace-nowrap tracking-tight;
   }
 
   @media (max-width: 47.99em) {
@@ -680,6 +680,10 @@
 
     .compact .desktop-nav-link {
       @apply px-2;
+    }
+
+    .compact a.desktop-nav-link > :global(svg) {
+      @apply hidden;
     }
 
     .compact .settings-menu .action-label {

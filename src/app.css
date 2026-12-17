@@ -58,10 +58,9 @@ html {
 }
 
 body {
-  @apply text-colorText;
+  @apply text-colorText tracking-tight;
 }
 
-/* Lists of games, match the header menu and settings lists */
 .dle-card {
   @apply overflow-hidden rounded-md border border-colorNeutralSoft bg-colorCardC break-inside-avoid;
   min-width: 0;
