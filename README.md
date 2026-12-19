@@ -475,7 +475,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Radiordle](https://www.radiordle.org) - Make the correct diagnosis based on the medical image and hints provided.
 - [Stardle](https://stardlegame.github.io/stardle) - Wordle except the secret word is related to Astronomy in some way.
 - [Wildlife Sudoku](https://flagdoku.com/wildlife.html) - Guess 9 animals that properly fill in the grid.
-- [ZoomZoo](https://zoomzoo.org) - Guess today's animal based on a zoomed in picture.
+- [ZoomZoo](https://zoomzoo.org) - Guess today's animal based on a zoomed-in picture.
 
 ### Shapes/Patterns (32)
 
