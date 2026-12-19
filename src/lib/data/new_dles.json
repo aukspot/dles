@@ -18,18 +18,6 @@
     "date_added": "2026-12-08"
   },
   {
-    "name": "Dot Hopper",
-    "url": "https://dothopper.com",
-    "id": 880,
-    "date_added": "2026-11-15"
-  },
-  {
-    "name": "Factual",
-    "url": "https://playfactual.com",
-    "id": 881,
-    "date_added": "2026-11-15"
-  },
-  {
     "name": "Frogscotch",
     "url": "https://frognoggin.com/games/frogscotch/today/",
     "id": 899,
@@ -58,12 +46,6 @@
     "url": "https://lostintranslationdaily.com",
     "id": 886,
     "date_added": "2026-11-22"
-  },
-  {
-    "name": "LRNGdle",
-    "url": "https://lrngdle.com",
-    "id": 882,
-    "date_added": "2026-11-15"
   },
   {
     "name": "Middle Word",
@@ -112,24 +94,6 @@
     "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
     "id": 902,
     "date_added": "2026-12-08"
-  },
-  {
-    "name": "Sporcle - Boxed In",
-    "url": "https://www.sporcle.com/boxed-in/play",
-    "id": 883,
-    "date_added": "2026-11-15"
-  },
-  {
-    "name": "Squigdle",
-    "url": "https://squigdle.com",
-    "id": 884,
-    "date_added": "2026-11-15"
-  },
-  {
-    "name": "Tower of Questions",
-    "url": "https://towerofquestions.com",
-    "id": 885,
-    "date_added": "2026-11-15"
   },
   {
     "name": "Uncrossy",

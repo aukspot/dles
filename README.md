@@ -77,7 +77,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Cadgy](https://cadgy.net) - Make words by selecting letters from each of the 5 columns.
 - [Lettered](https://lettered.io) - Move letter tiles on the board to spell out the hidden phrase.
 - [Lexagon](https://lexagon.com) - Find words in the hexagon grid of letters. Use the clue to help you find the 'Lexagon', the longest word on the board.
-- [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
 - [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column
 
 ### Arcade (10)
