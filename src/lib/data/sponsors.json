@@ -26,12 +26,5 @@
     "description": "Fill the cells in the grid with words matching the criteria of both their row and column",
     "category": "Words",
     "id": 428
-  },
-  {
-    "name": "Neograms",
-    "url": "https://neograms.app",
-    "description": "Decode today's made-up language by finding patterns in the provided translations.",
-    "category": "Words",
-    "id": 877
   }
 ]
