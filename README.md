@@ -90,7 +90,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Squishy Billiards](https://squishybilliards.com) - A daily Pool/Billiards game with special ball types. Avoid the balls with the caution triangle, sink the rest.
 - [Stackdle](https://stackdle.dev) - Build the tallest stack of shapes without it falling over.
 - [Tiltanic](https://tiltanic.com) - Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.
-- [Ump's Count](https://umpscount.co) - You're a baseball umpire, call each pitch a Ball or Strike.
+- [Ump's Count](https://umpscount.com) - You're a baseball umpire, call each pitch a Ball or Strike.
 - [Wantedle](https://wantedle.com) - Find the 'WANTED' character among all of the moving characters on the screen.
 
 ### Card/Board Games (23)
