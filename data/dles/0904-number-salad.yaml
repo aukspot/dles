@@ -1,0 +1,9 @@
+id: 904
+name: Number Salad
+url: https://numbersalad.com
+description: Trace the numbers to form each of target values. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
+category: Math/Logic
+status: active
+history:
+- date: '2026-12-19'
+  event: added

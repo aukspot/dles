@@ -1,5 +1,23 @@
 # Changelog - The Dles
 
+## 2026-12-19
+
+Add 10 dles. 
+
+dles added: 
+|    | name                                                                                            | url                                                                                                                          |   id |
+|---:|:------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------|-----:|
+|  1 | [18 Words](https://pzlgames.com/games/18words/)                                                 | [https://pzlgames.com/games/18words/](https://pzlgames.com/games/18words/)                                                   |  903 |
+|  2 | [Number Salad](https://numbersalad.com)                                                         | [https://numbersalad.com](https://numbersalad.com)                                                                           |  904 |
+|  3 | [NYT Connections: Soccer Edition](https://www.nytimes.com/athletic/connections-soccer-edition/) | [https://www.nytimes.com/athletic/connections-soccer-edition/](https://www.nytimes.com/athletic/connections-soccer-edition/) |  905 |
+|  4 | [Ordeno](https://ordeno.ws/en/daily)                                                            | [https://ordeno.ws/en/daily](https://ordeno.ws/en/daily)                                                                     |  906 |
+|  5 | [Pyragrams](https://www.pyralinks.com/puzzle/pyragrams/)                                        | [https://www.pyralinks.com/puzzle/pyragrams/](https://www.pyralinks.com/puzzle/pyragrams/)                                   |  907 |
+|  6 | [Pyraphemes](https://www.pyralinks.com/puzzle/pyraphemes/)                                      | [https://www.pyralinks.com/puzzle/pyraphemes/](https://www.pyralinks.com/puzzle/pyraphemes/)                                 |  908 |
+|  7 | [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/)                                    | [https://www.pyralinks.com/puzzle/pyrithmetic/](https://www.pyralinks.com/puzzle/pyrithmetic/)                               |  909 |
+|  8 | [Strands: Sports Edition](https://www.nytimes.com/athletic/strands-sports-edition/)             | [https://www.nytimes.com/athletic/strands-sports-edition/](https://www.nytimes.com/athletic/strands-sports-edition/)         |  910 |
+|  9 | [Ump's Count](https://umpscount.co)                                                             | [https://umpscount.co](https://umpscount.co)                                                                                 |  911 |
+| 10 | [ZoomZoo](https://zoomzoo.org)                                                                  | [https://zoomzoo.org](https://zoomzoo.org)                                                                                   |  912 |
+
 ## 2026-12-08
 
 Add 6 dles. 

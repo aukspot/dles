@@ -1,0 +1,11 @@
+id: 905
+name: 'NYT Connections: Soccer Edition'
+url: https://www.nytimes.com/athletic/connections-soccer-edition/
+description: Group soccer terms that share a common thread.
+category: Sports
+themes:
+- Soccer
+status: active
+history:
+- date: '2026-12-19'
+  event: added

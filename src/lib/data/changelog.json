@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-19",
+    "dles added": [
+      {
+        "name": "18 Words",
+        "url": "https://pzlgames.com/games/18words/",
+        "id": 903
+      },
+      {
+        "name": "Number Salad",
+        "url": "https://numbersalad.com",
+        "id": 904
+      },
+      {
+        "name": "NYT Connections: Soccer Edition",
+        "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+        "id": 905
+      },
+      {
+        "name": "Ordeno",
+        "url": "https://ordeno.ws/en/daily",
+        "id": 906
+      },
+      {
+        "name": "Pyragrams",
+        "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+        "id": 907
+      },
+      {
+        "name": "Pyraphemes",
+        "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+        "id": 908
+      },
+      {
+        "name": "Pyrithmetic",
+        "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+        "id": 909
+      },
+      {
+        "name": "Strands: Sports Edition",
+        "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+        "id": 910
+      },
+      {
+        "name": "Ump's Count",
+        "url": "https://umpscount.co",
+        "id": 911
+      },
+      {
+        "name": "ZoomZoo",
+        "url": "https://zoomzoo.org",
+        "id": 912
+      }
+    ],
+    "description": "Add 10 dles. "
+  },
+  {
     "date": "2026-12-08",
     "dles added": [
       {

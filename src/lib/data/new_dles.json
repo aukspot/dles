@@ -1,5 +1,11 @@
 [
   {
+    "name": "18 Words",
+    "url": "https://pzlgames.com/games/18words/",
+    "id": 903,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Albumdle",
     "url": "https://statt-land-song.ch/albumdle",
     "id": 895,
@@ -66,16 +72,34 @@
     "date_added": "2026-11-22"
   },
   {
+    "name": "Number Salad",
+    "url": "https://numbersalad.com",
+    "id": 904,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Number Waffle",
     "url": "https://wafflegame.net/numberwaffle",
     "id": 901,
     "date_added": "2026-12-08"
   },
   {
+    "name": "NYT Connections: Soccer Edition",
+    "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+    "id": 905,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Ohrwurmdle",
     "url": "https://statt-land-song.ch/ohrwurmdle",
     "id": 896,
     "date_added": "2026-11-29"
+  },
+  {
+    "name": "Ordeno",
+    "url": "https://ordeno.ws/en/daily",
+    "id": 906,
+    "date_added": "2026-12-19"
   },
   {
     "name": "Panigma",
@@ -90,15 +114,51 @@
     "date_added": "2026-11-22"
   },
   {
+    "name": "Pyragrams",
+    "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+    "id": 907,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Pyraphemes",
+    "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+    "id": 908,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Pyrithmetic",
+    "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+    "id": 909,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Rhyme and Reason",
     "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
     "id": 902,
     "date_added": "2026-12-08"
   },
   {
+    "name": "Strands: Sports Edition",
+    "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+    "id": 910,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Ump's Count",
+    "url": "https://umpscount.co",
+    "id": 911,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Uncrossy",
     "url": "https://uncrossy.com",
     "id": 893,
     "date_added": "2026-11-29"
+  },
+  {
+    "name": "ZoomZoo",
+    "url": "https://zoomzoo.org",
+    "id": 912,
+    "date_added": "2026-12-19"
   }
 ]

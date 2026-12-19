@@ -70,7 +70,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-12-08`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-12-19`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -79,7 +79,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Lexagon](https://lexagon.com) - Find words in the hexagon grid of letters. Use the clue to help you find the 'Lexagon', the longest word on the board.
 - [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column
 
-### Arcade (10)
+### Arcade (11)
 
 - [DayBrix](https://vole.wtf/daybrix) - Daily tetris-style falling blocks game.
 - [Flipsies](https://www.flipsies.dev) - Flip the objects so that they land upright on the target.
@@ -90,6 +90,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Squishy Billiards](https://squishybilliards.com) - A daily Pool/Billiards game with special ball types. Avoid the balls with the caution triangle, sink the rest.
 - [Stackdle](https://stackdle.dev) - Build the tallest stack of shapes without it falling over.
 - [Tiltanic](https://tiltanic.com) - Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.
+- [Ump's Count](https://umpscount.co) - You're a baseball umpire, call each pitch a Ball or Strike.
 - [Wantedle](https://wantedle.com) - Find the 'WANTED' character among all of the moving characters on the screen.
 
 ### Card/Board Games (23)
@@ -264,7 +265,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Yeardle](https://histordle.com/yeardle) - Guess the year based on the given historical events of that year.
 - [Yearly Daily](https://coffeefirst.games/yearly-daily) - Guess the year of each of these events that all happened today's month and day.
 
-### Math/Logic (72)
+### Math/Logic (74)
 
 - [3Doku](https://www.andrewt.net/puzzles/3doku/) - 3D Sudoku on a cube using the numbers 1 to 16.
 - [Bells & Whistles](https://puzzmallow.com/bells) - Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
@@ -308,6 +309,7 @@ This will update the `./docs` directory with a new build of the site.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
 - [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
+- [Number Salad](https://numbersalad.com) - Trace the numbers to form each of target values. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
 - [Number Waffle](https://wafflegame.net/numberwaffle) - Swap numbers so that each row and column contains the numbers 1 through 7.
 - [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
 - [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
@@ -323,6 +325,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Primel](https://converged.yt/primel) - Guess the 5-digit prime number in six guesses or less.
 - [Puzzmo - Memoku](https://www.puzzmo.com/play/memoku) - A daily sudoku game where you match numbers instead of entering them.
 - [Puzzmo - Weather Memoku](https://www.puzzmo.com/play/weather-memoku) - Fill out grid by finding matching tiles. Each row and column have the same number of each tile.
+- [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/) - Rearrange the numbers and operations so that each expression equals the value above it.
 - [QueenSweep](https://playqueensweep.com) - Find all 8 hidden queens using the number clues.
 - [Refiner](https://nibble.games/refiner/) - Refine the numbers in the grid by grouping them based on each of the requirements.
 - [regexle.com](https://regexle.com) - Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.
@@ -455,7 +458,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Squigdle](https://squigdle.com) - Arrange the squiggles, then doodle around them to make a piece of art. Then name it and see what others drew!
 - [WikiRNG](https://wikirng.com) - Roll a random Wikipedia article and score points based on its properties.
 
-### Science/Nature (15)
+### Science/Nature (16)
 
 - [Birdie Game](https://birdiegame.net) - Guess the bird from cropped images and audio.
 - [Birdle](https://www.play-birdle.com) - Identify today's bird in 6 guesses or less.
@@ -472,6 +475,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Radiordle](https://www.radiordle.org) - Make the correct diagnosis based on the medical image and hints provided.
 - [Stardle](https://stardlegame.github.io/stardle) - Wordle except the secret word is related to Astronomy in some way.
 - [Wildlife Sudoku](https://flagdoku.com/wildlife.html) - Guess 9 animals that properly fill in the grid.
+- [ZoomZoo](https://zoomzoo.org) - Guess today's animal based on a zoomed in picture.
 
 ### Shapes/Patterns (32)
 
@@ -508,7 +512,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Triplets](https://www.tripletgame.com) - Find as many triplets as you can in 3 minutes. A triplet is a set of 3 cards whose attributes are either all the same or all different.
 - [VideoPuzzle](https://videopuzzle.org) - Swap tiles to unscramble the puzzle of a looping short video.
 
-### Sports (26)
+### Sports (28)
 
 - [Basketball 5](https://basketball-5.com) - A collection of daily games related to basketball.
 - [Batter Up](https://www.batter-up.app) - Based on a silhouette video of their batting stance, guess the MLB player.
@@ -528,16 +532,18 @@ This will update the `./docs` directory with a new build of the site.
 - [Immaculate Grid: Women's Basketball](https://www.sports-reference.com/immaculate-grid/basketball/womens) - Fill out the grid with women's basketball players matching the criteria of each cell's row and column.
 - [Mcbirdle](https://kendisc.com/mcbirdle) - Professional disc golfer guessing game.
 - [MLB Pickle](https://www.mlbpickle.com) - Guess today's mystery MLB player within nine guesses.
+- [NYT Connections: Soccer Edition](https://www.nytimes.com/athletic/connections-soccer-edition/) - Group soccer terms that share a common thread.
 - [NYT Connections: Sports Edition](https://www.nytimes.com/athletic/connections-sports-edition) - Group sports terms that share a common thread.
 - [Poeltl](https://poeltl.nbpa.com) - Guess the NBA player in 8 guesses.
 - [Puckdoku](https://www.puckdoku.com) - Fill out the grid with hockey players matching the criteria of each cell's row and column.
 - [StatPad Game](https://www.statpadgame.com) - Select MLB players to maximize your score given today's stat category and row requirements.
+- [Strands: Sports Edition](https://www.nytimes.com/athletic/strands-sports-edition/) - Find the sports-related words and uncover today's theme.
 - [Time Machine (MLB)](https://boxscore.email/games/time-machine) - Guess the MLB season based on a single game's box score.
 - [Weddle](https://www.weddlegame.com) - Guess the NFL player within 8 guesses.
 - [Worpel](https://playworpel.com) - Guess the player in the Australian Football League (AFL).
 - [WrestlePlay](https://wrestleplay.com) - A collection of daily games related to wrestling.
 
-### Trivia (39)
+### Trivia (40)
 
 - [Brainer](https://gamebunny.app/brainer) - A weekday quiz show with creative questions from several categories.
 - [Catfishing](https://catfishing.net) - Guess the Wikipedia article by its categories. 10 rounds per day.
@@ -558,6 +564,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Krillion](https://krillion.io) - Dive as deep as you can by giving rare answers to each trivia question.
 - [New Yorker - Catalogues](https://www.newyorker.com/puzzles-and-games-dept/catalogues) - Arrange the items into the correct order in 5 guesses.
 - [On the Record](https://www.washingtonpost.com/news-quiz) - Answer the question based on the given quote, Monday through Thursday. Every Friday, you get 10 questions that will last through the weekend.
+- [Ordeno](https://ordeno.ws/en/daily) - Put the items in order, one by one. Every day is a new category.
 - [Panigma](https://panigma.fr) - Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.
 - [pedantle](https://pedantle.certitudes.org) - Find the secret Wikipedia page by revealing the words in its introduction.
 - [PopCultured](https://histordle.com/popcultured) - Guess the year given three pop culture items released that year.
@@ -699,8 +706,9 @@ This will update the `./docs` directory with a new build of the site.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 - [Weather Darts](http://www.weatherdarts.com) - Guess cities whose current temperatures  add up to the daily target. If you go over, you bust!
 
-### Words (250)
+### Words (253)
 
+- [18 Words](https://pzlgames.com/games/18words/) - Unscramble 18 words, one at a time. You have 30 seconds per word.
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
 - [4 x 3](https://www.hankgreen.com/fourbythree/) - Group the words into 4 categories of 3 words apiece. One word is shared by each group.
 - [7 Little Words](https://7littlewords.com/7lw) - Combine tiles to create words matching the clues, 5 rounds everyday
@@ -837,6 +845,8 @@ This will update the `./docs` directory with a new build of the site.
 - [Puzzmo - Crossword](https://www.puzzmo.com/play/crossword) - Crosswords without getting stuck.
 - [Puzzmo - Spelltower](https://www.puzzmo.com/play/spelltower) - Find words to clear tiles in the falling grid.
 - [Puzzmo - Typeshift](https://www.puzzmo.com/play/typeshift) - Slide columns of letters to make words, using all of the letters along the way.
+- [Pyragrams](https://www.pyralinks.com/puzzle/pyragrams/) - Rearrange the words in the tree so that each connection forms a common two-word phrase.
+- [Pyraphemes](https://www.pyralinks.com/puzzle/pyraphemes/) - Rearrange the fragments so that each connection forms a word.
 - [Quickflip](https://puzzmallow.com/quickflip) - Flip the tiles to make an 8 letter word. Two words are possible, but only one is the correct answer.
 - [Quintessential](https://quintessential.fun) - Solve each of the 5 horizontal words in as few swaps as possible.
 - [Quizmoji](https://quizmoji.com) - Answer each clue with pairs of emojis.

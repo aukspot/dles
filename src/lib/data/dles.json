@@ -1,5 +1,15 @@
 [
   {
+    "name": "18 Words",
+    "url": "https://pzlgames.com/games/18words/",
+    "description": "Unscramble 18 words, one at a time. You have 30 seconds per word.",
+    "category": "Words",
+    "themes": [
+      "Anagrams"
+    ],
+    "id": 903
+  },
+  {
     "name": "23 Words",
     "url": "https://wordnerd.co/23words",
     "description": "Unscramble 23 words, one by one, without running out of time.",
@@ -3592,6 +3602,13 @@
     "id": 255
   },
   {
+    "name": "Number Salad",
+    "url": "https://numbersalad.com",
+    "description": "Trace the numbers to form each of target values. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.",
+    "category": "Math/Logic",
+    "id": 904
+  },
+  {
     "name": "Number Waffle",
     "url": "https://wafflegame.net/numberwaffle",
     "description": "Swap numbers so that each row and column contains the numbers 1 through 7.",
@@ -3621,6 +3638,16 @@
       "Grouping"
     ],
     "id": 258
+  },
+  {
+    "name": "NYT Connections: Soccer Edition",
+    "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+    "description": "Group soccer terms that share a common thread.",
+    "category": "Sports",
+    "themes": [
+      "Soccer"
+    ],
+    "id": 905
   },
   {
     "name": "NYT Connections: Sports Edition",
@@ -3766,6 +3793,13 @@
       "Word Chains"
     ],
     "id": 271
+  },
+  {
+    "name": "Ordeno",
+    "url": "https://ordeno.ws/en/daily",
+    "description": "Put the items in order, one by one. Every day is a new category.",
+    "category": "Trivia",
+    "id": 906
   },
   {
     "name": "Originle",
@@ -4295,6 +4329,33 @@
     "description": "Fill out grid by finding matching tiles. Each row and column have the same number of each tile.",
     "category": "Math/Logic",
     "id": 305
+  },
+  {
+    "name": "Pyragrams",
+    "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+    "description": "Rearrange the words in the tree so that each connection forms a common two-word phrase.",
+    "category": "Words",
+    "themes": [
+      "Word Chains"
+    ],
+    "id": 907
+  },
+  {
+    "name": "Pyraphemes",
+    "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+    "description": "Rearrange the fragments so that each connection forms a word.",
+    "category": "Words",
+    "themes": [
+      "Rearranging"
+    ],
+    "id": 908
+  },
+  {
+    "name": "Pyrithmetic",
+    "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+    "description": "Rearrange the numbers and operations so that each expression equals the value above it.",
+    "category": "Math/Logic",
+    "id": 909
   },
   {
     "name": "QueenSweep",
@@ -5279,6 +5340,13 @@
     "id": 768
   },
   {
+    "name": "Strands: Sports Edition",
+    "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+    "description": "Find the sports-related words and uncover today's theme.",
+    "category": "Sports",
+    "id": 910
+  },
+  {
     "name": "Streetfighterdle",
     "url": "https://streetfighterdle.net",
     "description": "Guess the daily Street Fighter character in as few tries as possible.",
@@ -5880,6 +5948,16 @@
     "description": "A collection of daily guessing games related to Umamusume.",
     "category": "Video Games",
     "id": 635
+  },
+  {
+    "name": "Ump's Count",
+    "url": "https://umpscount.co",
+    "description": "You're a baseball umpire, call each pitch a Ball or Strike.",
+    "category": "Arcade",
+    "themes": [
+      "Baseball"
+    ],
+    "id": 911
   },
   {
     "name": "Uncrossy",
@@ -6637,5 +6715,15 @@
     "description": "Guess the video game from the zoomed-in screenshot.",
     "category": "Video Games",
     "id": 454
+  },
+  {
+    "name": "ZoomZoo",
+    "url": "https://zoomzoo.org",
+    "description": "Guess today's animal based on a zoomed-in picture.",
+    "category": "Science/Nature",
+    "themes": [
+      "Animals"
+    ],
+    "id": 912
   }
 ]

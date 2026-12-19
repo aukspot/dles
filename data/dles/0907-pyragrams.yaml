@@ -1,0 +1,11 @@
+id: 907
+name: Pyragrams
+url: https://www.pyralinks.com/puzzle/pyragrams/
+description: Rearrange the words in the tree so that each connection forms a common two-word phrase.
+category: Words
+themes:
+- Word Chains
+status: active
+history:
+- date: '2026-12-19'
+  event: added
