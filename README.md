@@ -309,7 +309,7 @@ This will update the `./docs` directory with a new build of the site.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
 - [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
-- [Number Salad](https://numbersalad.com) - Trace the numbers to form each of target values. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
+- [Number Salad](https://numbersalad.com) - Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
 - [Number Waffle](https://wafflegame.net/numberwaffle) - Swap numbers so that each row and column contains the numbers 1 through 7.
 - [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
 - [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
