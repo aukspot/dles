@@ -43,6 +43,9 @@ jobs:
         
       - name: Build site
         run: npm run build
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
         
       - name: Commit all changed files back to the repository
         uses: stefanzweifel/git-auto-commit-action@v5
