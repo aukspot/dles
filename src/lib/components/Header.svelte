@@ -36,7 +36,6 @@
 
   const navItems = [
     { label: "Home", href: "/", icon: "home", routes: ["/"] },
-    { label: "About", href: "/about/", icon: "info", routes: ["/about"] },
     {
       label: "Favorites",
       href: "/favorites/",
@@ -55,6 +54,7 @@
       icon: "grid",
       routes: ["/categories", "/categories/[slug]"],
     },
+    { label: "About", href: "/about/", icon: "info", routes: ["/about"] },
   ]
   // Desktop has room for Blog in the bar; on mobile it's in the menu.
   // Archived lives in the menu (More / hamburger) and the footer.

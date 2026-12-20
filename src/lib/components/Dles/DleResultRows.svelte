@@ -149,7 +149,7 @@
   }
 
   .row {
-    @apply relative flex items-center p-2 pr-3 transition-colors odd:bg-colorCardC
+    @apply relative flex items-center p-3.5 pr-3 transition-colors odd:bg-colorCardC
            even:bg-colorCardB;
     min-height: 2rem;
   }

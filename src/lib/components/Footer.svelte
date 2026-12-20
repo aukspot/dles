@@ -21,7 +21,7 @@
       title: "Help out",
       color: "green",
       links: [
-        { label: "Suggest a game", href: SITE_LINKS.suggest, external: true },
+        { label: "Suggest a dle", href: SITE_LINKS.suggest, external: true },
         { label: "Report a bug", href: SITE_LINKS.bug, external: true },
         { label: "Give feedback", href: SITE_LINKS.feedback, external: true },
         { label: "Donate on Ko-fi", href: SITE_LINKS.kofi, external: true },

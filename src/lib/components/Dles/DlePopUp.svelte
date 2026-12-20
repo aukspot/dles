@@ -67,12 +67,25 @@
     await tick()
     if (!shotEl || !popupEl) return
     shotCleanup = autoUpdate(popupEl, shotEl, () => {
+      const viewport = {
+        x: 0,
+        y: 0,
+        width: window.innerWidth,
+        height: window.innerHeight,
+      }
       computePosition(popupEl, shotEl, {
         placement: "right-start",
         middleware: [
           offset(6),
-          flip({ fallbackPlacements: ["left-start", "bottom", "top"] }),
-          shift({ padding: 10, crossAxis: true }),
+          flip({
+            boundary: viewport,
+            fallbackPlacements: ["left-start", "bottom", "top"],
+          }),
+          shift({
+            boundary: viewport,
+            padding: 10,
+            crossAxis: true,
+          }),
         ],
       }).then(({ x, y, placement }) => {
         shotOrigin = ORIGINS[placement.split("-")[0]]

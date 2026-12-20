@@ -11,7 +11,7 @@
   $: lastUpdated = $changelog[0]?.date
 
   const helpLinks = [
-    { label: "Suggest a game", href: SITE_LINKS.suggest },
+    { label: "Suggest a dle", href: SITE_LINKS.suggest },
     { label: "Report a bug", href: SITE_LINKS.bug },
     { label: "Give feedback", href: SITE_LINKS.feedback },
     { label: "Donate on Ko-fi", href: SITE_LINKS.kofi },

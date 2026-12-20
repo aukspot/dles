@@ -31,6 +31,10 @@
 
   const PADDING = 10
 
+  function viewportRect() {
+    return { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight }
+  }
+
   function clamp(value, size, viewport) {
     return Math.max(PADDING, Math.min(value, viewport - size - PADDING))
   }
@@ -72,12 +76,13 @@
     if (!anchored) return
     let chosen = null
     return autoUpdate(referenceEl, el, () => {
+      const bounds = { boundary: viewportRect(), padding: PADDING }
       computePosition(referenceEl, el, {
         placement: chosen ?? placement,
         middleware: [
           offset(gap),
-          ...(chosen ? [] : [flip()]),
-          shift({ padding: 10, crossAxis: true }),
+          ...(chosen ? [] : [flip(bounds)]),
+          shift({ ...bounds, crossAxis: true }),
         ],
       }).then((result) => {
         chosen ??= result.placement

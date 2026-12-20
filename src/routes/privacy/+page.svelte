@@ -6,7 +6,7 @@
 <div>
   <h1>Privacy Policy</h1>
   <p class="updated">
-    Last updated: <time datetime="2026-12-08">December 8, 2026</time>
+    Last updated: <time datetime="2026-12-19">December 19, 2026</time>
   </p>
 
   <section>
@@ -20,11 +20,11 @@
   <section>
     <h2>Data Stored on Your Device</h2>
     <p>
-      Your favorites, play history, and settings are saved in your browser's
-      local storage. Unless you sign in, this data never leaves your device and
-      is deleted when you clear your browser data. You can optionally export
-      your favorites to transfer them between devices, this is done via
-      copy/paste or download/upload of a simple text file.
+      Your favorites, play history, custom links, hidden dles, and settings are
+      saved in your browser's local storage. Unless you sign in, this data never
+      leaves your device and is deleted when you clear your browser data. You
+      can optionally export your favorites to transfer them between devices,
+      this is done via copy/paste or download/upload of a simple text file.
     </p>
   </section>
 
