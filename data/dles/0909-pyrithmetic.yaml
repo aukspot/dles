@@ -2,7 +2,7 @@ id: 909
 name: Pyrithmetic
 url: https://www.pyralinks.com/puzzle/pyrithmetic/
 description: Rearrange the numbers and operations so that each expression equals the value above it.
-category: Math/Logic
+category: Math
 status: active
 history:
 - date: '2026-12-19'
