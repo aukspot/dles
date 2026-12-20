@@ -1,0 +1,9 @@
+id: 898
+name: Daily Salami
+url: https://dailysalami.com
+description: Figure out what the 3D object is based on its 2D slice.
+category: Shapes/Patterns
+status: active
+history:
+- date: '2026-12-08'
+  event: added

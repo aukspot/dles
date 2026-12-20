@@ -1,21 +1,45 @@
 [
   {
-    "name": "Dot Hopper",
-    "url": "https://dothopper.com",
-    "id": 880,
-    "date_added": "2026-11-15"
+    "name": "18 Words",
+    "url": "https://pzlgames.com/games/18words/",
+    "id": 903,
+    "date_added": "2026-12-19"
   },
   {
-    "name": "Factual",
-    "url": "https://playfactual.com",
-    "id": 881,
-    "date_added": "2026-11-15"
+    "name": "Albumdle",
+    "url": "https://statt-land-song.ch/albumdle",
+    "id": 895,
+    "date_added": "2026-11-29"
+  },
+  {
+    "name": "Badly Drawn",
+    "url": "https://badlydrawn.com",
+    "id": 897,
+    "date_added": "2026-12-08"
+  },
+  {
+    "name": "Daily Salami",
+    "url": "https://dailysalami.com",
+    "id": 898,
+    "date_added": "2026-12-08"
+  },
+  {
+    "name": "Frogscotch",
+    "url": "https://frognoggin.com/games/frogscotch/today/",
+    "id": 899,
+    "date_added": "2026-12-08"
   },
   {
     "name": "Huedle",
     "url": "https://www.huedle.uk",
     "id": 888,
     "date_added": "2026-11-22"
+  },
+  {
+    "name": "Jinxed Daily Brew",
+    "url": "https://jinxed.party",
+    "id": 894,
+    "date_added": "2026-11-29"
   },
   {
     "name": "Letterrankd",
@@ -30,10 +54,10 @@
     "date_added": "2026-11-22"
   },
   {
-    "name": "LRNGdle",
-    "url": "https://lrngdle.com",
-    "id": 882,
-    "date_added": "2026-11-15"
+    "name": "Middle Word",
+    "url": "https://pzlgames.com/games/middleword/",
+    "id": 900,
+    "date_added": "2026-12-08"
   },
   {
     "name": "Movie Timeliner",
@@ -48,6 +72,36 @@
     "date_added": "2026-11-22"
   },
   {
+    "name": "Number Salad",
+    "url": "https://numbersalad.com",
+    "id": 904,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Number Waffle",
+    "url": "https://wafflegame.net/numberwaffle",
+    "id": 901,
+    "date_added": "2026-12-08"
+  },
+  {
+    "name": "NYT Connections: Soccer Edition",
+    "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+    "id": 905,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Ohrwurmdle",
+    "url": "https://statt-land-song.ch/ohrwurmdle",
+    "id": 896,
+    "date_added": "2026-11-29"
+  },
+  {
+    "name": "Ordeno",
+    "url": "https://ordeno.ws/en/daily",
+    "id": 906,
+    "date_added": "2026-12-19"
+  },
+  {
     "name": "Panigma",
     "url": "https://panigma.fr",
     "id": 887,
@@ -60,21 +114,51 @@
     "date_added": "2026-11-22"
   },
   {
-    "name": "Sporcle - Boxed In",
-    "url": "https://www.sporcle.com/boxed-in/play",
-    "id": 883,
-    "date_added": "2026-11-15"
+    "name": "Pyragrams",
+    "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+    "id": 907,
+    "date_added": "2026-12-19"
   },
   {
-    "name": "Squigdle",
-    "url": "https://squigdle.com",
-    "id": 884,
-    "date_added": "2026-11-15"
+    "name": "Pyraphemes",
+    "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+    "id": 908,
+    "date_added": "2026-12-19"
   },
   {
-    "name": "Tower of Questions",
-    "url": "https://towerofquestions.com",
-    "id": 885,
-    "date_added": "2026-11-15"
+    "name": "Pyrithmetic",
+    "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+    "id": 909,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Rhyme and Reason",
+    "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+    "id": 902,
+    "date_added": "2026-12-08"
+  },
+  {
+    "name": "Strands: Sports Edition",
+    "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+    "id": 910,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Ump's Count",
+    "url": "https://umpscount.co",
+    "id": 911,
+    "date_added": "2026-12-19"
+  },
+  {
+    "name": "Uncrossy",
+    "url": "https://uncrossy.com",
+    "id": 893,
+    "date_added": "2026-11-29"
+  },
+  {
+    "name": "ZoomZoo",
+    "url": "https://zoomzoo.org",
+    "id": 912,
+    "date_added": "2026-12-19"
   }
 ]

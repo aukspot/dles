@@ -1,0 +1,12 @@
+id: 893
+name: Uncrossy
+url: https://uncrossy.com
+description: Uncross words in the grid to build new words, eventually clearing the board.
+category: Words
+themes:
+- Word Searches
+- Rearranging
+status: active
+history:
+- date: '2026-11-29'
+  event: added

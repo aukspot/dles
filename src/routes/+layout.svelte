@@ -220,7 +220,12 @@
   const KEEP_ADS_ROUTES = new Set(["/games/[slug]"])
   let adsShowing = false
 
-  afterNavigate(() => {
+  afterNavigate(({ from }) => {
+    if (!from) {
+      sidebarZonesRegistered = !adFree
+      adsShowing = !adFree
+      return
+    }
     const fusetag = getFusetag()
     const keepAds = KEEP_ADS_ROUTES.has($page.route.id ?? "")
     fusetag.que.push(() => {

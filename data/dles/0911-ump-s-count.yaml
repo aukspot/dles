@@ -1,0 +1,11 @@
+id: 911
+name: Ump's Count
+url: https://umpscount.com
+description: You're a baseball umpire, call each pitch a Ball or Strike.
+category: Arcade
+themes:
+- Baseball
+status: active
+history:
+- date: '2026-12-19'
+  event: added

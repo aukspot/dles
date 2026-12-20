@@ -1,0 +1,9 @@
+id: 895
+name: Albumdle
+url: https://statt-land-song.ch/albumdle
+description: Guess the album, artist, and release year of today's album cover.
+category: Music
+status: active
+history:
+- date: '2026-11-29'
+  event: added

@@ -1,0 +1,11 @@
+id: 903
+name: 18 Words
+url: https://pzlgames.com/games/18words/
+description: Unscramble 18 words, one at a time. You have 30 seconds per word.
+category: Words
+themes:
+- Anagrams
+status: active
+history:
+- date: '2026-12-19'
+  event: added

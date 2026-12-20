@@ -1,0 +1,11 @@
+id: 908
+name: Pyraphemes
+url: https://www.pyralinks.com/puzzle/pyraphemes/
+description: Rearrange the fragments so that each connection forms a word.
+category: Words
+themes:
+- Rearranging
+status: active
+history:
+- date: '2026-12-19'
+  event: added

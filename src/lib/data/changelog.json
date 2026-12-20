@@ -1,5 +1,123 @@
 [
   {
+    "date": "2026-12-19",
+    "dles added": [
+      {
+        "name": "18 Words",
+        "url": "https://pzlgames.com/games/18words/",
+        "id": 903
+      },
+      {
+        "name": "Number Salad",
+        "url": "https://numbersalad.com",
+        "id": 904
+      },
+      {
+        "name": "NYT Connections: Soccer Edition",
+        "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+        "id": 905
+      },
+      {
+        "name": "Ordeno",
+        "url": "https://ordeno.ws/en/daily",
+        "id": 906
+      },
+      {
+        "name": "Pyragrams",
+        "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+        "id": 907
+      },
+      {
+        "name": "Pyraphemes",
+        "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+        "id": 908
+      },
+      {
+        "name": "Pyrithmetic",
+        "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+        "id": 909
+      },
+      {
+        "name": "Strands: Sports Edition",
+        "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+        "id": 910
+      },
+      {
+        "name": "Ump's Count",
+        "url": "https://umpscount.co",
+        "id": 911
+      },
+      {
+        "name": "ZoomZoo",
+        "url": "https://zoomzoo.org",
+        "id": 912
+      }
+    ],
+    "description": "Add 10 dles. "
+  },
+  {
+    "date": "2026-12-08",
+    "dles added": [
+      {
+        "name": "Badly Drawn",
+        "url": "https://badlydrawn.com",
+        "id": 897
+      },
+      {
+        "name": "Daily Salami",
+        "url": "https://dailysalami.com",
+        "id": 898
+      },
+      {
+        "name": "Frogscotch",
+        "url": "https://frognoggin.com/games/frogscotch/today/",
+        "id": 899
+      },
+      {
+        "name": "Middle Word",
+        "url": "https://pzlgames.com/games/middleword/",
+        "id": 900
+      },
+      {
+        "name": "Number Waffle",
+        "url": "https://wafflegame.net/numberwaffle",
+        "id": 901
+      },
+      {
+        "name": "Rhyme and Reason",
+        "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+        "id": 902
+      }
+    ],
+    "description": "Add 6 dles. "
+  },
+  {
+    "date": "2026-11-29",
+    "dles added": [
+      {
+        "name": "Albumdle",
+        "url": "https://statt-land-song.ch/albumdle",
+        "id": 895
+      },
+      {
+        "name": "Jinxed Daily Brew",
+        "url": "https://jinxed.party",
+        "id": 894
+      },
+      {
+        "name": "Ohrwurmdle",
+        "url": "https://statt-land-song.ch/ohrwurmdle",
+        "id": 896
+      },
+      {
+        "name": "Uncrossy",
+        "url": "https://uncrossy.com",
+        "id": 893
+      }
+    ],
+    "description": "Add 4 dles. "
+  },
+  {
     "date": "2026-11-22",
     "dles added": [
       {

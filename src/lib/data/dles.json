@@ -1,5 +1,15 @@
 [
   {
+    "name": "18 Words",
+    "url": "https://pzlgames.com/games/18words/",
+    "description": "Unscramble 18 words, one at a time. You have 30 seconds per word.",
+    "category": "Words",
+    "themes": [
+      "Anagrams"
+    ],
+    "id": 903
+  },
+  {
     "name": "23 Words",
     "url": "https://wordnerd.co/23words",
     "description": "Unscramble 23 words, one by one, without running out of time.",
@@ -152,12 +162,14 @@
     "url": "https://muhashi.com/aita-guesser/",
     "description": "Guess the verdict of Reddit AITA posts.",
     "category": "Miscellaneous",
-    "themes": [
-      "Internet"
-    ],
-    "id": 567,
-    "screenshot": "/screenshots/0567-aita-guesser.webp",
-    "added": "2025-12-11"
+    "id": 567
+  },
+  {
+    "name": "Albumdle",
+    "url": "https://statt-land-song.ch/albumdle",
+    "description": "Guess the album, artist, and release year of today's album cover.",
+    "category": "Music",
+    "id": 895
   },
   {
     "name": "Alphalock",
@@ -326,12 +338,14 @@
     "url": "https://tumblecricket.net/Baddle/",
     "description": "A roguelike where you guess the arrangement of two armies on a battlefield, in Wordle-like fashion. Best played on desktop.",
     "category": "Miscellaneous",
-    "themes": [
-      "Roguelikes"
-    ],
-    "id": 658,
-    "screenshot": "/screenshots/0658-baddle.webp",
-    "added": "2026-02-07"
+    "id": 658
+  },
+  {
+    "name": "Badly Drawn",
+    "url": "https://badlydrawn.com",
+    "description": "Do your best to recreate today's drawing.",
+    "category": "Novelty",
+    "id": 897
   },
   {
     "name": "Balatrodle",
@@ -1778,12 +1792,14 @@
     "url": "https://dailyrinds.com",
     "description": "Guess the daily mystery cheese.",
     "category": "Food",
-    "themes": [
-      "Cheese"
-    ],
-    "id": 588,
-    "screenshot": "/screenshots/0588-daily-rinds.webp",
-    "added": "2025-12-20"
+    "id": 588
+  },
+  {
+    "name": "Daily Salami",
+    "url": "https://dailysalami.com",
+    "description": "Figure out what the 3D object is based on its 2D slice.",
+    "category": "Shapes/Patterns",
+    "id": 898
   },
   {
     "name": "Daily Tens",
@@ -2744,12 +2760,14 @@
     "url": "https://fridgle.net",
     "description": "Create a daily message using magnet-style words you might find on a fridge.",
     "category": "Novelty",
-    "themes": [
-      "Creative"
-    ],
-    "id": 811,
-    "screenshot": "/screenshots/0811-fridgle.webp",
-    "added": "2026-08-26"
+    "id": 811
+  },
+  {
+    "name": "Frogscotch",
+    "url": "https://frognoggin.com/games/frogscotch/today/",
+    "description": "Rotate the frogs so that they jump on top of each other, causing them to disappear.",
+    "category": "Math/Logic",
+    "id": 899
   },
   {
     "name": "Fusele",
@@ -3857,12 +3875,14 @@
     "url": "https://jingle.rs",
     "description": "Place the OldSchool RuneScape song on the in-game map to where you would hear it, 5 rounds daily.",
     "category": "Video Games",
-    "themes": [
-      "RuneScape"
-    ],
-    "id": 532,
-    "screenshot": "/screenshots/0532-jingle-rs.webp",
-    "added": "2025-10-19"
+    "id": 532
+  },
+  {
+    "name": "Jinxed Daily Brew",
+    "url": "https://jinxed.party",
+    "description": "Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press \"Daily Brew\" for today's game.",
+    "category": "Trivia",
+    "id": 894
   },
   {
     "name": "Jojodle",
@@ -4842,12 +4862,14 @@
     "url": "https://metazooa.com",
     "description": "Guess animals to see where they share common ancestors with the mystery animal, eventually guessing the mystery animal.",
     "category": "Science/Nature",
-    "themes": [
-      "Animals"
-    ],
-    "id": 226,
-    "screenshot": "/screenshots/0226-metazooa.webp",
-    "added": "2024-02-13"
+    "id": 226
+  },
+  {
+    "name": "Middle Word",
+    "url": "https://pzlgames.com/games/middleword/",
+    "description": "Guess the word that is alphabetically in the middle of the two starting words.",
+    "category": "Words",
+    "id": 900
   },
   {
     "name": "Minecraftle",
@@ -5461,13 +5483,22 @@
     "name": "Number Island",
     "url": "https://numberisland.com",
     "description": "Divide the number board into islands that match the target sums.",
-    "category": "Math",
-    "themes": [
-      "Sum Puzzles"
-    ],
-    "id": 255,
-    "screenshot": "/screenshots/0255-number-island.webp",
-    "added": "2024-11-24"
+    "category": "Math/Logic",
+    "id": 255
+  },
+  {
+    "name": "Number Salad",
+    "url": "https://numbersalad.com",
+    "description": "Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.",
+    "category": "Math/Logic",
+    "id": 904
+  },
+  {
+    "name": "Number Waffle",
+    "url": "https://wafflegame.net/numberwaffle",
+    "description": "Swap numbers so that each row and column contains the numbers 1 through 7.",
+    "category": "Math/Logic",
+    "id": 901
   },
   {
     "name": "Numble",
@@ -5504,9 +5535,17 @@
     "themes": [
       "Grouping"
     ],
-    "id": 258,
-    "screenshot": "/screenshots/0258-nyt-connections.webp",
-    "added": "2024-02-13"
+    "id": 258
+  },
+  {
+    "name": "NYT Connections: Soccer Edition",
+    "url": "https://www.nytimes.com/athletic/connections-soccer-edition/",
+    "description": "Group soccer terms that share a common thread.",
+    "category": "Sports",
+    "themes": [
+      "Soccer"
+    ],
+    "id": 905
   },
   {
     "name": "NYT Connections: Sports Edition",
@@ -5646,13 +5685,14 @@
     "url": "https://oec.world/en/games/tradle",
     "description": "Guess the country by its exports.",
     "category": "Geography",
-    "themes": [
-      "Countries",
-      "Statistics"
-    ],
-    "id": 267,
-    "screenshot": "/screenshots/0267-oec-tradle.webp",
-    "added": "2024-02-13"
+    "id": 267
+  },
+  {
+    "name": "Ohrwurmdle",
+    "url": "https://statt-land-song.ch/ohrwurmdle",
+    "description": "Starting from a split-second clip, guess the artist, title, and year of today's song.",
+    "category": "Music",
+    "id": 896
   },
   {
     "name": "Omiword",
@@ -5736,9 +5776,14 @@
     "themes": [
       "Word Chains"
     ],
-    "id": 271,
-    "screenshot": "/screenshots/0271-orbits.webp",
-    "added": "2024-07-20"
+    "id": 271
+  },
+  {
+    "name": "Ordeno",
+    "url": "https://ordeno.ws/en/daily",
+    "description": "Put the items in order, one by one. Every day is a new category.",
+    "category": "Trivia",
+    "id": 906
   },
   {
     "name": "Originle",
@@ -6491,13 +6536,35 @@
     "name": "Puzzmo - Weather Memoku",
     "url": "https://www.puzzmo.com/play/weather-memoku",
     "description": "Fill out grid by finding matching tiles. Each row and column have the same number of each tile.",
-    "category": "Logic",
+    "category": "Math/Logic",
+    "id": 305
+  },
+  {
+    "name": "Pyragrams",
+    "url": "https://www.pyralinks.com/puzzle/pyragrams/",
+    "description": "Rearrange the words in the tree so that each connection forms a common two-word phrase.",
+    "category": "Words",
     "themes": [
-      "Grid Logic"
+      "Word Chains"
     ],
-    "id": 305,
-    "screenshot": "/screenshots/0305-puzzmo-weather-memoku.webp",
-    "added": "2025-06-11"
+    "id": 907
+  },
+  {
+    "name": "Pyraphemes",
+    "url": "https://www.pyralinks.com/puzzle/pyraphemes/",
+    "description": "Rearrange the fragments so that each connection forms a word.",
+    "category": "Words",
+    "themes": [
+      "Rearranging"
+    ],
+    "id": 908
+  },
+  {
+    "name": "Pyrithmetic",
+    "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
+    "description": "Rearrange the numbers and operations so that each expression equals the value above it.",
+    "category": "Math/Logic",
+    "id": 909
   },
   {
     "name": "QueenSweep",
@@ -6876,9 +6943,17 @@
     "themes": [
       "Rearranging"
     ],
-    "id": 644,
-    "screenshot": "/screenshots/0644-rewordio.webp",
-    "added": "2026-01-23"
+    "id": 644
+  },
+  {
+    "name": "Rhyme and Reason",
+    "url": "https://www.merriam-webster.com/games/rhyme-and-reason",
+    "description": "Solve each clue by finding two words that combine to form the answer. One just rhymes, the other uses its meaning. Don't skip the tutorial.",
+    "category": "Words",
+    "themes": [
+      "Clues"
+    ],
+    "id": 902
   },
   {
     "name": "Rhyme Time",
@@ -7925,12 +8000,14 @@
     "url": "https://booksleuth.club/storysleuth/",
     "description": "Guess the name of the book based on a short summary. More info is given after each guess.",
     "category": "Miscellaneous",
-    "themes": [
-      "Books/Literature"
-    ],
-    "id": 768,
-    "screenshot": "/screenshots/0768-story-sleuth.webp",
-    "added": "2026-05-22"
+    "id": 768
+  },
+  {
+    "name": "Strands: Sports Edition",
+    "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
+    "description": "Find the sports-related words and uncover today's theme.",
+    "category": "Sports",
+    "id": 910
   },
   {
     "name": "Streetfighterdle",
@@ -8831,12 +8908,28 @@
     "url": "https://umadle.net",
     "description": "A collection of daily guessing games related to Umamusume.",
     "category": "Video Games",
+    "id": 635
+  },
+  {
+    "name": "Ump's Count",
+    "url": "https://umpscount.com",
+    "description": "You're a baseball umpire, call each pitch a Ball or Strike.",
+    "category": "Arcade",
     "themes": [
-      "Umamusume"
+      "Baseball"
     ],
-    "id": 635,
-    "screenshot": "/screenshots/0635-umadle.webp",
-    "added": "2026-01-11"
+    "id": 911
+  },
+  {
+    "name": "Uncrossy",
+    "url": "https://uncrossy.com",
+    "description": "Uncross words in the grid to build new words, eventually clearing the board.",
+    "category": "Words",
+    "themes": [
+      "Word Searches",
+      "Rearranging"
+    ],
+    "id": 893
   },
   {
     "name": "Underline",
@@ -9881,12 +9974,16 @@
     "url": "https://zoomout.videoludid.com",
     "description": "Guess the video game from the zoomed-in screenshot.",
     "category": "Video Games",
+    "id": 454
+  },
+  {
+    "name": "ZoomZoo",
+    "url": "https://zoomzoo.org",
+    "description": "Guess today's animal based on a zoomed-in picture.",
+    "category": "Science/Nature",
     "themes": [
-      "Any games",
-      "Screenshots/Art"
+      "Animals"
     ],
-    "id": 454,
-    "screenshot": "/screenshots/0454-zoomout.webp",
-    "added": "2025-04-02"
+    "id": 912
   }
 ]

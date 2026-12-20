@@ -1,5 +1,49 @@
 # Changelog - The Dles
 
+## 2026-12-19
+
+Add 10 dles. 
+
+dles added: 
+|    | name                                                                                            | url                                                                                                                          |   id |
+|---:|:------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------|-----:|
+|  1 | [18 Words](https://pzlgames.com/games/18words/)                                                 | [https://pzlgames.com/games/18words/](https://pzlgames.com/games/18words/)                                                   |  903 |
+|  2 | [Number Salad](https://numbersalad.com)                                                         | [https://numbersalad.com](https://numbersalad.com)                                                                           |  904 |
+|  3 | [NYT Connections: Soccer Edition](https://www.nytimes.com/athletic/connections-soccer-edition/) | [https://www.nytimes.com/athletic/connections-soccer-edition/](https://www.nytimes.com/athletic/connections-soccer-edition/) |  905 |
+|  4 | [Ordeno](https://ordeno.ws/en/daily)                                                            | [https://ordeno.ws/en/daily](https://ordeno.ws/en/daily)                                                                     |  906 |
+|  5 | [Pyragrams](https://www.pyralinks.com/puzzle/pyragrams/)                                        | [https://www.pyralinks.com/puzzle/pyragrams/](https://www.pyralinks.com/puzzle/pyragrams/)                                   |  907 |
+|  6 | [Pyraphemes](https://www.pyralinks.com/puzzle/pyraphemes/)                                      | [https://www.pyralinks.com/puzzle/pyraphemes/](https://www.pyralinks.com/puzzle/pyraphemes/)                                 |  908 |
+|  7 | [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/)                                    | [https://www.pyralinks.com/puzzle/pyrithmetic/](https://www.pyralinks.com/puzzle/pyrithmetic/)                               |  909 |
+|  8 | [Strands: Sports Edition](https://www.nytimes.com/athletic/strands-sports-edition/)             | [https://www.nytimes.com/athletic/strands-sports-edition/](https://www.nytimes.com/athletic/strands-sports-edition/)         |  910 |
+|  9 | [Ump's Count](https://umpscount.co)                                                             | [https://umpscount.co](https://umpscount.co)                                                                                 |  911 |
+| 10 | [ZoomZoo](https://zoomzoo.org)                                                                  | [https://zoomzoo.org](https://zoomzoo.org)                                                                                   |  912 |
+
+## 2026-12-08
+
+Add 6 dles. 
+
+dles added: 
+|    | name                                                                       | url                                                                                                              |   id |
+|---:|:---------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------|-----:|
+|  1 | [Badly Drawn](https://badlydrawn.com)                                      | [https://badlydrawn.com](https://badlydrawn.com)                                                                 |  897 |
+|  2 | [Daily Salami](https://dailysalami.com)                                    | [https://dailysalami.com](https://dailysalami.com)                                                               |  898 |
+|  3 | [Frogscotch](https://frognoggin.com/games/frogscotch/today/)               | [https://frognoggin.com/games/frogscotch/today/](https://frognoggin.com/games/frogscotch/today/)                 |  899 |
+|  4 | [Middle Word](https://pzlgames.com/games/middleword/)                      | [https://pzlgames.com/games/middleword/](https://pzlgames.com/games/middleword/)                                 |  900 |
+|  5 | [Number Waffle](https://wafflegame.net/numberwaffle)                       | [https://wafflegame.net/numberwaffle](https://wafflegame.net/numberwaffle)                                       |  901 |
+|  6 | [Rhyme and Reason](https://www.merriam-webster.com/games/rhyme-and-reason) | [https://www.merriam-webster.com/games/rhyme-and-reason](https://www.merriam-webster.com/games/rhyme-and-reason) |  902 |
+
+## 2026-11-29
+
+Add 4 dles. 
+
+dles added: 
+|    | name                                                | url                                                                            |   id |
+|---:|:----------------------------------------------------|:-------------------------------------------------------------------------------|-----:|
+|  1 | [Albumdle](https://statt-land-song.ch/albumdle)     | [https://statt-land-song.ch/albumdle](https://statt-land-song.ch/albumdle)     |  895 |
+|  2 | [Jinxed Daily Brew](https://jinxed.party)           | [https://jinxed.party](https://jinxed.party)                                   |  894 |
+|  3 | [Ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) | [https://statt-land-song.ch/ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) |  896 |
+|  4 | [Uncrossy](https://uncrossy.com)                    | [https://uncrossy.com](https://uncrossy.com)                                   |  893 |
+
 ## 2026-11-22
 
 Add 7 dles. Remove 3 dles. Archive 1 dle. 

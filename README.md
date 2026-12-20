@@ -66,7 +66,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-11-22`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-12-19`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -76,7 +76,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
 - [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column.
 
-### Arcade (10)
+### Arcade (11)
 
 - [DayBrix](https://vole.wtf/daybrix) - Daily tetris-style falling blocks game.
 - [Flipsies](https://www.flipsies.dev) - Flip the objects so that they land upright on the target.
@@ -87,6 +87,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Squishy Billiards](https://squishybilliards.com) - A daily Pool/Billiards game with special ball types. Avoid the balls with the caution triangle, sink the rest.
 - [Stackdle](https://stackdle.dev) - Build the tallest stack of shapes without it falling over.
 - [Tiltanic](https://tiltanic.com) - Move the boat through as many obstacles as you can by controlling the waves, similar to Flappy Bird.
+- [Ump's Count](https://umpscount.com) - You're a baseball umpire, call each pitch a Ball or Strike.
 - [Wantedle](https://wantedle.com) - Find the 'WANTED' character among all of the moving characters on the screen.
 
 ### Card/Board Games (24)
@@ -278,6 +279,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Fields](https://inkwellgames.com/games/fields) - Fill the grid with colorful fields that never connect.
 - [Figure](https://figure.game) - Clear all of the tiles before running out of moves.
 - [Five Fold](https://fivefold.ca) - Fill in the 5x5 grid based on rules that change each day.
+- [Frogscotch](https://frognoggin.com/games/frogscotch/today/) - Rotate the frogs so that they jump on top of each other, causing them to disappear.
 - [Jihanki](https://puzzmallow.com/jihanki) - Restock the vending machine by loading every product and obeying all the rules.
 - [Kuromasu](https://nibble.games/kuromasu/kuromasu-small.html) - Fill the board with either black or teal squares based on the numbered cells.
 - [LA Times Sudoku](https://www.latimes.com/games/sudoku) - Daily sudoku puzzles across 5 difficulties from the Los Angeles Times.
@@ -293,6 +295,12 @@ This will update the `./docs` directory with a new build of the site.
 - [Noggle](https://nibble.games/noggle/noggle.html) - A daily logic puzzle with a touch of learning and trivia.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
+- [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
+- [Number Salad](https://numbersalad.com) - Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
+- [Number Waffle](https://wafflegame.net/numberwaffle) - Swap numbers so that each row and column contains the numbers 1 through 7.
+- [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
+- [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
+- [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
 - [NYT Sudoku](https://www.nytimes.com/puzzles/sudoku) - Daily Sudoku puzzles from the New York Times.
 - [One Up Puzzle](https://www.oneuppuzzle.com) - Sudoku-style game where you need to fill segmented rows and columns with numbers.
 - [Padlock](https://www.padlockgame.net) - Number puzzle game inspired by Wordle and Mastermind.
@@ -302,6 +310,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Pivots](https://playpivots.com) - Sort the board by pivoting parts of it at a time.
 - [Puzzmo - Memoku](https://www.puzzmo.com/play/memoku) - A daily sudoku game where you match numbers instead of entering them.
 - [Puzzmo - Weather Memoku](https://www.puzzmo.com/play/weather-memoku) - Fill out grid by finding matching tiles. Each row and column have the same number of each tile.
+- [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/) - Rearrange the numbers and operations so that each expression equals the value above it.
 - [QueenSweep](https://playqueensweep.com) - Find all 8 hidden queens using the number clues.
 - [regexle.com](https://regexle.com) - Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.
 - [Seedle](https://seedle.io) - Grow the perfect garden by properly placing tiles that complement each other.
@@ -393,8 +402,9 @@ This will update the `./docs` directory with a new build of the site.
 - [TV Circuit](https://www.wfhgames.com/tv-circuit) - Connect the two TV actors in the fewest links possible.
 - [Whodle](https://whodle.dixonary.co.uk) - Guess the Doctor Who episode based on the frames, audio, or transcripts.
 
-### Music (42)
+### Music (44)
 
+- [Albumdle](https://statt-land-song.ch/albumdle) - Guess the album, artist, and release year of today's album cover.
 - [Bandle](https://bandle.app) - Guess the song, one instrument at a time (sort of).
 - [Beatdle](https://beatdle.fun) - Recreate the drum beat on the sequencer after listening to it.
 - [BopMatch](https://bopmatch.com) - Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.
@@ -420,6 +430,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Music Timeliner](https://musictimeliner.com) - Place each song on the timeline based on its audio preview.
 - [Musicle](https://musicle.app) - Match the song audio to the correct album art. Lots of categories.
 - [MusicVidle](https://www.musicvidle.com) - Guess the song based on selected frames from its music video.
+- [Ohrwurmdle](https://statt-land-song.ch/ohrwurmdle) - Starting from a split-second clip, guess the artist, title, and year of today's song.
 - [Perfect Pitch Puzzle](https://www.perfectpitchpuzzle.com) - After listening to a short tune, identify the first 6 notes that were played.
 - [ReHeardle](https://reheardle.com) - Guess the song from listening to small parts of it.
 - [ReHeardle Video Games](https://reheardle.com/videogames) - Guess the video game track from listening to small parts of it.
@@ -438,8 +449,9 @@ This will update the `./docs` directory with a new build of the site.
 - [vocalstim](https://vocalstim.app) - Guess when the singing begins after listening to the song's intro, 3 rounds every day.
 - [Year To Beat](https://yeartobeat.com) - Guess the year each music video came out, 5 rounds daily.
 
-### Novelty (11)
+### Novelty (12)
 
+- [Badly Drawn](https://badlydrawn.com) - Do your best to recreate today's drawing.
 - [Coindle](https://muhashi.com/coindle/) - Get as many coin flips correct in a row as you can. Only one attempt per day.
 - [Collagedle](https://collagedle.com) - Make a collage with the available supplies, then see what everyone else made.
 - [fridgle](https://fridgle.net) - Create a daily message using magnet-style words you might find on a fridge.
@@ -452,7 +464,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Squigdle](https://squigdle.com) - Arrange the squiggles, then doodle around them to make a piece of art. Then name it and see what others drew!
 - [WikiRNG](https://wikirng.com) - Roll a random Wikipedia article and score points based on its properties.
 
-### Science/Nature (15)
+### Science/Nature (16)
 
 - [Birdie Game](https://birdiegame.net) - Guess the North American bird from cropped images and audio.
 - [Birdle](https://www.play-birdle.com) - Identify today's bird in 6 guesses or less.
@@ -469,12 +481,14 @@ This will update the `./docs` directory with a new build of the site.
 - [Radiordle](https://www.radiordle.org) - Make the correct diagnosis based on the medical image and hints provided.
 - [Stardle](https://stardlegame.github.io/stardle) - Wordle except the secret word is related to Astronomy in some way.
 - [Wildlife Sudoku](https://flagdoku.com/wildlife.html) - Guess 9 animals that properly fill in the grid.
+- [ZoomZoo](https://zoomzoo.org) - Guess today's animal based on a zoomed-in picture.
 
-### Shapes/Patterns (31)
+### Shapes/Patterns (32)
 
 - [Bean Sort](https://coffeefirst.games/bean-sort) - Sort the colorful coffee beans so that each tube contains only one color.
 - [Celtix](https://www.andrewt.net/puzzles/celtix/) - Divide the Celtic knot into separate loops, one for each color.
 - [Cramdle](https://cramdle.com) - Cram the objects into the smallest area possible, you have 90 seconds.
+- [Daily Salami](https://dailysalami.com) - Figure out what the 3D object is based on its 2D slice.
 - [Daydoku](https://www.daydoku.com) - Place the polyominoes on the calendar so that every cell is covered except ones that correspond to today's date.
 - [Dialed - Shape Game](https://dialed.gg/shape) - Recreate the shape from memory after watching how it was moved, rotated, and scaled. Click the calendar for the daily mode.
 - [FlashPopTiles](https://flashpoptiles.com) - Traverse the grid while changing either shape or color, never both!
@@ -504,7 +518,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Triplets](https://www.tripletgame.com) - Find as many triplets as you can in 3 minutes. A triplet is a set of 3 cards whose attributes are either all the same or all different.
 - [VideoPuzzle](https://videopuzzle.org) - Swap tiles to unscramble the puzzle of a looping short video.
 
-### Sports (26)
+### Sports (28)
 
 - [Basketball 5](https://basketball-5.com) - A collection of daily games related to basketball.
 - [Batter Up](https://www.batter-up.app) - Based on a silhouette video of their batting stance, guess the MLB player.
@@ -524,16 +538,18 @@ This will update the `./docs` directory with a new build of the site.
 - [Immaculate Grid: Women's Basketball](https://www.sports-reference.com/immaculate-grid/basketball/womens) - Fill out the grid with women's basketball players matching the criteria of each cell's row and column.
 - [Mcbirdle](https://kendisc.com/mcbirdle) - Professional disc golfer guessing game.
 - [MLB Pickle](https://www.mlbpickle.com) - Guess today's mystery MLB player within nine guesses.
+- [NYT Connections: Soccer Edition](https://www.nytimes.com/athletic/connections-soccer-edition/) - Group soccer terms that share a common thread.
 - [NYT Connections: Sports Edition](https://www.nytimes.com/athletic/connections-sports-edition) - Group sports terms that share a common thread.
 - [Poeltl](https://poeltl.nbpa.com) - Guess the NBA player in 8 guesses.
 - [Puckdoku](https://www.puckdoku.com) - Fill out the grid with hockey players matching the criteria of each cell's row and column.
 - [StatPad Game](https://www.statpadgame.com) - Select MLB players to maximize your score given today's stat category and row requirements.
+- [Strands: Sports Edition](https://www.nytimes.com/athletic/strands-sports-edition/) - Find the sports-related words and uncover today's theme.
 - [Time Machine (MLB)](https://boxscore.email/games/time-machine) - Guess the MLB season based on a single game's box score.
 - [Weddle](https://www.weddlegame.com) - Guess the NFL player within 8 guesses.
 - [Worpel](https://playworpel.com) - Guess the player in the Australian Football League (AFL).
 - [WrestlePlay](https://wrestleplay.com) - A collection of daily games related to wrestling.
 
-### Trivia (38)
+### Trivia (40)
 
 - [Brainer](https://gamebunny.app/brainer) - A weekday quiz show with creative questions from several categories.
 - [Catfishing](https://catfishing.net) - Guess the Wikipedia article by its categories. 10 rounds per day.
@@ -550,9 +566,11 @@ This will update the `./docs` directory with a new build of the site.
 - [Google Feud](https://googlefeud.com) - Guess how Google auto-completes the search query, click on "Question of the Day".
 - [Jeopardiem](https://jeopardiem.com) - Answer 10 historical Jeopardy questions, then wager your winnings in Final Jeopardy.
 - [Jeopardy 6](https://www.jeopardy.com/play/j6) - Weekday jeopardy game where you answer 12 multiple choice questions.
+- [Jinxed Daily Brew](https://jinxed.party) - Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press "Daily Brew" for today's game.
 - [Krillion](https://krillion.io) - Dive as deep as you can by giving rare answers to each trivia question.
 - [New Yorker - Catalogues](https://www.newyorker.com/puzzles-and-games-dept/catalogues) - Arrange the items into the correct order in 5 guesses.
 - [On the Record](https://www.washingtonpost.com/news-quiz) - Answer the question based on the given quote, Monday through Thursday. Every Friday, you get 10 questions that will last through the weekend.
+- [Ordeno](https://ordeno.ws/en/daily) - Put the items in order, one by one. Every day is a new category.
 - [Panigma](https://panigma.fr) - Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.
 - [pedantle](https://pedantle.certitudes.org) - Find the secret Wikipedia page by revealing the words in its introduction.
 - [PopCultured](https://histordle.com/popcultured) - Guess the year given three pop culture items released that year.
@@ -692,8 +710,9 @@ This will update the `./docs` directory with a new build of the site.
 - [VTuble](https://www.vtuble.moe) - Guess the daily VTuber.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 
-### Words (247)
+### Words (253)
 
+- [18 Words](https://pzlgames.com/games/18words/) - Unscramble 18 words, one at a time. You have 30 seconds per word.
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
 - [4 x 3](https://www.hankgreen.com/fourbythree/) - Group the words into 4 categories of 3 words apiece. One word is shared by each group.
 - [7 Little Words](https://7littlewords.com/7lw) - Combine tiles to create words matching the clues, 5 rounds everyday.
@@ -797,6 +816,7 @@ This will update the `./docs` directory with a new build of the site.
 - [LinkedIn - Wend](https://www.linkedin.com/games/wend/) - Find the hidden words that partition the grid of letters. Does not require a LinkedIn account.
 - [Linxicon](https://linxicon.com) - Connect two random words by creating a chain of new words that bridge the gap in their meanings.
 - [Lirdle](https://lirdle.com) - Wordle except each line contains a lie. (Like Fibble)
+- [Middle Word](https://pzlgames.com/games/middleword/) - Guess the word that is alphabetically in the middle of the two starting words.
 - [Minute Cryptic](https://www.minutecryptic.com) - Solve today's cryptic clue.
 - [Mislettered](https://tryhardguides.com/mislettered) - Solve the word or phrase by guessing one letter at a time.
 - [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
@@ -829,6 +849,8 @@ This will update the `./docs` directory with a new build of the site.
 - [Puzzmo - Crossword](https://www.puzzmo.com/play/crossword) - Crosswords without getting stuck.
 - [Puzzmo - Spelltower](https://www.puzzmo.com/play/spelltower) - Find words to clear tiles in the falling grid.
 - [Puzzmo - Typeshift](https://www.puzzmo.com/play/typeshift) - Slide columns of letters to make words, using all of the letters along the way.
+- [Pyragrams](https://www.pyralinks.com/puzzle/pyragrams/) - Rearrange the words in the tree so that each connection forms a common two-word phrase.
+- [Pyraphemes](https://www.pyralinks.com/puzzle/pyraphemes/) - Rearrange the fragments so that each connection forms a word.
 - [Quickflip](https://puzzmallow.com/quickflip) - Flip the tiles to make an 8 letter word. Two words are possible, but only one is the correct answer.
 - [Quintessential](https://quintessential.fun) - Solve each of the 5 horizontal words in as few swaps as possible.
 - [Quizmoji](https://quizmoji.com) - Answer each clue with pairs of emojis.
@@ -839,6 +861,7 @@ This will update the `./docs` directory with a new build of the site.
 - [regexle.ithea.de](https://regexle.ithea.de) - Guess the secret regular expression by testing sequences of characters.
 - [Reversle](https://reversle.net) - Basically the reverse of Wordle. You start with the solution and walk backwards.
 - [Rewordio](https://rewordio.com) - Move stacks of letters between columns to solve the clues.
+- [Rhyme and Reason](https://www.merriam-webster.com/games/rhyme-and-reason) - Solve each clue by finding two words that combine to form the answer. One just rhymes, the other uses its meaning. Don't skip the tutorial.
 - [Rhyme Time](https://www.rhymetime.co) - Guess the three words that all rhyme.
 - [Scramble](https://playscramble.vercel.app/?daily=1) - Guess as many valid words as possible for each row of a scrambled grid of letters.
 - [Searchle](https://searchle.net) - Guess the secret word of the day by completing the Google search prompt.
@@ -896,6 +919,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Traindle](https://www.traindle.io) - Chain together words to form familiar phrases. Timed-based word game.
 - [trms](https://impliedampersand.itch.io/trms) - Restore the vowels in each clue to find answers that reduce to the same consonants. Try the "How to Play"!
 - [Truncate](https://truncate.town) - Place a chain of tiles on the board and reach the opponent's base before they reach yours.
+- [Uncrossy](https://uncrossy.com) - Uncross words in the grid to build new words, eventually clearing the board.
 - [Underline](https://www.fromthethink.com/underline) - A word chain game with multiple routes to the final word.
 - [Unolingo](https://games.usatoday.com/games/uclick-unolingo) - Solve the clueless crossword by using each letter of the English alphabet exactly once.
 - [Verticle](https://verticle.netlify.app) - A vertical variant of Wordle.

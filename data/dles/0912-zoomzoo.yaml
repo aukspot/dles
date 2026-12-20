@@ -1,0 +1,11 @@
+id: 912
+name: ZoomZoo
+url: https://zoomzoo.org
+description: Guess today's animal based on a zoomed-in picture.
+category: Science/Nature
+themes:
+- Animals
+status: active
+history:
+- date: '2026-12-19'
+  event: added
