@@ -85,6 +85,9 @@
     <svelte:fragment slot="title">
       <CategoryMenu category={data.category} />
     </svelte:fragment>
+    <p class="intro-sub">
+      Browse all daily games in the {data.category} category! Try filtering by theme.
+    </p>
   </PageIntro>
 
   <SortableDleList dles={shown} bind:sort bind:forward>

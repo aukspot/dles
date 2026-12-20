@@ -148,7 +148,7 @@
   }
 
   li a {
-    @apply flex items-center gap-2.5 px-2.5 py-1 text-sm text-colorText no-underline
+    @apply flex items-center gap-2.5 py-1 pl-2.5 pr-4 text-sm text-colorText no-underline
            hover:bg-hover active:bg-pressed;
     min-height: 2rem;
   }
