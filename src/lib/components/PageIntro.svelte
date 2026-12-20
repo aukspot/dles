@@ -143,7 +143,7 @@
   }
 
   .intro-text :global(.intro-sub) {
-    @apply m-0 text-sm text-colorTextSoft;
+    @apply m-0 text-sm text-colorTextSoft mt-1;
   }
 
   .toolbar {

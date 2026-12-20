@@ -31,6 +31,8 @@
 
   export let onClose
 
+  $: childModalOpen = $showHiddenDlesModal || $showMarkedDlesModal
+
   const PROVIDERS = {
     google: { label: "Google", icon: IconGoogle },
     discord: { label: "Discord", icon: IconDiscord },
@@ -167,7 +169,13 @@
   }
 </script>
 
-<ModalPanel title={$user ? "Account" : "Sign in"} {onClose} maxWidth="24rem">
+<ModalPanel
+  title={$user ? "Account" : "Sign in"}
+  {onClose}
+  maxWidth="24rem"
+  closeOnEscape={!childModalOpen}
+  closeOnClickOutside={!childModalOpen}
+>
   {#if $user && confirmingDelete}
     <p class="lead">Delete your account?</p>
     <p class="hint">
