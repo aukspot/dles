@@ -5,6 +5,7 @@ description: A daily cryptography game. Decode a new quote every day!
 category: Words
 themes:
 - Decoding
+- Quotes
 status: active
 history:
 - date: '2025-06-29'

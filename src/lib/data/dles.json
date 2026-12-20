@@ -176,6 +176,11 @@
     "url": "https://statt-land-song.ch/albumdle",
     "description": "Guess the album, artist, and release year of today's album cover.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Artists",
+      "Listening"
+    ],
     "id": 895,
     "screenshot": "/screenshots/0895-albumdle.webp",
     "added": "2026-11-29"
@@ -359,6 +364,10 @@
     "url": "https://badlydrawn.com",
     "description": "Do your best to recreate today's drawing.",
     "category": "Novelty",
+    "themes": [
+      "Drawing",
+      "Creative"
+    ],
     "id": 897,
     "screenshot": "/screenshots/0897-badly-drawn.webp",
     "added": "2026-12-08"
@@ -494,6 +503,7 @@
     "description": "Guess the secret word hidden between other words before running out of guesses.",
     "category": "Words",
     "themes": [
+      "Alphabetical",
       "Wordle-likes"
     ],
     "id": 19,
@@ -665,6 +675,9 @@
     "url": "https://www.brainbashers.com/dailypuzzle.asp",
     "description": "A daily brainteaser from BrainBashers.",
     "category": "Miscellaneous",
+    "themes": [
+      "Riddles/Clues"
+    ],
     "id": 29,
     "screenshot": "/screenshots/0029-brainbashers-daily-puzzle.webp",
     "added": "2024-05-28"
@@ -1158,6 +1171,9 @@
     "url": "https://circle9puzzle.com",
     "description": "A collection of fun daily logic games.",
     "category": "Logic",
+    "themes": [
+      "Collections"
+    ],
     "id": 585,
     "screenshot": "/screenshots/0585-circle-moon-puzzles.webp",
     "added": "2025-12-20"
@@ -1251,6 +1267,10 @@
     "url": "https://pkyu.github.io/coastle/",
     "description": "Guess the daily rollercoaster.",
     "category": "Miscellaneous",
+    "themes": [
+      "Theme Parks",
+      "Narrowing Down"
+    ],
     "id": 743,
     "screenshot": "/screenshots/0743-coastle.webp",
     "added": "2026-05-03"
@@ -1820,6 +1840,9 @@
     "url": "https://dailysalami.com",
     "description": "Figure out what the 3D object is based on its 2D slice.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Perception"
+    ],
     "id": 898,
     "screenshot": "/screenshots/0898-daily-salami.webp",
     "added": "2026-12-08"
@@ -1891,7 +1914,8 @@
     "description": "Solve the daily cryptogram to reveal the quote.",
     "category": "Words",
     "themes": [
-      "Decoding"
+      "Decoding",
+      "Quotes"
     ],
     "id": 90,
     "screenshot": "/screenshots/0090-decipher.webp",
@@ -1903,7 +1927,8 @@
     "description": "A daily cryptography game. Decode a new quote every day!",
     "category": "Words",
     "themes": [
-      "Decoding"
+      "Decoding",
+      "Quotes"
     ],
     "id": 91,
     "screenshot": "/screenshots/0091-decodex.webp",
@@ -1951,6 +1976,10 @@
     "url": "https://dialed.gg/shape",
     "description": "Recreate the shape from memory after watching how it was moved, rotated, and scaled. Click the calendar for the daily mode.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Memory",
+      "Perception"
+    ],
     "id": 769,
     "screenshot": "/screenshots/0769-dialed-shape-game.webp",
     "added": "2026-06-06"
@@ -2162,6 +2191,9 @@
     "url": "https://www.dungleon.com",
     "description": "Guess the dungeon's composition in 6 guesses.",
     "category": "Miscellaneous",
+    "themes": [
+      "Wordle-likes"
+    ],
     "id": 100,
     "screenshot": "/screenshots/0100-dungleon.webp",
     "added": "2025-02-16"
@@ -2421,6 +2453,10 @@
     "url": "https://playfactual.com",
     "description": "Guess where the last item goes on each of the 6 charts! Score points based on how close you were.",
     "category": "Estimation",
+    "themes": [
+      "Trivia",
+      "Statistics"
+    ],
     "id": 881,
     "screenshot": "/screenshots/0881-factual.webp",
     "added": "2026-11-15"
@@ -2803,6 +2839,9 @@
     "url": "https://frognoggin.com/games/frogscotch/today/",
     "description": "Rotate the frogs so that they jump on top of each other, causing them to disappear.",
     "category": "Logic",
+    "themes": [
+      "Deduction"
+    ],
     "id": 899,
     "screenshot": "/screenshots/0899-frogscotch.webp",
     "added": "2026-12-08"
@@ -3239,6 +3278,9 @@
     "url": "https://hryanjones.com/guess-my-word",
     "description": "Make guesses and see if they are alphabetically before or after the secret word.",
     "category": "Words",
+    "themes": [
+      "Alphabetical"
+    ],
     "id": 146,
     "screenshot": "/screenshots/0146-guess-my-word.webp",
     "added": "2024-05-28"
@@ -3625,6 +3667,9 @@
     "url": "https://www.hidden-mirrors.com",
     "description": "A unique daily symmetry game where you try to match the given pattern.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Sequencing"
+    ],
     "id": 169,
     "screenshot": "/screenshots/0169-hidden-mirrors.webp",
     "added": "2024-11-24"
@@ -3647,6 +3692,9 @@
     "url": "https://cabletwo.net/horsle/",
     "description": "Wordle except the answer is always Horse.",
     "category": "Novelty",
+    "themes": [
+      "Wordle-likes"
+    ],
     "id": 732,
     "screenshot": "/screenshots/0732-horsle.webp",
     "added": "2026-03-28"
@@ -3692,6 +3740,10 @@
     "url": "https://www.huedle.uk",
     "description": "Swap color tiles to rebuild today's gradient.",
     "category": "Colors",
+    "themes": [
+      "Perception",
+      "Rearranging"
+    ],
     "id": 888,
     "screenshot": "/screenshots/0888-huedle.webp",
     "added": "2026-11-22"
@@ -3926,6 +3978,9 @@
     "url": "https://jinxed.party",
     "description": "Give valid answers to the prompts that others might not say. 3 rounds every day, 30 seconds per round. Press \"Daily Brew\" for today's game.",
     "category": "Trivia",
+    "themes": [
+      "Unpopular Answers"
+    ],
     "id": 894,
     "screenshot": "/screenshots/0894-jinxed-daily-brew.webp",
     "added": "2026-11-29"
@@ -4289,6 +4344,10 @@
     "url": "https://www.letterrankd.com",
     "description": "Guess which movie ranks higher on Letterboxd, 10 rounds daily.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Ranking"
+    ],
     "id": 891,
     "screenshot": "/screenshots/0891-letterrankd.webp",
     "added": "2026-11-22"
@@ -4643,6 +4702,9 @@
     "url": "https://lostintranslationdaily.com",
     "description": "Guess today's movie based on what it is called in other countries.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies"
+    ],
     "id": 886,
     "screenshot": "/screenshots/0886-lost-in-translation.webp",
     "added": "2026-11-22"
@@ -4652,6 +4714,9 @@
     "url": "https://lrngdle.com",
     "description": "Roll a string of 7 English letters and score points based on its properties.",
     "category": "Novelty",
+    "themes": [
+      "Luck"
+    ],
     "id": 882,
     "screenshot": "/screenshots/0882-lrngdle.webp",
     "added": "2026-11-15"
@@ -4923,6 +4988,9 @@
     "url": "https://pzlgames.com/games/middleword/",
     "description": "Guess the word that is alphabetically in the middle of the two starting words.",
     "category": "Words",
+    "themes": [
+      "Alphabetical"
+    ],
     "id": 900,
     "screenshot": "/screenshots/0900-middle-word.webp",
     "added": "2026-12-08"
@@ -5140,6 +5208,10 @@
     "url": "https://movietimeliner.com",
     "description": "Place the movies in chronological order, one by one.",
     "category": "Movies/TV",
+    "themes": [
+      "Movies",
+      "Timelines"
+    ],
     "id": 892,
     "screenshot": "/screenshots/0892-movie-timeliner.webp",
     "added": "2026-11-22"
@@ -5238,6 +5310,11 @@
     "url": "https://musictimeliner.com",
     "description": "Place each song on the timeline based on its audio preview.",
     "category": "Music",
+    "themes": [
+      "Songs",
+      "Listening",
+      "Timelines"
+    ],
     "id": 890,
     "screenshot": "/screenshots/0890-music-timeliner.webp",
     "added": "2026-11-22"
@@ -5554,6 +5631,9 @@
     "url": "https://numbersalad.com",
     "description": "Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.",
     "category": "Math",
+    "themes": [
+      "Arithmetic"
+    ],
     "id": 904,
     "screenshot": "/screenshots/0904-number-salad.webp",
     "added": "2026-12-19"
@@ -5563,6 +5643,9 @@
     "url": "https://wafflegame.net/numberwaffle",
     "description": "Swap numbers so that each row and column contains the numbers 1 through 7.",
     "category": "Logic",
+    "themes": [
+      "Rearranging"
+    ],
     "id": 901,
     "screenshot": "/screenshots/0901-number-waffle.webp",
     "added": "2026-12-08"
@@ -5769,6 +5852,12 @@
     "url": "https://statt-land-song.ch/ohrwurmdle",
     "description": "Starting from a split-second clip, guess the artist, title, and year of today's song.",
     "category": "Music",
+    "themes": [
+      "Listening",
+      "Heardle-likes",
+      "Songs",
+      "Artists"
+    ],
     "id": 896,
     "screenshot": "/screenshots/0896-ohrwurmdle.webp",
     "added": "2026-11-29"
@@ -5864,6 +5953,9 @@
     "url": "https://ordeno.ws/en/daily",
     "description": "Put the items in order, one by one. Every day is a new category.",
     "category": "Trivia",
+    "themes": [
+      "Ranking"
+    ],
     "id": 906,
     "screenshot": "/screenshots/0906-ordeno.webp",
     "added": "2026-12-19"
@@ -5945,6 +6037,9 @@
     "url": "https://panigma.fr",
     "description": "Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.",
     "category": "Trivia",
+    "themes": [
+      "Wikipedia"
+    ],
     "id": 887,
     "screenshot": "/screenshots/0887-panigma.webp",
     "added": "2026-11-22"
@@ -6091,6 +6186,9 @@
     "url": "https://petguessr.com",
     "description": "Pick the adoptable pet that has the name provided, 10 rounds daily.",
     "category": "Novelty",
+    "themes": [
+      "Animals"
+    ],
     "id": 873,
     "screenshot": "/screenshots/0873-petguessr.webp",
     "added": "2026-10-27"
@@ -6258,6 +6356,9 @@
     "url": "https://playpocketpuzzles.com",
     "description": "A collection of daily word games.",
     "category": "Words",
+    "themes": [
+      "Collections"
+    ],
     "id": 286,
     "screenshot": "/screenshots/0286-pocket-puzzles.webp",
     "added": "2024-07-20"
@@ -6424,6 +6525,9 @@
     "url": "https://histordle.com/popcultured",
     "description": "Guess the year given three pop culture items released that year.",
     "category": "Trivia",
+    "themes": [
+      "Guess the year"
+    ],
     "id": 293,
     "screenshot": "/screenshots/0293-popcultured.webp",
     "added": "2024-02-27"
@@ -6433,6 +6537,9 @@
     "url": "https://powerscadle.com",
     "description": "Compare two fictional characters and guess which one is stronger.",
     "category": "Miscellaneous",
+    "themes": [
+      "Ranking"
+    ],
     "id": 608,
     "screenshot": "/screenshots/0608-power-scadle.webp",
     "added": "2026-01-03"
@@ -6661,6 +6768,10 @@
     "url": "https://www.pyralinks.com/puzzle/pyrithmetic/",
     "description": "Rearrange the numbers and operations so that each expression equals the value above it.",
     "category": "Math",
+    "themes": [
+      "Arithmetic",
+      "Rearranging"
+    ],
     "id": 909,
     "screenshot": "/screenshots/0909-pyrithmetic.webp",
     "added": "2026-12-19"
@@ -6929,6 +7040,10 @@
     "url": "https://nibble.games/refiner/",
     "description": "Refine the numbers in the grid by grouping them based on each of the requirements.",
     "category": "Math",
+    "themes": [
+      "Grouping",
+      "Partitioning"
+    ],
     "id": 668,
     "screenshot": "/screenshots/0668-refiner.webp",
     "added": "2026-02-07"
@@ -7375,6 +7490,9 @@
     "url": "https://swag.github.io/shaple",
     "description": "Choose the shape that matches the top shape.",
     "category": "Shapes/Patterns",
+    "themes": [
+      "Perception"
+    ],
     "id": 339,
     "screenshot": "/screenshots/0339-shaple.webp",
     "added": "2024-09-18"
@@ -7409,6 +7527,9 @@
     "url": "https://shrinkle.org",
     "description": "Remove letters and make new words until you find the hidden phrase.",
     "category": "Words",
+    "themes": [
+      "Word Building"
+    ],
     "id": 740,
     "screenshot": "/screenshots/0740-shrinkle.webp",
     "added": "2026-04-07"
@@ -7768,6 +7889,9 @@
     "url": "https://www.sporcle.com/boxed-in/play",
     "description": "Put today's word search back together.",
     "category": "Words",
+    "themes": [
+      "Word Searches"
+    ],
     "id": 883,
     "screenshot": "/screenshots/0883-sporcle-boxed-in.webp",
     "added": "2026-11-15"
@@ -7911,6 +8035,10 @@
     "url": "https://squigdle.com",
     "description": "Arrange the squiggles, then doodle around them to make a piece of art. Then name it and see what others drew!",
     "category": "Novelty",
+    "themes": [
+      "Drawing",
+      "Creative"
+    ],
     "id": 884,
     "screenshot": "/screenshots/0884-squigdle.webp",
     "added": "2026-11-15"
@@ -8117,6 +8245,10 @@
     "url": "https://www.nytimes.com/athletic/strands-sports-edition/",
     "description": "Find the sports-related words and uncover today's theme.",
     "category": "Sports",
+    "themes": [
+      "All Sports",
+      "Word Searches"
+    ],
     "id": 910,
     "screenshot": "/screenshots/0910-strands-sports-edition.webp",
     "added": "2026-12-19"
@@ -8174,6 +8306,9 @@
     "url": "https://summit-puzzle.me",
     "description": "Find the 5 interlocking words to complete the summit in the shortest time.",
     "category": "Words",
+    "themes": [
+      "Word Building"
+    ],
     "id": 371,
     "screenshot": "/screenshots/0371-summit-game.webp",
     "added": "2024-06-22"
@@ -8538,6 +8673,9 @@
     "url": "https://www.timecube.in",
     "description": "Answer today's question, then predict how everyone else answered. See how you did after the day ends.",
     "category": "Miscellaneous",
+    "themes": [
+      "Surveys"
+    ],
     "id": 794,
     "screenshot": "/screenshots/0794-the-split.webp",
     "added": "2026-07-10"
@@ -8873,6 +9011,9 @@
     "url": "https://towerofquestions.com",
     "description": "Ascend the tower of questions without getting any answers wrong. Use your relics if you need them!",
     "category": "Trivia",
+    "themes": [
+      "Quizzes"
+    ],
     "id": 885,
     "screenshot": "/screenshots/0885-tower-of-questions.webp",
     "added": "2026-11-15"
@@ -9070,6 +9211,9 @@
     "url": "https://unlabeled.dev",
     "description": "Properly label the axes of each chart based on its data.",
     "category": "Miscellaneous",
+    "themes": [
+      "Statistics"
+    ],
     "id": 879,
     "screenshot": "/screenshots/0879-unlabeled.webp",
     "added": "2026-11-06"
@@ -9240,6 +9384,9 @@
     "url": "https://wantedle.com",
     "description": "Find the 'WANTED' character among all of the moving characters on the screen.",
     "category": "Arcade",
+    "themes": [
+      "Hidden Objects"
+    ],
     "id": 528,
     "screenshot": "/screenshots/0528-wantedle.webp",
     "added": "2025-10-17"
@@ -9575,6 +9722,7 @@
     "description": "Guess the word in 6 tries. Each guess shows if letters come earlier or later in the alphabet than the answer.",
     "category": "Words",
     "themes": [
+      "Alphabetical",
       "Wordle-likes"
     ],
     "id": 430,
@@ -9794,6 +9942,9 @@
     "url": "https://wordsfordays.com",
     "description": "A word alchemy game with a daily objective, like infinite craft.",
     "category": "Words",
+    "themes": [
+      "Crafting"
+    ],
     "id": 444,
     "screenshot": "/screenshots/0444-words-for-days.webp",
     "added": "2025-05-08"
@@ -9926,6 +10077,9 @@
     "url": "https://wrodeo.com",
     "description": "Reveal the quote or book passage by guessing one word at a time, starting with some letters already shown.",
     "category": "Words",
+    "themes": [
+      "Quotes"
+    ],
     "id": 448,
     "screenshot": "/screenshots/0448-wrodeo.webp",
     "added": "2025-06-29"

@@ -94,16 +94,5 @@
     <svelte:fragment slot="controls">
       <ThemeFilter {themeGroups} total={inCategory.length} bind:theme />
     </svelte:fragment>
-    <svelte:fragment slot="above-list">
-      {#if selectedGroup?.description}
-        <p class="theme-desc">{selectedGroup.description}</p>
-      {/if}
-    </svelte:fragment>
   </SortableDleList>
 </div>
-
-<style lang="postcss">
-  .theme-desc {
-    @apply m-0 mb-3 text-sm text-colorTextSoft;
-  }
-</style>

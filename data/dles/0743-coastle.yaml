@@ -3,6 +3,9 @@ name: Coastle
 url: https://pkyu.github.io/coastle/
 description: Guess the daily rollercoaster.
 category: Miscellaneous
+themes:
+- Theme Parks
+- Narrowing Down
 status: active
 history:
 - date: '2026-05-03'

@@ -3,6 +3,8 @@ name: Pocket Puzzles
 url: https://playpocketpuzzles.com
 description: A collection of daily word games.
 category: Words
+themes:
+- Collections
 status: active
 history:
 - date: '2024-07-20'

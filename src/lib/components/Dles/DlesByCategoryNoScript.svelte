@@ -1,6 +1,6 @@
 <script>
   import { categories, categoryColors, categorizedDles } from "$lib/stores"
-  import { themesByCategory } from "$lib/js/themes"
+  import { categorySlug } from "$lib/js/categoryPages"
   import { base } from "$app/paths"
 
   import SectionHeader from "../SectionHeader.svelte"
@@ -16,14 +16,12 @@
         icon={categoryIcons[category]}
         color={$categoryColors[category]}
       />
-      {#if themesByCategory[category]}
-        <a
-          class="browse-themes"
-          href="{base}/categories/{category.toLowerCase()}/"
-        >
-          Browse subcategories &rarr;
-        </a>
-      {/if}
+      <a
+        class="browse-themes"
+        href="{base}/categories/{categorySlug(category)}/"
+      >
+        Browse subcategories &rarr;
+      </a>
       <div>
         <ol class="dleList">
           {#each $categorizedDles[category] as dle, j (j)}

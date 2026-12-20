@@ -4,6 +4,7 @@ url: https://betweenle.com
 description: Guess the secret word hidden between other words before running out of guesses.
 category: Words
 themes:
+- Alphabetical
 - Wordle-likes
 status: active
 history:

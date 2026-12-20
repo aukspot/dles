@@ -99,11 +99,6 @@
         />
       {/if}
     </div>
-    <svelte:fragment slot="above-list">
-      {#if selectedGroup?.description}
-        <p class="theme-desc">{selectedGroup.description}</p>
-      {/if}
-    </svelte:fragment>
   </SortableDleList>
 </div>
 
@@ -112,9 +107,6 @@
     align-items: baseline;
   }
 
-  .theme-desc {
-    @apply m-0 mb-3 text-sm text-colorTextSoft;
-  }
 
   .filters {
     display: contents;

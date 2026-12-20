@@ -3,6 +3,9 @@ name: Squigdle
 url: https://squigdle.com
 description: Arrange the squiggles, then doodle around them to make a piece of art. Then name it and see what others drew!
 category: Novelty
+themes:
+- Drawing
+- Creative
 status: active
 history:
 - date: '2026-11-15'

@@ -3,6 +3,8 @@ name: Power Scadle
 url: https://powerscadle.com
 description: Compare two fictional characters and guess which one is stronger.
 category: Miscellaneous
+themes:
+- Ranking
 status: active
 history:
 - date: '2026-01-03'

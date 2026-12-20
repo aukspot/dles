@@ -3,6 +3,9 @@ name: Pyrithmetic
 url: https://www.pyralinks.com/puzzle/pyrithmetic/
 description: Rearrange the numbers and operations so that each expression equals the value above it.
 category: Math
+themes:
+- Arithmetic
+- Rearranging
 status: active
 history:
 - date: '2026-12-19'

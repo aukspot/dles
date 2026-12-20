@@ -3,6 +3,8 @@ name: Panigma
 url: https://panigma.fr
 description: Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.
 category: Trivia
+themes:
+- Wikipedia
 status: active
 history:
 - date: '2026-11-22'

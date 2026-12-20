@@ -3,6 +3,8 @@ name: Unlabeled
 url: https://unlabeled.dev
 description: Properly label the axes of each chart based on its data.
 category: Miscellaneous
+themes:
+- Statistics
 status: active
 history:
 - date: '2026-11-06'

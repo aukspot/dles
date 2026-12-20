@@ -3,6 +3,9 @@ name: Factual
 url: https://playfactual.com
 description: Guess where the last item goes on each of the 6 charts! Score points based on how close you were.
 category: Estimation
+themes:
+- Trivia
+- Statistics
 status: active
 history:
 - date: '2026-11-15'

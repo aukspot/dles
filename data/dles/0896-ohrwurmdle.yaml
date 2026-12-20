@@ -3,6 +3,11 @@ name: Ohrwurmdle
 url: https://statt-land-song.ch/ohrwurmdle
 description: Starting from a split-second clip, guess the artist, title, and year of today's song.
 category: Music
+themes:
+- Listening
+- Heardle-likes
+- Songs
+- Artists
 status: active
 history:
 - date: '2026-11-29'

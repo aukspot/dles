@@ -3,6 +3,8 @@ name: Horsle
 url: https://cabletwo.net/horsle/
 description: Wordle except the answer is always Horse.
 category: Novelty
+themes:
+- Wordle-likes
 status: active
 history:
 - date: '2026-03-28'

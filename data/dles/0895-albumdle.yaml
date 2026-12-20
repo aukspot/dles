@@ -3,6 +3,10 @@ name: Albumdle
 url: https://statt-land-song.ch/albumdle
 description: Guess the album, artist, and release year of today's album cover.
 category: Music
+themes:
+- Songs
+- Artists
+- Listening
 status: active
 history:
 - date: '2026-11-29'

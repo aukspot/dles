@@ -3,6 +3,8 @@ name: Ordeno
 url: https://ordeno.ws/en/daily
 description: Put the items in order, one by one. Every day is a new category.
 category: Trivia
+themes:
+- Ranking
 status: active
 history:
 - date: '2026-12-19'

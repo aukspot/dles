@@ -4,6 +4,8 @@ url: https://lrngdle.com
 description: Roll a string of 7 English letters and score points based on its properties.
 category: Novelty
 status: active
+themes:
+- Luck
 history:
 - date: '2026-11-15'
   event: added

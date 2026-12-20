@@ -3,6 +3,8 @@ name: Number Waffle
 url: https://wafflegame.net/numberwaffle
 description: Swap numbers so that each row and column contains the numbers 1 through 7.
 category: Logic
+themes:
+- Rearranging
 status: active
 history:
 - date: '2026-12-08'

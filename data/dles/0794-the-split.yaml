@@ -3,6 +3,8 @@ name: The Split
 url: https://www.timecube.in
 description: Answer today's question, then predict how everyone else answered. See how you did after the day ends.
 category: Miscellaneous
+themes:
+- Surveys
 status: active
 history:
 - date: '2026-07-10'

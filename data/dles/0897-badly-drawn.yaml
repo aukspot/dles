@@ -3,6 +3,9 @@ name: Badly Drawn
 url: https://badlydrawn.com
 description: Do your best to recreate today's drawing.
 category: Novelty
+themes:
+- Drawing
+- Creative
 status: active
 history:
 - date: '2026-12-08'

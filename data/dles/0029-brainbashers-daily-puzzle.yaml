@@ -3,6 +3,8 @@ name: BrainBashers Daily Puzzle
 url: https://www.brainbashers.com/dailypuzzle.asp
 description: A daily brainteaser from BrainBashers.
 category: Miscellaneous
+themes:
+- Riddles/Clues
 status: active
 history:
 - date: '2024-05-28'

@@ -3,6 +3,9 @@ name: 'Strands: Sports Edition'
 url: https://www.nytimes.com/athletic/strands-sports-edition/
 description: Find the sports-related words and uncover today's theme.
 category: Sports
+themes:
+- All Sports
+- Word Searches
 status: active
 history:
 - date: '2026-12-19'

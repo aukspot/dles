@@ -3,6 +3,8 @@ name: Circle Moon Puzzles
 url: https://circle9puzzle.com
 description: A collection of fun daily logic games.
 category: Logic
+themes:
+- Collections
 status: active
 history:
 - date: '2025-12-20'

@@ -3,6 +3,8 @@ name: Wantedle
 url: https://wantedle.com
 description: Find the 'WANTED' character among all of the moving characters on the screen.
 category: Arcade
+themes:
+- Hidden Objects
 status: active
 history:
 - date: '2025-10-17'
