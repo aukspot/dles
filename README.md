@@ -73,7 +73,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Cadgy](https://cadgy.net) - Make words by selecting letters from each of the 5 columns.
 - [Lettered](https://lettered.io) - Move letter tiles on the board to spell out the hidden phrase.
 - [Lexagon](https://lexagon.com) - Find words in the hexagon grid of letters. Use the clue to help you find the 'Lexagon', the longest word on the board.
-- [Neograms](https://neograms.app) - Decode today's made-up language by finding patterns in the provided translations.
 - [Word Grid](https://wordgrid.clevergoat.com) - Fill the cells in the grid with words matching the criteria of both their row and column.
 
 ### Arcade (11)
@@ -264,7 +263,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Yeardle](https://histordle.com/yeardle) - Guess the year based on the given historical events of that year.
 - [Yearly Daily](https://coffeefirst.games/yearly-daily) - Guess the year of each of these events that all happened today's month and day.
 
-### Logic (45)
+### Logic (47)
 
 - [3Doku](https://www.andrewt.net/puzzles/3doku/) - 3D Sudoku on a cube using the numbers 1 to 16.
 - [Bells & Whistles](https://puzzmallow.com/bells) - Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
@@ -295,12 +294,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Noggle](https://nibble.games/noggle/noggle.html) - A daily logic puzzle with a touch of learning and trivia.
 - [NonoDaily](https://www.nonodaily.com) - Daily handmade nonogram puzzles. Follow the numbered clues to create a pixel art image.
 - [Nonodle](https://lab174.com/nonodle) - A daily nonogram puzzle.
-- [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
-- [Number Salad](https://numbersalad.com) - Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
 - [Number Waffle](https://wafflegame.net/numberwaffle) - Swap numbers so that each row and column contains the numbers 1 through 7.
-- [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
-- [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
-- [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
 - [NYT Sudoku](https://www.nytimes.com/puzzles/sudoku) - Daily Sudoku puzzles from the New York Times.
 - [One Up Puzzle](https://www.oneuppuzzle.com) - Sudoku-style game where you need to fill segmented rows and columns with numbers.
 - [Padlock](https://www.padlockgame.net) - Number puzzle game inspired by Wordle and Mastermind.
@@ -310,7 +304,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Pivots](https://playpivots.com) - Sort the board by pivoting parts of it at a time.
 - [Puzzmo - Memoku](https://www.puzzmo.com/play/memoku) - A daily sudoku game where you match numbers instead of entering them.
 - [Puzzmo - Weather Memoku](https://www.puzzmo.com/play/weather-memoku) - Fill out grid by finding matching tiles. Each row and column have the same number of each tile.
-- [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/) - Rearrange the numbers and operations so that each expression equals the value above it.
 - [QueenSweep](https://playqueensweep.com) - Find all 8 hidden queens using the number clues.
 - [regexle.com](https://regexle.com) - Fill in the hexagon with sequences of characters that match the regular expressions listed around the edges.
 - [Seedle](https://seedle.io) - Grow the perfect garden by properly placing tiles that complement each other.
@@ -320,7 +313,7 @@ This will update the `./docs` directory with a new build of the site.
 - [The Magical Ferry](https://magicalferry.com) - Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.
 - [Zebra Puzzles](https://www.zebrapuzzles.com) - A collection of 5 daily logic puzzles of increasing difficulty.
 
-### Math (25)
+### Math (27)
 
 - [BrainBashers Daily 30 Seconds](https://www.brainbashers.com/30seconds.asp) - Try to solve the arithmetic questions in 30 seconds, but it is okay if you go over.
 - [Buzzled](https://puzzmallow.com/buzzled) - Color each hex cell black or yellow to satisfy the target sums along the edges.
@@ -335,11 +328,13 @@ This will update the `./docs` directory with a new build of the site.
 - [Mentle](https://mentle.gg) - Answer the arithmetic problems as quickly as you can.
 - [Nerdle](https://nerdlegame.com) - Guess the secret arithmetic equation.
 - [Number Island](https://numberisland.com) - Divide the number board into islands that match the target sums.
+- [Number Salad](https://numbersalad.com) - Trace the numbers to form each target value. Do the tutorial first or press the Logo > Puzzles > Daily Challenge.
 - [Numble](https://numble.wtf) - Reach the target number only using operations and each given number exactly once.
 - [Numbobulate](https://www.numbobulate.com) - Use the numbers and operations in the square to reach the target number.
 - [NYT Pips](https://www.nytimes.com/games/pips) - Fill the board with all the dominoes and meet the conditions.
 - [Ophex](https://www.andrewt.net/puzzles/ophex/) - Combine the 7 numbers into the target number using the operations between them.
 - [Primel](https://converged.yt/primel) - Guess the 5-digit prime number in six guesses or less.
+- [Pyrithmetic](https://www.pyralinks.com/puzzle/pyrithmetic/) - Rearrange the numbers and operations so that each expression equals the value above it.
 - [Refiner](https://nibble.games/refiner/) - Refine the numbers in the grid by grouping them based on each of the requirements.
 - [Sequences](https://www.dailyfastgames.com/sequences/) - Guess the next number in today's sequence.
 - [Summle](https://summle.net) - Reach the target number using the given numbers and operations. Includes a junior mode and hard mode.
@@ -827,7 +822,7 @@ This will update the `./docs` directory with a new build of the site.
 - [New Yorker - Shuffalo](https://www.newyorker.com/puzzles-and-games-dept/shuffalo) - Make a word using all the letters on the wheel, adding a new letter after each correct guess.
 - [NounSense](https://daily.gametje.com/nounsense) - Guess the most common noun that follows the adjective, 10 words every day.
 - [NYT Connections](https://www.nytimes.com/games/connections) - Group words that share a common thread.
-- [NYT Strands](https://www.nytimes.com/games/strands) - Find hidden words and uncover the day's theme.
+- [NYT Strands](https://www.nytimes.com/games/strands) - Find hidden words and uncover today's theme.
 - [NYT Wordle](https://www.nytimes.com/games/wordle/index.html) - Guess the 5-letter word in six or fewer attempts.
 - [Octordle](https://www.britannica.com/games/octordle) - Solve 8 Wordle puzzles at the same time. You have 13 guesses.
 - [Omiword](https://www.omiword.com) - Form 4 common words by arranging letter tiles that are locked to different regions of the grid.
