@@ -1,5 +1,10 @@
 # Changelog - The Dles
 
+## 2026-12-20
+
+You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.
+
+
 ## 2026-12-19
 
 Add 10 dles. 
