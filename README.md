@@ -174,7 +174,7 @@ This will update the `./docs` directory with a new build of the site.
 - [FoodGuessr](https://www.foodguessr.com) - Guess what country each of the food dishes are from.
 - [Scrandle](https://scrandle.com) - Guess which scran (stadium food) is more popular based on their pictures and prices.
 
-### Geography (65)
+### Geography (64)
 
 - [Babelle](https://babelle.terrylaire.fr/) - Guess which country the given city is in.
 - [Ballot Blocks](https://ballotblocks.com) - Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview
@@ -217,7 +217,6 @@ This will update the `./docs` directory with a new build of the site.
 - [OEC Connectrade](https://oec.world/en/games/connectrade) - Form groups of four exported products that are associated with one of the given countries.
 - [OEC Pick 5](https://oec.world/en/games/pick-5) - Guess the top 5 countries that export the most of the given product.
 - [OEC Tradle](https://oec.world/en/games/tradle) - Guess the country by its exports.
-- [Originle](https://originle.io) - Get clues from today's video guest, then guess which country they represent.
 - [Passportle](https://passportle.lordos.tech) - Guess the country based on its passport.
 - [Platedle](https://platedle.day) - Guess the US State based on the cropped license plate.
 - [Real Flag / Fake Flag](https://realflagfakeflag.com) - Guess if each flag is real or fake.
@@ -665,7 +664,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Zeldle](https://zeldle.xyz) - A collection of daily games related to Zelda.
 - [ZoomOut](https://zoomout.videoludid.com) - Guess the video game from the zoomed-in screenshot.
 
-### Miscellaneous (37)
+### Miscellaneous (36)
 
 - [AITA Guesser](https://muhashi.com/aita-guesser/) - Guess the verdict of Reddit AITA posts.
 - [Archiguessr](https://archiguesser.com) - Guess the name of the architecture, given a series of pictures.
@@ -698,7 +697,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Talldle](https://www.talldle.com) - Sort the famous people from shortest to tallest.
 - [The Daily Baffle](https://dailybaffle.com) - A collection of daily word and logic games.
 - [The Split](https://www.timecube.in) - Answer today's question, then predict how everyone else answered. See how you did after the day ends.
-- [Thingdle](https://thingdle.app/en/thingdle) - A daily riddle where you guess an everyday object.
 - [Thinky Dailies](https://thinkygames.com/dailies/today/) - Handcrafted daily puzzles of all different kinds with a fun connected story.
 - [TypeCircuit](https://typecircuit.com) - A daily typing speed challenge featuring quotes from popular video games, movies, and anime.
 - [Unlabeled](https://unlabeled.dev) - Properly label the axes of each chart based on its data.

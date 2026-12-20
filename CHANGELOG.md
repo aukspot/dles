@@ -2,9 +2,18 @@
 
 ## 2026-12-20
 
-You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.
+Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.
 
 
+dles removed: 
+|    | name                             | url                                          |   id | from_archive   | note                            |
+|---:|:---------------------------------|:---------------------------------------------|-----:|:---------------|:--------------------------------|
+|  1 | [Numblino](https://numblino.com) | [https://numblino.com](https://numblino.com) |  552 | True           | Previously archived 2026-09-03. |
+dles archived: 
+|    | name                                         | url                                                                  |   id | archive_url                    | note                           |
+|---:|:---------------------------------------------|:---------------------------------------------------------------------|-----:|:-------------------------------|:-------------------------------|
+|  1 | [Originle](https://originle.io)              | [https://originle.io](https://originle.io)                           |  853 | https://originle.io/?archive=1 |                                |
+|  2 | [Thingdle](https://thingdle.app/en/thingdle) | [https://thingdle.app/en/thingdle](https://thingdle.app/en/thingdle) |  754 |                                | Previously removed 2026-05-18. |
 ## 2026-12-19
 
 Add 10 dles. 

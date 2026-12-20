@@ -5961,18 +5961,6 @@
     "added": "2026-12-19"
   },
   {
-    "name": "Originle",
-    "url": "https://originle.io",
-    "description": "Get clues from today's video guest, then guess which country they represent.",
-    "category": "Geography",
-    "themes": [
-      "Countries"
-    ],
-    "id": 853,
-    "screenshot": "/screenshots/0853-originle.webp",
-    "added": "2026-10-06"
-  },
-  {
     "name": "OWdle",
     "url": "https://owdle.guessing.day",
     "description": "Daily games related to Overwatch 2. Guess the character or guess the conversation between two characters.",
@@ -8691,18 +8679,6 @@
     "id": 387,
     "screenshot": "/screenshots/0387-the-wiki-game-daily.webp",
     "added": "2024-05-28"
-  },
-  {
-    "name": "Thingdle",
-    "url": "https://thingdle.app/en/thingdle",
-    "description": "A daily riddle where you guess an everyday object.",
-    "category": "Miscellaneous",
-    "themes": [
-      "Riddles/Clues"
-    ],
-    "id": 754,
-    "screenshot": "/screenshots/0754-thingdle.webp",
-    "added": "2026-05-03"
   },
   {
     "name": "Thinky Dailies",

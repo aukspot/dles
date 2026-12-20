@@ -9529,25 +9529,6 @@
       "screenshot": "/screenshots/0906-ordeno.webp"
     },
     {
-      "slug": "originle",
-      "status": "active",
-      "id": 853,
-      "name": "Originle",
-      "url": "https://originle.io",
-      "description": "Get clues from today's video guest, then guess which country they represent.",
-      "category": "Geography",
-      "themes": [
-        "Countries"
-      ],
-      "history": [
-        {
-          "date": "2026-10-06",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0853-originle.webp"
-    },
-    {
       "slug": "owdle",
       "status": "active",
       "id": 272,
@@ -13857,34 +13838,6 @@
       "screenshot": "/screenshots/0387-the-wiki-game-daily.webp"
     },
     {
-      "slug": "thingdle",
-      "status": "active",
-      "id": 754,
-      "name": "Thingdle",
-      "url": "https://thingdle.app/en/thingdle",
-      "description": "A daily riddle where you guess an everyday object.",
-      "category": "Miscellaneous",
-      "themes": [
-        "Riddles/Clues"
-      ],
-      "history": [
-        {
-          "date": "2026-05-03",
-          "event": "added"
-        },
-        {
-          "date": "2026-05-18",
-          "event": "removed",
-          "reason": "Contains AI-generated images."
-        },
-        {
-          "date": "2026-08-26",
-          "event": "readded"
-        }
-      ],
-      "screenshot": "/screenshots/0754-thingdle.webp"
-    },
-    {
       "slug": "thinky-dailies",
       "status": "active",
       "id": 717,
@@ -16570,29 +16523,28 @@
       "screenshot": "/screenshots/0229-mini-crossword-the-observer.webp"
     },
     {
-      "slug": "numblino",
+      "slug": "originle",
       "status": "archived",
-      "id": 552,
-      "name": "Numblino",
-      "url": "https://numblino.com",
-      "description": "Guess the number based on the given fact. You have 6 guesses.",
-      "category": "Estimation",
+      "id": 853,
+      "name": "Originle",
+      "url": "https://originle.io",
+      "description": "Get clues from today's video guest, then guess which country they represent.",
+      "category": "Geography",
+      "themes": [
+        "Countries"
+      ],
+      "archive_url": "https://originle.io/?archive=1",
       "history": [
         {
-          "date": "2025-11-23",
+          "date": "2026-10-06",
           "event": "added"
         },
         {
-          "date": "2026-08-26",
-          "event": "removed",
-          "reason": "No new puzzles. Archive still available."
-        },
-        {
-          "date": "2026-09-03",
+          "date": "2026-12-20",
           "event": "archived"
         }
       ],
-      "screenshot": "/screenshots/0552-numblino.webp"
+      "screenshot": "/screenshots/0853-originle.webp"
     },
     {
       "slug": "outlier",
@@ -16644,6 +16596,38 @@
         }
       ],
       "screenshot": "/screenshots/0676-spectra.webp"
+    },
+    {
+      "slug": "thingdle",
+      "status": "archived",
+      "id": 754,
+      "name": "Thingdle",
+      "url": "https://thingdle.app/en/thingdle",
+      "description": "A daily riddle where you guess an everyday object. Can grab 2 keys a day to play archived puzzles.",
+      "category": "Miscellaneous",
+      "themes": [
+        "Riddles/Clues"
+      ],
+      "history": [
+        {
+          "date": "2026-05-03",
+          "event": "added"
+        },
+        {
+          "date": "2026-05-18",
+          "event": "removed",
+          "reason": "Contains AI-generated images."
+        },
+        {
+          "date": "2026-08-26",
+          "event": "readded"
+        },
+        {
+          "date": "2026-12-20",
+          "event": "archived"
+        }
+      ],
+      "screenshot": "/screenshots/0754-thingdle.webp"
     },
     {
       "slug": "acted",
@@ -17648,6 +17632,35 @@
           "reason": "Page no longer loads."
         }
       ]
+    },
+    {
+      "slug": "numblino",
+      "status": "removed",
+      "id": 552,
+      "name": "Numblino",
+      "url": "https://numblino.com",
+      "description": "Guess the number based on the given fact. You have 6 guesses.",
+      "category": "Estimation",
+      "history": [
+        {
+          "date": "2025-11-23",
+          "event": "added"
+        },
+        {
+          "date": "2026-08-26",
+          "event": "removed",
+          "reason": "No new puzzles. Archive still available."
+        },
+        {
+          "date": "2026-09-03",
+          "event": "archived"
+        },
+        {
+          "date": "2026-12-20",
+          "event": "removed"
+        }
+      ],
+      "screenshot": "/screenshots/0552-numblino.webp"
     },
     {
       "slug": "nyt-mini-crossword",

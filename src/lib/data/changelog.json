@@ -1,7 +1,30 @@
 [
   {
     "date": "2026-12-20",
-    "description": "You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href=\"https://dles.aukspot.com/about\">about page</a>.<br/>Add <a href=\"https://dles.aukspot.com/all-dles\">All dles</a> and <a href=\"https://dles.aukspot.com/categories\">categories</a> pages."
+    "description": "Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href=\"https://dles.aukspot.com/about\">about page</a>.<br/>Add <a href=\"https://dles.aukspot.com/all-dles\">All dles</a> and <a href=\"https://dles.aukspot.com/categories\">categories</a> pages.",
+    "dles removed": [
+      {
+        "name": "Numblino",
+        "url": "https://numblino.com",
+        "id": 552,
+        "from_archive": true,
+        "note": "Previously archived 2026-09-03."
+      }
+    ],
+    "dles archived": [
+      {
+        "name": "Originle",
+        "url": "https://originle.io",
+        "id": 853,
+        "archive_url": "https://originle.io/?archive=1"
+      },
+      {
+        "name": "Thingdle",
+        "url": "https://thingdle.app/en/thingdle",
+        "id": 754,
+        "note": "Previously removed 2026-05-18."
+      }
+    ]
   },
   {
     "date": "2026-12-19",

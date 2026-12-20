@@ -906,6 +906,33 @@
     ]
   },
   {
+    "id": 552,
+    "name": "Numblino",
+    "url": "https://numblino.com",
+    "description": "Guess the number based on the given fact. You have 6 guesses.",
+    "category": "Estimation",
+    "history": [
+      {
+        "date": "2025-11-23",
+        "event": "added"
+      },
+      {
+        "date": "2026-08-26",
+        "event": "removed",
+        "reason": "No new puzzles. Archive still available."
+      },
+      {
+        "date": "2026-09-03",
+        "event": "archived"
+      },
+      {
+        "date": "2026-12-20",
+        "event": "removed"
+      }
+    ],
+    "screenshot": "/screenshots/0552-numblino.webp"
+  },
+  {
     "id": 260,
     "name": "NYT Mini Crossword",
     "url": "https://www.nytimes.com/crosswords/game/mini",

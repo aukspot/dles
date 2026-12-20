@@ -1,11 +1,11 @@
 id: 754
 name: Thingdle
 url: https://thingdle.app/en/thingdle
-description: A daily riddle where you guess an everyday object.
+description: A daily riddle where you guess an everyday object. Can grab 2 keys a day to play archived puzzles.
 category: Miscellaneous
 themes:
 - Riddles/Clues
-status: active
+status: archived
 history:
 - date: '2026-05-03'
   event: added
@@ -14,3 +14,5 @@ history:
   reason: Contains AI-generated images.
 - date: '2026-08-26'
   event: readded
+- date: '2026-12-20'
+  event: archived
