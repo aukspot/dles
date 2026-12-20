@@ -284,13 +284,12 @@
     <div class="dle-card empty-state">
       <p class="empty-message">No favorites yet.</p>
       <div class="empty-actions">
-        {#if section !== "favorites-page"}
-          <button class="card-btn" on:click={openSearchModal}>
-            <IconPlus /> Add a favorite
-          </button>
-        {/if}
+        <button class="card-btn" on:click={openSearchModal}>
+          <IconPlus /> Add a favorite
+        </button>
+        <span class="empty-or">or</span>
         <button class="card-btn" on:click={openTransfer}>
-          <IconUpload /> Import
+          <IconUpload /> Import favorites
         </button>
       </div>
     </div>
@@ -967,7 +966,11 @@
   }
 
   .empty-actions {
-    @apply flex flex-wrap justify-center gap-2;
+    @apply flex flex-col items-stretch gap-2;
+  }
+
+  .empty-or {
+    @apply text-center text-xs text-colorTextSoft;
   }
 
   .empty-message {
