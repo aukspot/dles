@@ -31,8 +31,12 @@ lists every pairing and asks before writing anything (--yes to skip that).
 
 Each image can be any size or shape. It is padded out to 4:3 with the color
 of its top-left pixel (so a capture with a plain backdrop blends in), scaled
-to 960x720 and saved as static/screenshots/<yaml filename>.webp. Needs
+to 960x720 and saved as static/screenshots/<yaml filename>.webp, with a
+400x300 copy in static/screenshots/small/ for the list and grid views. Needs
 ImageMagick (brew install imagemagick). Re-run generate.py afterwards.
+
+To make any missing small copies (say after replacing images by hand):
+    python3 screenshot.py --small
 """
 
 import argparse
@@ -45,6 +49,8 @@ import sys
 from generate import SCREENSHOTS_DIR, YAML_DIR, read_yaml_files, slugify, write_yaml
 
 WIDTH, HEIGHT = 960, 720
+SMALL_WIDTH, SMALL_HEIGHT = 400, 300
+SMALL_DIR = os.path.join(SCREENSHOTS_DIR, "small")
 THUMB_WIDTH, THUMB_HEIGHT = 640, 360
 THUMBNAILS_DIR = "../../static/thumbnails"
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".heic")
@@ -142,7 +148,36 @@ def save_screenshot(image, filename):
         ],
         check=True,
     )
+    save_small(out)
     return out
+
+
+def save_small(screenshot):
+    os.makedirs(SMALL_DIR, exist_ok=True)
+    subprocess.run(
+        [
+            "magick", screenshot,
+            "-resize", f"{SMALL_WIDTH}x{SMALL_HEIGHT}",
+            "-quality", "75",
+            os.path.join(SMALL_DIR, os.path.basename(screenshot)),
+        ],
+        check=True,
+    )
+
+
+def run_small():
+    made = 0
+    for name in sorted(os.listdir(SCREENSHOTS_DIR)):
+        full = os.path.join(SCREENSHOTS_DIR, name)
+        small = os.path.join(SMALL_DIR, name)
+        if not name.endswith(".webp"):
+            continue
+        if os.path.exists(small) and os.path.getmtime(small) >= os.path.getmtime(full):
+            continue
+        save_small(full)
+        made += 1
+    print(f"Made {made} small screenshot(s)")
+    return 0
 
 
 def video_key(video, number):
@@ -344,11 +379,14 @@ def main():
     parser.add_argument("--skip", nargs="+", metavar="GAME", help="add games to the skip list")
     parser.add_argument("--video", type=int, metavar="N", help="save a thumbnail for the game's Nth video instead")
     parser.add_argument("--yes", action="store_true", help="save without asking")
+    parser.add_argument("--small", action="store_true", help="make any missing small copies of screenshots")
     args = parser.parse_args()
 
     image = args.image and os.path.abspath(os.path.expanduser(args.image))
     folder = args.folder and os.path.abspath(os.path.expanduser(args.folder))
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    if args.small:
+        return run_small()
     games = read_yaml_files()
 
     if args.skip:

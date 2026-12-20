@@ -104,6 +104,9 @@
     ]),
   )
 
+  const smallShot = (path) =>
+    path.replace("/screenshots/", "/screenshots/small/")
+
   const byName = (a, b) => a.name.localeCompare(b.name)
   $: compare =
     sort === "name"
@@ -181,7 +184,14 @@
             <span class="grid-media">
               <span class="grid-frame">
                 {#if dle.screenshot}
-                  <img src={dle.screenshot} alt="" loading="lazy" />
+                  <img
+                    src={smallShot(dle.screenshot)}
+                    alt=""
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 {:else}
                   <span class="grid-placeholder"
                     ><GameIcon {dle} size={40} /></span
@@ -223,7 +233,14 @@
               tabindex="-1"
               aria-hidden="true"
             >
-              <img src={dle.screenshot} alt="" loading="lazy" />
+              <img
+                src={smallShot(dle.screenshot)}
+                alt=""
+                width="400"
+                height="300"
+                loading="lazy"
+                decoding="async"
+              />
             </a>
           {:else}
             <span class="row-shot" aria-hidden="true"></span>
@@ -333,7 +350,15 @@
   }
 
   .dle-grid > li {
-    @apply flex min-w-0 flex-col gap-1.5;
+    @apply -m-2 flex min-w-0 flex-col gap-1.5 p-2;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 12rem;
+  }
+
+  @media (max-width: 47.99em) {
+    .dle-grid > li {
+      contain-intrinsic-size: auto 8rem;
+    }
   }
 
   .grid-shot {

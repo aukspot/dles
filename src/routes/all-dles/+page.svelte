@@ -74,6 +74,10 @@
           >{hiddenCount} hidden</button
         >){/if}</span
     >
+    <p class="intro-sub">
+      Browse all daily games! You can sort and filter them by category and
+      theme.
+    </p>
   </PageIntro>
 
   <SortableDleList dles={shown} bind:sort bind:forward>

@@ -201,7 +201,7 @@
           checked={$sendResetSuggestions}
           on:change={(e) => sendResetSuggestions.set(e.currentTarget.checked)}
         />
-        <span>Help set the site default for this game</span>
+        <span>Let aukspot know the reset time is wrong.</span>
       </label>
     </div>
 

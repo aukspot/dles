@@ -206,11 +206,11 @@
         <p class="loading-text">Loading...</p>
       {/if}
     </div>
-
-    <footer class="poll-foot">
-      <span>Open until {formatDate(currentPoll.timeRange.end)}</span>
-      {#if showingResults}<span>{results.total} votes</span>{/if}
-    </footer>
+    {#if showingResults}
+      <footer class="poll-foot">
+        <span>{results.total} votes</span>
+      </footer>
+    {/if}
   </article>
 {/if}
 
