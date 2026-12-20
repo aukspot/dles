@@ -1,1 +1,1 @@
-export const env={}
+export const env={"PUBLIC_SUPABASE_PUBLISHABLE_KEY":"sb_publishable_ZKx1YYIQMjTdevJYiGrC_g_e30YYDb3","PUBLIC_SUPABASE_URL":"https://ptxymjrphyydbejdwstt.supabase.co"}
