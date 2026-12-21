@@ -5,6 +5,9 @@ description: A bunch of daily games where you guess the champion from League of 
 category: Video Games
 themes:
 - League of Legends
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-04-02'

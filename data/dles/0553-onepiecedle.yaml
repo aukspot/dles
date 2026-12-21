@@ -7,6 +7,9 @@ themes:
 - Anime
 - One Piece
 - TV Shows
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-11-23'

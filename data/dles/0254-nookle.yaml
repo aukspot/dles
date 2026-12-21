@@ -5,6 +5,9 @@ description: Guess the villager from Animal Crossing.
 category: Video Games
 themes:
 - Animal Crossing
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-29'

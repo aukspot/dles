@@ -5,6 +5,9 @@ description: Make words by selecting letters from each of the 5 columns.
 category: Words
 themes:
 - Anagrams
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-02-18'

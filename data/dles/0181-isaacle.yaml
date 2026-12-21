@@ -5,6 +5,9 @@ description: Guess the items from the game The Binding of Isaac in these daily q
 category: Video Games
 themes:
 - The Binding of Isaac
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-02-16'

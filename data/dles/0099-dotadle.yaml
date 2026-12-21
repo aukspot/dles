@@ -5,6 +5,9 @@ description: Guess the Dota characters in these daily quizzes.
 category: Video Games
 themes:
 - Dota
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-06-22'

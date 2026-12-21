@@ -5,6 +5,9 @@ description: Three daily estimation trivia questions. The closer you get, the hi
 category: Estimation
 themes:
 - Trivia
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-04-07'
