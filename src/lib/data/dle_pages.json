@@ -2158,6 +2158,10 @@
       "themes": [
         "Color Mixing"
       ],
+      "reset": {
+        "time": "17:00",
+        "timezone": "Local"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -2177,6 +2181,10 @@
       "themes": [
         "Color Names"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-05-28",
@@ -3135,6 +3143,10 @@
       "themes": [
         "Memory"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "previous_urls": [
         {
           "url": "https://dialed.gg/?daily",
@@ -3173,6 +3185,10 @@
       "themes": [
         "Trivia"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-07-09",
@@ -3193,6 +3209,10 @@
         "Memory",
         "Perception"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-06-06",
@@ -3212,6 +3232,10 @@
       "themes": [
         "Memory"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-06-06",
@@ -3232,6 +3256,10 @@
         "Timing",
         "Memory"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-06-06",
@@ -3779,6 +3807,10 @@
       "themes": [
         "Trivia"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-08-26",
@@ -5883,6 +5915,10 @@
       "themes": [
         "Hex Codes"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-04-10",
@@ -5902,6 +5938,10 @@
       "themes": [
         "Hex Codes"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "Europe/Stockholm"
+      },
       "history": [
         {
           "date": "2024-04-10",
@@ -6056,6 +6096,10 @@
         "Perception",
         "Rearranging"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-11-22",

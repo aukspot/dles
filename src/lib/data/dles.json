@@ -1375,6 +1375,10 @@
     "themes": [
       "Color Mixing"
     ],
+    "reset": {
+      "time": "17:00",
+      "timezone": "Local"
+    },
     "id": 59,
     "screenshot": "/screenshots/0059-colorfle.webp",
     "added": "2024-02-13"
@@ -1387,6 +1391,10 @@
     "themes": [
       "Color Names"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 60,
     "screenshot": "/screenshots/0060-colorguesser.webp",
     "added": "2024-05-28"
@@ -1987,6 +1995,10 @@
     "themes": [
       "Memory"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 684,
     "screenshot": "/screenshots/0684-dialed-color-game.webp",
     "added": "2026-02-19"
@@ -1999,6 +2011,10 @@
     "themes": [
       "Trivia"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 781,
     "screenshot": "/screenshots/0781-dialed-color-toon.webp",
     "added": "2026-07-09"
@@ -2012,6 +2028,10 @@
       "Memory",
       "Perception"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 769,
     "screenshot": "/screenshots/0769-dialed-shape-game.webp",
     "added": "2026-06-06"
@@ -2024,6 +2044,10 @@
     "themes": [
       "Memory"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 770,
     "screenshot": "/screenshots/0770-dialed-sound-game.webp",
     "added": "2026-06-06"
@@ -2037,6 +2061,10 @@
       "Timing",
       "Memory"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 771,
     "screenshot": "/screenshots/0771-dialed-time-game.webp",
     "added": "2026-06-06"
@@ -2380,6 +2408,10 @@
     "themes": [
       "Trivia"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 809,
     "screenshot": "/screenshots/0809-estimania.webp",
     "added": "2026-08-26"
@@ -3686,6 +3718,10 @@
     "themes": [
       "Hex Codes"
     ],
+    "reset": {
+      "time": "05:00",
+      "timezone": "UTC"
+    },
     "id": 167,
     "screenshot": "/screenshots/0167-hexcodle.webp",
     "added": "2024-04-10"
@@ -3698,6 +3734,10 @@
     "themes": [
       "Hex Codes"
     ],
+    "reset": {
+      "time": "06:00",
+      "timezone": "Europe/Stockholm"
+    },
     "id": 168,
     "screenshot": "/screenshots/0168-hexcodle-mini.webp",
     "added": "2024-04-10"
@@ -3796,6 +3836,10 @@
       "Perception",
       "Rearranging"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 888,
     "screenshot": "/screenshots/0888-huedle.webp",
     "added": "2026-11-22"
