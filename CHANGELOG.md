@@ -1,5 +1,10 @@
 # Changelog - The Dles
 
+## 2026-12-21
+
+Streaks are now hidden by default, you can turn them on in the settings.
+
+
 ## 2026-12-20
 
 Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.
