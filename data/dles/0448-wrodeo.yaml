@@ -5,6 +5,9 @@ description: Reveal the quote or book passage by guessing one word at a time, st
 category: Words
 themes:
 - Quotes
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-29'

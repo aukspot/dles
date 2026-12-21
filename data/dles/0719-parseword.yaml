@@ -5,6 +5,9 @@ description: Solve today's cryptic clue through careful deduction. Great for tho
 category: Words
 themes:
 - Cryptics
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-03-10'
