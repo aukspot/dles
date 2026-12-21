@@ -1174,6 +1174,10 @@
       "themes": [
         "Anagrams"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-18",
@@ -3478,6 +3482,10 @@
       "themes": [
         "Dota"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-22",
@@ -3963,6 +3971,10 @@
       "themes": [
         "Trivia"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-04-07",
@@ -6243,6 +6255,10 @@
       "themes": [
         "The Binding of Isaac"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-02-16",
@@ -7490,6 +7506,10 @@
       "themes": [
         "League of Legends"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-04-02",
@@ -8605,6 +8625,10 @@
         "Naruto",
         "TV Shows"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-11-23",
@@ -8969,6 +8993,10 @@
       "themes": [
         "Animal Crossing"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-29",
@@ -9519,6 +9547,10 @@
         "One Piece",
         "TV Shows"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-11-23",
@@ -10323,6 +10355,10 @@
       "themes": [
         "Pokemon"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-22",
@@ -12242,6 +12278,10 @@
       "themes": [
         "Super Smash Bros"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-05-28",
