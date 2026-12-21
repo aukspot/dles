@@ -6156,6 +6156,10 @@
     "themes": [
       "Cryptics"
     ],
+    "reset": {
+      "time": "08:00",
+      "timezone": "UTC"
+    },
     "id": 719,
     "screenshot": "/screenshots/0719-parseword.webp",
     "added": "2026-03-10"
@@ -10264,6 +10268,10 @@
     "themes": [
       "Quotes"
     ],
+    "reset": {
+      "time": "08:00",
+      "timezone": "UTC"
+    },
     "id": 448,
     "screenshot": "/screenshots/0448-wrodeo.webp",
     "added": "2025-06-29"

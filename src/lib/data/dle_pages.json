@@ -9785,6 +9785,10 @@
       "themes": [
         "Cryptics"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-03-10",
@@ -16208,6 +16212,10 @@
       "themes": [
         "Quotes"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-29",
