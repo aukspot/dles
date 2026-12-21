@@ -1,5 +1,6 @@
 <script>
   import { streakInfo } from "$lib/js/streaks.js"
+  import { showStreaks } from "$lib/stores"
   import IconFlame from "../Icons/IconFlame.svelte"
 
   export let dle
@@ -7,7 +8,7 @@
   $: streak = $streakInfo(dle.id, dle.schedule)
 </script>
 
-{#if streak.current || streak.best >= 2}
+{#if $showStreaks && (streak.current || streak.best >= 2)}
   <div
     class="streak-summary"
     class:active={streak.current && streak.playedToday}

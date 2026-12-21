@@ -14,7 +14,7 @@
         { label: "Changelog", href: `${base}/changelog/` },
         { label: "All dles", href: `${base}/all-dles/` },
         { label: "All categories", href: `${base}/categories/` },
-        { label: "Archived games", href: `${base}/archived/` },
+        { label: "Archived dles", href: `${base}/archived/` },
       ],
     },
     {

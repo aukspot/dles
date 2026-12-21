@@ -4,6 +4,7 @@
     hiddenDleIds,
     playedDleIds,
     searchShowHidden,
+    showStreaks,
     completelyHiddenSections,
     showHiddenDlesModal,
     showMarkedDlesModal,
@@ -143,6 +144,17 @@
             checked={$isDark}
             label="Dark mode"
             on:click={toggleTheme}
+          />
+        </label>
+      </li>
+      <li>
+        <label class="row toggle-row" for="settings-show-streaks">
+          <span class="row-label">Show streaks</span>
+          <ToggleSwitch
+            id="settings-show-streaks"
+            checked={$showStreaks}
+            label="Show streaks"
+            on:click={() => ($showStreaks = !$showStreaks)}
           />
         </label>
       </li>
