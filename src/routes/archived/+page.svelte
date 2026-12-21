@@ -34,7 +34,7 @@
     : archived
 
   $: $pageScope = {
-    label: "archived games",
+    label: "archived dles",
     dlesLabel: "archived dles",
     dles: $archivedDles,
     random: false,
@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>Archived games - The Dles</title>
+  <title>Archived dles - The Dles</title>
   <meta
     name="description"
     content="Dles that no longer update daily, but can still be played."

@@ -148,6 +148,9 @@ export function chooseSearchScope(all) {
 export const searchShowHidden = persisted("searchShowHidden", false, {
   clean: (value) => value === true,
 })
+export const showStreaks = persisted("showStreaks", false, {
+  clean: (value) => value === true,
+})
 export let randomAllGames = writable(false)
 export let showSettingsModal = writable(false)
 export let showCategoriesModal = writable(false)

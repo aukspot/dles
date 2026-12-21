@@ -5022,6 +5022,10 @@
       "Listening",
       "Geography"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 718,
     "screenshot": "/screenshots/0718-meloguessr.webp",
     "added": "2026-03-10"
@@ -6710,6 +6714,10 @@
     "themes": [
       "Golf"
     ],
+    "reset": {
+      "time": "08:00",
+      "timezone": "UTC"
+    },
     "id": 800,
     "screenshot": "/screenshots/0800-putt-day.webp",
     "added": "2026-07-21"
@@ -7978,6 +7986,10 @@
     "themes": [
       "Magic the Gathering"
     ],
+    "reset": {
+      "time": "04:00",
+      "timezone": "UTC"
+    },
     "id": 632,
     "screenshot": "/screenshots/0632-spellify.webp",
     "added": "2026-01-11"

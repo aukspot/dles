@@ -7,6 +7,7 @@ import {
   autoMarkPlayed,
   autoResetPlayed,
   searchShowHidden,
+  showStreaks,
   categoryRanks,
   completelyHiddenSections,
   randomHiddenCategories,
@@ -154,6 +155,7 @@ const ITEMS = {
         randomSettings: random,
         randomHiddenCategories: get(randomHiddenCategories),
         searchShowHidden: get(searchShowHidden),
+        showStreaks: get(showStreaks),
         resetTimes: get(resetOverrides),
         sendResetSuggestions: get(sendResetSuggestions),
       }
@@ -181,6 +183,9 @@ const ITEMS = {
       }
       if (typeof options.searchShowHidden === "boolean") {
         searchShowHidden.set(options.searchShowHidden)
+      }
+      if (typeof options.showStreaks === "boolean") {
+        showStreaks.set(options.showStreaks)
       }
       if (options.resetTimes) resetOverrides.replace(options.resetTimes)
       if (typeof options.sendResetSuggestions === "boolean") {
@@ -426,6 +431,7 @@ function watchStores() {
       randomSettings,
       randomHiddenCategories,
       searchShowHidden,
+      showStreaks,
       resetOverrides,
       sendResetSuggestions,
     ],
@@ -520,6 +526,7 @@ export function clearSyncedData() {
       autoMarkPlayed: true,
       autoResetPlayed: true,
       searchShowHidden: false,
+      showStreaks: false,
       resetTimes: {},
       sendResetSuggestions: true,
     })

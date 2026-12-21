@@ -7975,6 +7975,10 @@
         "Listening",
         "Geography"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-03-10",
@@ -10671,6 +10675,10 @@
       "themes": [
         "Golf"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-07-21",
@@ -12627,6 +12635,10 @@
       "themes": [
         "Magic the Gathering"
       ],
+      "reset": {
+        "time": "04:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",

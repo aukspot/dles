@@ -143,7 +143,7 @@
               <span>
                 <strong>{change.label}:</strong>
                 {change.dles.map((dle) => dle.name).join(", ")}
-                (<a href="{base}/archived/">view all archived games</a>)
+                (<a href="{base}/archived/">view all archived dles</a>)
               </span>
             </li>
           {/each}
