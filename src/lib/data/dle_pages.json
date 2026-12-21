@@ -711,6 +711,10 @@
       "themes": [
         "The Bazaar"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-29",
@@ -4411,6 +4415,10 @@
       "themes": [
         "Fortnite"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-11-23",
@@ -7713,6 +7721,10 @@
       "themes": [
         "MapleStory"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-07",
@@ -11789,6 +11801,10 @@
       "themes": [
         "Clash Royale"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-12-11",
@@ -12683,6 +12699,10 @@
       "themes": [
         "Slay the Spire"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-11-23",
@@ -14737,6 +14757,10 @@
       "themes": [
         "Umamusume"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",
@@ -14852,6 +14876,10 @@
       "themes": [
         "Valorant"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-11-24",
@@ -16403,6 +16431,10 @@
       "themes": [
         "Zelda"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-11-24",

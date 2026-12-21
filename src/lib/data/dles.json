@@ -448,6 +448,10 @@
     "themes": [
       "The Bazaar"
     ],
+    "reset": {
+      "time": "08:00",
+      "timezone": "UTC"
+    },
     "id": 17,
     "screenshot": "/screenshots/0017-bazaar-doku.webp",
     "added": "2025-06-29"
@@ -2787,6 +2791,10 @@
     "themes": [
       "Fortnite"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 547,
     "screenshot": "/screenshots/0547-fortnitedle.webp",
     "added": "2025-11-23"
@@ -4859,6 +4867,10 @@
     "themes": [
       "MapleStory"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 663,
     "screenshot": "/screenshots/0663-maplewordle.webp",
     "added": "2026-02-07"
@@ -7436,6 +7448,10 @@
     "themes": [
       "Clash Royale"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 576,
     "screenshot": "/screenshots/0576-royaledle.webp",
     "added": "2025-12-11"
@@ -8006,6 +8022,10 @@
     "themes": [
       "Slay the Spire"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 556,
     "screenshot": "/screenshots/0556-spiredle.webp",
     "added": "2025-11-23"
@@ -9317,6 +9337,10 @@
     "themes": [
       "Umamusume"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 635,
     "screenshot": "/screenshots/0635-umadle.webp",
     "added": "2026-01-11"
@@ -9390,6 +9414,10 @@
     "themes": [
       "Valorant"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 407,
     "screenshot": "/screenshots/0407-valodle.webp",
     "added": "2024-11-24"
@@ -10373,6 +10401,10 @@
     "themes": [
       "Zelda"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 453,
     "screenshot": "/screenshots/0453-zeldadle.webp",
     "added": "2024-11-24"
