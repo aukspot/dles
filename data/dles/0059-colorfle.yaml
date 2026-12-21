@@ -5,6 +5,9 @@ description: Figure out the color composition of the given color.
 category: Colors
 themes:
 - Color Mixing
+reset:
+  time: '17:00'
+  timezone: Local
 status: active
 history:
 - date: '2024-02-13'

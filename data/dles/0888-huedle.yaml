@@ -6,6 +6,9 @@ category: Colors
 themes:
 - Perception
 - Rearranging
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-11-22'

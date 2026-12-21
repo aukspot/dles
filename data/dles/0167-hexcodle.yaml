@@ -5,6 +5,9 @@ description: Guess the 6-digit hex code of the shown color in 5 tries or less.
 category: Colors
 themes:
 - Hex Codes
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-04-10'

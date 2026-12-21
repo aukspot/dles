@@ -5,6 +5,9 @@ description: They show you a color for 5 seconds, then you try to recreate it. C
 category: Colors
 themes:
 - Memory
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 previous_urls:
 - url: https://dialed.gg/?daily

@@ -5,6 +5,9 @@ description: Guess the color of the cartoon, character, or logo from memory. Cli
 category: Colors
 themes: 
 - Trivia
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-07-09'

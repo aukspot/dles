@@ -5,6 +5,9 @@ description: Listen to a tone and then recreate it from memory. Click the calend
 category: Estimation
 themes:
 - Memory
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-06-06'

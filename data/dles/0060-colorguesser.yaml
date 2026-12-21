@@ -5,6 +5,9 @@ description: Guess the actual color that each of the color names represent.
 category: Colors
 themes:
 - Color Names
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-05-28'

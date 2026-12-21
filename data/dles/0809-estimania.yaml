@@ -5,6 +5,9 @@ description: Guess the numbers behind five daily real-world facts.
 category: Estimation
 themes:
 - Trivia
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-08-26'
