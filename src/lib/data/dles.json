@@ -5646,6 +5646,10 @@
     "themes": [
       "Linguistics"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 749,
     "screenshot": "/screenshots/0749-nounsense.webp",
     "added": "2026-05-03"

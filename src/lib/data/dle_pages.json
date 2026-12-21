@@ -8988,6 +8988,10 @@
       "themes": [
         "Linguistics"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-05-03",
