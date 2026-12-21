@@ -5,6 +5,9 @@ description: A daily hole of 3D mini golf.
 category: Arcade
 themes:
 - Golf
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-07-21'

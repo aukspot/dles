@@ -6,6 +6,9 @@ category: Music
 themes:
 - Listening
 - Geography
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-03-10'

@@ -5,6 +5,9 @@ description: 'Guess the daily card from Magic The Gathering after choosing up to
 category: Card/Board Games
 themes:
 - Magic the Gathering
+reset:
+  time: '04:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-11'
