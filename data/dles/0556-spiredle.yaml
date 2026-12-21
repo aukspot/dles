@@ -5,6 +5,9 @@ description: Guess the daily Slay the Spire card.
 category: Video Games
 themes:
 - Slay the Spire
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-11-23'

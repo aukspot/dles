@@ -5,6 +5,9 @@ description: Test your Zelda knowledge in these daily games.
 category: Video Games
 themes:
 - Zelda
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-11-24'

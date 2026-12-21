@@ -5,6 +5,9 @@ description: A collection of daily guessing games related to Umamusume.
 category: Video Games
 themes:
 - Umamusume
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-11'

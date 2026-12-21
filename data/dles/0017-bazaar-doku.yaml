@@ -5,6 +5,9 @@ description: Doku-style trivia game for The Bazaar.
 category: Video Games
 themes:
 - The Bazaar
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-29'

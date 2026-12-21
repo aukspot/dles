@@ -5,6 +5,9 @@ description: A collection of daily guessing games related to the game MapleStory
 category: Video Games
 themes:
 - MapleStory
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-02-07'

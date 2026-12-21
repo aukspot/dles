@@ -5,6 +5,9 @@ description: Test your Valorant knowledge in these daily games.
 category: Video Games
 themes:
 - Valorant
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-11-24'

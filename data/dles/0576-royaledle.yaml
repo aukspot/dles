@@ -5,6 +5,9 @@ description: A collection of daily games related to Clash Royale.
 category: Video Games
 themes:
 - Clash Royale
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-12-11'
