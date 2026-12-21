@@ -5,6 +5,9 @@ description: Guess which scran (stadium food) is more popular based on their pic
 category: Food
 themes:
 - Dishes
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-05-08'

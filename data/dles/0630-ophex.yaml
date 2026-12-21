@@ -5,6 +5,9 @@ description: Combine the 7 numbers into the target number using the operations b
 category: Math
 themes:
 - Arithmetic
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-11'

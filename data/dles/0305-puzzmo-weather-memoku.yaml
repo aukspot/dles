@@ -5,6 +5,9 @@ description: Fill out grid by finding matching tiles. Each row and column have t
 category: Logic
 themes:
 - Grid Logic
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-11'

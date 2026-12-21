@@ -3,6 +3,9 @@ name: LRNGdle
 url: https://lrngdle.com
 description: Roll a string of 7 English letters and score points based on its properties.
 category: Novelty
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 themes:
 - Luck

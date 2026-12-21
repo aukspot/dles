@@ -5,6 +5,9 @@ description: A daily sudoku game where you match numbers instead of entering the
 category: Logic
 themes:
 - Sudoku
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-11'

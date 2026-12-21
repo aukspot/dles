@@ -6,6 +6,9 @@ category: Card/Board Games
 themes:
 - Chess
 - Chess Puzzles
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-05-28'

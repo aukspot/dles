@@ -5,6 +5,9 @@ description: Place words into the empty boxes so that each connection of two wor
 category: Words
 themes:
 - Word Chains
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-06-22'

@@ -5,6 +5,9 @@ description: A challenging daily golf game.
 category: Arcade
 themes:
 - Golf
+reset:
+  time: '04:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-05-08'

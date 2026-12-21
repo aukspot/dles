@@ -5,6 +5,9 @@ description: Get as many coin flips correct in a row as you can. Only one attemp
 category: Novelty
 themes:
 - Luck
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-10-17'

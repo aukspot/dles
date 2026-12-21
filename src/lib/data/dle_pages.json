@@ -49,6 +49,10 @@
       "themes": [
         "Sudoku"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-02",
@@ -1361,6 +1365,10 @@
       "themes": [
         "Word Searches"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-05-28",
@@ -1380,6 +1388,10 @@
       "themes": [
         "Partitioning"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",
@@ -1555,6 +1567,10 @@
         "Chess",
         "Chess Puzzles"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-11-24",
@@ -1575,6 +1591,10 @@
         "Chess",
         "Chess Puzzles"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-05-28",
@@ -2060,6 +2080,10 @@
       "themes": [
         "Luck"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-10-17",
@@ -4308,6 +4332,10 @@
       "themes": [
         "Physics"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-10-04",
@@ -4328,6 +4356,10 @@
         "Dishes",
         "Countries"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-03-17",
@@ -6503,6 +6535,10 @@
         "Chess",
         "Chess Variants"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-12-11",
@@ -6522,6 +6558,10 @@
       "themes": [
         "Golf"
       ],
+      "reset": {
+        "time": "04:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-05-08",
@@ -7529,6 +7569,10 @@
       "themes": [
         "Luck"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-11-15",
@@ -7548,6 +7592,10 @@
       "themes": [
         "Luck"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-23",
@@ -9276,6 +9324,10 @@
       "themes": [
         "Creative"
       ],
+      "reset": {
+        "time": "03:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-07-10",
@@ -9482,6 +9534,10 @@
       "themes": [
         "Arithmetic"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",
@@ -9891,6 +9947,10 @@
       "themes": [
         "Animals"
       ],
+      "reset": {
+        "time": "01:00",
+        "timezone": "Europe/Stockholm"
+      },
       "history": [
         {
           "date": "2026-10-27",
@@ -9930,6 +9990,10 @@
         "Chess",
         "Chess Variants"
       ],
+      "reset": {
+        "time": "07:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-11-06",
@@ -10570,6 +10634,10 @@
       "themes": [
         "Golf"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-10-06",
@@ -10589,6 +10657,10 @@
       "themes": [
         "Scrabble-likes"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-11",
@@ -10608,6 +10680,10 @@
       "themes": [
         "Word Chains"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-22",
@@ -10627,6 +10703,10 @@
       "themes": [
         "Crosswords"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -10646,6 +10726,10 @@
       "themes": [
         "Tile Swapping/Rotating"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -10665,6 +10749,10 @@
       "themes": [
         "Sudoku"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-11",
@@ -10684,6 +10772,10 @@
       "themes": [
         "Poker"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-11",
@@ -10704,6 +10796,10 @@
         "Chess",
         "Chess Variants"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -10723,6 +10819,10 @@
       "themes": [
         "Boggle-likes"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -10742,6 +10842,10 @@
       "themes": [
         "Rearranging"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -10761,6 +10865,10 @@
       "themes": [
         "Grid Logic"
       ],
+      "reset": {
+        "time": "06:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-06-11",
@@ -11536,6 +11644,10 @@
       "themes": [
         "Luck"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-03-28",
@@ -11575,6 +11687,10 @@
         "Chess",
         "Piece Placement"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",
@@ -11752,6 +11868,10 @@
       "themes": [
         "Dishes"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-05-08",
@@ -12809,6 +12929,10 @@
         "Drawing",
         "Creative"
       ],
+      "reset": {
+        "time": "04:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-11-15",
@@ -12847,6 +12971,10 @@
       "themes": [
         "Physics"
       ],
+      "reset": {
+        "time": "04:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-07-10",
@@ -12866,6 +12994,10 @@
       "themes": [
         "Physics"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-09-27",
@@ -15244,6 +15376,10 @@
       "themes": [
         "Luck"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-10-11",

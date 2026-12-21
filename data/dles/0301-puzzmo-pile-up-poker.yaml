@@ -5,6 +5,9 @@ description: Make poker hands by placing cards onto the grid.
 category: Card/Board Games
 themes:
 - Poker
+reset:
+  time: '06:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-06-11'

@@ -5,6 +5,9 @@ description: Roll a random Wikipedia article and score points based on its prope
 category: Novelty
 themes:
 - Luck
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-10-11'

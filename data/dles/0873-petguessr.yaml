@@ -5,6 +5,9 @@ description: Pick the adoptable pet that has the name provided, 10 rounds daily.
 category: Novelty
 themes:
 - Animals
+reset:
+  time: '01:00'
+  timezone: Europe/Stockholm
 status: active
 history:
 - date: '2026-10-27'

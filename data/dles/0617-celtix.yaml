@@ -5,6 +5,9 @@ description: Divide the Celtic knot into separate loops, one for each color.
 category: Shapes/Patterns
 themes:
 - Partitioning
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-11'

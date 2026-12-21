@@ -5,6 +5,9 @@ description: Divide the grid into regions such that each region represents a wor
 category: Words
 themes:
 - Word Searches
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-05-28'

@@ -5,6 +5,9 @@ description: Flip the objects so that they land upright on the target.
 category: Arcade
 themes:
 - Physics
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-10-04'

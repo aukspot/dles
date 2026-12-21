@@ -5,6 +5,9 @@ description: A daily Pool/Billiards game with special ball types. Avoid the ball
 category: Arcade
 themes:
 - Physics
+reset:
+  time: '04:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-07-10'

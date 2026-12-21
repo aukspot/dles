@@ -5,6 +5,9 @@ description: Nine daily holes of mini golf.
 category: Arcade
 themes:
 - Golf
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-10-06'

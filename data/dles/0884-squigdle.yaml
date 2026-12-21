@@ -6,6 +6,9 @@ category: Novelty
 themes:
 - Drawing
 - Creative
+reset:
+  time: '04:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-11-15'

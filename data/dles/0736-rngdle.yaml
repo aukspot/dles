@@ -5,6 +5,9 @@ description: Roll a random number between 0 and 1 million, earning points based 
 category: Novelty
 themes:
 - Luck
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-03-28'

@@ -6,6 +6,9 @@ category: Food
 themes:
 - Dishes
 - Countries
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-03-17'
