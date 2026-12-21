@@ -5,6 +5,9 @@ description: Guess the most common noun that follows the adjective, 10 words eve
 category: Words
 themes:
 - Linguistics
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-05-03'
