@@ -266,6 +266,10 @@
       "themes": [
         "Internet"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-12-11",
@@ -325,6 +329,10 @@
       "themes": [
         "Counting"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "previous_names": [
         "Ballpark"
       ],
@@ -1335,6 +1343,10 @@
       "themes": [
         "Grouping"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-22",
@@ -2549,6 +2561,10 @@
       "themes": [
         "Crosswords"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-04-02",
@@ -3144,7 +3160,7 @@
         "Memory"
       ],
       "reset": {
-        "time": "00:00",
+        "time": "05:00",
         "timezone": "UTC"
       },
       "previous_urls": [
@@ -3186,7 +3202,7 @@
         "Trivia"
       ],
       "reset": {
-        "time": "00:00",
+        "time": "05:00",
         "timezone": "UTC"
       },
       "history": [
@@ -3210,7 +3226,7 @@
         "Perception"
       ],
       "reset": {
-        "time": "00:00",
+        "time": "05:00",
         "timezone": "UTC"
       },
       "history": [
@@ -3233,7 +3249,7 @@
         "Memory"
       ],
       "reset": {
-        "time": "00:00",
+        "time": "05:00",
         "timezone": "UTC"
       },
       "history": [
@@ -3257,7 +3273,7 @@
         "Memory"
       ],
       "reset": {
-        "time": "00:00",
+        "time": "05:00",
         "timezone": "UTC"
       },
       "history": [
@@ -4361,6 +4377,10 @@
       "themes": [
         "Word Chains"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-06",
@@ -4606,6 +4626,10 @@
       "themes": [
         "Deduction"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-12-08",
@@ -5582,6 +5606,10 @@
         "Weight",
         "Perception"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-09-27",
@@ -8292,6 +8320,10 @@
       "themes": [
         "Trivia"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-11-24",
@@ -12822,6 +12854,10 @@
       "themes": [
         "Word Searches"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-11-15",
@@ -12842,6 +12878,10 @@
         "Chess",
         "Chess Variants"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-09-27",
@@ -12861,6 +12901,10 @@
       "themes": [
         "Decoding"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-11-23",
@@ -12880,6 +12924,10 @@
       "themes": [
         "Word Ladders"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-10-11",
@@ -12900,6 +12948,10 @@
         "Cities",
         "Narrowing Down"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-09-27",
@@ -13160,6 +13212,10 @@
       "themes": [
         "Grouping"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2025-04-02",
@@ -13664,6 +13720,10 @@
         "Chess",
         "Capturing"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-24",
@@ -14274,6 +14334,10 @@
       "themes": [
         "Chess"
       ],
+      "reset": {
+        "time": "08:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-18",
@@ -15326,6 +15390,10 @@
       "themes": [
         "Weight"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-10-06",
@@ -15665,6 +15733,10 @@
       "themes": [
         "Grids"
       ],
+      "reset": {
+        "time": "05:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-06-06",
@@ -16397,6 +16469,10 @@
       "themes": [
         "Yu-Gi-Oh!"
       ],
+      "reset": {
+        "time": "11:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-03-28",
@@ -16537,6 +16613,10 @@
       "themes": [
         "Prices"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-22",
