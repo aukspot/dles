@@ -17,7 +17,9 @@ function defaultSettings() {
     browser && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   let skipHidden = true
   if (browser && localStorage.randomExcludeHidden !== undefined) {
-    skipHidden = JSON.parse(localStorage.randomExcludeHidden)
+    try {
+      skipHidden = JSON.parse(localStorage.randomExcludeHidden) !== false
+    } catch { }
   }
   return {
     animation: !reducedMotion,

@@ -44,7 +44,10 @@
   import CategoriesModal from "$lib/components/CategoriesModal.svelte"
   import SearchModalPanel from "$lib/components/SearchModalPanel.svelte"
   import { getCurrentDlesOfTheWeek } from "$lib/js/utilities"
-  import { isLocalStorageAvailable } from "$lib/js/localStorage.js"
+  import {
+    isLocalStorageAvailable,
+    getLocalStorageArray,
+  } from "$lib/js/localStorage.js"
   import {
     migrateFavoritesToIds,
     needsFavoritesMigration,
@@ -101,7 +104,7 @@
     }
 
     if (isLocalStorageAvailable()) {
-      const rawFavorites = JSON.parse(localStorage.favorites || "[]")
+      const rawFavorites = getLocalStorageArray("favorites")
 
       // Check if migration is needed
       if (needsFavoritesMigration(rawFavorites)) {
@@ -132,13 +135,13 @@
       }
 
       // Load hidden dles from localStorage
-      $hiddenDleIds = JSON.parse(localStorage.hiddenDles || "[]")
+      $hiddenDleIds = getLocalStorageArray("hiddenDles")
 
       loadStreaks()
       loadPlayTimes()
 
       // Load played dles from localStorage
-      $playedDleIds = JSON.parse(localStorage.playedDles || "[]")
+      $playedDleIds = getLocalStorageArray("playedDles")
 
       // Load auto-mark played setting
       $autoMarkPlayed = localStorage.autoMarkPlayed !== "false"

@@ -1,5 +1,6 @@
 import { writable } from "svelte/store"
 import { browser } from "$app/environment"
+import { getLocalStorageObject } from "./localStorage.js"
 import pollsData from "$lib/data/polls.json"
 
 const STORAGE_KEY = "pollResponses"
@@ -19,9 +20,7 @@ export const allPolls = pollsData
 
 // Store for tracking which polls the user has answered
 function createPollResponsesStore() {
-  const initialValue = browser
-    ? JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
-    : {}
+  const initialValue = getLocalStorageObject(STORAGE_KEY)
 
   const { subscribe, set, update } = writable(initialValue)
 

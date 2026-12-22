@@ -57,6 +57,18 @@ export function getLocalStorageJSON(key, defaultValue = null) {
   }
 }
 
+export function getLocalStorageArray(key) {
+  const value = getLocalStorageJSON(key, [])
+  return Array.isArray(value) ? value : []
+}
+
+export function getLocalStorageObject(key) {
+  const value = getLocalStorageJSON(key, {})
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value
+    : {}
+}
+
 /**
  * Set an item in localStorage
  * @param {string} key - The key to set

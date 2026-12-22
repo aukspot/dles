@@ -1,12 +1,11 @@
 import { writable } from "svelte/store"
 import { browser } from "$app/environment"
+import { getLocalStorageObject } from "./localStorage.js"
 
 const STORAGE_KEY = "hiddenSections"
 
 function createHiddenSectionsStore() {
-  const initialValue = browser
-    ? JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
-    : {}
+  const initialValue = getLocalStorageObject(STORAGE_KEY)
 
   const { subscribe, set, update } = writable(initialValue)
 
