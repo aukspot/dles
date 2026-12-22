@@ -5,6 +5,9 @@ description: Guess words to see how close they are to the secret word contextual
 category: Words
 themes:
 - Semantics
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-12-11'

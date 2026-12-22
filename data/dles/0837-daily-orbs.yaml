@@ -5,6 +5,9 @@ description: Try to get 6 orbs across four daily trivia puzzles.
 category: Trivia
 themes:
 - Quizzes
+reset:
+  time: '10:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-09-27'

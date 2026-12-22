@@ -5,6 +5,9 @@ description: A collection of daily games related to Ace Attorney.
 category: Video Games
 themes:
 - Ace Attorney
+reset:
+  time: '02:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-08-30'

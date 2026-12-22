@@ -8,6 +8,9 @@ themes:
 - Songs
 - Listening
 - Timelines
+reset:
+  time: '00:00'
+  timezone: Europe/Stockholm
 history:
 - date: '2026-11-22'
   event: added

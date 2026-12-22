@@ -5,6 +5,9 @@ description: Try to beat Ava at Boggle. They played the board yesterday, you pla
 category: Words
 themes:
 - Boggle-likes
+reset:
+  time: '00:00'
+  timezone: Australia/Melbourne
 status: active
 history:
 - date: '2026-08-02'

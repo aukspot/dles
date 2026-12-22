@@ -6,6 +6,9 @@ category: Trivia
 themes:
 - Wikipedia
 - Redacted Text
+reset:
+  time: '20:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-02-27'
