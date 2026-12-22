@@ -83,6 +83,10 @@
     "themes": [
       "Ace Attorney"
     ],
+    "reset": {
+      "time": "02:00",
+      "timezone": "UTC"
+    },
     "id": 457,
     "screenshot": "/screenshots/0457-ace-attorneydle.webp",
     "added": "2025-08-30"
@@ -189,6 +193,10 @@
       "Artists",
       "Listening"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 895,
     "screenshot": "/screenshots/0895-albumdle.webp",
     "added": "2026-11-29"
@@ -484,6 +492,10 @@
     "themes": [
       "Boggle-likes"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Australia/Melbourne"
+    },
     "id": 802,
     "screenshot": "/screenshots/0802-beat-me-at-boggle.webp",
     "added": "2026-08-02"
@@ -916,6 +928,10 @@
     "themes": [
       "Semantics"
     ],
+    "reset": {
+      "time": "08:00",
+      "timezone": "UTC"
+    },
     "id": 568,
     "screenshot": "/screenshots/0568-cemantle.webp",
     "added": "2025-12-11"
@@ -1875,6 +1891,10 @@
     "themes": [
       "Quizzes"
     ],
+    "reset": {
+      "time": "10:00",
+      "timezone": "UTC"
+    },
     "id": 837,
     "screenshot": "/screenshots/0837-daily-orbs.webp",
     "added": "2026-09-27"
@@ -5372,6 +5392,10 @@
       "Movies",
       "Timelines"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Europe/Stockholm"
+    },
     "id": 892,
     "screenshot": "/screenshots/0892-movie-timeliner.webp",
     "added": "2026-11-22"
@@ -5475,6 +5499,10 @@
       "Listening",
       "Timelines"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Europe/Stockholm"
+    },
     "id": 890,
     "screenshot": "/screenshots/0890-music-timeliner.webp",
     "added": "2026-11-22"
@@ -6034,6 +6062,10 @@
       "Songs",
       "Artists"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "UTC"
+    },
     "id": 896,
     "screenshot": "/screenshots/0896-ohrwurmdle.webp",
     "added": "2026-11-29"
@@ -6289,6 +6321,10 @@
       "Wikipedia",
       "Redacted Text"
     ],
+    "reset": {
+      "time": "20:00",
+      "timezone": "UTC"
+    },
     "id": 276,
     "screenshot": "/screenshots/0276-pedantle.webp",
     "added": "2024-02-27"
