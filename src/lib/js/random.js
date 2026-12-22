@@ -83,7 +83,8 @@ const LOG_SIZE = 50
 
 function createRollLog() {
   const store = persisted(LOG_KEY, [], {
-    clean: (log) => (Array.isArray(log) ? log : []),
+    clean: (log) =>
+      Array.isArray(log) ? log.filter((e) => Number.isInteger(e?.id)) : [],
   })
   return {
     subscribe: store.subscribe,
