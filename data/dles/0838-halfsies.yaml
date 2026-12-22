@@ -6,6 +6,9 @@ category: Estimation
 themes:
 - Weight
 - Perception
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-09-27'

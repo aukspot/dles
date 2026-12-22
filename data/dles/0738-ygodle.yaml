@@ -5,6 +5,9 @@ description: A collection of daily guessing games based on the card game 'Yu-Gi-
 category: Card/Board Games
 themes:
 - Yu-Gi-Oh!
+reset:
+  time: '11:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-03-28'

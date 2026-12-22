@@ -5,6 +5,9 @@ description: Guess which option has more, 5 categories, 5 rounds each. (25 round
 category: Estimation
 themes:
 - Trivia
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-11-24'

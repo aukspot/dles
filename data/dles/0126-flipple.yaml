@@ -5,6 +5,9 @@ description: Transform the starting word to the target word by changing one lett
 category: Words
 themes:
 - Word Chains
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-06-06'

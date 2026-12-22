@@ -6,6 +6,9 @@ category: Card/Board Games
 themes:
 - Chess
 - Capturing
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-02-24'

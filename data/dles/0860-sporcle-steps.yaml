@@ -5,6 +5,9 @@ description: A word ladder puzzle where the first and last words together form a
 category: Words
 themes:
 - Word Ladders
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-10-11'

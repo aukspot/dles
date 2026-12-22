@@ -5,6 +5,9 @@ description: Guess how many objects went into the container before time runs out
 category: Estimation
 themes:
 - Counting
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 previous_names:
 - Ballpark

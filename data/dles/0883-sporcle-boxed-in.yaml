@@ -5,6 +5,9 @@ description: Put today's word search back together.
 category: Words
 themes:
 - Word Searches
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-11-15'

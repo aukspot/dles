@@ -5,6 +5,9 @@ description: A daily acrostic puzzle from Sporcle.
 category: Words
 themes:
 - Decoding
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-11-23'

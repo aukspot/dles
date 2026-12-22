@@ -5,6 +5,9 @@ description: Fill the cells in the grid with words matching the criteria of both
 category: Words
 themes:
 - Grids
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-06-06'

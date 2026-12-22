@@ -6,6 +6,9 @@ category: Card/Board Games
 themes:
 - Chess
 - Chess Variants
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-09-27'

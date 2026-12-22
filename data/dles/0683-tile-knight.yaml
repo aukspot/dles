@@ -5,6 +5,9 @@ description: Clear every tile on the board without landing on an empty tile.
 category: Card/Board Games
 themes:
 - Chess
+reset:
+  time: '08:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-02-18'

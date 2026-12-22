@@ -5,6 +5,9 @@ description: Find groups of different sizes that share something in common.
 category: Words
 themes:
 - Grouping
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2025-04-02'

@@ -6,7 +6,7 @@ category: Estimation
 themes:
 - Memory
 reset:
-  time: '00:00'
+  time: '05:00'
   timezone: UTC
 status: active
 history:

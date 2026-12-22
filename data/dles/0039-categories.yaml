@@ -5,6 +5,9 @@ description: Group the words in the grid into the 4 secret categories, like Conn
 category: Words
 themes:
 - Grouping
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2024-06-22'

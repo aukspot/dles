@@ -5,6 +5,9 @@ description: Rotate the frogs so that they jump on top of each other, causing th
 category: Logic
 themes:
 - Deduction
+reset:
+  time: '05:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-12-08'
