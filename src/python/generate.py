@@ -10,6 +10,7 @@ YAML_DIR = "../../data/dles"
 DLES_FILE = "../lib/data/dles.json"
 ARCHIVED_DLES_FILE = "../lib/data/archived_dles.json"
 REMOVED_DLES_FILE = "../lib/data/removed_dles.json"
+REMOVED_NAMES_FILE = "../lib/data/removed_names.json"
 DLES_METADATA_FILE = "../lib/data/dles_metadata.json"
 DLE_PAGES_FILE = "../lib/data/dle_pages.json"
 SCREENSHOTS_DIR = "../../static/screenshots"
@@ -266,7 +267,7 @@ def project(dle, fields):
 
 
 def entry_count(records):
-    return len(records["dles"]) if isinstance(records, dict) else len(records)
+    return len(records["dles"]) if "dles" in records else len(records)
 
 
 def json_default(value):
@@ -320,6 +321,7 @@ def build_outputs(games, redirects):
         DLES_FILE: [with_added(d) for d in active],
         ARCHIVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in archived],
         REMOVED_DLES_FILE: [with_shot(d, FULL_FIELDS) for d in removed],
+        REMOVED_NAMES_FILE: {str(d["id"]): d["name"] for d in removed},
         DLE_PAGES_FILE: {
             "dles": [
                 {

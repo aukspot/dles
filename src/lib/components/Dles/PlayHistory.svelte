@@ -16,6 +16,7 @@
     toDisplayLink,
   } from "$lib/composables/useCustomLinks.js"
   import { isCustomId } from "$lib/js/trackedIds.js"
+  import removedNames from "$lib/data/removed_names.json"
 
   const DAY = 86400000
   const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"]
@@ -31,6 +32,12 @@
   }
 
   $: byId = new Map([...$archivedDles, ...$dles].map((dle) => [dle.id, dle]))
+  const removedById = new Map(
+    Object.entries(removedNames).map(([id, name]) => [
+      id,
+      { id, name, removed: true, color: "rgb(128 128 128 / 0.3)" },
+    ]),
+  )
   $: customById = new Map([
     ...Object.entries($removedCustomLinks).map(([id, name]) => [
       id,
@@ -53,7 +60,8 @@
     const games = new Map()
     for (const [id, runs] of Object.entries($streaks)) {
       const dle = byId.get(Number(id)) ??
-        customById.get(id) ?? {
+        customById.get(id) ??
+        removedById.get(id) ?? {
           id,
           name: isCustomId(id) ? "Custom link" : `Game #${id}`,
         }
@@ -263,6 +271,8 @@
                     (opens in a new tab)</span
                   ></a
                 >
+              {:else if dle.removed}
+                <a href="/games/{dleSlug(dle.name)}/">{dle.name}</a>
               {:else if dle.url}
                 <a
                   href="/games/{dleSlug(dle.name)}/"
