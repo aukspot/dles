@@ -1,0 +1,1 @@
+import{r as t}from"./tlsmiCK3.js";const a=t("Click",r=>{if(typeof window>"u")return;const e=window.matchMedia("(hover: none) and (pointer: coarse)"),n=()=>r(e.matches?"Tap":"Click");return n(),e.addEventListener("change",n),()=>e.removeEventListener("change",n)});export{a as c};
