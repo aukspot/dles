@@ -2001,6 +2001,10 @@
       "themes": [
         "Deduction"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "America/New_York"
+      },
       "history": [
         {
           "date": "2025-05-08",
@@ -6682,6 +6686,10 @@
       "themes": [
         "Unpopular Answers"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "America/New_York"
+      },
       "history": [
         {
           "date": "2026-08-26",
@@ -7823,6 +7831,10 @@
         "Cities",
         "Pinpointing"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "Local"
+      },
       "history": [
         {
           "date": "2025-06-11",
@@ -9066,6 +9078,10 @@
       "themes": [
         "Nonograms"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "Local"
+      },
       "history": [
         {
           "date": "2026-03-21",
@@ -9267,6 +9283,10 @@
       "themes": [
         "Grouping"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "Local"
+      },
       "history": [
         {
           "date": "2024-02-13",
@@ -9475,6 +9495,12 @@
         {
           "date": "2026-07-10",
           "event": "added"
+        }
+      ],
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ode",
+          "title": "Ode - Wikipedia"
         }
       ],
       "screenshot": "/screenshots/0791-odle.webp"

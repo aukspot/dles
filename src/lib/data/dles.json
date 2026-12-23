@@ -1290,6 +1290,10 @@
     "themes": [
       "Deduction"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 55,
     "screenshot": "/screenshots/0055-clues-by-sam.webp",
     "added": "2025-05-08"
@@ -4241,6 +4245,10 @@
     "themes": [
       "Unpopular Answers"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 814,
     "screenshot": "/screenshots/0814-krillion.webp",
     "added": "2026-08-26"
@@ -4969,6 +4977,10 @@
       "Cities",
       "Pinpointing"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Local"
+    },
     "id": 220,
     "screenshot": "/screenshots/0220-maptap.webp",
     "added": "2025-06-11"
@@ -5752,6 +5764,10 @@
     "themes": [
       "Nonograms"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Local"
+    },
     "id": 726,
     "screenshot": "/screenshots/0726-nonodaily.webp",
     "added": "2026-03-21"
@@ -5883,6 +5899,10 @@
     "themes": [
       "Grouping"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "Local"
+    },
     "id": 258,
     "screenshot": "/screenshots/0258-nyt-connections.webp",
     "added": "2024-02-13"

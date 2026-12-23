@@ -5,6 +5,9 @@ description: Daily handmade nonogram puzzles. Follow the numbered clues to creat
 category: Logic
 themes:
 - Nonograms
+reset:
+  time: '00:00'
+  timezone: Local
 status: active
 history:
 - date: '2026-03-21'

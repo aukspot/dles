@@ -5,6 +5,9 @@ description: Dive as deep as you can by giving rare answers to each trivia quest
 category: Trivia
 themes:
 - Unpopular Answers
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2026-08-26'

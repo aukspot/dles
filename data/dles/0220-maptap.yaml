@@ -6,6 +6,9 @@ category: Geography
 themes:
 - Cities
 - Pinpointing
+reset:
+  time: '00:00'
+  timezone: Local
 status: active
 history:
 - date: '2025-06-11'

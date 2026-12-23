@@ -5,6 +5,9 @@ description: Use the clues to figure out which characters are innocent and which
 category: Logic
 themes:
 - Deduction
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2025-05-08'
