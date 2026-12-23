@@ -4386,6 +4386,12 @@
     "screenshot": "/screenshots/0872-language-tree.webp",
     "added": "2026-10-27"
   },
+    {
+    "name": "Lasso",
+    "url": "https://lasso.earth",
+    "description": "Throw your lasso on the map to catch the most of that day's category (e.g. most volcanoes, most countries).",
+    "category": "Geography"
+  },
   {
     "name": "Lawndle",
     "url": "https://johalloran.dev/lawndle/",
