@@ -30,28 +30,10 @@
     "date_added": "2026-12-08"
   },
   {
-    "name": "Huedle",
-    "url": "https://www.huedle.uk",
-    "id": 888,
-    "date_added": "2026-11-22"
-  },
-  {
     "name": "Jinxed Daily Brew",
     "url": "https://jinxed.party",
     "id": 894,
     "date_added": "2026-11-29"
-  },
-  {
-    "name": "Letterrankd",
-    "url": "https://www.letterrankd.com",
-    "id": 891,
-    "date_added": "2026-11-22"
-  },
-  {
-    "name": "lost in translation",
-    "url": "https://lostintranslationdaily.com",
-    "id": 886,
-    "date_added": "2026-11-22"
   },
   {
     "name": "Metro Maneuver",
@@ -64,18 +46,6 @@
     "url": "https://pzlgames.com/games/middleword/",
     "id": 900,
     "date_added": "2026-12-08"
-  },
-  {
-    "name": "Movie Timeliner",
-    "url": "https://movietimeliner.com",
-    "id": 892,
-    "date_added": "2026-11-22"
-  },
-  {
-    "name": "Music Timeliner",
-    "url": "https://musictimeliner.com",
-    "id": 890,
-    "date_added": "2026-11-22"
   },
   {
     "name": "Number Salad",
@@ -106,18 +76,6 @@
     "url": "https://ordeno.ws/en/daily",
     "id": 906,
     "date_added": "2026-12-19"
-  },
-  {
-    "name": "Panigma",
-    "url": "https://panigma.fr",
-    "id": 887,
-    "date_added": "2026-11-22"
-  },
-  {
-    "name": "Platedle",
-    "url": "https://platedle.day",
-    "id": 889,
-    "date_added": "2026-11-22"
   },
   {
     "name": "Pyragrams",
