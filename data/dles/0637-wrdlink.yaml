@@ -5,6 +5,9 @@ description: Link the starting word to the ending word by changing one letter at
 category: Words
 themes:
 - Word Ladders
+reset:
+  time: '00:00'
+  timezone: UTC
 status: active
 history:
 - date: '2026-01-11'

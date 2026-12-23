@@ -6,8 +6,8 @@ category: Video Games
 themes:
 - Ace Attorney
 reset:
-  time: '02:00'
-  timezone: UTC
+  time: '00:00'
+  timezone: Europe/Paris
 status: active
 history:
 - date: '2025-08-30'

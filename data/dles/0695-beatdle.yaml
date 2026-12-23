@@ -6,7 +6,10 @@ category: Music
 themes:
 - Listening
 - Ear Training
-status: active
+status: removed
 history:
 - date: '2026-02-24'
   event: added
+- date: '2026-12-22'
+  event: removed
+  reason: "Site no longer loads."

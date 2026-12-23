@@ -130,8 +130,8 @@
         "Ace Attorney"
       ],
       "reset": {
-        "time": "02:00",
-        "timezone": "UTC"
+        "time": "00:00",
+        "timezone": "Europe/Paris"
       },
       "history": [
         {
@@ -782,26 +782,6 @@
       "screenshot": "/screenshots/0802-beat-me-at-boggle.webp"
     },
     {
-      "slug": "beatdle",
-      "status": "active",
-      "id": 695,
-      "name": "Beatdle",
-      "url": "https://beatdle.fun",
-      "description": "Recreate the drum beat on the sequencer after listening to it.",
-      "category": "Music",
-      "themes": [
-        "Listening",
-        "Ear Training"
-      ],
-      "history": [
-        {
-          "date": "2026-02-24",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0695-beatdle.webp"
-    },
-    {
       "slug": "bells-whistles",
       "status": "active",
       "id": 18,
@@ -1441,7 +1421,8 @@
       "description": "Guess words to see how close they are to the secret word contextually, eventually guessing the secret word.",
       "category": "Words",
       "themes": [
-        "Semantics"
+        "Semantics",
+        "Hot/Cold"
       ],
       "reset": {
         "time": "08:00",
@@ -4659,25 +4640,6 @@
       "screenshot": "/screenshots/0899-frogscotch.webp"
     },
     {
-      "slug": "fusele",
-      "status": "active",
-      "id": 130,
-      "name": "Fusele",
-      "url": "https://fusele.netlify.app/?daily",
-      "description": "A Wordle variant in which each row has a unique twist.",
-      "category": "Words",
-      "themes": [
-        "Wordle-likes"
-      ],
-      "history": [
-        {
-          "date": "2024-06-22",
-          "event": "added"
-        }
-      ],
-      "screenshot": "/screenshots/0130-fusele.webp"
-    },
-    {
       "slug": "futbol-11",
       "status": "active",
       "id": 471,
@@ -5669,6 +5631,10 @@
         "Movies",
         "Harry Potter"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-02-22",
@@ -8138,6 +8104,31 @@
       "screenshot": "/screenshots/0226-metazooa.webp"
     },
     {
+      "slug": "metro-maneuver",
+      "status": "active",
+      "id": 913,
+      "name": "Metro Maneuver",
+      "url": "https://metromaneuver.com",
+      "description": "Connect each pair of metro stations, optimizing for a higher score.",
+      "category": "Logic",
+      "themes": [
+        "Linking",
+        "Paths",
+        "Optimization"
+      ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "America/New_York"
+      },
+      "history": [
+        {
+          "date": "2026-12-22",
+          "event": "added"
+        }
+      ],
+      "screenshot": "/screenshots/0913-metro-maneuver.webp"
+    },
+    {
       "slug": "middle-word",
       "status": "active",
       "id": 900,
@@ -9991,6 +9982,38 @@
       "screenshot": "/screenshots/0276-pedantle.webp"
     },
     {
+      "slug": "peekpedia",
+      "status": "active",
+      "id": 751,
+      "name": "Peekpedia",
+      "url": "https://peekpedia.com",
+      "description": "Guess the Wikipedia article based on the pictures.",
+      "category": "Trivia",
+      "themes": [
+        "Wikipedia"
+      ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
+      "history": [
+        {
+          "date": "2026-05-03",
+          "event": "added"
+        },
+        {
+          "date": "2026-08-02",
+          "event": "removed",
+          "reason": "No new puzzles for a month."
+        },
+        {
+          "date": "2026-12-22",
+          "event": "readded"
+        }
+      ],
+      "screenshot": "/screenshots/0751-peekpedia.webp"
+    },
+    {
       "slug": "pell-puzzles",
       "status": "active",
       "id": 574,
@@ -9999,6 +10022,7 @@
       "description": "Fill the entire 6x6 grid by properly drawing paths between the O's and X's.",
       "category": "Logic",
       "themes": [
+        "Linking",
         "Paths",
         "Partitioning"
       ],
@@ -15098,6 +15122,10 @@
         "Listening",
         "Video Game Music"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2024-09-18",
@@ -16319,6 +16347,10 @@
       "themes": [
         "Word Ladders"
       ],
+      "reset": {
+        "time": "00:00",
+        "timezone": "UTC"
+      },
       "history": [
         {
           "date": "2026-01-11",
@@ -17124,6 +17156,31 @@
       ]
     },
     {
+      "slug": "beatdle",
+      "status": "removed",
+      "id": 695,
+      "name": "Beatdle",
+      "url": "https://beatdle.fun",
+      "description": "Recreate the drum beat on the sequencer after listening to it.",
+      "category": "Music",
+      "themes": [
+        "Listening",
+        "Ear Training"
+      ],
+      "history": [
+        {
+          "date": "2026-02-24",
+          "event": "added"
+        },
+        {
+          "date": "2026-12-22",
+          "event": "removed",
+          "reason": "Site no longer loads."
+        }
+      ],
+      "screenshot": "/screenshots/0695-beatdle.webp"
+    },
+    {
       "slug": "bingewatcher",
       "status": "removed",
       "id": 20,
@@ -17472,6 +17529,30 @@
           "reason": "No longer available."
         }
       ]
+    },
+    {
+      "slug": "fusele",
+      "status": "removed",
+      "id": 130,
+      "name": "Fusele",
+      "url": "https://fusele.netlify.app/?daily",
+      "description": "A Wordle variant in which each row has a unique twist.",
+      "category": "Words",
+      "themes": [
+        "Wordle-likes"
+      ],
+      "history": [
+        {
+          "date": "2024-06-22",
+          "event": "added"
+        },
+        {
+          "date": "2026-12-22",
+          "event": "removed",
+          "reason": "Site no longer loads."
+        }
+      ],
+      "screenshot": "/screenshots/0130-fusele.webp"
     },
     {
       "slug": "gamedle-classic-unlimited",
@@ -18131,26 +18212,6 @@
         {
           "date": "2025-10-27",
           "event": "removed"
-        }
-      ]
-    },
-    {
-      "slug": "peekpedia",
-      "status": "removed",
-      "id": 751,
-      "name": "Peekpedia",
-      "url": "https://peekpedia.com",
-      "description": "Guess the Wikipedia article based on the pictures.",
-      "category": "Trivia",
-      "history": [
-        {
-          "date": "2026-05-03",
-          "event": "added"
-        },
-        {
-          "date": "2026-08-02",
-          "event": "removed",
-          "reason": "No new puzzles for a month."
         }
       ]
     },

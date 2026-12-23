@@ -1,11 +1,41 @@
 [
   {
+    "date": "2026-12-22",
+    "dles added": [
+      {
+        "name": "Metro Maneuver",
+        "url": "https://metromaneuver.com",
+        "id": 913
+      },
+      {
+        "name": "Peekpedia",
+        "url": "https://peekpedia.com",
+        "id": 751
+      }
+    ],
+    "dles removed": [
+      {
+        "name": "Beatdle",
+        "url": "https://beatdle.fun",
+        "id": 695,
+        "reason": "Site no longer loads."
+      },
+      {
+        "name": "Fusele",
+        "url": "https://fusele.netlify.app/?daily",
+        "id": 130,
+        "reason": "Site no longer loads."
+      }
+    ],
+    "description": "Add 2 dles. Remove 2 dles. "
+  },
+  {
     "date": "2026-12-21",
     "description": "Streaks are now hidden by default, you can turn them on in the settings."
   },
   {
     "date": "2026-12-20",
-    "description": "Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href=\"https://dles.aukspot.com/about\">about page</a>.<br/>Add <a href=\"https://dles.aukspot.com/all-dles\">All dles</a> and <a href=\"https://dles.aukspot.com/categories\">categories</a> pages.",
+    "description": "Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href=\"https://dles.aukspot.com/about\">about page</a>.<br/>Add <a href=\"https://dles.aukspot.com/all-dles\">All dles</a> and <a href=\"https://dles.aukspot.com/categories\">categories</a> pages.<br/>Split Math/Logic into separate categories.<br/>",
     "dles removed": [
       {
         "name": "Numblino",

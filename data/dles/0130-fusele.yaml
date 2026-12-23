@@ -5,7 +5,10 @@ description: A Wordle variant in which each row has a unique twist.
 category: Words
 themes:
 - Wordle-likes
-status: active
+status: removed
 history:
 - date: '2024-06-22'
   event: added
+- date: '2026-12-22'
+  event: removed
+  reason: Site no longer loads.

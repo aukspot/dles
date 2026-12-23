@@ -1,5 +1,20 @@
 # Changelog - The Dles
 
+## 2026-12-22
+
+Add 2 dles. Remove 2 dles. 
+
+dles added: 
+|    | name                                        | url                                                    |   id |
+|---:|:--------------------------------------------|:-------------------------------------------------------|-----:|
+|  1 | [Metro Maneuver](https://metromaneuver.com) | [https://metromaneuver.com](https://metromaneuver.com) |  913 |
+|  2 | [Peekpedia](https://peekpedia.com)          | [https://peekpedia.com](https://peekpedia.com)         |  751 |
+
+dles removed: 
+|    | name                                        | url                                                                    |   id | reason                |
+|---:|:--------------------------------------------|:-----------------------------------------------------------------------|-----:|:----------------------|
+|  1 | [Beatdle](https://beatdle.fun)              | [https://beatdle.fun](https://beatdle.fun)                             |  695 | Site no longer loads. |
+|  2 | [Fusele](https://fusele.netlify.app/?daily) | [https://fusele.netlify.app/?daily](https://fusele.netlify.app/?daily) |  130 | Site no longer loads. |
 ## 2026-12-21
 
 Streaks are now hidden by default, you can turn them on in the settings.
@@ -7,7 +22,7 @@ Streaks are now hidden by default, you can turn them on in the settings.
 
 ## 2026-12-20
 
-Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.
+Remove 1 archived dle. Archive 2 dles. You can now sign in to sync your favorites.<br/>Add pages and screenshots for every dle.<br/>Add streaks (experimental).<br/>Add <a href="https://dles.aukspot.com/about">about page</a>.<br/>Add <a href="https://dles.aukspot.com/all-dles">All dles</a> and <a href="https://dles.aukspot.com/categories">categories</a> pages.<br/>Split Math/Logic into separate categories.<br/>
 
 
 dles removed: 

@@ -3,10 +3,17 @@ name: Peekpedia
 url: https://peekpedia.com
 description: Guess the Wikipedia article based on the pictures.
 category: Trivia
-status: removed
+themes:
+- Wikipedia
+reset:
+  time: '00:00'
+  timezone: UTC
+status: active
 history:
 - date: '2026-05-03'
   event: added
 - date: '2026-08-02'
   event: removed
   reason: No new puzzles for a month.
+- date: '2026-12-22'
+  event: readded

@@ -4,6 +4,7 @@ url: https://pell.achromath.com
 description: Fill the entire 6x6 grid by properly drawing paths between the O's and X's.
 category: Logic
 themes:
+- Linking
 - Paths
 - Partitioning
 status: active

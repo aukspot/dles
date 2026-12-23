@@ -66,7 +66,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-12-21`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-12-22`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -262,7 +262,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Yeardle](https://histordle.com/yeardle) - Guess the year based on the given historical events of that year.
 - [Yearly Daily](https://coffeefirst.games/yearly-daily) - Guess the year of each of these events that all happened today's month and day.
 
-### Logic (47)
+### Logic (48)
 
 - [3Doku](https://www.andrewt.net/puzzles/3doku/) - 3D Sudoku on a cube using the numbers 1 to 16.
 - [Bells & Whistles](https://puzzmallow.com/bells) - Fill the grid with bells and whistles, matching the group numbers on the rows and columns.
@@ -286,6 +286,7 @@ This will update the `./docs` directory with a new build of the site.
 - [LinkedIn - Tango](https://www.linkedin.com/games/tango) - Fill in the grid properly with suns and moons. Does not require a LinkedIn account.
 - [Logiquiz](https://www.logiquiz.com) - A self-referential logic quiz with 5 difficulty modes.
 - [Mazele](https://mazele.io) - Guess the correct maze path in the grid in 6 tries or less.
+- [Metro Maneuver](https://metromaneuver.com) - Connect each pair of metro stations, optimizing for a higher score.
 - [Mineswifter](https://mineswifter.com) - Solvable Minesweeper puzzles with daily challenges.
 - [Murdle](https://murdle.com) - Solve today's murder-mystery logic puzzle.
 - [Netflix - Starstruck](https://www.netflix.com/tudum/puzzled/starstruck/daily) - Place a star in each row, column, and color area. Does not require a Netflix account.
@@ -396,11 +397,10 @@ This will update the `./docs` directory with a new build of the site.
 - [TV Circuit](https://www.wfhgames.com/tv-circuit) - Connect the two TV actors in the fewest links possible.
 - [Whodle](https://whodle.dixonary.co.uk) - Guess the Doctor Who episode based on the frames, audio, or transcripts.
 
-### Music (44)
+### Music (43)
 
 - [Albumdle](https://statt-land-song.ch/albumdle) - Guess the album, artist, and release year of today's album cover.
 - [Bandle](https://bandle.app) - Guess the song, one instrument at a time (sort of).
-- [Beatdle](https://beatdle.fun) - Recreate the drum beat on the sequencer after listening to it.
 - [BopMatch](https://bopmatch.com) - Match the target artist with one of the same popularity - the closer the match, the higher your score! 5 new rounds every day.
 - [Crosstune](https://crosstune.io) - A music crossword puzzle where the clues include song audio.
 - [Daily Jingle](https://dailyjingle.me) - Guess the melody within 5 tries.
@@ -543,7 +543,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Worpel](https://playworpel.com) - Guess the player in the Australian Football League (AFL).
 - [WrestlePlay](https://wrestleplay.com) - A collection of daily games related to wrestling.
 
-### Trivia (40)
+### Trivia (41)
 
 - [Brainer](https://gamebunny.app/brainer) - A weekday quiz show with creative questions from several categories.
 - [Catfishing](https://catfishing.net) - Guess the Wikipedia article by its categories. 10 rounds per day.
@@ -567,6 +567,7 @@ This will update the `./docs` directory with a new build of the site.
 - [Ordeno](https://ordeno.ws/en/daily) - Put the items in order, one by one. Every day is a new category.
 - [Panigma](https://panigma.fr) - Guess the Wikipedia article based on its key categories, with assistance if you miss it. Like Catfishing, but easier.
 - [pedantle](https://pedantle.certitudes.org) - Find the secret Wikipedia page by revealing the words in its introduction.
+- [Peekpedia](https://peekpedia.com) - Guess the Wikipedia article based on the pictures.
 - [PopCultured](https://histordle.com/popcultured) - Guess the year given three pop culture items released that year.
 - [Quintalist](https://www.quintalist.com) - Correctly choose the top 5 entries in 5 tries or fewer.
 - [Quiple](https://quiple.xyz) - Put today's items into groups of three based on the theme.
@@ -703,7 +704,7 @@ This will update the `./docs` directory with a new build of the site.
 - [VTuble](https://www.vtuble.moe) - Guess the daily VTuber.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 
-### Words (253)
+### Words (252)
 
 - [18 Words](https://pzlgames.com/games/18words/) - Unscramble 18 words, one at a time. You have 30 seconds per word.
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
@@ -768,7 +769,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Flipple](https://flipple.clevergoat.com) - Transform the starting word to the target word by changing one letter at a time
 - [FoxiMax](https://foximax.com) - Reveal the secret word by guessing letters, but each wrong guess adds another word to solve.
 - [Freestyle](https://playfreestyle.co) - Hit the syllable target by finding words that rhyme with today's word.
-- [Fusele](https://fusele.netlify.app/?daily) - A Wordle variant in which each row has a unique twist.
 - [Gisnep](https://gisnep.com) - Solve the daily quote with the letters above each column.
 - [Glyph](https://glyph.today) - Guess the word based on its glyph, or all of its letters stacked together.
 - [Gram Jam](https://gramjam.app) - Clear the board in under 20 swaps, clearing letters by creating words on full rows or columns.

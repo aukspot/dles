@@ -92,6 +92,29 @@
     ]
   },
   {
+    "id": 695,
+    "name": "Beatdle",
+    "url": "https://beatdle.fun",
+    "description": "Recreate the drum beat on the sequencer after listening to it.",
+    "category": "Music",
+    "themes": [
+      "Listening",
+      "Ear Training"
+    ],
+    "history": [
+      {
+        "date": "2026-02-24",
+        "event": "added"
+      },
+      {
+        "date": "2026-12-22",
+        "event": "removed",
+        "reason": "Site no longer loads."
+      }
+    ],
+    "screenshot": "/screenshots/0695-beatdle.webp"
+  },
+  {
     "id": 20,
     "name": "BingeWatcher",
     "url": "https://bingewatcher.org",
@@ -406,6 +429,28 @@
         "reason": "No longer available."
       }
     ]
+  },
+  {
+    "id": 130,
+    "name": "Fusele",
+    "url": "https://fusele.netlify.app/?daily",
+    "description": "A Wordle variant in which each row has a unique twist.",
+    "category": "Words",
+    "themes": [
+      "Wordle-likes"
+    ],
+    "history": [
+      {
+        "date": "2024-06-22",
+        "event": "added"
+      },
+      {
+        "date": "2026-12-22",
+        "event": "removed",
+        "reason": "Site no longer loads."
+      }
+    ],
+    "screenshot": "/screenshots/0130-fusele.webp"
   },
   {
     "id": "M27",
@@ -1001,24 +1046,6 @@
       {
         "date": "2025-10-27",
         "event": "removed"
-      }
-    ]
-  },
-  {
-    "id": 751,
-    "name": "Peekpedia",
-    "url": "https://peekpedia.com",
-    "description": "Guess the Wikipedia article based on the pictures.",
-    "category": "Trivia",
-    "history": [
-      {
-        "date": "2026-05-03",
-        "event": "added"
-      },
-      {
-        "date": "2026-08-02",
-        "event": "removed",
-        "reason": "No new puzzles for a month."
       }
     ]
   },

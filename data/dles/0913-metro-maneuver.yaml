@@ -1,0 +1,16 @@
+id: 913
+name: Metro Maneuver
+url: https://metromaneuver.com
+description: Connect each pair of metro stations, optimizing for a higher score.
+category: Logic
+themes:
+- Linking
+- Paths
+- Optimization
+reset:
+  time: '00:00'
+  timezone: America/New_York
+status: active
+history:
+- date: '2026-12-22'
+  event: added
