@@ -5,6 +5,9 @@ description: Guess the price for each of today's five products.
 category: Estimation
 themes:
 - Prices
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2026-08-26'

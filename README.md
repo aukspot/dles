@@ -66,7 +66,7 @@ This will update the `./docs` directory with a new build of the site.
 
 ## Current list of dles
 
-**Last updated `2026-12-22`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
+**Last updated `2026-12-24`** ([view changelog](https://github.com/aukspot/dles/blob/main/CHANGELOG.md))
 
 ### Sponsors
 
@@ -397,7 +397,7 @@ This will update the `./docs` directory with a new build of the site.
 - [TV Circuit](https://www.wfhgames.com/tv-circuit) - Connect the two TV actors in the fewest links possible.
 - [Whodle](https://whodle.dixonary.co.uk) - Guess the Doctor Who episode based on the frames, audio, or transcripts.
 
-### Music (43)
+### Music (42)
 
 - [Albumdle](https://statt-land-song.ch/albumdle) - Guess the album, artist, and release year of today's album cover.
 - [Bandle](https://bandle.app) - Guess the song, one instrument at a time (sort of).
@@ -419,7 +419,6 @@ This will update the `./docs` directory with a new build of the site.
 - [Heardle Daily](https://www.heardle.info/daily/) - Guess the song by listening to small parts of it.
 - [Heardle K-pop](https://kpop.heardledecades.com) - Guess the K-pop song from listening to small parts of it.
 - [Heardle TV Themes](https://tv.heardledecades.xyz) - Guess the TV theme song from listening to small parts of it.
-- [Lyricle](https://www.lyricle.app) - Guess the song from the given lyrics.
 - [MeloGuessr](https://meloguessr.com) - Click the geographic origin of the song that's playing, 5 rounds every day.
 - [Music Timeliner](https://musictimeliner.com) - Place each song on the timeline based on its audio preview.
 - [Musicle](https://musicle.app) - Match the song audio to the correct album art. Lots of categories.
@@ -704,7 +703,7 @@ This will update the `./docs` directory with a new build of the site.
 - [VTuble](https://www.vtuble.moe) - Guess the daily VTuber.
 - [Wallstreetle](https://wallstreetle.com) - Guess the company based on information about its stock.
 
-### Words (252)
+### Words (251)
 
 - [18 Words](https://pzlgames.com/games/18words/) - Unscramble 18 words, one at a time. You have 30 seconds per word.
 - [23 Words](https://wordnerd.co/23words) - Unscramble 23 words, one by one, without running out of time.
@@ -913,7 +912,6 @@ This will update the `./docs` directory with a new build of the site.
 - [trms](https://impliedampersand.itch.io/trms) - Restore the vowels in each clue to find answers that reduce to the same consonants. Try the "How to Play"!
 - [Truncate](https://truncate.town) - Place a chain of tiles on the board and reach the opponent's base before they reach yours.
 - [Uncrossy](https://uncrossy.com) - Uncross words in the grid to build new words, eventually clearing the board.
-- [Underline](https://www.fromthethink.com/underline) - A word chain game with multiple routes to the final word.
 - [Unolingo](https://games.usatoday.com/games/uclick-unolingo) - Solve the clueless crossword by using each letter of the English alphabet exactly once.
 - [Verticle](https://verticle.netlify.app) - A vertical variant of Wordle.
 - [Vowel Play](https://bythomas.co.uk/vowelplay) - Guess the words with their vowels removed.

@@ -5,6 +5,9 @@ description: Guess the year for each of the 6 historical events.
 category: History
 themes:
 - Guess the year
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2026-02-07'

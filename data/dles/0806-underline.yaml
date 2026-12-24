@@ -5,7 +5,13 @@ description: A word chain game with multiple routes to the final word.
 category: Words
 themes:
 - Word Chains
-status: active
+reset:
+  time: 00:00
+  timezone: America/New_York
+status: removed
 history:
 - date: '2026-08-02'
   event: added
+- date: '2026-12-24'
+  event: removed
+  reason: No longer available.

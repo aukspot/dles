@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-24",
+    "dles removed": [
+      {
+        "name": "Lyricle",
+        "url": "https://www.lyricle.app",
+        "id": 217,
+        "reason": "Site no longer loads."
+      },
+      {
+        "name": "Underline",
+        "url": "https://www.fromthethink.com/underline",
+        "id": 806,
+        "reason": "No longer available."
+      }
+    ],
+    "description": "Remove 2 dles. "
+  },
+  {
     "date": "2026-12-22",
     "dles added": [
       {

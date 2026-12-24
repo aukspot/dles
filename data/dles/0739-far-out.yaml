@@ -6,7 +6,7 @@ category: Estimation
 themes:
 - Trivia
 reset:
-  time: '00:00'
+  time: '23:00'
   timezone: UTC
 status: active
 history:

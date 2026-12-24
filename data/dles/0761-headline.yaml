@@ -5,6 +5,9 @@ description: Guess the place tied to or missing from each headline.
 category: Geography
 themes:
 - Countries
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2026-05-18'

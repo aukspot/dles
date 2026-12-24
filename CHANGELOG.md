@@ -1,5 +1,15 @@
 # Changelog - The Dles
 
+## 2026-12-24
+
+Remove 2 dles. 
+
+
+dles removed: 
+|    | name                                                | url                                                                              |   id | reason                |
+|---:|:----------------------------------------------------|:---------------------------------------------------------------------------------|-----:|:----------------------|
+|  1 | [Lyricle](https://www.lyricle.app)                  | [https://www.lyricle.app](https://www.lyricle.app)                               |  217 | Site no longer loads. |
+|  2 | [Underline](https://www.fromthethink.com/underline) | [https://www.fromthethink.com/underline](https://www.fromthethink.com/underline) |  806 | No longer available.  |
 ## 2026-12-22
 
 Add 2 dles. Remove 2 dles. 

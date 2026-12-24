@@ -5,6 +5,9 @@ description: Pick over/under the given line for each fact or statistic.
 category: Estimation
 themes:
 - Trivia
+reset:
+  time: '00:00'
+  timezone: America/New_York
 status: active
 history:
 - date: '2026-05-22'

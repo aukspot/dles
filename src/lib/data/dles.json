@@ -2566,7 +2566,7 @@
       "Trivia"
     ],
     "reset": {
-      "time": "00:00",
+      "time": "23:00",
       "timezone": "UTC"
     },
     "id": 739,
@@ -3514,6 +3514,10 @@
     "themes": [
       "Prices"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 813,
     "screenshot": "/screenshots/0813-haggle.webp",
     "added": "2026-08-26"
@@ -3572,6 +3576,10 @@
     "themes": [
       "Countries"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 761,
     "screenshot": "/screenshots/0761-headline.webp",
     "added": "2026-05-18"
@@ -4890,19 +4898,6 @@
     "added": "2026-01-23"
   },
   {
-    "name": "Lyricle",
-    "url": "https://www.lyricle.app",
-    "description": "Guess the song from the given lyrics.",
-    "category": "Music",
-    "themes": [
-      "Songs",
-      "Lyrics"
-    ],
-    "id": 217,
-    "screenshot": "/screenshots/0217-lyricle.webp",
-    "added": "2024-05-28"
-  },
-  {
     "name": "Magnitudle",
     "url": "https://magnitudle.com/daily",
     "description": "A daily estimation-trivia challenge, but you only get one guess. Final score is based on magnitude.",
@@ -5275,6 +5270,10 @@
     "themes": [
       "Trivia"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 767,
     "screenshot": "/screenshots/0767-moneyline.webp",
     "added": "2026-05-22"
@@ -9308,6 +9307,10 @@
     "themes": [
       "Guess the year"
     ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
     "id": 672,
     "screenshot": "/screenshots/0672-timeline.webp",
     "added": "2026-02-07"
@@ -9564,18 +9567,6 @@
     "id": 893,
     "screenshot": "/screenshots/0893-uncrossy.webp",
     "added": "2026-11-29"
-  },
-  {
-    "name": "Underline",
-    "url": "https://www.fromthethink.com/underline",
-    "description": "A word chain game with multiple routes to the final word.",
-    "category": "Words",
-    "themes": [
-      "Word Chains"
-    ],
-    "id": 806,
-    "screenshot": "/screenshots/0806-underline.webp",
-    "added": "2026-08-02"
   },
   {
     "name": "Unlabeled",

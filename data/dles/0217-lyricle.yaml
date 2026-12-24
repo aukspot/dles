@@ -6,7 +6,10 @@ category: Music
 themes:
 - Songs
 - Lyrics
-status: active
+status: removed
 history:
 - date: '2024-05-28'
   event: added
+- date: '2026-12-24'
+  event: removed
+  reason: "Site no longer loads."

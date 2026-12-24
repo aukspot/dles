@@ -748,6 +748,29 @@
     ]
   },
   {
+    "id": 217,
+    "name": "Lyricle",
+    "url": "https://www.lyricle.app",
+    "description": "Guess the song from the given lyrics.",
+    "category": "Music",
+    "themes": [
+      "Songs",
+      "Lyrics"
+    ],
+    "history": [
+      {
+        "date": "2024-05-28",
+        "event": "added"
+      },
+      {
+        "date": "2026-12-24",
+        "event": "removed",
+        "reason": "Site no longer loads."
+      }
+    ],
+    "screenshot": "/screenshots/0217-lyricle.webp"
+  },
+  {
     "id": 486,
     "name": "Meleedle",
     "url": "https://meleedle.netlify.app/",
@@ -1543,6 +1566,32 @@
         "reason": "Contains AI-generated images."
       }
     ]
+  },
+  {
+    "id": 806,
+    "name": "Underline",
+    "url": "https://www.fromthethink.com/underline",
+    "description": "A word chain game with multiple routes to the final word.",
+    "category": "Words",
+    "themes": [
+      "Word Chains"
+    ],
+    "reset": {
+      "time": "00:00",
+      "timezone": "America/New_York"
+    },
+    "history": [
+      {
+        "date": "2026-08-02",
+        "event": "added"
+      },
+      {
+        "date": "2026-12-24",
+        "event": "removed",
+        "reason": "No longer available."
+      }
+    ],
+    "screenshot": "/screenshots/0806-underline.webp"
   },
   {
     "id": 405,
