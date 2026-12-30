@@ -1,0 +1,13 @@
+name: FactShift
+aliases:
+- PikuGo FactShift
+url: https://pikugo.com/factshift/
+description: Arrange five world history milestones from earliest to latest in three tries with earlier/later feedback.
+category: History
+themes:
+- Timelines
+reset:
+  time: '00:00'
+  timezone: UTC
+archive_url: https://pikugo.com/archive/
+status: active
