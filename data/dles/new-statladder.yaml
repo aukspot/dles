@@ -1,0 +1,14 @@
+name: StatLadder
+aliases:
+- PikuGo StatLadder
+url: https://pikugo.com/statladder/
+description: Rank five countries from highest to lowest on a daily World Bank indicator in three tries.
+category: Geography
+themes:
+- Countries
+- Statistics
+reset:
+  time: '00:00'
+  timezone: UTC
+archive_url: https://pikugo.com/archive/
+status: active
