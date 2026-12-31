@@ -2,7 +2,7 @@ name: FactShift
 aliases:
 - PikuGo FactShift
 url: https://pikugo.com/factshift/
-description: Arrange five world history milestones from earliest to latest in three tries with earlier/later feedback.
+description: Place five world history milestones one by one into a growing timeline around a dated anchor card.
 category: History
 themes:
 - Timelines
