@@ -2,7 +2,7 @@ name: StatLadder
 aliases:
 - PikuGo StatLadder
 url: https://pikugo.com/statladder/
-description: Rank five countries from highest to lowest on a daily World Bank indicator in three tries.
+description: Play five Higher/Lower country duels each day using real World Bank Open Data indicators.
 category: Geography
 themes:
 - Countries
