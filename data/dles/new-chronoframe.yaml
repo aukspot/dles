@@ -1,0 +1,14 @@
+name: ChronoFrame
+aliases:
+- PikuGo ChronoFrame
+url: https://pikugo.com/chronoframe/
+description: Guess the exact year (1860-2020) of three public-domain historical photographs each day.
+category: History
+themes:
+- Photos
+- Guess the year
+reset:
+  time: '00:00'
+  timezone: UTC
+archive_url: https://pikugo.com/archive/
+status: active

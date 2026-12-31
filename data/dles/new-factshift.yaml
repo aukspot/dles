@@ -1,0 +1,13 @@
+name: FactShift
+aliases:
+- PikuGo FactShift
+url: https://pikugo.com/factshift/
+description: Place five world history milestones one by one into a growing timeline around a dated anchor card.
+category: History
+themes:
+- Timelines
+reset:
+  time: '00:00'
+  timezone: UTC
+archive_url: https://pikugo.com/archive/
+status: active

@@ -1,0 +1,14 @@
+name: StatLadder
+aliases:
+- PikuGo StatLadder
+url: https://pikugo.com/statladder/
+description: Play five Higher/Lower country duels each day using real World Bank Open Data indicators.
+category: Geography
+themes:
+- Countries
+- Statistics
+reset:
+  time: '00:00'
+  timezone: UTC
+archive_url: https://pikugo.com/archive/
+status: active
